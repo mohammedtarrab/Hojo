@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.785" height="164.786" viewBox="0 0 164.785 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.785" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#498353" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_18220" data-name="Group 18220" transform="translate(-712 -157.717)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.72)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fff"/>
+    </g>
+    <path id="Path_19563" data-name="Path 19563" d="M31.311,28.575a5.5,5.5,0,0,0-3.7,1.453L14.155,22.2a6.179,6.179,0,0,0,.17-1.321,6.179,6.179,0,0,0-.17-1.321L27.461,11.8a5.65,5.65,0,1,0-1.812-4.133,6.179,6.179,0,0,0,.17,1.321L12.513,16.741a5.662,5.662,0,1,0,0,8.267l13.438,7.852a5.325,5.325,0,0,0-.151,1.227,5.511,5.511,0,1,0,5.511-5.511Zm0-22.8a1.887,1.887,0,1,1-1.887,1.887A1.893,1.893,0,0,1,31.311,5.775ZM8.662,22.762a1.887,1.887,0,1,1,1.887-1.887A1.893,1.893,0,0,1,8.662,22.762Zm22.649,13.25A1.887,1.887,0,1,1,33.2,34.124,1.893,1.893,0,0,1,31.311,36.011Z" transform="translate(773.014 217.311)" fill="#3a6942"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.785" height="164.786" viewBox="0 0 164.785 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.785" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#498353" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_18220" data-name="Group 18220" transform="translate(-712 -157.455)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.46)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fff"/>
+    </g>
+    <path id="Icon_awesome-check" data-name="Icon awesome-check" d="M11.539,29.415.5,18.373a1.7,1.7,0,0,1,0-2.4l2.4-2.4a1.7,1.7,0,0,1,2.4,0l7.438,7.438L28.672,5.075a1.7,1.7,0,0,1,2.4,0l2.4,2.4a1.7,1.7,0,0,1,0,2.4L13.942,29.415A1.7,1.7,0,0,1,11.539,29.415Z" transform="translate(776.999 220.878)" fill="#498353"/>
+  </g>
+</svg>

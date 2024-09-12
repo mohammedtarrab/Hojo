@@ -1,0 +1,13 @@
+<ng-container *ngIf="control && control.errors">
+  <ng-container [ngSwitch]="true">
+    <span *ngSwitchCase="!!control.errors.email">
+      Invalid Input
+    </span>
+    <span *ngSwitchCase="!!control.errors.password">
+      Invalid Input
+    </span>
+    <span *ngSwitchCase="!!control.errors.required">
+      Required Input
+    </span>
+  </ng-container>
+</ng-container>

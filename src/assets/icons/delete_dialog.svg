@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.786" height="164.786" viewBox="0 0 164.786 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.786" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#ff5765" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_12007" data-name="Group 12007" transform="translate(-712 -157.717)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.72)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fff"/>
+    </g>
+    <path id="Path_19542" data-name="Path 19542" d="M27.846,15.461V36.23H11.231V15.461ZM24.73,3H14.346L12.269,5.077H5V9.231H34.076V5.077H26.807ZM32,11.308H7.077V36.23a4.166,4.166,0,0,0,4.154,4.154H27.846A4.166,4.166,0,0,0,32,36.23Z" transform="translate(775 216.717)" fill="#ad2a49"/>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="list-1">
+    <div class="text">
+      <h1>{{ accessTranslation + ".Welcome_to_our_community" | translate }}</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid illum
+        alias at, natus dolore ratione saepe veritatis.
+      </p>
+    </div>
+  </div>
+  <!-- <div> -->
+  <form class="list-2" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="logIn">
+      <div class="header">
+        <h1>{{ accessTranslation + ".signIn" | translate }}</h1>
+        <p>
+          {{
+            accessTranslation + ".Please_enter_your_number_information"
+              | translate
+          }}
+        </p>
+      </div>
+      <div class="body">
+        <h3>{{ accessTranslation + ".Email_Address" | translate }}</h3>
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="email" type="email" />
+          <mat-error
+            ><app-error-viewer
+              [control]="getControl('email')"
+            ></app-error-viewer
+          ></mat-error>
+        </mat-form-field>
+
+        <h3>{{ accessTranslation + ".password" | translate }}</h3>
+        <div style="display: block">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [type]="hide ? 'password' : 'text'"
+              formControlName="password"
+            />
+            <mat-icon
+              class="icon"
+              (click)="hide = !hide"
+              [svgIcon]="hide ? 'eye' : 'password_eye'"
+              matSuffix
+            ></mat-icon>
+            <mat-error
+              ><app-error-viewer
+                [control]="getControl('password')"
+              ></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="remember">
+          <span>
+            <mat-checkbox formControlName="remember" class="check">
+              {{ accessTranslation + ".rememberMe" | translate }}
+            </mat-checkbox>
+          </span>
+          <a [routerLink]="['/auth/forget-password']">
+            {{ accessTranslation + ".forget_password" | translate }}
+          </a>
+        </div>
+      </div>
+      <div class="footer">
+        <button mat-raised-button class="w-100" type="submit">
+          {{ accessTranslation + ".signIn" | translate }}
+        </button>
+      </div>
+    </div>
+  </form>
+  <!-- </div> -->
+</div>

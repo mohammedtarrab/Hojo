@@ -1,0 +1,36 @@
+@use "assets/styles/_variables";
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  font-family: "Mulish", sans-serif !important ;
+  font-optical-sizing: auto;
+  margin: 0;
+}
+h3 {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  font-family: "Mulish", sans-serif !important;
+  font-optical-sizing: auto;
+}
+a {
+  text-decoration: none;
+  margin: 0;
+  display: block;
+}
+ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul li{
+  display: inline-block;
+}
