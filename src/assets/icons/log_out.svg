@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.786" height="164.786" viewBox="0 0 164.786 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.786" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#ff5765" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_12007" data-name="Group 12007" transform="translate(-712 -157.931)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.93)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fff"/>
+    </g>
+    <path id="Icon_awesome-power-off" data-name="Icon awesome-power-off" d="M35.489,4.82a22.094,22.094,0,1,1-25.678.009,2.145,2.145,0,0,1,3.118.686l1.408,2.5a2.137,2.137,0,0,1-.588,2.762,14.967,14.967,0,1,0,17.811-.009,2.126,2.126,0,0,1-.579-2.753l1.408-2.5a2.136,2.136,0,0,1,3.1-.695Zm-9.266,18.7V2.138A2.133,2.133,0,0,0,24.084,0H21.233a2.133,2.133,0,0,0-2.138,2.138V23.522a2.133,2.133,0,0,0,2.138,2.138h2.851A2.133,2.133,0,0,0,26.223,23.522Z" transform="translate(771.438 215.931)" fill="#ad2a49"/>
+  </g>
+</svg>

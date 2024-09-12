@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.785" height="164.786" viewBox="0 0 164.785 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.785" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#498353" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_18220" data-name="Group 18220" transform="translate(-712 -157.717)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.72)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fbfcfb"/>
+    </g>
+    <path id="Icon_ionic-ios-close" data-name="Icon ionic-ios-close" d="M32.292,28.266,44.423,16.136a2.842,2.842,0,0,0-4.02-4.02L28.272,24.247,16.141,12.116a2.842,2.842,0,1,0-4.02,4.02L24.252,28.266,12.121,40.4a2.842,2.842,0,1,0,4.02,4.02L28.272,32.286,40.4,44.417a2.842,2.842,0,1,0,4.02-4.02Z" transform="translate(766.02 209.843)" fill="#ad2a49"/>
+  </g>
+</svg>

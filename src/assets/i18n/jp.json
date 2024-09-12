@@ -1,0 +1,15 @@
+{
+  "validations": {
+    "invalid-email": "Invalid Email!",
+    "invalid-password": "Invalid Password!"
+  },
+  "layout": {
+    "rememberMe": "",
+    "signIn": "",
+    "Welcome_to_our_community": "",
+    "Please_enter_your_number_information": "",
+    "Email_Address": "",
+    "password": "",
+    "forget_password": " ?"
+  }
+}

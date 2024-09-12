@@ -1,0 +1,314 @@
+:root {
+  --main-color: #1c2d5b;
+  --black-title: #090914;
+  --title-heading: #242a25;
+  --black-light: #52525b;
+  --text-table: #7d7d7d;
+  --border-table: #70707057;
+  --pagination: #3a6942;
+  --white-title: #ffffff;
+  --white-light: #f0f0f0;
+  --primary-green: #498353;
+  --orange: #ffa526;
+  --red: #ad2a49;
+}
+mat-form-field ::ng-deep {
+  .mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
+    .mat-mdc-form-field-error-wrapper {
+      padding: 0;
+    }
+  }
+}
+::ng-deep {
+  .mat-tooltip {
+    z-index: 1;
+    background-color: #616161 !important;
+    color: white !important;
+    padding: 10px !important;
+    border-radius: 4px;
+    font-size: 14px !important;
+    z-index: 10000;
+    line-height: 1.2em;
+    opacity: 1 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .mat-form-field-label {
+    // color: var(--primaryColor);
+  }
+
+  .mat-form-field-disabled {
+    .mat-form-field-outline {
+      border: solid var(--accentColor) 1px !important;
+    }
+
+    label {
+      color: var(--accentColor) !important;
+
+      mat-label {
+        background-color: var(--white);
+      }
+    }
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-outline {
+    background-color: white;
+    border-radius: 5px;
+  }
+
+  .mat-form-field {
+    // margin: 0 !important;
+    line-height: unset !important;
+    color: var(--accentColor);
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-outline,
+  .mat-select-arrow {
+    // color: var(--primaryColor);
+  }
+
+  // .mat-select-value-text,
+  // .mat-option-text {
+  //   color: var(--accentColor);
+  // }
+
+  .mat-card > :last-child:not(.mat-card-footer),
+  .mat-card-content > :last-child:not(.mat-card-footer) {
+    margin-bottom: 12px !important;
+  }
+
+  // style checkbox buttons
+  .mat-checkbox-indeterminate.mat-primary .mat-checkbox-background,
+  .mat-checkbox-checked.mat-primary .mat-checkbox-background {
+    // background-color: var(--primaryColor) !important;
+  }
+
+  .mat-checkbox-background,
+  .mat-checkbox-frame {
+    border-radius: 4px !important;
+  }
+
+  .mat-checkbox {
+    font-family: unset !important;
+  }
+
+  // style slide toggle
+  .mat-slide-toggle.mat-primary.mat-checked .mat-slide-toggle-thumb {
+    background-color: #fff !important;
+  }
+
+  .mat-slide-toggle-thumb {
+    height: 14px !important;
+    width: 14px !important;
+    border-radius: 3px !important;
+    display: block !important;
+  }
+
+  .mat-slide-toggle-bar {
+    height: 20px !important;
+    border-radius: 4px !important;
+  }
+
+  .mat-slide-toggle-thumb-container {
+    width: 14px !important;
+    height: 14px !important;
+    top: 0.18rem !important;
+    left: 3px !important;
+  }
+
+  // Material Chips Styles
+  .mat-chip-list-wrapper {
+    margin: 0px !important;
+  }
+
+  .chips-box {
+    padding: 7px 8px !important;
+    min-height: 25px !important;
+    font-size: 11px !important;
+  }
+
+  .only-read-chips .mat-chip-list-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: -4px;
+    max-height: 36px;
+    overflow: hidden;
+    padding: 0px 5px !important;
+    // border: solid 1px var(--primaryColor) !important;
+    border-radius: 5px !important;
+  }
+
+  .mat-chip {
+    font-size: 11px !important;
+  }
+
+  mat-icon {
+    // color: var(--primaryColor) !important;
+    scale: 0.8;
+    // width: 20px !important;
+    // height: 18px !important;
+  }
+
+  .mat-icon-plus {
+    scale: 0.75;
+  }
+
+  button.mat-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    // background-color: var(--primaryColor) !important;
+  }
+
+  .ag-header-group-cell {
+    color: var(--headColor);
+    display: flex;
+    justify-content: flex-start !important;
+    font-weight: 700;
+    line-height: 1.5em;
+    text-align: start;
+    font-size: 1rem !important;
+  }
+
+  // Styling Material Dialog
+  .mat-dialog-container {
+    border-radius: 10px !important;
+    padding: 0px !important;
+  }
+
+  .backdropBackground {
+    backdrop-filter: blur(2px);
+    background-color: #6868685d;
+  }
+
+  .mat-drawer {
+    width: 300px;
+    height: 90%;
+    padding: 20px;
+    border-radius: var(--borderRadius);
+    box-shadow: var(--cardBoxShadow) !important;
+  }
+
+  // Material Error Message
+  .mat-error {
+    font-size: 12px !important;
+    padding: 6px 4px;
+  }
+  // .mat-form-field-subscript-wrapper {
+  //   margin-top: 15px;
+  // }
+
+  // Material Card Styles
+  .mat-card {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 16px;
+    padding-bottom: 0px !important;
+  }
+
+  .mat-card-title {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  // Material List Styles
+  .list-headers {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--headColor);
+    height: 35px !important;
+  }
+
+  .mat-list-item:not(.list-headers) {
+    height: 30px !important;
+    font-size: 14px;
+  }
+
+  .mat-drawer-backdrop {
+    opacity: 0 !important;
+    background-attachment: unset !important;
+  }
+
+  .mat-drawer-backdrop.mat-drawer-shown {
+    opacity: 0 !important;
+    background-attachment: unset !important;
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-subscript-wrapper {
+    padding: 0 !important;
+    border-radius: 0 0 5px 5px;
+    z-index: 3;
+    width: 100%;
+    background: #ffdddd;
+    margin-top: -0.2rem;
+    white-space: pre-line;
+    top: 100%;
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-flex {
+    z-index: 2;
+  }
+
+  .mat-form-field-prefix {
+    left: -2px !important;
+    top: 2px !important;
+  }
+
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float
+    .mat-form-field-label,
+  .mat-form-field-appearance-outline.mat-form-field-can-float
+    .mat-input-server:focus
+    + .mat-form-field-label-wrapper
+    .mat-form-field-label {
+    transform: translateY(-1.2em) scale(0.75) !important;
+  }
+
+  .mat-form-field-appearance-outline .mat-select-arrow-wrapper {
+    transform: unset !important;
+  }
+
+  .mat-form-field-appearance-outline:not(.textarea) .mat-form-field-flex {
+    height: 40px;
+    max-height: 50px;
+    font-size: 13px;
+    padding: 3px 10px;
+    align-items: center;
+    display: flex;
+    column-gap: 0.2em;
+  }
+
+  .mat-form-field-wrapper {
+    padding-bottom: 0px;
+  }
+
+  .mat-form-field.ng-invalid.ng-untouched:not(.disabled) {
+    .mat-form-field-appearance-outline .mat-form-field-subscript-wrapper {
+      display: none !important;
+    }
+
+    .mat-form-field-label,
+    .mat-form-field-outline-thick {
+      // color: var(--primaryColor) !important;
+    }
+
+    .mat-select.mat-select-invalid .mat-select-arrow {
+      // color: var(--primaryColor) !important;
+    }
+
+    .mat-error {
+      display: none !important;
+    }
+  }
+
+  .mat-select-panel .mat-optgroup-label,
+  .mat-select-panel .mat-option {
+    font-family: Noto Sans JP, sans-serif !important;
+  }
+}
