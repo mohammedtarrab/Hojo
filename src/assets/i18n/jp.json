@@ -10,6 +10,15 @@
     "Please_enter_your_number_information": "",
     "Email_Address": "",
     "password": "",
-    "forget_password": " ?"
+    "forget_password": " ?",
+    "grants": "Grants",
+    "specialists": "Specialists",
+    "about-us": "About Us",
+    "how-it-works": "How it works",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "grant_search": "grant search",
+    "Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria": "Effortlessly find relevant grants tailored to your specific needs and criteria",
+    "discover": "discover"
   }
 }

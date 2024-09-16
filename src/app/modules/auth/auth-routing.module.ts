@@ -4,22 +4,40 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { SignInComponent } from './components/sign-in/sign-in.component';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { AuthGuard } from 'src/app/core/guards/authentication.guard';
+import { HomeComponent } from './components/home/home.component';
+import { SignUpComponent } from './components/sign-up/sign-up.component';
 // layout/signIn
 const routes: Routes = [
+  { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
   {
-    path: '',
-    redirectTo: availableRoutes.signIn,
-    pathMatch: 'full',
+    path: availableRoutes.signUP,
+    component: SignUpComponent,
   },
   {
-    path: availableRoutes.signIn,
+    path: 'sign-in',
     component: SignInComponent,
+  },
+  {
+    path: availableRoutes.home,
+    component: HomeComponent,
   },
   {
     path: availableRoutes.forget_password,
     component: ForgetPasswordComponent,
   },
-  { path: '**', redirectTo: availableRoutes.signIn }
+  // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
+  // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
+  // {
+  //   path: 'auth',
+  //   children: [
+  //     { path: 'sign-up', component: SignUpComponent },
+  //     { path: 'sign-in', component: SignInComponent },
+  //     { path: 'forget-password', component: ForgetPasswordComponent },
+  //     { path: 'home', component: HomeComponent },
+  //     { path: '', redirectTo: 'home', pathMatch: 'full' },
+  //     { path: '**', redirectTo: 'home', pathMatch: 'full' }
+  //   ]
+  // }
 ];
 
 @NgModule({

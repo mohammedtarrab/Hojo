@@ -1,1 +1,37 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="container">
+    <h1 class="logo">Hojokinkensaku</h1>
+    <ul class="paths">
+      <li>
+        <a href="signIn">{{ accessTranslation + ".grants" | translate }}</a>
+      </li>
+      <li>
+        <a href="specialist">{{
+          accessTranslation + ".specialists" | translate
+        }}</a>
+      </li>
+      <li>
+        <a href="about-us">{{ accessTranslation + ".about-us" | translate }}</a>
+      </li>
+      <li>  
+        <a href="how-it-works">{{
+          accessTranslation + ".how-it-works" | translate
+        }}</a>
+      </li>
+      <li>
+        <a href="blog"> {{ accessTranslation + ".blog" | translate }}</a>
+      </li>
+      <li>
+        <a href="faq">{{ accessTranslation + ".faq" | translate }}</a>
+      </li>
+    </ul>
+    <div class="sign-up">
+      <button mat-stroked-button (click)="signUp()">
+        {{ accessTranslation + ".create-account" | translate }}
+      </button>
+      <button mat-stroked-button (click)="signIn()">
+        {{ accessTranslation + ".signIn" | translate}}
+      </button>
+    </div>
+  </div>
+</nav>

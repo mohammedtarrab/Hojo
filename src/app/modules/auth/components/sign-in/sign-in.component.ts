@@ -8,7 +8,6 @@ import {
 } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
-
 @Component({
   selector: 'app-sign-in',
   templateUrl: './sign-in.component.html',

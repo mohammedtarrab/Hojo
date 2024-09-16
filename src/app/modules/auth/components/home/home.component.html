@@ -1,0 +1,274 @@
+<app-navbar></app-navbar>
+<!-- Start  discover grants -->
+<section class="discover-grants">
+  <div class="content">
+    <div class="text">
+      <h1 class="title">Discover Funding Grants for Your Projects</h1>
+      <p class="sub-title">
+        Welcome to Hojokikensaku, your go-to destination for finding government
+        grants to support your business, organization, or initiative.
+      </p>
+    </div>
+    <div class="footer-section">
+      <button mat-stroked-button>{{ "Discover Grants" }}</button>
+      <button mat-stroked-button>{{ "Learn more" }}</button>
+    </div>
+  </div>
+</section>
+<!-- End  discover grants -->
+
+<!-- Start promo-grants -->
+<section class="promo-grants">
+  <div class="container">
+    <div class="text-grow">
+      <h1 class="title">
+        {{
+          accessTransition + ".Grow_your_business_with_special_Grants"
+            | translate
+        }}
+      </h1>
+      <p class="sub-title">
+        {{ accessTransition + ".we_provide_a_range_of_service" | translate }}
+      </p>
+    </div>
+
+    <div class="grid-lists">
+      <div class="info-grants">
+        <div class="list-1">
+          <mat-icon class="icon" svgIcon="hand_money"></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTransition + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTransition +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTransition + ".discover" | translate }}
+          </span>
+        </div>
+        <div class="list-1">
+          <mat-icon class="icon" svgIcon="hand_money"></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTransition + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTransition +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTransition + ".discover" | translate }}
+          </span>
+        </div>
+        <div class="list-1">
+          <mat-icon class="icon" svgIcon="hand_money"></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTransition + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTransition +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTransition + ".discover" | translate }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End promo-grants -->
+
+<!-- Start lists-grants -->
+<div class="grants-section">
+  <div class="grants-container">
+    <h1 class="grants-title">
+      {{ accessTransition + ".latest-grants" | translate }}
+    </h1>
+
+    <div class="grants-list">
+      <mat-card *ngFor="let grant of grants" class="grant-card">
+        <mat-card-header class="grant-header">
+          <img class="grant-image" [src]="grant.image" alt="Grant Image" />
+
+          <div class="grant-actions">
+            <span class="grant-amount">{{ "&#165;" + " " + grant.mony }}</span>
+            <mat-icon class="icon-save" svgIcon="save"></mat-icon>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content class="grant-content">
+          <h3 class="grant-title">{{ grant.title }}</h3>
+          <!-- start grant date -->
+          <div style="padding-bottom: 12px" class="grant-date">
+            <div class="grant-date-item">
+              <mat-icon class="icon-clock" svgIcon="clock"></mat-icon>
+              <div class="date-details">
+                <p class="date-label">
+                  {{ accessTransition + ".from" | translate }}
+                </p>
+                <h2 class="date-value">{{ grant.startDate }}</h2>
+              </div>
+            </div>
+
+            <div class="date-details">
+              <p class="date-label">
+                {{ accessTransition + ".to" | translate }}
+              </p>
+              <h2 class="date-value">{{ grant.endDate }}</h2>
+            </div>
+          </div>
+          <!-- end grant date -->
+
+          <div class="grant-location">
+            <mat-icon class="icon-location" svgIcon="eye"></mat-icon>
+            <div class="location-details">
+              <p class="location-label">
+                {{ accessTransition + ".location" | translate }}
+              </p>
+              <h3 class="location-value">{{ grant.location }}</h3>
+            </div>
+          </div>
+
+          <!-- start grant time -->
+          <div class="grant-time">
+            <div class="grant-time-item">
+              <mat-icon class="icon-clock" svgIcon="clock"></mat-icon>
+              <div class="time-details">
+                <p class="time-label">
+                  {{ accessTransition + ".from" | translate }}
+                </p>
+                <h2 class="time-value">{{ grant.fromTime }}</h2>
+              </div>
+            </div>
+
+            <div class="time-details">
+              <p class="time-label">
+                {{ accessTransition + ".to" | translate }}
+              </p>
+              <h2 class="time-value">{{ grant.endTime }}</h2>
+            </div>
+          </div>
+          <!-- end grant time -->
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="grants-link-wrapper">
+      <a class="grants-link" href="layout/grants">
+        {{ accessTransition + ".all-grants" | translate }}
+        <mat-icon
+          class="icon-arrow"
+          [ngStyle]="{ transform: 'rotate(-90deg)' }"
+          svgIcon="arrow"
+        ></mat-icon>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- End lists-grants -->
+
+<!-- Start Articles -->
+<div class="articles">
+  <div class="container">
+    <h1 class="latest-articles">
+      {{ accessTransition + ".latest-articles" | translate }}
+    </h1>
+    <div class="article-grid">
+      <div *ngFor="let article of articles" class="article-card">
+        <div class="article-image">
+          <img
+            src="../../../../assets/image/pexels-pixabay-38519.png"
+            alt="Office workspace"
+          />
+          <button mat-icon-button class="bookmark-button">
+            <mat-icon svgIcon="password_eye" class="icon-bookmark"></mat-icon>
+          </button>
+        </div>
+
+        <div class="article-content">
+          <span class="category">Government</span>
+          <h2 class="title">Navigating Government Grants</h2>
+          <p class="description">
+            A comprehensive overview of the government grants landscape,
+            including how to find apply
+          </p>
+
+          <div class="author-details">
+            <img
+              src="../../../../assets/image/pexels-pixabay-38519.png"
+              alt="Olivia Rhye"
+              class="author-avatar"
+            />
+            <div class="author-info">
+              <span class="author-name">Olivia Rhye</span>
+              <span class="publish-date">20 Jan 2022</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grants-link-wrapper">
+      <a class="grants-link" href="#">
+        {{ accessTransition + ".all-grants" | translate }}
+        <mat-icon
+          class="icon-arrow"
+          [ngStyle]="{ transform: 'rotate(-90deg)' }"
+          svgIcon="arrow"
+        ></mat-icon>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- End Articles -->
+<!-- Start Footer -->
+<div class="footer">
+  <div class="container">
+    <nav class="nav">
+      <a href="auth/home" class="logo">Hojokinkensaku</a>
+      <ul class="paths">
+        <li *ngFor="let link of links" class="path">
+          <a class="link" href="#">{{
+            accessTransition + "." + link | translate
+          }}</a>
+        </li>
+      </ul>
+      <ul class="social-media">
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon" svgIcon="eye"></mat-icon>
+          </a>
+        </li>
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon" svgIcon="eye"></mat-icon>
+          </a>
+        </li>
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon" svgIcon="eye"></mat-icon>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <footer class="end-footer">
+      <p>© Copyright 2024. All Rights Reserved by Hojokinkesoku</p>
+    </footer>
+  </div>
+</div>
+<!-- End Footer -->

@@ -1,0 +1,51 @@
+.navbar {
+  background-color: var(--main-color);
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .logo {
+      color: var(--white-title);
+      font-weight: bold;
+      font-size: 30px;
+      letter-spacing: 0.3px;
+      margin: 0;
+      height: 90px;
+      display: flex;
+      align-items: center;
+    }
+    .paths {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+
+      li {
+        a {
+          font-size: 14px;
+          color: var(--white-light);
+          letter-spacing: 0.14px;
+        }
+      }
+    }
+    .sign-up {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      overflow: hidden;
+
+      button {
+        padding: 1.3em 18px !important;
+        border-radius: 0;
+        color: var(--white-light);
+        border: 1px solid var(--white-light);
+        padding: 44px 1rem;
+        font-size: 1rem;
+      }
+      button:last-child {
+        background-color: var(--primary-green) !important;
+      }
+    }
+  }
+}

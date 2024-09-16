@@ -23,9 +23,6 @@ export class AppComponent implements OnInit {
     this.setAppLanguage();
   }
   ngOnInit(): void {
-    // for (let index = 0; index < 18; index++) {
-    //   this.numbers.push(index + 1);
-    // }
     icons.forEach((icon) => {
       this.matIconRegistry.addSvgIcon(
         icon.name,
