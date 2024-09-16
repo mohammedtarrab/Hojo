@@ -1,1 +1,84 @@
-<p>sign-up works!</p>
+<div class="sign-up">
+  <div class="container">
+    <div class="welcome-grid">
+      <h1 class="title">
+        {{ accessTranslation + ".Welcome_to_our_community" | translate }}
+      </h1>
+      <p class="text">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem quos
+        necessitatibus, quis earum suscipit libero velit excepturi dolor tempore
+        provident cum quidem, odio nostrum, veritatis ipsa. Dolorem,
+        perferendis! In, culpa?
+      </p>
+    </div>
+    <div class="sign-up-grid">
+      <div class="head">
+        <h1 class="sign">{{ accessTranslation + ".sign-up" | translate }}</h1>
+        <p></p>
+      </div>
+      <div class="form-sign-up">
+        <div class="name-detail">
+          <div class="first-name">
+            <span class="first-name-label">{{
+              accessTranslation + ".first-name" | translate
+            }}</span>
+            <input type="text" />
+            <div class="last-name">
+              <span class="last-name-label">{{
+                accessTranslation + ".last-name" | translate
+              }}</span>
+              <input type="text" />
+            </div>
+          </div>
+        </div>
+        <div class="email-detail">
+          <span class="email-label">{{
+            accessTranslation + ".email" | translate
+          }}</span>
+          <input type="email" />
+        </div>
+        <div class="number-detail">
+          <div class="phone-number">
+            <span class="phone-number-label">{{
+              accessTranslation + ".phone-number" | translate
+            }}</span>
+          </div>
+          <input type="number" (keydown)="validateNumberInput($event)" />
+          <div class="mobile-number">
+            <span class="mobile-number-label">{{
+              accessTranslation + ".mobile-number" | translate
+            }}</span>
+            <mat-form-field>
+              <input mat-input formControlName="control" type="number" (keydown)="validateNumberInput($event)" />
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="password">
+          <span class="password-label">{{
+            accessTranslation + ".password" | translate
+          }}</span>
+          <!-- <mat-form-field> -->
+          <input mat-input type="text" />
+          <mat-icon [svgIcon]="hide ? 'eye' : 'password_eye'"></mat-icon>
+          <!-- </mat-form-field> -->
+        </div>
+        <div class="agree">
+          <mat-checkbox class="checkbox">
+            <span class="agree-text">{{
+              accessTranslation + ".agree-text" | translate
+            }}</span>
+          </mat-checkbox>
+        </div>
+      </div>
+      <div class="action">
+        <button mat-button>
+          {{ accessTranslation + ".sign-up" | translate }}
+        </button>
+        <a class="link-login" href="auth/sign-in">
+          {{ accessTranslation + ".already-have-account" | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<h1>hi</h1>

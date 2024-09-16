@@ -5,6 +5,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { AuthenticationService } from './core/services/authentication.service';
 import { TranslateService } from '@ngx-translate/core';
 import { icons } from './core/icons';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -18,11 +19,17 @@ export class AppComponent implements OnInit {
     private matIconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer,
     private authenticationService: AuthenticationService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private router: Router
   ) {
     this.setAppLanguage();
   }
   ngOnInit(): void {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        console.log('Navigation ended:', event.url);
+      }
+    });
     icons.forEach((icon) => {
       this.matIconRegistry.addSvgIcon(
         icon.name,

@@ -7,17 +7,28 @@ import { GrantsListComponent } from '../grants/grants-list/grants-list.component
 import { MyArticlesComponent } from '../articles/my-articles/my-articles.component';
 // layout/
 const routes: Routes = [
-  { path: '**', redirectTo: '', pathMatch: 'full' },
+  { path: '', redirectTo: 'grants', pathMatch: 'full' },
   {
     path: '',
-    component: LayoutComponent,
     children: [
-      { path: 'dashboard', component: DashboardComponent },
-      { path: 'grants', component: GrantsListComponent },
-      { path: 'articles', component: MyArticlesComponent },
-      // other layout-related routes
+      {
+        path: 'grants',
+        loadChildren: () =>
+          import('./../grants/grants.module').then((m) => m.GrantsModule),
+      },
     ],
   },
+  // component: LayoutComponent,
+  // children: [
+  //   { path: 'dashboard', component: DashboardComponent },
+  //   { path: 'grants', component: GrantsListComponent },
+  //   {
+  //     path: 'articles',
+  //     loadChildren: () =>
+  //       import('./../grants/grants.module').then((m) => m.GrantsModule),
+  //   },
+  //   // other layout-related routes
+  // ],
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],

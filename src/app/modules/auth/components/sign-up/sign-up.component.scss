@@ -1,0 +1,21 @@
+.sign-up {
+  .container {
+    .welcome-grid {
+      width: 610px;
+      background-image: url("../../../../../assets/image/2.png");
+      padding: 64px 84px 64px 78px;
+      .title {
+        padding-bottom: 2rem;
+        color: var(--white-title);
+      }
+      .text {
+        color: var(--white-light);
+      }
+    }
+    .sign-up-grid{
+      padding: 4rem 0;
+      margin-left:82px ;
+      margin-right:140px ;
+    }
+  }
+}
