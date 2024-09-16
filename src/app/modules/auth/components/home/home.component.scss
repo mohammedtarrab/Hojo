@@ -11,7 +11,7 @@
 
 /* Start discover grants*/
 .discover-grants {
-  background-image: url("../../../../../assets/image/1.png");
+  background-image: url("../../../../../assets/image/back.png");
   height: 500px;
   display: flex;
   justify-content: center;
@@ -109,7 +109,7 @@
           text-align: center;
           row-gap: 1rem;
           .icon {
-            background-color: purple;
+            scale: 1.1;
           }
           .text {
             .title {
@@ -193,7 +193,6 @@
           }
 
           .icon-save {
-            background-color: red;
             scale: 1.1;
           }
         }
@@ -228,11 +227,11 @@
             display: flex;
             align-items: center;
 
-            .icon-clock {
+            .icon-clock,
+            .calendar {
               margin-right: 1rem;
               width: 18px;
               height: 18px;
-              background-color: red;
             }
           }
         }
@@ -399,7 +398,7 @@
 /* ==> Start Footer <== */
 .footer {
   .container {
-    background-image: url("../../../../../assets/image/Group\ 17727.png");
+    background-image: url("../../../../../assets/image/footer.png");
     padding: 90px 130px 50px;
 
     .nav {

@@ -6,6 +6,7 @@ import { ForgetPasswordComponent } from './components/forget-password/forget-pas
 import { AuthGuard } from 'src/app/core/guards/authentication.guard';
 import { HomeComponent } from './components/home/home.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
+import { GrantsListComponent } from '../grants/grants-list/grants-list.component';
 // layout/signIn
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
@@ -20,6 +21,10 @@ const routes: Routes = [
   {
     path: availableRoutes.home,
     component: HomeComponent,
+  },
+  {
+    path: 'grants',
+    component: GrantsListComponent,
   },
   {
     path: availableRoutes.forget_password,

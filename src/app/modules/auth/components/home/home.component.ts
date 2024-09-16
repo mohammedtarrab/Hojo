@@ -1,11 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  ActivatedRoute,
-  NavigationEnd,
-  Router,
-  RouterModule,
-} from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
+import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
+import { ApiHttpService } from 'src/app/core/services/api-http.service';
 export interface Grants {
   image: any;
   title: string;
@@ -16,7 +13,7 @@ export interface Grants {
   endTime: any;
   mony: any;
 }
-export interface Articals {
+export interface Articles {
   title: string;
   category: string;
   description: string;
@@ -33,7 +30,7 @@ export interface Articals {
 export class HomeComponent implements OnInit {
   accessTransition = availableRoutes.layout;
   grants: Grants[] = [];
-  articles: Articals[] = [];
+  articles: Articles[] = [];
   links: string[] = [
     'links',
     'specialists',
@@ -43,7 +40,12 @@ export class HomeComponent implements OnInit {
     'faq',
     'contact-us',
   ];
-  constructor(private router: Router, public route: ActivatedRoute) {
+  constructor(
+    private router: Router,
+    public route: ActivatedRoute,
+    private ednPoint: ApiEndpointsService,
+    private http: ApiHttpService
+  ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         console.log('Navigation ended:', event.url);
@@ -118,5 +120,4 @@ export class HomeComponent implements OnInit {
       // Add more objects as needed
     ];
   }
-
 }
