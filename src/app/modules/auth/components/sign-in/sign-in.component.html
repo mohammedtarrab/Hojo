@@ -8,7 +8,6 @@
       </p>
     </div>
   </div>
-  <!-- <div> -->
   <form class="list-2" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <div class="logIn">
       <div class="header">
@@ -59,16 +58,21 @@
             </mat-checkbox>
           </span>
           <a [routerLink]="['/auth/forget-password']">
-            {{ accessTranslation + ".forget_password" | translate }}
+            {{ accessTranslation + ".forget-password" | translate }}
           </a>
         </div>
       </div>
       <div class="footer">
-        <button mat-raised-button class="w-100" type="submit">
+        <button 
+          [disabled]="loginForm.invalid"
+          [ngStyle]="{ opacity: loginForm.invalid ? 0.5 : 1 }"
+          mat-raised-button
+          class="w-100"
+          type="submit"
+        >
           {{ accessTranslation + ".signIn" | translate }}
         </button>
       </div>
     </div>
   </form>
-  <!-- </div> -->
 </div>

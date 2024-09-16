@@ -1,13 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
-import { SignInComponent } from '../auth/components/sign-in/sign-in.component';
+import { LayoutComponent } from './root/layout.component';
+import { DashboardComponent } from '../dashboard/dashboard/dashboard.component';
+import { GrantsListComponent } from '../grants/grants-list/grants-list.component';
+import { MyArticlesComponent } from '../articles/my-articles/my-articles.component';
 // layout/
 const routes: Routes = [
-  { path: '', redirectTo: availableRoutes.auth, pathMatch: 'full' },
+  { path: '**', redirectTo: '', pathMatch: 'full' },
   {
-    path: 'auth',
-    loadChildren: () => import('../auth/auth.module').then((e) => e.AuthModule),
+    path: '',
+    component: LayoutComponent,
+    children: [
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'grants', component: GrantsListComponent },
+      { path: 'articles', component: MyArticlesComponent },
+      // other layout-related routes
+    ],
   },
 ];
 @NgModule({

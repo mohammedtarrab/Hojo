@@ -31,5 +31,7 @@ export interface User {
 })
 export class AuthenticationService {
   user = new BehaviorSubject<User | null>(null);
-  logout(): void {}
+  logout(): void {
+    console.log('Log Out');
+  }
 }
