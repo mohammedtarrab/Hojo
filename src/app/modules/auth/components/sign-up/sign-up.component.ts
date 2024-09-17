@@ -1,24 +1,25 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, UntypedFormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
   styleUrls: ['./sign-up.component.scss'],
 })
-export class SignUpComponent implements OnInit{
+export class SignUpComponent implements OnInit {
   accessTranslation = availableRoutes.layout;
-  control = new FormControl('')
+  control = new FormControl('');
   hide: boolean = false;
-  loginForm!:UntypedFormGroup;
-  constructor(private fb:FormBuilder,){
-  }
+  signupForm: UntypedFormGroup;
+  constructor(private fb: FormBuilder) {}
   ngOnInit(): void {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]],
-      remember: [false],
-    });
+    this.createSignupForm();
   }
   validateNumberInput(event: KeyboardEvent): void {
     const invalidChars = ['e', 'E', '+', '-', '='];
@@ -33,5 +34,25 @@ export class SignUpComponent implements OnInit{
       event.preventDefault();
     }
   }
+  signUp() {
+    console.log(this.signupForm.value);
+  }
+  createSignupForm() {
+    this.signupForm = this.fb.group({
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
+      email: [
+        '',
+        [Validators.required, Validators.minLength(6), Validators.email],
+      ],
+      phoneNumber: ['', [Validators.required]],
+      mobileNumber: ['', [Validators.required]],
+      password: ['', [Validators.required]],
+      agree: [false],
+    });
   }
 
+  getControl(control: string): FormControl {
+    return this.signupForm.get(control) as FormControl;
+  }
+}

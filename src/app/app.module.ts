@@ -20,7 +20,6 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { LayoutModule } from './modules/layout/layout.module';
 import { AuthInterceptorService } from './core/http-interceptor/interceptor.interceptor';
 import { SharedModule } from './shared/shared.module';
-import { RouterModule } from '@angular/router';
 @NgModule({
   declarations: [AppComponent],
   imports: [

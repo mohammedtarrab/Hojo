@@ -8,6 +8,7 @@ import { HomeComponent } from './components/home/home.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { GrantsListComponent } from '../grants/grants-list/grants-list.component';
 import { MyArticlesComponent } from '../articles/my-articles/my-articles.component';
+import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
 // layout/signIn
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
@@ -30,6 +31,10 @@ const routes: Routes = [
   {
     path: 'articles',
     component: MyArticlesComponent,
+  },
+  {
+    path: 'verification-code',
+    component: VerificationCodeComponent,
   },
   {
     path: availableRoutes.forget_password,

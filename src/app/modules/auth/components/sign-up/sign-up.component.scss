@@ -1,120 +1,308 @@
-.sign-up {
-  height: 100vh;
-  .container {
-    display: grid;
-    grid-template-columns: 610px 1fr;
-    height: 100%;
-    .welcome-grid {
-      background-image: url("../../../../../assets/image/2.png");
-      padding: 64px 84px 64px 78px;
-      .title {
-        padding-bottom: 2rem;
-        color: var(--white-title);
-      }
-      .text {
-        color: var(--white-light);
-      }
-    }
-    .sign-up-grid {
-      padding: 4rem 0;
-      margin-left: 82px;
-      margin-right: 140px;
-      padding: 4rem 0;
-      margin-left: 82px;
-      margin-right: 140px;
-      .head {
-        padding-bottom: 1.6rem;
+// .sign-up {
+//   height: 100vh;
+//   .container {
+//     display: grid;
+//     grid-template-columns: 610px 1fr;
+//     height: 100%;
+//     .welcome-grid {
+//       background-image: url("../../../../../assets/image/2.png");
+//       padding: 64px 84px 64px 78px;
+//       .title {
+//         padding-bottom: 2rem;
+//         color: var(--white-title);
+//       }
+//       .text {
+//         color: var(--white-light);
+//       }
+//     }
+//     .sign-up-grid {
+//       padding: 4rem 0;
+//       margin-left: 82px;
+//       margin-right: 140px;
+//       padding: 4rem 0;
+//       margin-left: 82px;
+//       margin-right: 140px;
+//       .head {
+//         padding-bottom: 1.6rem;
 
-        .sign {
-          padding-bottom: 1rem;
-        }
-        .text {
+//         .sign {
+//           padding-bottom: 1rem;
+//         }
+//         .text {
+//         }
+//       }
+//       .form-sign-up {
+//         display: flex;
+//         flex-direction: column;
+//         gap: 20px;
+//         .name-detail {
+//           display: flex;
+//           align-items: center;
+//           gap: 1rem;
+//           .first-name {
+//             .first-name-label {
+//               display: block;
+//               margin-bottom: 0.5rem;
+//             }
+//             .name-input {
+//               height: 28px;
+//             }
+//           }
+//           .last-name {
+//             .last-name-label {
+//               display: block;
+//               margin-bottom: 0.5rem;
+//             }
+//             .name-input {
+//               height: 28px;
+//             }
+//           }
+//         }
+//         .number-detail {
+//           display: flex;
+//           align-items: center;
+//           gap: 1rem;
+//           .phone-number {
+//             .phone-number-label {
+//               padding-bottom: 0.5rem;
+//               color: var(--black-title);
+//               font-size: 1rem;
+//               display: block;
+//             }
+//             .phone-number-input {
+//             }
+//           }
+//           .mobile-number {
+//             .mobile-number-label {
+//               padding-bottom: 0.5rem;
+//               color: var(--black-title);
+//               font-size: 1rem;
+//               display: block;
+//             }
+//             .mobile-number-input {
+//             }
+//           }
+//           .email-detail {
+//             .email-label {
+//               padding-bottom: 0.5rem;
+//               color: var(--black-title);
+//               font-size: 1rem;
+//               display: block;
+//             }
+//             .email-input {
+//               width: 100%;
+//             }
+//           }
+//           .password {
+//             .password-label {
+//               padding-bottom: 0.5rem;
+//               color: var(--black-title);
+//               font-size: 1rem;
+//               display: block;
+//             }
+//             .password-input {
+//             }
+//           }
+//           .agree {
+//             .checkbox {
+//               .agree-text {
+//               }
+//             }
+//           }
+//         }
+//       }
+//       .action {
+//         .sign-up-btn {
+//         }
+//         .link-login {
+//         }
+//       }
+//     }
+//   }
+// }
+.container {
+  display: flex;
+  height: 100vh;
+
+  .left-section {
+    // background-color: #003366;
+    background-image: url("../../../../../assets/image/2.png");
+    color: white;
+    width: 610px;
+    display: flex;
+    flex-direction: column;
+    padding-top: 3rem;
+    padding-right: 84px;
+    padding-left: 78px;
+    h1 {
+      padding-bottom: 2rem;
+      font-size: 60px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      color: var(--white-title);
+    }
+
+    p {
+      font-size: 18px;
+      color: var(--white-light);
+      letter-spacing: 0;
+      line-height: 1.6;
+    }
+  }
+
+  .right-section {
+    background-color: #fff;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin-left: 83px;
+    padding: 4rem 0;
+
+    .signup-form {
+      max-width: 550px;
+      width: 100%;
+
+      h1 {
+        font-size: 40px;
+        padding-bottom: 1rem;
+        padding-top: 2rem;
+        font-weight: 800;
+      }
+
+      p {
+        font-size: 14px;
+        color: var(--black-light);
+        padding-bottom: 1.7rem;
+      }
+
+      .form-row {
+        display: flex;
+        justify-content: space-between;
+
+        .form-group {
+          flex-basis: 48%;
         }
       }
-      .form-sign-up {
+
+      .form-group {
+        margin-bottom: 1rem;
+        label {
+          display: block;
+          font-size: 14px;
+          margin-bottom: 0.4rem;
+          color: var(--black-title);
+        }
+        mat-form-field {
+          width: 264px;
+        }
+        /* start Update on mat form field */
+        mat-form-field ::ng-deep {
+          position: relative;
+          input {
+            position: absolute;
+            top: 12px;
+          }
+          .icon {
+            cursor: pointer;
+            top: 12px;
+            right: 12px;
+            position: absolute;
+            padding: 0;
+          }
+          .mat-mdc-text-field-wrapper {
+            height: 46px;
+          }
+          .mdc-notched-outline__notch {
+            label {
+              font-size: 14px;
+              padding-bottom: 10px;
+              color: var(--black-title);
+            }
+          }
+          .mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
+            .mat-mdc-form-field-error-wrapper {
+              padding: 0;
+            }
+          }
+        }
+        /* start Update on mat form field */
+        // Start checkbox
+
+        ::ng-deep {
+          // .remember {
+          //   display: grid;
+          //   align-items: center;
+          //   grid-template-columns: 390px 1fr;
+          //   justify-content: center;
+          .check {
+            color: #242a25;
+            transform: translateX(-11px);
+            .mdc-checkbox__ripple {
+              background-color: transparent;
+            }
+            .mat-ripple.mat-mdc-checkbox-ripple.mat-mdc-focus-indicator {
+              display: none;
+            }
+          }
+          .mat-mdc-checkbox.check.mat-accent.mat-mdc-checkbox-checked {
+            .mdc-checkbox__background {
+              border-color: #498353;
+              background-color: #498353;
+            }
+          }
+          a {
+            color: #1c2d5b;
+          }
+          // }
+        }
+        // End checkbox
+        // input {
+        //   width: 264px;
+        //   padding: 0.6rem;
+        //   border: 1px solid #ccc;
+        //   // border-radius: 4px;
+        //   font-size: 14px;
+        // }
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        padding-bottom: 20px;
+        transform: translateX(-10px);
+        margin: 0 0 0 10px !important;
+        .check {
+          cursor: pointer;
+        }
+      }
+      .btn {
+        // transform: translateY(1.8rem);
         display: flex;
         flex-direction: column;
-        gap: 20px;
-        .name-detail {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          .first-name {
-            .first-name-label {
-              display: block;
-              margin-bottom: 0.5rem;
-            }
-            .name-input {
-              height: 28px;
-            }
-          }
-          .last-name {
-            .last-name-label {
-              display: block;
-              margin-bottom: 0.5rem;
-            }
-            .name-input {
-              height: 28px;
-            }
-          }
+        justify-content: center;
+        .submit-btn {
+          width: 170px;
+          padding: 14px 50px;
+          color: var(--white-title);
+          background-color: var(--primary-green);
+          // background-color: #28a745;
+          font-weight: 600;
+          letter-spacing: 0.3px;
+          border: none;
+          font-size: 16px;
+          transform: translateX(-5px);
+          cursor: pointer;
         }
-        .number-detail {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          .phone-number {
-            .phone-number-label {
-              padding-bottom: 0.5rem;
-              color: var(--black-title);
-              font-size: 1rem;
-              display: block;
-            }
-            .phone-number-input {
-            }
+
+        .login-link {
+          width: 100%;
+          padding: 20px 0;
+          a {
+            color: #003366;
+            text-decoration: none;
+            display: inline;
           }
-          .mobile-number {
-            .mobile-number-label {
-              padding-bottom: 0.5rem;
-              color: var(--black-title);
-              font-size: 1rem;
-              display: block;
-            }
-            .mobile-number-input {
-            }
-          }
-          .email-detail {
-            .email-label {
-              padding-bottom: 0.5rem;
-              color: var(--black-title);
-              font-size: 1rem;
-              display: block;
-            }
-            .email-input {
-              width: 100%;
-            }
-          }
-          .password {
-            .password-label {
-              padding-bottom: 0.5rem;
-              color: var(--black-title);
-              font-size: 1rem;
-              display: block;
-            }
-            .password-input {
-            }
-          }
-          .agree {
-            .checkbox {
-              .agree-text {
-              }
-            }
-          }
-        }
-      }
-      .action {
-        .sign-up-btn {
-        }
-        .link-login {
         }
       }
     }

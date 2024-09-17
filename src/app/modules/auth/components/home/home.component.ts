@@ -9,7 +9,7 @@ export interface GrantsApiResponse {
   meta: { current_page: any; last_page: any };
   message: string;
   count: number;
-  data: Grants[]; // This holds the array of grants
+  data: Grants[]; 
 }
 export interface Grants {
   id: number;
