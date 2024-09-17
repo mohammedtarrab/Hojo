@@ -1,7 +1,10 @@
 .sign-up {
+  height: 100vh;
   .container {
+    display: grid;
+    grid-template-columns: 610px 1fr;
+    height: 100%;
     .welcome-grid {
-      width: 610px;
       background-image: url("../../../../../assets/image/2.png");
       padding: 64px 84px 64px 78px;
       .title {
@@ -12,10 +15,108 @@
         color: var(--white-light);
       }
     }
-    .sign-up-grid{
+    .sign-up-grid {
       padding: 4rem 0;
-      margin-left:82px ;
-      margin-right:140px ;
+      margin-left: 82px;
+      margin-right: 140px;
+      padding: 4rem 0;
+      margin-left: 82px;
+      margin-right: 140px;
+      .head {
+        padding-bottom: 1.6rem;
+
+        .sign {
+          padding-bottom: 1rem;
+        }
+        .text {
+        }
+      }
+      .form-sign-up {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .name-detail {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          .first-name {
+            .first-name-label {
+              display: block;
+              margin-bottom: 0.5rem;
+            }
+            .name-input {
+              height: 28px;
+            }
+          }
+          .last-name {
+            .last-name-label {
+              display: block;
+              margin-bottom: 0.5rem;
+            }
+            .name-input {
+              height: 28px;
+            }
+          }
+        }
+        .number-detail {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          .phone-number {
+            .phone-number-label {
+              padding-bottom: 0.5rem;
+              color: var(--black-title);
+              font-size: 1rem;
+              display: block;
+            }
+            .phone-number-input {
+            }
+          }
+          .mobile-number {
+            .mobile-number-label {
+              padding-bottom: 0.5rem;
+              color: var(--black-title);
+              font-size: 1rem;
+              display: block;
+            }
+            .mobile-number-input {
+            }
+          }
+          .email-detail {
+            .email-label {
+              padding-bottom: 0.5rem;
+              color: var(--black-title);
+              font-size: 1rem;
+              display: block;
+            }
+            .email-input {
+              width: 100%;
+            }
+          }
+          .password {
+            .password-label {
+              padding-bottom: 0.5rem;
+              color: var(--black-title);
+              font-size: 1rem;
+              display: block;
+            }
+            .password-input {
+            }
+          }
+          .agree {
+            .checkbox {
+              .agree-text {
+              }
+            }
+          }
+        }
+      }
+      .action {
+        .sign-up-btn {
+        }
+        .link-login {
+        }
+      }
     }
   }
 }

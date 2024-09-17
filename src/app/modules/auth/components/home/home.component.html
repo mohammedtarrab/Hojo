@@ -94,7 +94,7 @@
 </section>
 <!-- End promo-grants -->
 
-<!-- Start lists-grants -->
+<!-- Start grants -->
 <div class="grants-section">
   <div class="grants-container">
     <h1 class="grants-title">
@@ -104,17 +104,18 @@
     <div class="grants-list">
       <mat-card *ngFor="let grant of grants" class="grant-card">
         <mat-card-header class="grant-header">
-          <img class="grant-image" [src]="grant.image" alt="Grant Image" />
+          <!-- <img class="grant-image" [src]="grant.image" alt="Grant Image" /> -->
 
           <div class="grant-actions">
-            <span class="grant-amount">{{ "&#165;" + " " + grant.mony }}</span>
+            <span class="grant-amount">{{
+              "&#165;" + " " + grant.subsidy_max_limit
+            }}</span>
             <mat-icon class="icon-save" svgIcon="save"></mat-icon>
           </div>
         </mat-card-header>
 
         <mat-card-content class="grant-content">
           <h3 class="grant-title">{{ grant.title }}</h3>
-          <!-- start grant date -->
           <div style="padding-bottom: 12px" class="grant-date">
             <div class="grant-date-item">
               <mat-icon class="calendar" svgIcon="calendar"></mat-icon>
@@ -122,7 +123,7 @@
                 <p class="date-label">
                   {{ accessTransition + ".from" | translate }}
                 </p>
-                <h2 class="date-value">{{ grant.startDate }}</h2>
+                <h2 class="date-value">{{ grant.acceptance_start_date }}</h2>
               </div>
             </div>
 
@@ -130,10 +131,9 @@
               <p class="date-label">
                 {{ accessTransition + ".to" | translate }}
               </p>
-              <h2 class="date-value">{{ grant.endDate }}</h2>
+              <h2 class="date-value">{{ grant.acceptance_end_date }}</h2>
             </div>
           </div>
-          <!-- end grant date -->
 
           <div class="grant-location">
             <mat-icon class="icon-location" svgIcon="location"></mat-icon>
@@ -141,11 +141,10 @@
               <p class="location-label">
                 {{ accessTransition + ".location" | translate }}
               </p>
-              <h3 class="location-value">{{ grant.location }}</h3>
+              <h3 class="location-value">{{ grant.target_area_search }}</h3>
             </div>
           </div>
 
-          <!-- start grant time -->
           <div class="grant-time">
             <div class="grant-time-item">
               <mat-icon class="icon-clock" svgIcon="clock"></mat-icon>
@@ -153,7 +152,7 @@
                 <p class="time-label">
                   {{ accessTransition + ".from" | translate }}
                 </p>
-                <h2 class="time-value">{{ grant.fromTime }}</h2>
+                <h2 class="time-value">{{ grant.acceptance_start_time }}</h2>
               </div>
             </div>
 
@@ -161,16 +160,15 @@
               <p class="time-label">
                 {{ accessTransition + ".to" | translate }}
               </p>
-              <h2 class="time-value">{{ grant.endTime }}</h2>
+              <h2 class="time-value">{{ grant.acceptance_end_time }}</h2>
             </div>
           </div>
-          <!-- end grant time -->
         </mat-card-content>
       </mat-card>
     </div>
 
     <div class="grants-link-wrapper">
-      <a class="grants-link" href="layout/grants">
+      <a class="grants-link" href="auth/grants">
         {{ accessTransition + ".all-grants" | translate }}
         <mat-icon
           class="icon-arrow"
@@ -181,7 +179,7 @@
     </div>
   </div>
 </div>
-<!-- End lists-grants -->
+<!-- End grants -->
 
 <!-- Start Articles -->
 <div class="articles">
@@ -192,40 +190,36 @@
     <div class="article-grid">
       <div *ngFor="let article of articles" class="article-card">
         <div class="article-image">
-          <img
-            src="../../../../assets/image/pexels-pixabay-38519.png"
-            alt="Office workspace"
-          />
+          <img [src]="article.image" alt="Office workspace" />
           <button mat-icon-button class="bookmark-button">
             <mat-icon svgIcon="password_eye" class="icon-bookmark"></mat-icon>
           </button>
         </div>
 
         <div class="article-content">
-          <span class="category">Government</span>
-          <h2 class="title">Navigating Government Grants</h2>
+          <span class="category">{{ article.title }}</span>
+          <h2 class="title">
+            <span *ngFor="let topic of article.topics; let isLast = last">
+              {{ topic.name }}<ng-container *ngIf="!isLast"> / </ng-container>
+            </span>
+          </h2>
           <p class="description">
-            A comprehensive overview of the government grants landscape,
-            including how to find apply
+            {{ article.description }}
           </p>
 
           <div class="author-details">
-            <img
-              src="../../../../assets/image/pexels-pixabay-38519.png"
-              alt="Olivia Rhye"
-              class="author-avatar"
-            />
+            <img [src]="article.specialist_image" class="author-avatar" />
             <div class="author-info">
-              <span class="author-name">Olivia Rhye</span>
-              <span class="publish-date">20 Jan 2022</span>
+              <span class="author-name">{{ article.specialist }}</span>
+              <span class="publish-date">{{ article.published_date }}</span>
             </div>
           </div>
         </div>
       </div>
     </div>
     <div class="grants-link-wrapper">
-      <a class="grants-link" href="#">
-        {{ accessTransition + ".all-grants" | translate }}
+      <a class="grants-link" href="auth/articles">
+        {{ accessTransition + ".all-articles" | translate }}
         <mat-icon
           class="icon-arrow"
           [ngStyle]="{ transform: 'rotate(-90deg)' }"
@@ -243,7 +237,7 @@
       <a href="auth/home" class="logo">Hojokinkensaku</a>
       <ul class="paths">
         <li *ngFor="let link of links" class="path">
-          <a class="link" href="#">{{
+          <a class="link" [href]="link === 'blog' ? 'auth/articles' : link">{{
             accessTransition + "." + link | translate
           }}</a>
         </li>

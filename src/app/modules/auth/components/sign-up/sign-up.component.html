@@ -14,7 +14,7 @@
     <div class="sign-up-grid">
       <div class="head">
         <h1 class="sign">{{ accessTranslation + ".sign-up" | translate }}</h1>
-        <p></p>
+        <p class="text"></p>
       </div>
       <div class="form-sign-up">
         <div class="name-detail">
@@ -22,34 +22,39 @@
             <span class="first-name-label">{{
               accessTranslation + ".first-name" | translate
             }}</span>
-            <input type="text" />
-            <div class="last-name">
-              <span class="last-name-label">{{
-                accessTranslation + ".last-name" | translate
-              }}</span>
-              <input type="text" />
-            </div>
+            <input class="name-input" type="text" />
+          </div>
+          <div class="last-name">
+            <span class="last-name-label">{{
+              accessTranslation + ".last-name" | translate
+            }}</span>
+            <input class="name-input" type="text" />
           </div>
         </div>
         <div class="email-detail">
           <span class="email-label">{{
             accessTranslation + ".email" | translate
           }}</span>
-          <input type="email" />
+          <input class="email-input" type="email" />
         </div>
         <div class="number-detail">
           <div class="phone-number">
             <span class="phone-number-label">{{
               accessTranslation + ".phone-number" | translate
             }}</span>
+          <input class="phone-number-input" type="number" (keydown)="validateNumberInput($event)" />
           </div>
-          <input type="number" (keydown)="validateNumberInput($event)" />
           <div class="mobile-number">
             <span class="mobile-number-label">{{
               accessTranslation + ".mobile-number" | translate
             }}</span>
-            <mat-form-field>
-              <input mat-input formControlName="control" type="number" (keydown)="validateNumberInput($event)" />
+            <mat-form-field class="mobile-number-input">
+              <input
+                mat-input
+                formControlName="control"
+                type="number"
+                (keydown)="validateNumberInput($event)"
+              />
             </mat-form-field>
           </div>
         </div>
@@ -58,7 +63,7 @@
             accessTranslation + ".password" | translate
           }}</span>
           <!-- <mat-form-field> -->
-          <input mat-input type="text" />
+          <input class="password-input" mat-input type="text" />
           <mat-icon [svgIcon]="hide ? 'eye' : 'password_eye'"></mat-icon>
           <!-- </mat-form-field> -->
         </div>
@@ -71,7 +76,7 @@
         </div>
       </div>
       <div class="action">
-        <button mat-button>
+        <button class="sign-up-btn" mat-button>
           {{ accessTranslation + ".sign-up" | translate }}
         </button>
         <a class="link-login" href="auth/sign-in">
@@ -81,4 +86,3 @@
     </div>
   </div>
 </div>
-<h1>hi</h1>
