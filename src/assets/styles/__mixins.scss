@@ -1,0 +1,12 @@
+@mixin title-auth {
+  font-size: 40px;
+  padding-bottom: 1rem;
+  font-weight: 900;
+  color: var(--black-title);
+  @content;
+}
+@mixin subtitle-auth {
+  font-size: 14px;
+  color: var(--black-light);
+  @content;
+}

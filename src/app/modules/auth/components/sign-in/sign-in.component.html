@@ -1,10 +1,9 @@
 <div class="container">
   <div class="list-1">
     <div class="text">
-      <h1>{{ accessTranslation + ".Welcome_to_our_community" | translate }}</h1>
+      <h1>{{ accessTranslation + ".Welcome" | translate }}</h1>
       <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid illum
-        alias at, natus dolore ratione saepe veritatis.
+        {{ accessTranslation + ".description_hojo" | translate }}
       </p>
     </div>
   </div>
@@ -58,12 +57,12 @@
             </mat-checkbox>
           </span>
           <a [routerLink]="['/auth/forget-password']">
-            {{ accessTranslation + ".forget-password" | translate }}
+            {{ accessTranslation + ".forget_password" | translate }}
           </a>
         </div>
       </div>
       <div class="footer">
-        <button 
+        <button
           [disabled]="loginForm.invalid"
           [ngStyle]="{ opacity: loginForm.invalid ? 0.5 : 1 }"
           mat-raised-button

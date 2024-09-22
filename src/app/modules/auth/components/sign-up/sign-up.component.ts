@@ -13,7 +13,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
   styleUrls: ['./sign-up.component.scss'],
 })
 export class SignUpComponent implements OnInit {
-  accessTranslation = availableRoutes.layout;
+  accessTranslation = availableRoutes.auth;
   control = new FormControl('');
   hide: boolean = false;
   signupForm: UntypedFormGroup;

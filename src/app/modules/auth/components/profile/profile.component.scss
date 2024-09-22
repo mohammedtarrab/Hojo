@@ -1,0 +1,173 @@
+@use "../../../../../assets/styles/_mixins" as mixins;
+.container {
+  display: flex;
+  .left-section {
+    width: 610px;
+    display: flex;
+    justify-content: center;
+    background-image: url("../../../../../assets/image/2.png");
+    color: white;
+    .content {
+      padding-top: 4rem;
+      max-width: 450px;
+      .welcome {
+        padding-bottom: 2rem;
+        font-size: 60px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.1;
+        color: var(--white-title);
+      }
+      .description {
+        font-size: 18px;
+        color: var(--white-light);
+        letter-spacing: 0;
+        line-height: 1.6;
+      }
+    }
+  }
+}
+.right-section {
+  flex: 1;
+  margin-left: 83px;
+  padding-top: 4rem;
+  position: relative;
+  max-width: 540px;
+  .head {
+    margin-bottom: 2rem;
+
+    .title {
+      @include mixins.title-auth;
+    }
+    p {
+      @include mixins.subtitle-auth;
+      padding-bottom: 5px;
+      line-height: 1.8;
+      span {
+        font-size: 1rem;
+        color: #242a25;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.profile-image {
+  margin-bottom: 2.5rem;
+  max-height: 168px;
+  .image-picker {
+    border: 1px solid var(--white-light);
+    display: flex;
+    padding: 3rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-height: 168px;
+
+    .select-profile {
+      margin-top: 1rem !important;
+    }
+  }
+}
+
+.form-profile {
+  .bio {
+    width: 100%;
+    .bio-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .number-chart {
+        font-size: 14px;
+        color: var(--black-title);
+      }
+    }
+    ::ng-deep {
+      mat-form-field {
+        width: 100%;
+        // start border radius
+        .mat-mdc-text-field-wrapper {
+          height: 120px;
+          .mat-mdc-form-field-flex {
+            .mdc-notched-outline--no-label {
+              .mdc-notched-outline__leading {
+                border-radius: 0;
+              }
+            }
+          }
+        }
+        .mdc-notched-outline__trailing {
+          border-radius: 0;
+        }
+        // end border radius
+
+        textarea {
+          height: 90px;
+          resize: none;
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+        }
+      }
+    }
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.93rem;
+    padding-bottom: 2rem;
+    .form-group {
+      ::ng-deep {
+        mat-form-field {
+          max-width: 170px;
+          input {
+            top: 12px;
+          }
+          .mat-mdc-text-field-wrapper {
+            height: 46px;
+            cursor: pointer;
+          }
+          //   start border radius
+          .mat-mdc-text-field-wrapper {
+            .mat-mdc-form-field-flex {
+              .mdc-notched-outline--no-label {
+                .mdc-notched-outline__leading {
+                  border-radius: 0;
+                }
+              }
+            }
+          }
+          .mdc-notched-outline__trailing {
+            border-radius: 0;
+          }
+          //   end border radius
+        }
+      }
+    }
+  }
+
+  .action {
+    padding-bottom: 3rem;
+    button {
+      padding-left: 44px;
+      padding-right: 44px;
+      height: 46px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      border-radius: 0;
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: var(--white-title);
+      background-color: var(--primary-green);
+    }
+
+    .link {
+      font-size: 14px;
+      color: #64748b;
+      .sub-link {
+        font-size: 14px;
+        color: var(--main-color) !important;
+      }
+    }
+  }
+}

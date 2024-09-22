@@ -8,9 +8,12 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { HomeComponent } from './components/home/home.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
+import { NewPasswordComponent } from './components/new-password/new-password.component';
 import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
-// import { CodeInputModule } from 'angular-code-input';
+import { ProfileComponent } from './components/profile/profile.component';
+
 import { CodeInputModule } from 'angular-code-input';
+import { NgxOtpInputComponent } from 'ngx-otp-input';
 
 @NgModule({
   declarations: [
@@ -19,6 +22,8 @@ import { CodeInputModule } from 'angular-code-input';
     ForgetPasswordComponent,
     HomeComponent,
     VerificationCodeComponent,
+    NewPasswordComponent,
+    ProfileComponent,
   ],
   imports: [
     CommonModule,
@@ -26,6 +31,7 @@ import { CodeInputModule } from 'angular-code-input';
     SharedModule,
     ReactiveFormsModule,
     CodeInputModule,
+    NgxOtpInputComponent,
     CodeInputModule.forRoot({
       codeLength: 6,
       isCharsCode: true,

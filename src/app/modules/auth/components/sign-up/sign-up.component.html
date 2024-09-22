@@ -94,22 +94,21 @@
 
 <div class="container">
   <div class="left-section">
-    <h1>Welcome to our community</h1>
+    <h1>{{ accessTranslation + ".Welcome" | translate }}</h1>
     <p>
-      Hojokikensaku searches government websites to discover and share subsidies
-      and grants on our platform.
+      {{ accessTranslation + ".description_hojo" | translate }}
     </p>
   </div>
 
   <div class="right-section">
     <form [formGroup]="signupForm" class="signup-form" (submit)="signUp()">
-      <h1>Sign up</h1>
-      <p>Please enter your member information.</p>
+      <h1> {{ accessTranslation + ".signup" | translate }}</h1>
+      <p>{{ accessTranslation + ".enter_info" | translate }}</p>
 
       <div class="form-row">
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>First name</mat-label>
+            <mat-label>{{ accessTranslation + ".first_name" | translate }}</mat-label>
             <input matInput formControlName="firstName" type="text" />
             <mat-error>
               <app-error-viewer
@@ -121,7 +120,7 @@
 
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>Last name</mat-label>
+            <mat-label>{{ accessTranslation + ".last_name" | translate }}</mat-label>
             <input matInput formControlName="lastName" type="text" />
             <mat-error>
               <app-error-viewer
@@ -138,7 +137,7 @@
           appearance="outline"
           style="width: 100%"
         >
-          <mat-label>Email address</mat-label>
+          <mat-label>{{ accessTranslation + ".email" | translate }}</mat-label>
           <input matInput formControlName="email" type="email" />
           <mat-error>
             <app-error-viewer
@@ -151,7 +150,7 @@
       <div class="form-row">
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>Phone number</mat-label>
+            <mat-label>{{ accessTranslation + ".phone_number" | translate }}</mat-label>
             <input matInput formControlName="phoneNumber" type="tel" />
             <mat-error>
               <app-error-viewer
@@ -163,7 +162,7 @@
 
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>Mobile number</mat-label>
+            <mat-label>{{ accessTranslation + ".mobile_number" | translate }}</mat-label>
             <input matInput formControlName="mobileNumber" type="tel" />
             <mat-error>
               <app-error-viewer
@@ -180,7 +179,7 @@
           appearance="outline"
           style="width: 100%"
         >
-          <mat-label>Password</mat-label>
+          <mat-label>{{ accessTranslation + ".password" | translate }}</mat-label>
           <input matInput formControlName="password" type="password" />
           <mat-error>
             <app-error-viewer
@@ -192,7 +191,7 @@
 
       <div class="custom-form-field" class="form-group checkbox-group">
         <mat-checkbox formControlName="agree" class="check">
-          I agree to the Terms of Use.
+          {{ accessTranslation + ".agree_text" | translate }}
         </mat-checkbox>
         <mat-error>
           <app-error-viewer [control]="getControl('agree')"></app-error-viewer>
@@ -204,12 +203,12 @@
           class="submit-btn"
           [disabled]="signupForm.invalid"
         >
-          Sign Up
+        {{ accessTranslation + ".signup" | translate }}
         </button>
 
-        <p class="login-link">
-          Already have an account? <a href="auth/sign-in">Login</a>
-        </p>
+        <a class="login-link" href="auth/sign-in">
+          {{ accessTranslation + ".already_have_account" | translate }} <span>{{ accessTranslation + ".login" | translate }}</span>
+        </a>
       </div>
     </form>
   </div>

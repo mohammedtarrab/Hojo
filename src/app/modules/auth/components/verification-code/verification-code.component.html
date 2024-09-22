@@ -1,6 +1,57 @@
-<code-input
-  codeLength="4"    
-  [inputType]="'number'"   
-  (codeChanged)="onCodeChanged($event)"
-  (codeCompleted)="onCodeCompleted($event)">
-</code-input>
+<!-- <ngx-otp-input
+  (emitOtpValueChange)="change($event)"
+  (otpChange)="change($event)"
+  [options]="otpOptions"
+></ngx-otp-input> -->
+
+<div class="container">
+  <div class="left-section">
+    <div class="content">
+      <h1 class="welcome">{{ accessTranslation + ".Welcome" | translate }}</h1>
+      <p class="description">
+        {{ accessTranslation + ".description_hojo" | translate }}
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <div class="head">
+      <h1 class="title">{{ accessTranslation + ".enter_code" | translate }}</h1>
+      <p>
+        {{ accessTranslation + ".please_enter_code" | translate }}
+      </p>
+      <p>
+        {{ accessTranslation + ".sent_email" | translate
+        }}<span> "{{ auth.email }}".</span>
+      </p>
+    </div>
+    <div class="verification-code">
+      <code-input
+        class="code-input"
+        [codeLength]="4"
+        [isCodeHidden]="false"
+        [inputType]="'number'"
+        (codeChanged)="onCodeChanged($event)"
+        (keydown)="onKeydown($event)"
+      >
+      </code-input>
+      <span (click)="resendCode()">{{
+        accessTranslation + ".resend" | translate
+      }}</span>
+    </div>
+    <div class="action">
+      <button
+        [disabled]="code.length < 4"
+        [ngStyle]="{ opacity: code.length < 4 ? 0.5 : 1 }"
+        class="verify-btn"
+        mat-raised-button
+        (click)="verifyCode()"
+      >
+        {{ accessTranslation + ".verify_code" | translate }}
+      </button>
+      <a class="login-link" href="auth/sign-in">
+        {{ accessTranslation + ".already_have_account" | translate }}
+        <span>{{ accessTranslation + ".login" | translate }}</span>
+      </a>
+    </div>
+  </div>
+</div>

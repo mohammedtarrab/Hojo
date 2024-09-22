@@ -1,6 +1,6 @@
 <nav class="navbar">
   <div class="container">
-    <h1 class="logo">Hojokinkensaku</h1>
+    <h1 class="logo">{{ accessTranslation + ".hojo" | translate }}</h1>
     <ul class="paths">
       <li>
         <a href="auth/grants">{{ accessTranslation + ".grants" | translate }}</a>
@@ -30,7 +30,7 @@
         {{ accessTranslation + ".create-account" | translate }}
       </button>
       <button mat-stroked-button (click)="signIn()">
-        {{ accessTranslation + ".signIn" | translate}}
+        {{ accessTranslation + ".signin" | translate}}
       </button>
     </div>
   </div>

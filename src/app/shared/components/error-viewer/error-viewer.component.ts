@@ -15,8 +15,11 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 export class ErrorViewerComponent implements OnInit {
   validationTranslation = availableRoutes.validation;
   @Input('control') control: AbstractControl | any;
-  ngOnInit(): void {}
-  constructor() {
-    console.log('Error Control = ',this.control);
+  @Input('maxLength') maxLength: number;
+  @Input('minLength') minLength: number;
+  @Input('equal') equal: number;
+  constructor() {}
+  ngOnInit(): void {
+    console.log('Error Control = ', this.control.error);
   }
 }

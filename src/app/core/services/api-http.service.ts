@@ -28,7 +28,7 @@ export class ApiHttpService {
    * @param {any} [options] - Optional parameters for the HTTP POST request.
    * @return {Observable<any>} An observable of the HTTP response data.
    */
-  public post(url: string, data: any, options?: any) {
+  public post(url: string, data?: any, options?: any) {
     return this.http.post(url, data, { ...options }) as Observable<any>;
   }
 

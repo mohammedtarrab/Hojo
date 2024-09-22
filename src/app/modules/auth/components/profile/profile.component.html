@@ -1,0 +1,133 @@
+<!-- <ngx-otp-input
+  (emitOtpValueChange)="change($event)"
+  (otpChange)="change($event)"
+  [options]="otpOptions"
+></ngx-otp-input> -->
+
+<div class="container">
+  <div class="left-section">
+    <div class="content">
+      <h1 class="welcome">{{ accessTranslation + ".Welcome" | translate }}</h1>
+      <p class="description">
+        {{ accessTranslation + ".description_hojo" | translate }}
+      </p>
+    </div>
+  </div>
+
+  <div class="right-section">
+    <div class="head">
+      <h1 class="title">
+        {{ accessTranslation + ".new_password" | translate }}
+      </h1>
+      <p class="sub-title">
+        {{ accessTranslation + ".enter_password" | translate }}
+      </p>
+    </div>
+    <div class="profile-image">
+      <label>{{ accessTranslation + ".profile_picture" | translate }}</label>
+      <div class="image-picker">
+        <app-image-picker
+          [imageControl]="getControl('image')"
+        ></app-image-picker>
+        <p class="select-profile">
+          {{ accessTranslation + ".select_profile" | translate }}
+        </p>
+      </div>
+    </div>
+    <form
+      [formGroup]="profileForm"
+      (ngSubmit)="submitProfile()"
+      class="form-profile"
+    >
+      <div class="bio">
+        <div class="bio-row">
+          <label>{{ accessTranslation + ".bio" | translate }} </label>
+          <span class="number-chart">{{
+            getControl("bio").value.length +
+              "/" +
+              (accessTranslation + ".60" | translate)
+          }}</span>
+        </div>
+        <mat-form-field appearance="outline">
+          <textarea
+            matInput
+            class="bio-text"
+            autocomplete="off"
+            formControlName="bio"
+            maxlength="60"
+            placeholder="{{ accessTranslation + '.add_bio' | translate }}"
+          ></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="filters">
+        <div class="form-group">
+          <label>Industry</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="industry">
+              <mat-option value="">-Any-</mat-option>
+              <mat-option
+                *ngFor="let industry of industries"
+                [value]="industry"
+                >{{ industry }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <label>Area</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="area">
+              <mat-option value="">-Any-</mat-option>
+              <mat-option *ngFor="let area of areas" [value]="area">{{
+                area
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <label>City</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="city">
+              <mat-option value="">-Any-</mat-option>
+              <mat-option *ngFor="let city of cities" [value]="city">{{
+                city
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div style="width: 100%" class="form-group">
+          <label>Number of employees</label>
+          <mat-form-field
+            style="max-width: 100% !important ; width: 100%"
+            appearance="outline"
+          >
+            <mat-select formControlName="employee_number">
+              <mat-option value="">-Any-</mat-option>
+              <mat-option
+                *ngFor="let employeeCount of employeeCounts"
+                [value]="employeeCount"
+                >{{ employeeCount }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="action">
+        <button type="submit" mat-raised-button>
+          {{ accessTranslation + ".submit_profile" | translate }}
+        </button>
+        <a class="link" href="auth/sign-up"
+          >{{ accessTranslation + ".dont_have_account" | translate }}
+          <span class="sub-link">{{
+            accessTranslation + ".create_account" | translate
+          }}</span></a
+        >
+      </div>
+    </form>
+  </div>
+</div>
