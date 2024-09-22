@@ -8,6 +8,7 @@ import { NavbarComponent } from '../modules/layout/navbar/navbar.component';
 import { NotifierComponent } from './components/notifier/notifier.component';
 import { ImagePickerComponent } from './components/image-picker/image-picker.component';
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
+import { FilterComponent } from './components/filter/filter.component';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 export function playerFactory() {
@@ -21,6 +22,7 @@ const declarations = [
   NotifierComponent,
   ImagePickerComponent,
   SanitizerUrlPipe,
+  FilterComponent,
   // SignInComponent
 ];
 
