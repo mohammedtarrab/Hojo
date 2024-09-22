@@ -9,6 +9,8 @@ import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { GrantsListComponent } from '../grants/grants-list/grants-list.component';
 import { MyArticlesComponent } from '../articles/my-articles/my-articles.component';
 import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
+import { NewPasswordComponent } from './components/new-password/new-password.component';
+import { ProfileComponent } from './components/profile/profile.component';
 // layout/signIn
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
@@ -37,8 +39,16 @@ const routes: Routes = [
     component: VerificationCodeComponent,
   },
   {
+    path: 'new-password',
+    component: NewPasswordComponent,
+  },
+  {
     path: availableRoutes.forget_password,
     component: ForgetPasswordComponent,
+  },
+  {
+    path: 'profile',
+    component: ProfileComponent,
   },
   // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },

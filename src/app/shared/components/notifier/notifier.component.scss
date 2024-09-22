@@ -1,0 +1,59 @@
+::ng-deep {
+  .snack-container-message {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mat-snack-bar-container {
+    min-width: 850px !important;
+  }
+
+  .snack-container-icon {
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 0.5rem !important;
+    // margin-right: -0.7rem !important;
+  }
+  .cdk-overlay-pane {
+    .ng-trigger.ng-trigger-state.warning-snackbar {
+      // background: red !important;
+      color: var(--accentColor);
+      .mdc-snackbar__surface {
+        background: var(--statusYellow);
+        color: var(--accentColor);
+      }
+    }
+  }
+
+  .cdk-overlay-pane {
+    .ng-trigger.ng-trigger-state.error-snackbar {
+      .mdc-snackbar__surface {
+        background: var(--errorColor);
+      }
+    }
+  }
+
+  .cdk-overlay-pane {
+    .ng-trigger.ng-trigger-state.info-snackbar {
+      .mdc-snackbar__surface {
+        background: var(--accentColor);
+      }
+    }
+  }
+
+  .cdk-overlay-pane {
+    .mdc-snackbar.mat-mdc-snack-bar-container.ng-trigger.ng-trigger-state.success-snackbar {
+      .mdc-snackbar__surface {
+        background: var(--statusGreen) !important;
+      }
+    }
+  }
+}
+
+::ng-deep app-notifier {
+  .mat-icon {
+    width: 24px !important;
+  }
+}

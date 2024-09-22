@@ -9,7 +9,9 @@ export const icons = [
   { name: 'location', url: '../assets/icons/location.svg' },
   { name: 'calendar', url: '../assets/icons/calendar.svg' },
   { name: 'bookmark', url: '../assets/icons/bookmark.svg' },
-
+  { name: 'warning', url: '../assets/icons/warning_icon.svg' },
+  { name: 'close_white', url: '../assets/icons/close_white_icon.svg' },
+  { name: 'close_black', url: '../assets/icons/close_black_icon.svg' },
   { name: 'square', url: '../assets/icons/4 square.svg' },
   { name: 'password_eye', url: '../assets/icons/password_eye_icon.svg' },
   { name: 'eye', url: '../assets/icons/eye_icon.svg' },
@@ -53,4 +55,5 @@ export const icons = [
   { name: 'share_dialog', url: '../assets/icons/share_dialog.svg' },
   { name: 'share', url: '../assets/icons/share.svg' },
   { name: 'true', url: '../assets/icons/true.svg' },
+  { name: 'camera', url: '../assets/icons/camera.svg' },
 ];

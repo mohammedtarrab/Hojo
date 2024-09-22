@@ -1,8 +1,9 @@
 export enum availableRoutes {
-  validation = 'validation',
+  validation = 'validations',
   layout = 'layout',
   sidebar = 'sidebar',
   filter = 'filter',
+  signin = 'sign-in',
   signIn = 'signIn',
   signUP = 'sign-up',
   auth = 'auth',

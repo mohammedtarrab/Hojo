@@ -1,4 +1,5 @@
 @use "assets/styles/_variables";
+@use "assets/styles/__mixins";
 
 * {
   box-sizing: border-box;
@@ -10,6 +11,39 @@ body {
   font-optical-sizing: auto;
   margin: 0;
 }
+::ng-deep .mat-form-field {
+  background-color: red;
+  position: relative;
+
+  input {
+    position: absolute;
+    top: 12px;
+  }
+
+  .icon {
+    cursor: pointer;
+    top: 12px;
+    right: 12px;
+    position: absolute;
+    padding: 0;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    height: 46px;
+  }
+
+  .mdc-notched-outline__notch label {
+    font-size: 14px;
+    padding-bottom: 10px;
+    color: var(--black-title);
+  }
+
+  .mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align
+    .mat-mdc-form-field-error-wrapper {
+    padding: 0;
+  }
+}
+
 h3 {
   margin: 0;
 }
@@ -28,19 +62,43 @@ a {
   margin: 0;
   display: block;
 }
-ul{
+ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-/* For Firefox */
-input[type="number"],input {
+input[type="number"],
+input {
   outline: none;
-    -moz-appearance: textfield;
+}
+label {
+  display: block;
+  color: var(--black-title);
+  font-size: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+::ng-deep {
+  .check {
+    color: var(--title-heading);
+    transform: translateX(-11px);
+    .mdc-checkbox__ripple {
+      background-color: transparent;
+    }
+    .mat-ripple.mat-mdc-checkbox-ripple.mat-mdc-focus-indicator {
+      display: none;
+    }
+  }
+  .mat-mdc-checkbox.check.mat-accent.mat-mdc-checkbox-checked {
+    .mdc-checkbox__background {
+      border-color: #498353;
+      background-color: #498353;
+    }
+  }
 }

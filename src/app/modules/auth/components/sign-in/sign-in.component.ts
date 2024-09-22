@@ -14,7 +14,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
   styleUrls: ['./sign-in.component.scss'],
 })
 export class SignInComponent implements OnInit {
-  accessTranslation = availableRoutes.layout;
+  accessTranslation = availableRoutes.auth;
   hide: boolean = false;
   loginForm: UntypedFormGroup;
 
