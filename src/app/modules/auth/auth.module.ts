@@ -6,7 +6,6 @@ import { SignInComponent } from './components/sign-in/sign-in.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
-import { HomeComponent } from './components/home/home.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { NewPasswordComponent } from './components/new-password/new-password.component';
 import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
@@ -20,7 +19,6 @@ import { NgxOtpInputComponent } from 'ngx-otp-input';
     SignInComponent,
     SignUpComponent,
     ForgetPasswordComponent,
-    HomeComponent,
     VerificationCodeComponent,
     NewPasswordComponent,
     ProfileComponent,

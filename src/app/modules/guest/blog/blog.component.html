@@ -1,0 +1,37 @@
+<div class="blog-container">
+  <div class="blog-header">
+    <div class="blog-title">
+      <span class="blog-badge">Our blog</span>
+      <h1>Resources and insights</h1>
+      <p>The latest industry news, interviews, technologies, and resources.</p>
+    </div>
+    <div [formGroup]="blogFliterGroup" class="search-group">
+      <mat-form-field class="topics" appearance="outline">
+        <mat-select formControlName="topic" class="topic-dropdown">
+          <mat-option value="">- Any topic -</mat-option>
+          <mat-option *ngFor="let topic of topics" [value]="topic">
+            {{ topic }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="search_query" appearance="outline">
+        <input
+          formControlName="search_query"
+          type="text"
+          placeholder="Search"
+          class="search-input"
+          matInput
+        />
+      </mat-form-field>
+      <button mat-raised-button (click)="onSearch()" class="search-btn">
+        Search
+      </button>
+    </div>
+  </div>
+  <app-articles-list
+    class="articles-list"
+    [home]="false"
+    appearance="outline"
+  ></app-articles-list>
+</div>
+<app-pagination [paginationConfig]="paginationConfig"></app-pagination>

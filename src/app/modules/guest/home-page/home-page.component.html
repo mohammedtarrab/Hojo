@@ -1,0 +1,97 @@
+<section class="discover-grants">
+  <div class="content">
+    <div class="text">
+      <h1 class="title">Discover Funding Grants for Your Projects</h1>
+      <p class="sub-title">
+        Welcome to Hojokikensaku, your go-to destination for finding government
+        grants to support your business, organization, or initiative.
+      </p>
+    </div>
+    <div class="footer-section">
+      <button mat-stroked-button>{{ "Discover Grants" }}</button>
+      <button mat-stroked-button>{{ "Learn more" }}</button>
+    </div>
+  </div>
+</section>
+<section class="promo-grants">
+  <div class="container">
+    <div class="text-grow">
+      <h1 class="title">
+        {{
+          accessTranslation + ".Grow_your_business_with_special_Grants"
+            | translate
+        }}
+      </h1>
+      <p class="sub-title">
+        {{ accessTranslation + ".we_provide_a_range_of_service" | translate }}
+      </p>
+    </div>
+
+    <div class="grid-lists">
+      <div class="info-grants">
+        <div class="list-1">
+          <mat-icon class="icon" svgIcon="search"></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTranslation + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTranslation +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTranslation + ".discover" | translate }}
+          </span>
+        </div>
+        <div class="list-1">
+          <mat-icon
+            style="scale: 1.4"
+            class="icon"
+            svgIcon="matching"
+          ></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTranslation + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTranslation +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTranslation + ".discover" | translate }}
+          </span>
+        </div>
+        <div class="list-1">
+          <mat-icon class="icon" svgIcon="assistance"></mat-icon>
+          <div class="text">
+            <h1 class="title">
+              {{ accessTranslation + ".grant_search" | translate }}
+            </h1>
+            <p class="sub-title">
+              {{
+                accessTranslation +
+                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  | translate
+              }}
+            </p>
+          </div>
+          <span class="discover">
+            {{ accessTranslation + ".discover" | translate }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="c" style="margin-bottom: 80px;">
+  <app-grants-list [accessTranslation]="accessTranslation"></app-grants-list>
+</div>
+<app-articles-list></app-articles-list>

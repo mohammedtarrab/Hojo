@@ -16,9 +16,9 @@ export class AuthService {
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService
   ) {}
-  getGrants(): Observable<GrantsApiResponse> {
-    const url = this.endPoint.createUrl('grants/list');
-    return this.http.get<GrantsApiResponse>(url);
+  getGrants(page: any): any {
+    const url = this.endPoint.createUrl(`grants/list?${page}`);
+    return this.http.get(url);
   }
   getArticles(): Observable<Articles[]> {
     const url = this.endPoint.createUrlWithQueryParameters(
@@ -41,5 +41,9 @@ export class AuthService {
   vertifyCode(): Observable<any> {
     const url = this.endPoint.createUrl('');
     return this.http.post(url);
+  }
+  getSpecialists(page): any {
+    const url = this.endPoint.createUrl(`dashboard/?page=${page}`);
+    return this.http.get(url);
   }
 }

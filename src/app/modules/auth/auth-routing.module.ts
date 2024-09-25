@@ -4,10 +4,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { SignInComponent } from './components/sign-in/sign-in.component';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { AuthGuard } from 'src/app/core/guards/authentication.guard';
-import { HomeComponent } from './components/home/home.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
-import { GrantsListComponent } from '../grants/grants-list/grants-list.component';
-import { MyArticlesComponent } from '../articles/my-articles/my-articles.component';
 import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
 import { NewPasswordComponent } from './components/new-password/new-password.component';
 import { ProfileComponent } from './components/profile/profile.component';
@@ -21,18 +18,6 @@ const routes: Routes = [
   {
     path: 'sign-in',
     component: SignInComponent,
-  },
-  {
-    path: availableRoutes.home,
-    component: HomeComponent,
-  },
-  {
-    path: 'grants',
-    component: GrantsListComponent,
-  },
-  {
-    path: 'articles',
-    component: MyArticlesComponent,
   },
   {
     path: 'verification-code',

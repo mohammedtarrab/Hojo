@@ -1,0 +1,147 @@
+@mixin title-section {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 84%;
+  top: 50%;
+  right: 0;
+  background-color: var(--light-gray);
+  transform: translateY(50%);
+}
+.grants-section {
+  //   padding: 5rem 0 7.5rem;
+  .grants-container {
+    // padding: 0 140px 0 153px;
+    margin: 0;
+    .grants-title {
+      position: relative;
+      &::before {
+        @include title-section;
+      }
+    }
+
+    .grants-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px 1rem;
+      padding: 1.5rem 0 4rem;
+      // border-bottom: 1px solid #f0f0f0;
+    }
+
+    .grant-card {
+      padding: 1.5rem 21px 2rem;
+      border: 1px solid var(--light-gray);
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+      width: 100%;
+
+      .grant-header {
+        position: relative;
+        padding: 0;
+        overflow: hidden;
+
+        .grant-image {
+          width: 100%;
+          border-radius: 6px;
+          object-fit: cover;
+        }
+
+        .grant-actions {
+          position: absolute;
+          left: 0;
+          display: flex;
+          justify-content: space-between;
+          width: 100%;
+          padding: 1rem;
+
+          .grant-amount {
+            padding: 6px 1rem;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.4);
+            color: var(--white-title);
+            font-size: 1rem;
+          }
+
+          .icon-save {
+            scale: 1.1;
+          }
+        }
+      }
+
+      .grant-content {
+        padding: 1.5rem 0 0;
+
+        .grant-title {
+          padding-bottom: 1rem;
+          font-weight: bold;
+          font-size: 19px;
+        }
+
+        .grant-date,
+        .grant-time {
+          display: flex;
+          justify-content: space-between;
+          .date-label,
+          .time-label {
+            font-size: 11px;
+            color: #333;
+          }
+
+          .date-value,
+          .time-value {
+            font-size: 14px;
+            font-weight: bold;
+          }
+          .grant-date-item,
+          .grant-time-item {
+            display: flex;
+            align-items: center;
+
+            .icon-clock,
+            .calendar {
+              margin-right: 1rem;
+              width: 18px;
+              height: 18px;
+            }
+          }
+        }
+
+        .grant-location {
+          display: flex;
+          align-items: center;
+          padding-bottom: 12px;
+          .icon-location {
+            margin-right: 1rem;
+            width: 18px;
+            height: 18px;
+          }
+
+          .location-details {
+            .location-label {
+              font-size: 11px;
+              color: #333;
+            }
+
+            .location-value {
+              font-size: 14px;
+              font-weight: bold;
+            }
+          }
+        }
+      }
+    }
+
+    .grants-link-wrapper {
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .grants-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 18px;
+      color: var(--title-heading);
+    }
+  }
+}

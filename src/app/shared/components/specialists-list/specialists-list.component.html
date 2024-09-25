@@ -1,0 +1,19 @@
+<div class="specialist-list">
+  <div class="card" *ngFor="let specialist of specialists">
+    <div style="margin: 0 20px" class="card-content">
+      <img
+        [src]="specialist.image"
+        alt="{{ specialist.name }}"
+        class="card-img"
+      />
+      <h3>{{ specialist.name }}</h3>
+      <p>{{ specialist.description }}</p>
+      <p class="location">
+        <mat-icon svgIcon="location"></mat-icon>
+
+        {{ specialist.location }}
+      </p>
+      <button class="btn btn-primary">{{ accessTranslation + ".request_specialist" | translate }}</button>
+    </div>
+  </div>
+</div>

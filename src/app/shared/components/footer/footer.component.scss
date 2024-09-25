@@ -1,0 +1,63 @@
+/* ==> Start Footer <== */
+.footer {
+  .container {
+    background-image: url("../../../../assets/image/footer.png");
+    padding: 90px 130px 50px;
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 90px;
+      position: relative;
+      &::before {
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 1px;
+        background-color: var(--white-light);
+        bottom: 0;
+      }
+      .logo {
+        font-size: 20px;
+        color: white;
+        font-weight: bold;
+      }
+      .paths {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        .path {
+          .link {
+            color: var(--light-gray);
+            font-size: 14px;
+          }
+        }
+      }
+      .social-media {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        li {
+          .link-media {
+            .icon {
+            }
+          }
+        }
+      }
+    }
+
+    .end-footer {
+      display: block;
+      padding-top: 20px;
+      p {
+        text-align: center;
+        font-size: 1rem;
+        color: var(--light-gray);
+        letter-spacing: 0px;
+      }
+    }
+  }
+}
+/* ==> End Footer <==*/

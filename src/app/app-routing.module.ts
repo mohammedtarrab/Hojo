@@ -9,14 +9,18 @@ const routes: Routes = [
     loadChildren: () =>
       import('./modules/auth/auth.module').then((m) => m.AuthModule),
   },
+  {
+    path: 'guest', // Lazy load AuthModule
+    loadChildren: () =>
+      import('./modules/guest/guest.module').then((m) => m.GuestModule),
+  },
   { path: '', redirectTo: availableRoutes.layout, pathMatch: 'full' },
   {
     path: availableRoutes.layout, // Lazy load LayoutModule
     loadChildren: () =>
       import('./modules/layout/layout.module').then((m) => m.LayoutModule),
-    canActivate: [AuthGuard], // Apply the AuthGuard here
   },
-  { path: '**', redirectTo: 'auth', pathMatch: 'full' }, // Wildcard route, can adjust as needed
+  // { path: '**', redirectTo: 'auth', pathMatch: 'full' },
 ];
 
 @NgModule({

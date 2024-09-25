@@ -35,7 +35,7 @@ export class ForgetPasswordComponent {
     console.log('res');
       const email = this.getControl().value;
       console.log(email);
-      this.auth.getGrants().subscribe((res: any) => {
+      this.auth.getGrants(1).subscribe((res: any) => {
         console.log(res);
       });
     // }

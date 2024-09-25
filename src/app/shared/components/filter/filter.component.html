@@ -1,1 +1,111 @@
-<p>filter works!</p>
+<div class="form-group">
+  <div class="filter-container" [formGroup]="filterGroup1">
+    <div class="filter-grid-row-1">
+      <div class="filter-body" *ngFor="let field of getKeys1; let i = index">
+        <label>{{ fields1[field]?.label }}</label>
+        <mat-form-field
+          [style.width]="
+            fields1[field]?.width === 'l'
+              ? '352px !important'
+              : fields1[field]?.width === 'm'
+              ? '260px !important'
+              : '168px !important'
+          "
+          class="icon-container"
+          [ngClass]="fields1[field]?.type === 'select' ? 'select' : 'field'"
+          appearance="outline"
+        >
+          <mat-select
+            [formControlName]="fields1[field]?.control"
+            *ngIf="fields1[field]?.type === 'select'"
+          >
+            <mat-option value="">-Any-</mat-option>
+            <mat-option
+              [value]="option.id"
+              *ngFor="let option of fields1[field]?.options"
+              >{{ option.name }}</mat-option
+            >
+          </mat-select>
+          <input
+            *ngIf="fields1[field]?.type === 'input'"
+            matInput
+            [placeholder]="
+              accessTranslation + '.' + fields1[field]?.placeholder
+                | translate
+            "
+            [formControlName]="fields1[field]?.control"
+          />
+          <mat-icon class="icon" svgIcon="search" matPrefix></mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="fixed-button">
+        <button (click)="filter()" mat-raised-button>
+          {{ accessTranslation + ".search" | translate }}
+        </button>
+      </div>
+    </div>
+    <div *ngIf="moreFilter">
+      <div [formGroup]="filterGroup2" class="filter-grid-row-1">
+        <div class="filter-body" *ngFor="let field of getKeys2">
+          <label>{{ fields2[field]?.label }}</label>
+          <mat-form-field
+            [style.width]="
+              fields2[field]?.width === 'l'
+                ? '352px !important'
+                : fields2[field]?.width === 'm'
+                ? '260px !important'
+                : '168px !important'
+            "
+            class="icon-container"
+            [ngClass]="
+              fields2[field]?.type === 'select' ? 'select' : 'field'
+            "
+            appearance="outline"
+          >
+            <mat-select
+              [formControlName]="fields2[field]?.control"
+              *ngIf="fields2[field]?.type === 'select'"
+            >
+              <mat-option value="">-Any-</mat-option>
+              <mat-option
+                [value]="option.id"
+                *ngFor="let option of fields2[field]?.options"
+                >{{ option.name }}</mat-option
+              >
+            </mat-select>
+            <input
+              *ngIf="fields2[field]?.type === 'input'"
+              matInput
+              [placeholder]="
+                accessTranslation + '.' + fields2[field]?.placeholder
+                  | translate
+              "
+              [formControlName]="fields2[field]?.control"
+            />
+            <mat-icon class="icon" svgIcon="search" matPrefix></mat-icon>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="more-filter-container">
+      <p
+        [ngStyle]="
+          moreFilter
+            ? { color: '#498353', 'font-weight': 'bold' }
+            : { color: '#333' }
+        "
+        class="more-filter"
+        (click)="moreFilter = !moreFilter"
+      >
+        {{ accessTranslation + ".more_filter" | translate }}
+        <mat-icon
+          [ngClass]="{
+            'more-filter-icon-active': moreFilter
+          }"
+          svgIcon="arrow"
+        ></mat-icon>
+      </p>
+    </div>
+  </div>
+</div>

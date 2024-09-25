@@ -1,4 +1,6 @@
 {
+  "previous": "Previous",
+  "next": "Next",
   "validations": {
     "invalid-email": "Invalid Email!",
     "invalid-password": "Invalid Password!",
@@ -8,7 +10,7 @@
   "layout": {
     "signin": "Sign In",
     "end-required": "End Required",
-
+    "hojo": "Hojokikensaku",
     "grants": "Grants",
     "specialists": "Specialists",
     "about-us": "About Us",
@@ -30,7 +32,20 @@
     "all-articles": "View All Articles",
     "links": "Links",
     "contact-us": "Contact Us",
-    "create-account": "Create Account"
+    "create-account": "Create Account",
+    "keyword": "Keyword",
+    "sort": "Sort",
+    "order": "Order",
+    "acceptance": "Acceptance",
+    "deadline": "Deadline",
+    "industry": "Industry",
+    "area": "Area",
+    "city": "City",
+    "amount": "Amount",
+    "more_filter": "More Filter",
+    "all_grants": "All Grants",
+    "search": "Search",
+    "search_result": "Search results "
   },
   "auth": {
     "save": "Save",
@@ -73,6 +88,16 @@
     "vertify_code": "Verify Code",
     "60": "60",
     "profile_picture": "Profile picture",
-    "submit_profile": "Submit Profile"
+    "submit_profile": "Submit Profile ",
+    "more_filter": "More Filter",
+    "name": "Name",
+    "search": "Search"
+  },
+  "guest": {
+    "request_specialist": "Request Specialist",
+    "all_specialist": "All Specialist",
+    "more_filter": "More Filter",
+    "search": "Search"
+
   }
 }

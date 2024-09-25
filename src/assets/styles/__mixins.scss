@@ -10,3 +10,98 @@
   color: var(--black-light);
   @content;
 }
+@mixin none-radius {
+  ::ng-deep mat-form-field {
+    .mat-mdc-text-field-wrapper {
+      .mat-mdc-form-field-flex {
+        .mdc-notched-outline--no-label {
+          .mdc-notched-outline__leading {
+            border-radius: 0;
+          }
+          .mdc-notched-outline__trailing {
+            border-radius: 0;
+          }
+        }
+      }
+    }
+  }
+
+  @content;
+}
+@mixin heigh-form-input {
+  ::ng-deep mat-form-field {
+    // max-width: 350px;
+    .mat-mdc-text-field-wrapper {
+      height: 46px;
+      cursor: default;
+      .mat-mdc-form-field-flex {
+        mat-select {
+          svg {
+            fill: black;
+            path {
+              fill: black;
+            }
+          }
+        }
+        input {
+          font-size: 14px;
+        }
+        .mdc-notched-outline {
+          top: 3px;
+        }
+      }
+    }
+  }
+}
+
+@mixin heigh-form-select {
+  ::ng-deep mat-select {
+    // max-width: 168px;
+
+    // input {
+    //   top: 12px;
+    // }
+
+    .mat-mdc-text-field-wrapper {
+      height: 46px;
+      cursor: pointer;
+      .mat-mdc-form-field-flex {
+        .mdc-notched-outline {
+          top: 3px;
+        }
+      }
+    }
+  }
+}
+@mixin btn {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.21px;
+  color: var(--white-title);
+  padding: 22px 60px;
+  background-color: var(--primary-green);
+  border-radius: 0;
+  margin-top: 10px !important;
+}
+@mixin btn-style($padding, $margin) {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.21px;
+  color: var(--white-title);
+  padding: $padding;
+  background-color: var(--primary-green);
+  border-radius: 0;
+  margin-top: $margin !important;
+  border: 0;
+  box-shadow: 0 0 0 0;
+}
+@mixin title-section {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 84%;
+  top: 50%;
+  right: 0;
+  background-color: var(--light-gray);
+  transform: translateY(50%);
+}
