@@ -1,0 +1,36 @@
+<div class="grants">
+  <div class="grants-container">
+    <div class="total-grants">
+      <h1 class="all-grants">
+        {{ accessTranslation + ".all_grants" | translate }} ({{ allGrants }})
+      </h1>
+      <span class="icon-container">
+        <mat-icon svgIcon="Ellipse"></mat-icon>
+        <mat-icon svgIcon="group_lines"></mat-icon>
+      </span>
+    </div>
+    <app-filter
+      class="filter"
+      [fieldsRow1]="filterGroup1"
+      [fieldsRow2]="filterGroup2"
+      [accessTranslation]="accessTranslation"
+      [endPoint]="endPoint"
+      [metaData]="metaData"
+    ></app-filter>
+    <div class="grants-list">
+      <h1 class="search-result">
+        {{ accessTranslation + ".search_result" | translate }} ({{
+          searchResults
+        }})
+      </h1>
+      <app-grants-list
+        [accessTranslation]="accessTranslation"
+        [guestRole]="false"
+      ></app-grants-list>
+    </div>
+  </div>
+</div>
+<app-pagination
+  [paginationConfig]="metaData"
+  (newData)="applyChanges($event)"
+></app-pagination>

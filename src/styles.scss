@@ -1,5 +1,5 @@
 @use "assets/styles/_variables";
-@use "assets/styles/__mixins";
+@use "assets/styles/__mixins" as mixins;
 
 * {
   box-sizing: border-box;
@@ -100,5 +100,12 @@ label {
       border-color: #498353;
       background-color: #498353;
     }
+  }
+  .b-b {
+    border-bottom: 1px solid var(--white-light);
+  }
+  .c {
+    max-width: 1100px;
+    margin: 0 auto;
   }
 }

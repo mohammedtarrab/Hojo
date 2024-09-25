@@ -33,25 +33,19 @@ export class AuthInterceptorService
     private notifier: notifierService
   ) {}
 
-  ngOnInit(): void {
-    console.log('tarrab');
-  }
+  ngOnInit(): void {}
 
   intercept(
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    console.log('HttpRequest:', req);
-    console.log(next);
     let combineParams = new HttpParams();
-    console.log('httpParams:', combineParams);
     if (!(req.url.includes('svg') || req.headers.has('skip'))) {
       this.loaderService.setLoading(true, req.url);
     }
     return this.authenticationService.user.pipe(
       take(1),
       exhaustMap((user) => {
-        console.log('user:', user);
         let modifiedReq: HttpRequest<any>;
         if (!req.url.includes('svg')) {
           modifiedReq = req.clone({
@@ -96,11 +90,9 @@ export class AuthInterceptorService
                     'success',
                     true
                   );
-                console.log();
               }
               this.loaderService.setLoading(false, req.url);
             }
-            console.log(event);
             if (event.status === 200 && event.body?.message) {
               if (event?.body?.is_not_delete?.length > 0) {
                 // Handle your condition

@@ -1,0 +1,138 @@
+@mixin title-section {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 84%;
+  top: 50%;
+  right: 0;
+  background-color: var(--light-gray);
+  transform: translateY(50%);
+}
+
+/* Start discover grants*/
+.discover-grants {
+  background-image: url("../../../../assets/image/back.png");
+  height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  .content {
+    .text {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      row-gap: 2rem;
+      padding: 3rem 0;
+
+      .title {
+        width: 550px;
+        font-size: 40px;
+        color: var(--white-title);
+        line-height: 1.3;
+        letter-spacing: 0.4px;
+        font-weight: bold;
+      }
+      .sub-title {
+        font-size: 1rem;
+        color: var(--white-light);
+        letter-spacing: 0.25px;
+        text-align: center;
+        width: 670px;
+      }
+    }
+    .footer-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      button {
+        font-size: 14px;
+        color: var(--white-title);
+        border-radius: 0;
+        &:first-child {
+          background-color: var(--primary-green);
+          font-weight: bold;
+          border: 0;
+          padding: 21px 22px;
+        }
+        &:last-child {
+          border: 1px solid var(--light-gray);
+          padding: 20px 22px;
+        }
+      }
+    }
+  }
+}
+/* End discover grants*/
+
+/* Start promo grants*/
+.promo-grants {
+  padding: 4rem 0 80px;
+  .container {
+    .text-grow {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+      flex-direction: column;
+      margin-bottom: 50px;
+      .title {
+        font-weight: bold;
+        color: var(--title-heading);
+        font-size: 30px;
+      }
+      .sub-title {
+        font-size: 15px;
+        color: var(--title-subheading);
+        letter-spacing: 0.23px;
+        line-height: 2.1;
+      }
+    }
+
+    .grid-lists {
+      display: grid;
+      grid-template-columns: 157px repeat(3, 1fr) 157px;
+      .info-grants {
+        grid-column: 2 / 5;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+
+        .list-1 {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          row-gap: 1rem;
+          .icon {
+            scale: 1.1;
+          }
+          .text {
+            .title {
+              font-size: 17px;
+              font-weight: bold;
+              color: var(--title-heading);
+              margin: 0 0 13px !important;
+            }
+            .sub-title {
+              font-size: 14px;
+              color: #373f41;
+              letter-spacing: 0.13px;
+            }
+          }
+          .discover {
+            font-size: 17px;
+            color: var(--primary-green);
+            letter-spacing: 0.2px;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+}
+/* End promo grants*/

@@ -1,0 +1,34 @@
+<div class="footer">
+  <div class="container">
+    <nav class="nav">
+      <a href="auth/home" class="logo">Hojokinkensaku</a>
+      <ul class="paths">
+        <li *ngFor="let link of links" class="path">
+          <a class="link" [href]="link === 'blog' ? 'auth/articles' : link">{{
+            accessTransition + "." + link | translate
+          }}</a>
+        </li>
+      </ul>
+      <ul class="social-media">
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon-media" svgIcon="twitter"></mat-icon>
+          </a>
+        </li>
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon-media" svgIcon="facebook"></mat-icon>
+          </a>
+        </li>
+        <li>
+          <a class="link-media" href="">
+            <mat-icon class="icon-media" svgIcon="instagram"></mat-icon>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <footer class="end-footer">
+      <p>© Copyright 2024. All Rights Reserved by Hojokinkesoku</p>
+    </footer>
+  </div>
+</div>

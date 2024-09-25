@@ -8,6 +8,10 @@ export enum availableRoutes {
   signUP = 'sign-up',
   auth = 'auth',
   forget_password = 'forget-password',
-  home = 'home'
+  home = 'home',
+  specialists = 'specialists',
+  blog = 'blog',
+  grants = 'grants',
+  guest = 'guest',
 }
-export const routes = []
+export const routes = [];

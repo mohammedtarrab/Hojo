@@ -4,10 +4,17 @@ import { CustomDialogComponent } from './components/custom-dialog/custom-dialog.
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from './material.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { NavbarComponent } from '../modules/layout/navbar/navbar.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { NotifierComponent } from './components/notifier/notifier.component';
 import { ImagePickerComponent } from './components/image-picker/image-picker.component';
+import { PaginationComponent } from './components/pagination/pagination.component';
+import { GrantsListComponent } from './components/grants-list/grants-list.component';
+import { GrantsComponent } from './components/grants/grants.component';
+import { ArticlesListComponent } from './components/articles-list/articles-list.component';
+import { SpecialistsListComponent } from './components/specialists-list/specialists-list.component';
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
+import { ReactiveFormsModule } from '@angular/forms';
 import { FilterComponent } from './components/filter/filter.component';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
@@ -23,6 +30,12 @@ const declarations = [
   ImagePickerComponent,
   SanitizerUrlPipe,
   FilterComponent,
+  GrantsComponent,
+  ArticlesListComponent,
+  FooterComponent,
+  GrantsListComponent,
+  PaginationComponent,
+  SpecialistsListComponent,
   // SignInComponent
 ];
 
@@ -32,6 +45,7 @@ const declarations = [
     CommonModule,
     MaterialModule,
     TranslateModule,
+    ReactiveFormsModule,
     LottieModule.forRoot({ player: playerFactory }),
   ], // Import CommonModule here, but don't include it in exports
   exports: [...declarations, MaterialModule, TranslateModule, LottieModule], // Export declarations so they can be used in other modules

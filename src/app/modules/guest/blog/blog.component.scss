@@ -1,0 +1,58 @@
+@use "../../../../assets/styles/_mixins" as mixins;
+.blog-container {
+  .articles-list {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      width: calc(100% - 293px);
+      height: 1px;
+      background-color: var(--white-light);
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+    }
+  }
+}
+.blog-header {
+  text-align: center;
+  padding: 40px 20px;
+  .search-group {
+    @include mixins.none-radius;
+    @include mixins.heigh-form-input;
+    @include mixins.heigh-form-select;
+    display: flex;
+    justify-content: center;
+    .topics {
+      max-width: 134px;
+    }
+    .search_query {
+      max-width: 350px;
+    }
+    .search-btn {
+      @include mixins.btn-style(23px 43px, 3px);
+    }
+  }
+  .blog-title {
+    margin-bottom: 20px;
+    .blog-badge {
+      color: var(--main-color);
+      background-color: #f5f8ff;
+      border-radius: 16px;
+      padding: 5px 12px;
+    }
+    h1 {
+      margin: 1rem 0 1.5rem !important;
+      font-size: 40px;
+      font-weight: bold;
+      letter-spacing: -0.8px;
+      color: var(--title-heading);
+    }
+  }
+  p {
+    margin-bottom: 3rem !important;
+    color: var(--dark-gray);
+    letter-spacing: 0px;
+    font-size: 1rem;
+  }
+}

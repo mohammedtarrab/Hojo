@@ -1,0 +1,30 @@
+.grants {
+  .grants-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    .total-grants {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 56px;
+      border-bottom: 1px solid var(--white-light);
+      padding-bottom: 2.2rem;
+      .all-grants {
+        letter-spacing: 0.12px;
+        font-weight: 900;
+        font-size: 24px;
+        color: var(--title-heading);
+      }
+      .icon-container {
+        display: flex;
+        gap: 1rem;
+      }
+    }
+
+    .grants-list {
+      .search-result {
+        font: 18px;
+        font-weight: 900;
+      }
+    }
+  }
+}

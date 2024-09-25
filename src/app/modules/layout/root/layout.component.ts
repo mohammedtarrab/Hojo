@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { availableRoutes } from 'src/app/core/constants/routes';
 
 @Component({
   selector: 'app-layout',
@@ -6,6 +7,6 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./layout.component.scss'],
 })
 export class LayoutComponent implements OnInit {
-  constructor() {}
-  ngOnInit(): void {}
+  ngOnInit(): void {
+  }
 }
