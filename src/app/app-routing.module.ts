@@ -14,13 +14,20 @@ const routes: Routes = [
     loadChildren: () =>
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
   },
-  { path: '', redirectTo: availableRoutes.layout, pathMatch: 'full' },
-  {
-    path: availableRoutes.layout, // Lazy load LayoutModule
-    loadChildren: () =>
-      import('./modules/layout/layout.module').then((m) => m.LayoutModule),
-  },
-  // { path: '**', redirectTo: 'auth', pathMatch: 'full' },
+  // {
+  //   path: 'specialist', // Lazy load AuthModule
+  //   loadChildren: () =>
+  //     import('./modules/Specialist/specialist-layout.module').then(
+  //       (m) => m.SpecialistLayoutModule
+  //     ),
+  // },
+  { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
+  // {
+  //   path: availableRoutes.layout, // Lazy load LayoutModule
+  //   loadChildren: () =>
+  //     import('./modules/layout/layout.module').then((m) => m.LayoutModule),
+  // },
+  { path: '**', redirectTo: 'guest', pathMatch: 'full' },
 ];
 
 @NgModule({

@@ -10,19 +10,23 @@ export class LoaderService {
 
   constructor() {}
 
-  setLoading(loading: boolean, url: string) {
+  setLoading(loading: boolean, url?: string) {
     if (!url) {
-      throw new Error('The request URL must be provided to the LoadingService.setLoading function');
+      throw new Error(
+        'The request URL must be provided to the LoadingService.setLoading function'
+      );
     }
     if (loading === true) {
       this.loadingMap.set(url, loading);
       this.isLoading.next(true);
     } else if (loading === false && this.loadingMap.has(url)) {
       this.loadingMap.delete(url);
+      this.isLoading.next(false);
     }
     if (this.loadingMap.size === 0) {
       this.isLoading.next(false);
     }
+    if (loading == false) this.hide();
   }
 
   show() {

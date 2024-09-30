@@ -1,10 +1,12 @@
 export interface GrantsApiResponse {
   meta: { current_page: any; last_page: any };
   message: string;
-  count: number;
+  all_grants: number;
+  search_result: number;
   data: Grants[];
 }
 export interface Grants {
+  all_grants: any;
   id: number;
   sub_id: string;
   grant_type: any;
@@ -22,7 +24,7 @@ export interface Grants {
 export interface Articles {
   id: number;
   title: string;
-  topics: [{ id: number; name: string }];
+  topics: { id: number; name: string }[];
   description: string;
   published_date: string;
   specialist: string;
@@ -30,18 +32,8 @@ export interface Articles {
   image: string;
 }
 export interface User {
-    id;
-    email
-    password
-    token
-    
+  id;
+  email;
+  password;
+  token;
 }
-export const links = [
-  'links',
-  'specialists',
-  'about-us',
-  'how-it-works',
-  'blog',
-  'faq',
-  'contact-us',
-];

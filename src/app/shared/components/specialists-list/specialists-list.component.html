@@ -2,18 +2,20 @@
   <div class="card" *ngFor="let specialist of specialists">
     <div style="margin: 0 20px" class="card-content">
       <img
-        [src]="specialist.image"
-        alt="{{ specialist.name }}"
+        [src]="specialist?.image"
+        (error)="defaultImage($event)"
         class="card-img"
       />
       <h3>{{ specialist.name }}</h3>
-      <p>{{ specialist.description }}</p>
+      <p>{{ specialist.bio }}</p>
       <p class="location">
         <mat-icon svgIcon="location"></mat-icon>
 
-        {{ specialist.location }}
+        {{ specialist.address }}
       </p>
-      <button class="btn btn-primary">{{ accessTranslation + ".request_specialist" | translate }}</button>
+      <button class="btn btn-primary">
+        {{ accessTranslation + ".request_specialist" | translate }}
+      </button>
     </div>
   </div>
 </div>

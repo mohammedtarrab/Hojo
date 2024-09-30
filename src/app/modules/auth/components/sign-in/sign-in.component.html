@@ -7,7 +7,7 @@
       </p>
     </div>
   </div>
-  <form class="list-2" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <form class="list-2" [formGroup]="loginForm" (ngSubmit)="signin()">
     <div class="logIn">
       <div class="header">
         <h1>{{ accessTranslation + ".signIn" | translate }}</h1>
@@ -33,6 +33,7 @@
         <div style="display: block">
           <mat-form-field appearance="outline">
             <input
+            style="width: 471px;"
               matInput
               [type]="hide ? 'password' : 'text'"
               formControlName="password"

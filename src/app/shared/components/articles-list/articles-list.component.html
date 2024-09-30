@@ -6,8 +6,8 @@
     <div class="article-grid">
       <div *ngFor="let article of articles" class="article-card">
         <div class="article-image">
-          <img [src]="article.image" alt="Office workspace" />
-          <button mat-icon-button class="bookmark-button">
+          <img [src]="article.image" (error)="onImageError($event)" />
+          <button *ngIf="false" mat-icon-button class="bookmark-button">
             <mat-icon svgIcon="password_eye" class="icon-bookmark"></mat-icon>
           </button>
         </div>
@@ -24,7 +24,11 @@
           </p>
 
           <div class="author-details">
-            <img [src]="article.specialist_image" class="author-avatar" />
+            <img
+              [src]="article.specialist_image"
+              (error)="onImageErrors($event)"
+              class="author-avatar"
+            />
             <div class="author-info">
               <span class="author-name">{{ article.specialist }}</span>
               <span class="publish-date">{{ article.published_date }}</span>

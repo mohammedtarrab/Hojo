@@ -31,15 +31,14 @@ export class ForgetPasswordComponent {
     return this.email;
   }
   send() {
-    // if (this.email.valid) {
-    console.log('res');
+    if (this.email.valid) {
       const email = this.getControl().value;
-      console.log(email);
-      this.auth.getGrants(1).subscribe((res: any) => {
-        console.log(res);
+      this.auth.forgetPassword(this.email.value).subscribe((res: any) => {
+        this.auth.email = this.email.value 
       });
-    // }
-    console.log('res');
+    } else {
+      this.email.markAsTouched();
+    }
   }
   cancle() {
     this.router.navigate([availableRoutes.auth + '/' + availableRoutes.signin]);

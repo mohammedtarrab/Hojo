@@ -1,36 +1,36 @@
 <nav class="navbar">
   <div class="container">
-    <h1 class="logo">{{ accessTranslation + ".hojo" | translate }}</h1>
+    <a href="guest/home" class="logo">{{ accessTranslation + ".hojo" | translate }}</a>
     <ul class="paths">
       <li>
-        <a href="auth/grants">{{ accessTranslation + ".grants" | translate }}</a>
+        <a href="guest/grants">{{ accessTranslation + ".grants" | translate }}</a>
       </li>
       <li>
-        <a href="specialist">{{
+        <a href="guest/specialist">{{
           accessTranslation + ".specialists" | translate
         }}</a>
       </li>
       <li>
-        <a href="about-us">{{ accessTranslation + ".about-us" | translate }}</a>
+        <span >{{ accessTranslation + ".about_us" | translate }}</span>
       </li>
       <li>
-        <a href="how-it-works">{{
-          accessTranslation + ".how-it-works" | translate
-        }}</a>
+        <span >{{
+          accessTranslation + ".how_it_works" | translate
+        }}</span>
       </li>
       <li>
-        <a href="auth/articles"> {{ accessTranslation + ".blog" | translate }}</a>
+        <a href="guest/articles"> {{ accessTranslation + ".blog" | translate }}</a>
       </li>
       <li>
-        <a href="faq">{{ accessTranslation + ".faq" | translate }}</a>
+        <span >{{ accessTranslation + ".faq" | translate }}</span>
       </li>
     </ul>
     <div class="sign-up">
-      <button mat-stroked-button (click)="signUp()">
-        {{ accessTranslation + ".create-account" | translate }}
-      </button>
       <button mat-stroked-button (click)="signIn()">
         {{ accessTranslation + ".signin" | translate}}
+      </button>
+      <button mat-stroked-button (click)="signUp()">
+        {{ accessTranslation + ".create-account" | translate }}
       </button>
     </div>
   </div>

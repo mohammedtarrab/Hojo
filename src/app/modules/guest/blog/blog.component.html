@@ -6,17 +6,28 @@
       <p>The latest industry news, interviews, technologies, and resources.</p>
     </div>
     <div [formGroup]="blogFliterGroup" class="search-group">
-      <mat-form-field class="topics" appearance="outline">
+      <mat-form-field
+        (click)="getData($event)"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-spinner
+          style="margin-right: 10px"
+          [diameter]="20"
+          *ngIf="isLoading"
+          matSuffix
+        >
+        </mat-spinner>
         <mat-select formControlName="topic" class="topic-dropdown">
-          <mat-option value="">- Any topic -</mat-option>
-          <mat-option *ngFor="let topic of topics" [value]="topic">
-            {{ topic }}
+          <mat-option value="">~ Any ~</mat-option>
+          <mat-option *ngFor="let topic of topics" [value]="topic.id">
+            {{ topic.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field class="search_query" appearance="outline">
         <input
-          formControlName="search_query"
+          formControlName="title"
           type="text"
           placeholder="Search"
           class="search-input"
@@ -28,10 +39,13 @@
       </button>
     </div>
   </div>
-  <app-articles-list
-    class="articles-list"
-    [home]="false"
-    appearance="outline"
-  ></app-articles-list>
+  <div class="c">
+    <app-articles-list
+      class="articles-list"
+      [home]="false"
+      [articles]="articles"
+      appearance="outline"
+    ></app-articles-list>
+  </div>
 </div>
 <app-pagination [paginationConfig]="paginationConfig"></app-pagination>

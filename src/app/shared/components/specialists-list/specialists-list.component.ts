@@ -2,8 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 export interface Specialist {
   image: string;
   name: string;
-  description: string;
-  location: string;
+  bio: string;
+  address: string;
 }
 @Component({
   selector: 'app-specialists-list',
@@ -18,4 +18,7 @@ export class SpecialistsListComponent implements OnInit {
 
   constructor() {}
   ngOnInit(): void {}
+  defaultImage(event) {
+    event.target.src = '../../../../assets/image/back.png';
+  }
 }

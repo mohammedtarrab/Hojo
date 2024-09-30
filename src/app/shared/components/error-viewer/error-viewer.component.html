@@ -9,5 +9,11 @@
           | translate : { minLength: control.errors.minlength.requiredLength }
       }}
     </span>
+    <span *ngSwitchCase="!!control.errors.maxlength">
+      {{
+        validationTranslation + ".max-number"
+          | translate : { maxLength: control.errors.maxlength.requiredLength }
+      }}
+    </span>
   </ng-container>
 </ng-container>

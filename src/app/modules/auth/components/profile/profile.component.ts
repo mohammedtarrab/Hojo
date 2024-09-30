@@ -7,6 +7,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
+import { AuthService } from '../../services/auth.service';
+import { area, city, number_employee } from 'src/app/shared/constant/filter.constant';
 
 @Component({
   selector: 'app-profile',
@@ -16,12 +18,12 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 export class ProfileComponent {
   accessTranslation = availableRoutes.auth;
   profileForm: FormGroup;
-  industries: string[] = ['Technology', 'Healthcare', 'Finance', 'Education'];
-  areas: string[] = ['North', 'South', 'East', 'West'];
-  cities: string[] = ['New York', 'Los Angeles', 'Chicago', 'Houston'];
-  employeeCounts: string[] = ['1-10', '11-50', '51-200', '201-500', '501-1000'];
+  industries=city;
+  areas=area
+  cities =city;
+  employeeCounts=number_employee;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder , private auth:AuthService) {
     this.buildProfileForm();
   }
   buildProfileForm() {
@@ -36,7 +38,6 @@ export class ProfileComponent {
   }
   onSubmit() {
     if (this.profileForm.valid) {
-      console.log(this.profileForm.value);
       // Submit form logic
     }
   }
@@ -55,7 +56,7 @@ export class ProfileComponent {
       this.profileForm.markAllAsTouched();
       return;
     } else {
-      console.log(this.profileForm.value);
+      this.auth.profile(this.profileForm.value)
     }
   }
 }

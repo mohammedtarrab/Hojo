@@ -21,11 +21,6 @@ export interface PaginationConfig {
   total: number;
 }
 
-export enum pagination {
-  limit = 15,
-  gridLimit = 16,
-}
-
 @Component({
   selector: 'app-pagination',
   templateUrl: './pagination.component.html',
@@ -127,13 +122,16 @@ export class PaginationComponent implements OnChanges, OnInit {
     this.rowData = res.data ? res.data : [];
   }
   goToPage(page: number) {
+    window.scroll({
+      top:0,
+      behavior:'smooth'
+    })
     this.determineRange(page);
     this.currentPage = page;
     this.newData.emit(page);
   }
 
   determineStart(page: number) {
-    console.log(page);
     this.cutStart = Math.ceil(page / 3) * 3 - 3;
   }
 

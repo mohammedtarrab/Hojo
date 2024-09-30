@@ -101,18 +101,20 @@
   </div>
 
   <div class="right-section">
-    <form [formGroup]="signupForm" class="signup-form" (submit)="signUp()">
-      <h1> {{ accessTranslation + ".signup" | translate }}</h1>
+    <form [formGroup]="signupForm" class="signup-form">
+      <h1>{{ accessTranslation + ".signup" | translate }}</h1>
       <p>{{ accessTranslation + ".enter_info" | translate }}</p>
 
       <div class="form-row">
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>{{ accessTranslation + ".first_name" | translate }}</mat-label>
-            <input matInput formControlName="firstName" type="text" />
+            <mat-label>{{
+              accessTranslation + ".first_name" | translate
+            }}</mat-label>
+            <input matInput formControlName="first_name" type="text" />
             <mat-error>
               <app-error-viewer
-                [control]="getControl('firstName')"
+                [control]="getControl('first_name')"
               ></app-error-viewer>
             </mat-error>
           </mat-form-field>
@@ -120,41 +122,64 @@
 
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>{{ accessTranslation + ".last_name" | translate }}</mat-label>
-            <input matInput formControlName="lastName" type="text" />
+            <mat-label>{{
+              accessTranslation + ".last_name" | translate
+            }}</mat-label>
+            <input matInput formControlName="last_name" type="text" />
             <mat-error>
               <app-error-viewer
-                [control]="getControl('lastName')"
+                [control]="getControl('last_name')"
               ></app-error-viewer>
             </mat-error>
           </mat-form-field>
         </div>
       </div>
-
-      <div class="form-group">
-        <mat-form-field
-          class="custom-form-field"
-          appearance="outline"
-          style="width: 100%"
-        >
-          <mat-label>{{ accessTranslation + ".email" | translate }}</mat-label>
-          <input matInput formControlName="email" type="email" />
-          <mat-error>
-            <app-error-viewer
-              [control]="getControl('email')"
-            ></app-error-viewer>
-          </mat-error>
-        </mat-form-field>
+      <div class="form-row">
+        <div class="form-group">
+          <mat-form-field class="custom-form-field" appearance="outline">
+            <mat-label>{{
+              accessTranslation + ".email" | translate
+            }}</mat-label>
+            <input matInput formControlName="email" type="email" />
+            <mat-error>
+              <app-error-viewer
+                [control]="getControl('email')"
+              ></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-group">
+          <mat-form-field class="custom-form-field" appearance="outline">
+            <mat-label>{{
+              accessTranslation + ".user_type" | translate
+            }}</mat-label>
+            <mat-select formControlName="user_type">
+              <mat-option value="1">{{
+                accessTranslation + ".company" | translate
+              }}</mat-option>
+              <mat-option value="2">{{
+                accessTranslation + ".specialist" | translate
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>{{ accessTranslation + ".phone_number" | translate }}</mat-label>
-            <input matInput formControlName="phoneNumber" type="tel" />
+            <mat-label>{{
+              accessTranslation + ".phone_number" | translate
+            }}</mat-label>
+            <input
+              matInput
+              formControlName="phone_number"
+              type="tel"
+              autocomplete="off"
+            />
             <mat-error>
               <app-error-viewer
-                [control]="getControl('phoneNumber')"
+                [control]="getControl('phone_number')"
               ></app-error-viewer>
             </mat-error>
           </mat-form-field>
@@ -162,31 +187,69 @@
 
         <div class="form-group">
           <mat-form-field class="custom-form-field" appearance="outline">
-            <mat-label>{{ accessTranslation + ".mobile_number" | translate }}</mat-label>
-            <input matInput formControlName="mobileNumber" type="tel" />
+            <mat-label>{{
+              accessTranslation + ".mobile_number" | translate
+            }}</mat-label>
+            <input
+              matInput
+              formControlName="mobile_number"
+              type="tel"
+              autocomplete="off"
+            />
             <mat-error>
               <app-error-viewer
-                [control]="getControl('mobileNumber')"
+                [control]="getControl('mobile_number')"
               ></app-error-viewer>
             </mat-error>
           </mat-form-field>
         </div>
       </div>
+      <div class="form-row">
+        <div style="margin: 0" class="form-group">
+          <mat-form-field class="custom-form-field" appearance="outline">
+            <mat-label>{{
+              accessTranslation + ".password" | translate
+            }}</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              [type]="hide ? 'password' : 'text'"
+            />
+            <mat-icon
+              matSuffix
+              [svgIcon]="hide ? 'password_eye' : 'eye'"
+              (click)="hide = !hide"
+            ></mat-icon>
+            <mat-error>
+              <app-error-viewer
+                [control]="getControl('password')"
+              ></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div style="margin: 0" class="form-group">
+          <mat-form-field class="custom-form-field" appearance="outline">
+            <mat-label>{{
+              accessTranslation + ".confirm_password" | translate
+            }}</mat-label>
+            <input
+              matInput
+              formControlName="password_confirmation"
+              [type]="hide1 ? 'password' : 'text'"
+            />
+            <mat-icon
+              matSuffix
+              [svgIcon]="hide1 ? 'password_eye' : 'eye'"
+              (click)="hide1 = !hide1"
+            ></mat-icon>
 
-      <div style="margin: 0" class="form-group">
-        <mat-form-field
-          class="custom-form-field"
-          appearance="outline"
-          style="width: 100%"
-        >
-          <mat-label>{{ accessTranslation + ".password" | translate }}</mat-label>
-          <input matInput formControlName="password" type="password" />
-          <mat-error>
-            <app-error-viewer
-              [control]="getControl('password')"
-            ></app-error-viewer>
-          </mat-error>
-        </mat-form-field>
+            <mat-error>
+              <app-error-viewer
+                [control]="getControl('password_confirmation')"
+              ></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
       </div>
 
       <div class="custom-form-field" class="form-group checkbox-group">
@@ -198,16 +261,13 @@
         </mat-error>
       </div>
       <div class="btn">
-        <button
-          type="submit"
-          class="submit-btn"
-          [disabled]="signupForm.invalid"
-        >
-        {{ accessTranslation + ".signup" | translate }}
+        <button (click)="signUp()" class="submit-btn">
+          {{ accessTranslation + ".signup" | translate }}
         </button>
 
         <a class="login-link" href="auth/sign-in">
-          {{ accessTranslation + ".already_have_account" | translate }} <span>{{ accessTranslation + ".login" | translate }}</span>
+          {{ accessTranslation + ".already_have_account" | translate }}
+          <span>{{ accessTranslation + ".login" | translate }}</span>
         </a>
       </div>
     </form>

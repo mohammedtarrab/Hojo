@@ -1,11 +1,25 @@
 {
   "previous": "Previous",
   "next": "Next",
+  "filter": {
+    "enter_title": "Enter Title",
+    "enter_amount": "Enter Amount",
+    "enter_name": "Enter Name",
+    "sort": "Sort",
+    "status": "Status",
+    "topic": "Topic",
+    "industry": "Industry",
+    "area": "Area",
+    "city": "City",
+    "amount": "Amount",
+    "more_filter": "More Filter",
+    "search": "Search"
+  },
   "validations": {
     "invalid-email": "Invalid Email!",
     "invalid-password": "Invalid Password!",
-    "min-number": "please enter equal or greater than {{minLength}} characters.",
-    "max-number": "This field must be equal or less than {{maxLength}} characters."
+    "min-number": "enter equal or greater than {{minLength}} characters.",
+    "max-number": "enter equal or less than {{maxLength}} characters."
   },
   "layout": {
     "signin": "Sign In",
@@ -13,8 +27,9 @@
     "hojo": "Hojokikensaku",
     "grants": "Grants",
     "specialists": "Specialists",
-    "about-us": "About Us",
-    "how-it-works": "How it works",
+    "specialist": "Specialist",
+    "about_us": "About Us",
+    "how_it_works": "How it works",
     "blog": "Blog",
     "faq": "FAQ",
     "grant_search": "grant search",
@@ -31,7 +46,7 @@
     "all-grants": "View All Grants",
     "all-articles": "View All Articles",
     "links": "Links",
-    "contact-us": "Contact Us",
+    "contact_us": "Contact Us",
     "create-account": "Create Account",
     "keyword": "Keyword",
     "sort": "Sort",
@@ -50,6 +65,7 @@
   "auth": {
     "save": "Save",
     "rememberMe": "Remember Me",
+    "confirm_password": "Confirm Password",
     "signIn": "Sign In",
     "signup": "Sign Up",
     "login": "Login",
@@ -80,7 +96,6 @@
     "dont_have_account": "Don't have an account? ",
     "create_account": "Create free account",
     "new_password": "New password",
-    "confirm_password": "Confirm password",
     "enter_password": "Please enter your new password and confirm it.",
     "select_profile": "Select your own profile picture",
     "bio": "Bio",
@@ -91,13 +106,23 @@
     "submit_profile": "Submit Profile ",
     "more_filter": "More Filter",
     "name": "Name",
-    "search": "Search"
+    "search": "Search",
+    "grants": "Grants",
+    "company": "Company",
+    "specialist": "Specialist",
+    "user_type": "User Type"
   },
   "guest": {
     "request_specialist": "Request Specialist",
     "all_specialist": "All Specialist",
     "more_filter": "More Filter",
     "search": "Search"
-
+  },
+  "specialists": {
+    "my_articles": "My Articles",
+    "published": "Published",
+    "deleted": "Deleted",
+    "pending": "Pending",
+    "add_article": "Add article"
   }
 }

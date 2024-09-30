@@ -9,23 +9,23 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
   styleUrls: ['./grants-list.component.scss'],
 })
 export class GrantsListComponent implements OnInit {
-  grants: Grants[] = [];
+  @Input('grants') grants: Grants[] = [];
   @Input('guestRole') guestRole = true;
   @Input('accessTranslation') accessTranslation: string;
   page = 1;
   constructor(private auth: AuthService) {}
   ngOnInit(): void {
-    this.auth.getGrants(this.page).subscribe((res: GrantsApiResponse) => {
-      this.grants = res.data.slice(0, 3);
-      this.grants = this.grants.map((grant) => {
-        return {
-          ...grant,
-          target_area_search: grant.target_area_search
-            .split(' / ')
-            .slice(0, 3)
-            .join(' / '),
-        };
-      });
-    });
+    // this.auth.getGrants(this.page).subscribe((res: GrantsApiResponse) => {
+    //   this.grants = res.data.slice(0, 3);
+    //   this.grants = this.grants.map((grant) => {
+    //     return {
+    //       ...grant,
+    //       target_area_search: grant.target_area_search
+    //         .split(' / ')
+    //         .slice(0, 3)
+    //         .join(' / '),
+    //     };
+    //   });
+    // });
   }
 }

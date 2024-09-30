@@ -105,3 +105,15 @@
   background-color: var(--light-gray);
   transform: translateY(50%);
 }
+@mixin d-f($gap) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $gap;
+}
+@mixin total-heading {
+  letter-spacing: 0.12px;
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--title-heading);  
+}

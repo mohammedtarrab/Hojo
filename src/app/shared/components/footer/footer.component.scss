@@ -23,15 +23,19 @@
         font-size: 20px;
         color: white;
         font-weight: bold;
+        cursor: pointer;
       }
       .paths {
         display: flex;
         align-items: center;
         gap: 3rem;
-        .path {
-          .link {
+        li {
+          a,span {
             color: var(--light-gray);
             font-size: 14px;
+          }
+          span{
+            cursor: default;
           }
         }
       }
@@ -40,10 +44,17 @@
         align-items: center;
         gap: 1rem;
         li {
-          .link-media {
-            .icon {
+          display: flex;
+          align-items: center;
+          border-radius: 50%;
+          background-color: #242A25;
+          padding: 1px;
+            .icon-media {
+              scale: .6;
             }
-          }
+            &:nth-child(2){
+              background-color: var(--primary-green);
+            }
         }
       }
     }

@@ -1,0 +1,30 @@
+@use "../../../../../assets/styles/_mixins" as mixins;
+.my-articles-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 56px;
+  .header {
+    border-bottom: 1px solid var(--white-light);
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    .title {
+      .total-articles {
+        @include mixins.total-heading;
+        margin-bottom: 10px !important;
+      }
+      .articles-status {
+        font-size: 1rem;
+        color: var(--title-heading);
+      }
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      .add-article-btn {
+        @include mixins.btn-style(23px 46px, 3px);
+      }
+    }
+  }
+}

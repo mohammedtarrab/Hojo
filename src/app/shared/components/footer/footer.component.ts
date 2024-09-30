@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
+import { Router } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
-import { links } from 'src/app/modules/auth/interfaces/auth.interface';
+import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 
 @Component({
   selector: 'app-footer',
@@ -9,5 +10,19 @@ import { links } from 'src/app/modules/auth/interfaces/auth.interface';
 })
 export class FooterComponent {
   accessTransition = availableRoutes.layout;
-  links = links;
+  private router = inject(Router);
+  private service = inject(GuestService);
+  onLogoClick(): void {
+    if (this.service.home) {
+      this.scrollToTop();
+    } else {
+      this.router.navigate(['/guest/home']);
+    }
+  }
+  scrollToTop(): void {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }
 }

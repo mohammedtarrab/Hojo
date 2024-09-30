@@ -21,10 +21,14 @@
       gap: 2rem;
 
       li {
-        a {
+        a,
+        span {
           font-size: 14px;
           color: var(--white-light);
           letter-spacing: 0.14px;
+        }
+        span{
+          cursor: default;
         }
       }
     }
@@ -41,10 +45,11 @@
         color: var(--white-light);
         border: 1px solid var(--white-light);
         padding: 44px 1rem;
-        font-size: 1rem;
+        font-size: 13px;
       }
       button:last-child {
         background-color: var(--primary-green) !important;
+        border: none;
       }
     }
   }

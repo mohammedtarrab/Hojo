@@ -1,3 +1,4 @@
+@use '../../../../../assets/styles/_mixins' as mixins;
 .container {
   display: grid;
   grid-template-columns: 0.6fr 1fr;
@@ -52,6 +53,7 @@
         }
       }
       .body {
+        @include mixins.none-radius;
         padding: 1rem 0 0 0;
         h3 {
           margin: 0;
@@ -91,6 +93,11 @@
             .check {
               color: #242a25;
               transform: translateX(-11px);
+              .mdc-form-field{
+                label{
+                  padding: 0 !important;
+                }
+              }
               .mdc-checkbox__ripple {
                 background-color: transparent;
               }

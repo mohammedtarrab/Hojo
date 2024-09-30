@@ -7,12 +7,17 @@ import { BlogComponent } from './blog/blog.component';
 import { GrantsComponent } from './grants/grants.component';
 import { GuestLayoutComponent } from './guest-layout/guest-layout.component';
 
-// Guest routes
+// Guest
 const routes: Routes = [
   {
     path: '',
-    component:GuestLayoutComponent,
+    component: GuestLayoutComponent,
     children: [
+      {
+        path: '', // Specialists path
+        redirectTo: availableRoutes.home,
+        pathMatch: 'full',
+      },
       {
         path: availableRoutes.home, // Specialists path
         component: HomePageComponent,
@@ -22,7 +27,7 @@ const routes: Routes = [
         component: SpecialistComponent,
       },
       {
-        path: availableRoutes.blog, // Blog path
+        path: 'articles', // Blog path
         component: BlogComponent,
       },
       {
