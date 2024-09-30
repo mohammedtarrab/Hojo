@@ -13,9 +13,9 @@
       class="filter"
       [fieldsRow1]="filterGroup1"
       [fieldsRow2]="filterGroup2"
-      [accessTranslation]="accessTranslation"
       [endPoint]="endPoint"
       [metaData]="metaData"
+      (paginationConfig)="catchFilter($event)"
     ></app-filter>
     <div class="grants-list">
       <h1 class="search-result">

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, UntypedFormGroup } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-verification-code',
@@ -14,7 +15,7 @@ export class VerificationCodeComponent implements OnInit {
   verificationForm: UntypedFormGroup;
   code = '';
   verifyData: { email: any; code: any };
-  constructor(private fb: FormBuilder, public auth: AuthService) {}
+  constructor(private fb: FormBuilder, public auth: AuthService,private router:Router) {}
   ngOnInit(): void {}
   onCodeChanged(code: any) {
     this.code = code;
@@ -36,10 +37,9 @@ export class VerificationCodeComponent implements OnInit {
   verifyCode() {
     if (this.code.toString().length === 4) {
       this.verifyData = { email: this.auth.email, code: this.code };
-      console.log(this.verifyData);
-      // this.auth.vertifyCode().subscribe((res) => {
-      //   // console.log(res);
-      // });
+      this.auth.vertifyCode(this.verifyData).subscribe((res) => {
+        this.router.navigate(['auth/profile'])
+      });
     }
   }
 }

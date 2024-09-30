@@ -7,6 +7,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -15,9 +17,14 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 export class SignUpComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
   control = new FormControl('');
-  hide: boolean = false;
+  hide: boolean = true;
+  hide1: boolean = true;
   signupForm: UntypedFormGroup;
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router
+  ) {}
   ngOnInit(): void {
     this.createSignupForm();
   }
@@ -35,20 +42,45 @@ export class SignUpComponent implements OnInit {
     }
   }
   signUp() {
-    console.log(this.signupForm.value);
+    console.log(this.signupForm.invalid);
+    if (this.signupForm.invalid) {
+      console.log('hye');
+      this.signupForm.markAllAsTouched();
+      return;
+    }
+    this.auth.signup(this.signupForm.value).subscribe((res) => {
+      this.auth.email = res.data.email;
+      this.router.navigate(['auth/verification-code']);
+    });
   }
   createSignupForm() {
     this.signupForm = this.fb.group({
-      firstName: ['', [Validators.required]],
-      lastName: ['', [Validators.required]],
+      first_name: ['', [Validators.required]],
+      last_name: ['', [Validators.required]],
       email: [
         '',
         [Validators.required, Validators.minLength(6), Validators.email],
       ],
-      phoneNumber: ['', [Validators.required]],
-      mobileNumber: ['', [Validators.required]],
-      password: ['', [Validators.required]],
+      phone_number: ['', [Validators.required]],
+      mobile_number: ['', [Validators.required]],
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(20),
+        ],
+      ],
+      password_confirmation: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(20),
+        ],
+      ],
       agree: [false],
+      user_type: ['1'],
     });
   }
 

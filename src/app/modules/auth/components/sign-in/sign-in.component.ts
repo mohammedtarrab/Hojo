@@ -8,6 +8,8 @@ import {
 } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-sign-in',
   templateUrl: './sign-in.component.html',
@@ -15,10 +17,15 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 })
 export class SignInComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
-  hide: boolean = false;
+  hide: boolean = true;
   loginForm: UntypedFormGroup;
 
-  constructor(private translate: TranslateService, private fb: FormBuilder) {
+  constructor(
+    private translate: TranslateService,
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router
+  ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
@@ -29,11 +36,18 @@ export class SignInComponent implements OnInit {
   getControl(field: string) {
     return this.loginForm.get(field) as FormControl;
   }
-  onSubmit() {
+  signin() {
     if (this.loginForm.valid) {
-      console.log('this.loginForm.value = ');
-      console.log(this.loginForm.value);
-      // Handle form submission
+      const data = {
+        email: this.loginForm.value.email,
+        password: this.loginForm.value.password,
+      };
+      this.auth.signin(data).subscribe((res) => {
+        const userData = res.data;
+        this.auth.user.next(userData);
+        sessionStorage.setItem('user', JSON.stringify(userData));
+        this.router.navigate(['/specialist/my-articles']);
+      });
     }
   }
 }

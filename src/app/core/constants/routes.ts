@@ -9,7 +9,7 @@ export enum availableRoutes {
   auth = 'auth',
   forget_password = 'forget-password',
   home = 'home',
-  specialists = 'specialists',
+  specialists = 'specialist',
   blog = 'blog',
   grants = 'grants',
   guest = 'guest',

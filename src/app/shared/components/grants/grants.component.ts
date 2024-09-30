@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { GrantsApiResponse } from 'src/app/modules/auth/interfaces/auth.interface';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { city, order, sort } from '../../constant/filter.constant';
 
 @Component({
   selector: 'app-grants',
@@ -18,12 +19,15 @@ export class GrantsComponent implements OnInit {
   metaData: any = { current_page: 1, last_page: 10 };
   filterGroup1: any;
   filterGroup2: any;
+  filterValue: any = {};
   grants: import('c:/Users/EXPERT/Desktop/hojo/src/app/modules/auth/interfaces/auth.interface').Grants[];
   constructor(private auth: AuthService) {}
   ngOnInit(): void {
     this.initFormGroup();
   }
-  catchFilter(filterGroup: any) {}
+  catchFilter(filterGroup: any) {
+    this.filterValue = { ...filterGroup };
+  }
   initFormGroup() {
     (this.filterGroup1 = {
       Keyword: {
@@ -36,22 +40,14 @@ export class GrantsComponent implements OnInit {
       Sort: {
         label: 'sort',
         type: 'select',
-        options: [
-          { id: 1, name: 'Japan' },
-          { id: 1, name: 'Japan' },
-          { id: 1, name: 'Japan' },
-        ],
+        options: sort,
         width: 's',
         control: 'sort',
       },
       Order: {
         label: 'order',
         type: 'select',
-        options: [
-          { id: 1, name: 'Japan' },
-          { id: 1, name: 'Japan' },
-          { id: 1, name: 'Japan' },
-        ],
+        options: order,
         width: 's',
         control: 'order',
       },
@@ -104,11 +100,7 @@ export class GrantsComponent implements OnInit {
         City: {
           label: 'city',
           type: 'select',
-          options: [
-            { id: 1, name: 'Japan' },
-            { id: 1, name: 'Japan' },
-            { id: 1, name: 'Japan' },
-          ],
+          options: city,
           control: 'city',
           width: 'm',
         },
@@ -128,16 +120,17 @@ export class GrantsComponent implements OnInit {
   applyChanges(page: any) {
     this.auth.getGrants(page).subscribe((res: GrantsApiResponse) => {
       this.metaData.current_page = page;
-      this.grants = res.data.slice(0, 3);
-      this.grants = this.grants.map((grant) => {
-        return {
-          ...grant,
-          target_area_search: grant.target_area_search
-            .split(' / ')
-            .slice(0, 3)
-            .join(' / '),
-        };
-      });
+      this.grants = res.data;
+      // this.grants = res.data.slice(0, 3);
+      // this.grants = this.grants.map((grant) => {
+      //   return {
+      //     ...grant,
+      //     target_area_search: grant.target_area_search
+      //       .split(' / ')
+      //       .slice(0, 3)
+      //       .join(' / '),
+      //   };
+      // });
     });
   }
 }

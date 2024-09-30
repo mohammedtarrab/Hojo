@@ -17,6 +17,7 @@ import { ActivatedRoute } from '@angular/router';
 import { LoaderService } from '../services/spinner-loading';
 import { notifierService } from 'src/app/shared/components/notifier/notifier.service';
 import { availableRoutes } from '../constants/routes';
+import { AuthService } from 'src/app/modules/auth/services/auth.service';
 
 @Injectable()
 export class AuthInterceptorService
@@ -26,7 +27,7 @@ export class AuthInterceptorService
   translationAccess = availableRoutes.layout;
 
   constructor(
-    private authenticationService: AuthenticationService,
+    private authenticationService: AuthService,
     private translate: TranslateService,
     private route: ActivatedRoute,
     private loaderService: LoaderService,
@@ -40,8 +41,16 @@ export class AuthInterceptorService
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     let combineParams = new HttpParams();
-    if (!(req.url.includes('svg') || req.headers.has('skip'))) {
+
+    const storedUser = sessionStorage.getItem('user');
+    storedUser
+      ? this.authenticationService.user.next(JSON.parse(storedUser))
+      : null;
+    if (!req.url.includes('svg') || !req.headers.has('skip')) {
       this.loaderService.setLoading(true, req.url);
+    }
+    if (req.headers.has('skip')) {
+      this.loaderService.setLoading(false, req.url);
     }
     return this.authenticationService.user.pipe(
       take(1),
@@ -97,28 +106,41 @@ export class AuthInterceptorService
               if (event?.body?.is_not_delete?.length > 0) {
                 // Handle your condition
               }
+            } else {
+              if (event.body?.message)
+                this.notifier.showNotification(
+                  event.body.message,
+                  'error',
+                  true
+                );
             }
             return event;
           }),
           catchError((error) => {
-            if (
-              error.status === 422 &&
-              error.error.message &&
-              !req.headers.has('hideNotification')
-            ) {
-              // Handle validation error
-            }
+            // if (
+            //   error.status === 422 &&
+            //   error.error.message &&
+            //   !req.headers.has('hideNotification')
+            // ) {
+            //   // Handle validation error
+            // }
 
-            if (error.status === 401) {
-              this.authenticationService.logout();
-            }
+            // if (error.status === 401) {
+            //   this.authenticationService.logout();
+            // }
 
-            if (error.status === 500) {
-              // Handle server error
-            } else if (!req.url.includes('svg') && !window.navigator.onLine) {
-              // Handle offline error
+            // if (error.status === 500) {
+            //   // Handle server error
+            // } else if (!req.url.includes('svg') && !window.navigator.onLine) {
+            //   // Handle offline error
+            // }
+            if (error?.error?.message) {
+              this.notifier.showNotification(
+                this.translate.instant(error?.error?.message),
+                'error'
+              );
+              this.loaderService.setLoading(false, error?.url);
             }
-
             return throwError(() => error);
           })
         );

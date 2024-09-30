@@ -36,7 +36,6 @@
     </div>
     <form
       [formGroup]="profileForm"
-      (ngSubmit)="submitProfile()"
       class="form-profile"
     >
       <div class="bio">
@@ -118,7 +117,7 @@
       </div>
 
       <div class="action">
-        <button type="submit" mat-raised-button>
+        <button (click)="submitProfile()" mat-raised-button>
           {{ accessTranslation + ".submit_profile" | translate }}
         </button>
         <a class="link" href="auth/sign-up"

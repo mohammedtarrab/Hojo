@@ -20,6 +20,5 @@ export class ErrorViewerComponent implements OnInit {
   @Input('equal') equal: number;
   constructor() {}
   ngOnInit(): void {
-    console.log('Error Control = ', this.control.error);
   }
 }

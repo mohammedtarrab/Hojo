@@ -8,7 +8,9 @@
       </p>
     </div>
     <div class="footer-section">
-      <button mat-stroked-button>{{ "Discover Grants" }}</button>
+      <button (click)="navigate()" mat-stroked-button>
+        {{ "Discover Grants" }}
+      </button>
       <button mat-stroked-button>{{ "Learn more" }}</button>
     </div>
   </div>
@@ -91,7 +93,12 @@
     </div>
   </div>
 </section>
-<div class="c" style="margin-bottom: 80px;">
-  <app-grants-list [accessTranslation]="accessTranslation"></app-grants-list>
+<div class="c" style="margin-bottom: 80px">
+  <app-grants-list
+    [accessTranslation]="accessTranslation"
+    [grants]="grants"
+  ></app-grants-list>
 </div>
-<app-articles-list></app-articles-list>
+<div class="c" style="margin-bottom: 80px">
+  <app-articles-list [articles]="articles"></app-articles-list>
+</div>

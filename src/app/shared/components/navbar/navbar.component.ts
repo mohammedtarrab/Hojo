@@ -16,7 +16,6 @@ export class NavbarComponent implements OnInit {
   }
 
   signUp() {
-    console.log(this.router.navigate([`${availableRoutes.signUP}`]));
-    this.router.navigate(['sign-up'], { relativeTo: this.route.parent }); // Use relative path from current route
+    this.router.navigate(['auth/sign-up']); // Use relative path from current route
   }
 }

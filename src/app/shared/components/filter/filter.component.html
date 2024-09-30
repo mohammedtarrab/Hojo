@@ -21,17 +21,16 @@
           >
             <mat-option value="">-Any-</mat-option>
             <mat-option
-              [value]="option.id"
               *ngFor="let option of fields1[field]?.options"
-              >{{ option.name }}</mat-option
+              [value]="option?.id !== undefined ? option?.id : option"
+              >{{ option?.name ? option.name : option }}</mat-option
             >
           </mat-select>
           <input
             *ngIf="fields1[field]?.type === 'input'"
             matInput
             [placeholder]="
-              accessTranslation + '.' + fields1[field]?.placeholder
-                | translate
+              accessTranslation + '.' + fields1[field]?.placeholder | translate
             "
             [formControlName]="fields1[field]?.control"
           />
@@ -58,9 +57,7 @@
                 : '168px !important'
             "
             class="icon-container"
-            [ngClass]="
-              fields2[field]?.type === 'select' ? 'select' : 'field'
-            "
+            [ngClass]="fields2[field]?.type === 'select' ? 'select' : 'field'"
             appearance="outline"
           >
             <mat-select
@@ -69,13 +66,17 @@
             >
               <mat-option value="">-Any-</mat-option>
               <mat-option
-                [value]="option.id"
                 *ngFor="let option of fields2[field]?.options"
-                >{{ option.name }}</mat-option
+                [value]="option?.id !== undefined ? option?.id : option"
+                >{{ option.name ? option.name : option }}</mat-option
               >
             </mat-select>
             <input
               *ngIf="fields2[field]?.type === 'input'"
+              [type]="
+                fields2[field]?.typeofInput ? fields2[field]?.typeofInput : ''
+              "
+              (input)="validateNumberInput($event)" 
               matInput
               [placeholder]="
                 accessTranslation + '.' + fields2[field]?.placeholder
@@ -88,7 +89,7 @@
         </div>
       </div>
     </div>
-    <div class="more-filter-container">
+    <div *ngIf="guest" class="more-filter-container">
       <p
         [ngStyle]="
           moreFilter

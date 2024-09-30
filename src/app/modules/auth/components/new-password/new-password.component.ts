@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
-import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Component({
@@ -14,13 +13,18 @@ export class NewPasswordComponent {
   accessTranslation = availableRoutes.auth;
   passwordForm: UntypedFormGroup | any;
   code: string = '';
-  constructor(private fb: FormBuilder, private auth: AuthService,private router:Router) {
+  hide=true
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router
+  ) {
     this.initailizeForm();
   }
   initailizeForm() {
     this.passwordForm = this.fb.group({
-      new_password: ['', [Validators.required, Validators.minLength(6)]],
-      confirm_password: ['', [Validators.required, Validators.minLength(6)]],
+      new_password: ['', [Validators.required, Validators.minLength(8),Validators.maxLength(20)]],
+      confirm_password: ['', [Validators.required, Validators.minLength(8),Validators.maxLength(20)]],
     });
   }
   getControl(control) {
@@ -40,16 +44,20 @@ export class NewPasswordComponent {
     this.validateInput(event);
   }
   save() {
-    console.log(this.getControl('new_password'));
-    console.log(this.passwordForm.invalid);
-    if (this.code.length < 4 || this.passwordForm.invalid) return;
+    if (this.code.length < 4 || this.passwordForm.invalid){
+    //  this.passwordForm.markAllAsTouched();
+     return 
+    }
     else {
       const formData = {
-        newPassword: this.passwordForm.value.new_password,
-        confirmPassword: this.passwordForm.value.confirm_password,
+        email: this.auth.email,
+        password: this.passwordForm.value.new_password,
+        password_conifrmation: this.passwordForm.value.confirm_password,
         code: this.code,
       };
-      this.auth.getArticles().subscribe((res) => {});
+      this.auth.newPassword(formData).subscribe((res) => {
+        this.router.navigate(['auth/sign-in']);
+      });
     }
   }
   cancle() {

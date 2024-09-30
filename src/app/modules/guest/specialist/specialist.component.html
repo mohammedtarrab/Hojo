@@ -1,7 +1,9 @@
 <div class="container">
   <div class="all-specialist">
     <h1 class="total-specialist">
-      {{ accessTranslation + ".all_specialist" | translate }} ({{ "32" }})
+      {{ accessTranslation + ".all_specialist" | translate }} ({{
+        all_specialist
+      }})
     </h1>
     <span class="icon-container">
       <mat-icon svgIcon="Ellipse"></mat-icon>
@@ -9,9 +11,12 @@
     </span>
   </div>
   <app-filter
-    [accessTranslation]="accessTranslation"
     [fieldsRow1]="filterGroup1"
     [fieldsRow2]="filterGroup2"
+    [endPoint]="'specialists/list'"
+    [guest]="true"
+    [metaData]="metaData"
+    (paginationConfig)="updateFilter($event)"
   ></app-filter>
   <app-specialists-list
     [specialists]="specialists"
@@ -19,6 +24,6 @@
   ></app-specialists-list>
   <app-pagination
     [paginationConfig]="metaData"
-    (newData)="updateData($event)"
+    (newData)="updatePage($event)"
   ></app-pagination>
 </div>

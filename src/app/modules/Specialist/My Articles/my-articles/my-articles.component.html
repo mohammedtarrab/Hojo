@@ -1,0 +1,29 @@
+<div class="my-articles-container">
+  <div class="header d-f b-b">
+    <div class="title">
+      <h1 class="total-articles">
+        {{ accessTranslation + ".my_articles" | translate }} ({{
+          articles?.totla_count || 0
+        }})
+      </h1>
+      <p>
+        {{ articles?.published_count || 0 }}
+        {{ accessTranslation + ".published" | translate }} /
+        {{ articles?.deleted_count || 0 }}
+        {{ accessTranslation + ".deleted" | translate }} /
+        {{ articles?.pending_count || 0 }}
+        {{ accessTranslation + ".pending" | translate }}
+      </p>
+    </div>
+    <div class="actions">
+      <button mat-raised-button class="add-article-btn">
+        {{ accessTranslation + ".add_article" | translate }}
+      </button>
+      <mat-icon svgIcon="Ellipse"></mat-icon>
+      <mat-icon svgIcon="group_lines"></mat-icon>
+      <mat-icon svgIcon="lines_group"></mat-icon>
+    </div>
+  </div>
+  <app-filter [fieldsRow1]="fields1" ></app-filter>
+</div>
+<app-articles-list [home]="false"></app-articles-list>

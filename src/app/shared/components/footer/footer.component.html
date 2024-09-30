@@ -1,29 +1,45 @@
 <div class="footer">
   <div class="container">
     <nav class="nav">
-      <a href="auth/home" class="logo">Hojokinkensaku</a>
+      <p (click)="onLogoClick()" class="logo">Hojokinkensaku</p>
       <ul class="paths">
-        <li *ngFor="let link of links" class="path">
-          <a class="link" [href]="link === 'blog' ? 'auth/articles' : link">{{
-            accessTransition + "." + link | translate
+        <li>
+          <a href="'guest/grants' ">{{
+            accessTransition + ".grants" | translate
           }}</a>
+        </li>
+        <li>
+          <a href="'guest/specialists' ">{{
+            accessTransition + ".specialist" | translate
+          }}</a>
+        </li>
+        <li>
+          <span>{{ accessTransition + ".about_us" | translate }}</span>
+        </li>
+        <li>
+          <span>{{ accessTransition + ".how_it_works" | translate }}</span>
+        </li>
+        <li>
+          <a href="'guest/articles' ">{{
+            accessTransition + ".blog" | translate
+          }}</a>
+        </li>
+        <li>
+          <span>{{ accessTransition + ".faq" | translate }}</span>
+        </li>
+        <li>
+          <span>{{ accessTransition + ".contact_us" | translate }}</span>
         </li>
       </ul>
       <ul class="social-media">
         <li>
-          <a class="link-media" href="">
-            <mat-icon class="icon-media" svgIcon="twitter"></mat-icon>
-          </a>
+          <mat-icon class="icon-media" svgIcon="twitter"></mat-icon>
         </li>
         <li>
-          <a class="link-media" href="">
-            <mat-icon class="icon-media" svgIcon="facebook"></mat-icon>
-          </a>
+          <mat-icon class="icon-media" svgIcon="facebook"></mat-icon>
         </li>
         <li>
-          <a class="link-media" href="">
-            <mat-icon class="icon-media" svgIcon="instagram"></mat-icon>
-          </a>
+          <mat-icon class="icon-media" svgIcon="instagram"></mat-icon>
         </li>
       </ul>
     </nav>

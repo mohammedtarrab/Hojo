@@ -13,9 +13,10 @@
       class="filter"
       [fieldsRow1]="filterGroup1"
       [fieldsRow2]="filterGroup2"
-      [accessTranslation]="accessTranslation"
-      [endPoint]="endPoint"
+      [endPoint]="'grants/list'"
       [metaData]="metaData"
+      [guest]="true"
+      (paginationConfig)="catchFilter($event)"
     ></app-filter>
     <div class="grants-list">
       <h1 class="search-result">
@@ -23,10 +24,14 @@
           searchResults
         }})
       </h1>
+      <h1 style="padding-top: 1.5rem;" *ngIf="grants?.length===0" class="search-result">
+        No Data To Show
+      </h1>
         <app-grants-list
         class="grants-list"
           [accessTranslation]="accessTranslation"
           [guestRole]="false"
+          [grants]="grants"
         ></app-grants-list>
     </div>
   </div>
