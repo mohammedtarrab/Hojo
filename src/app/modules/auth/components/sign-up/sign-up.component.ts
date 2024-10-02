@@ -42,15 +42,20 @@ export class SignUpComponent implements OnInit {
     }
   }
   signUp() {
-    console.log(this.signupForm.invalid);
     if (this.signupForm.invalid) {
-      console.log('hye');
       this.signupForm.markAllAsTouched();
       return;
     }
-    this.auth.signup(this.signupForm.value).subscribe((res) => {
-      this.auth.email = res.data.email;
-      this.router.navigate(['auth/verification-code']);
+    this.auth.signup(this.signupForm.value).subscribe({
+      next: (res) => {
+        if (res && res.data) {
+          console.log(res);
+          const data = JSON.stringify(res.data);
+          localStorage.setItem('user', data);
+          this.auth.user.next(res.data);
+          this.router.navigate(['auth/verification-code']);
+        } else console.log('fuck you');
+      },
     });
   }
   createSignupForm() {

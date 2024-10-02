@@ -15,118 +15,179 @@
   </div>
 
   <div class="right-section">
-    <div class="head">
-      <h1 class="title">
-        {{ accessTranslation + ".new_password" | translate }}
-      </h1>
-      <p class="sub-title">
-        {{ accessTranslation + ".enter_password" | translate }}
-      </p>
-    </div>
-    <div class="profile-image">
-      <label>{{ accessTranslation + ".profile_picture" | translate }}</label>
-      <div class="image-picker">
-        <app-image-picker
-          [imageControl]="getControl('image')"
-        ></app-image-picker>
-        <p class="select-profile">
-          {{ accessTranslation + ".select_profile" | translate }}
+    <div class="profile-detail">
+      <div class="head">
+        <h1 class="title">
+          {{ accessTranslation + ".new_password" | translate }}
+        </h1>
+        <p class="sub-title">
+          {{ accessTranslation + ".enter_password" | translate }}
         </p>
       </div>
-    </div>
-    <form
-      [formGroup]="profileForm"
-      class="form-profile"
-    >
-      <div class="bio">
-        <div class="bio-row">
-          <label>{{ accessTranslation + ".bio" | translate }} </label>
-          <span class="number-chart">{{
-            getControl("bio").value.length +
-              "/" +
-              (accessTranslation + ".60" | translate)
-          }}</span>
+      <div class="profile-image">
+        <label>{{ accessTranslation + ".profile_picture" | translate }}</label>
+        <div class="image-picker">
+          <app-image-picker
+            [imageControl]="getControl('image')"
+          ></app-image-picker>
+          <p class="select-profile">
+            {{ accessTranslation + ".select_profile" | translate }}
+          </p>
         </div>
-        <mat-form-field appearance="outline">
-          <textarea
-            matInput
-            class="bio-text"
-            autocomplete="off"
-            formControlName="bio"
-            maxlength="60"
-            placeholder="{{ accessTranslation + '.add_bio' | translate }}"
-          ></textarea>
-        </mat-form-field>
       </div>
-
-      <div class="filters">
-        <div class="form-group">
-          <label>Industry</label>
+      <form [formGroup]="profileForm" class="form-profile">
+        <div class="bio">
+          <div class="bio-row">
+            <label>{{ accessTranslation + ".bio" | translate }} </label>
+            <span class="number-chart">{{
+              getControl("bio").value.length +
+                "/" +
+                (accessTranslation + ".60" | translate)
+            }}</span>
+          </div>
           <mat-form-field appearance="outline">
-            <mat-select formControlName="industry">
-              <mat-option value="">-Any-</mat-option>
-              <mat-option
-                *ngFor="let industry of industries"
-                [value]="industry"
-                >{{ industry }}</mat-option
-              >
-            </mat-select>
+            <textarea
+              matInput
+              class="bio-text"
+              autocomplete="off"
+              formControlName="bio"
+              maxlength="60"
+              placeholder="{{ accessTranslation + '.add_bio' | translate }}"
+            ></textarea>
           </mat-form-field>
         </div>
 
-        <div class="form-group">
-          <label>Area</label>
-          <mat-form-field appearance="outline">
-            <mat-select formControlName="area">
-              <mat-option value="">-Any-</mat-option>
-              <mat-option *ngFor="let area of areas" [value]="area">{{
-                area
-              }}</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
+        <div class="filters">
+          <div *ngIf="role === 'company'" class="form-group">
+            <label>Industry</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="industry">
+                <mat-option value="">-Any-</mat-option>
+                <mat-option
+                  *ngFor="let industry of industries"
+                  [value]="industry"
+                  >{{ industry }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
 
-        <div class="form-group">
-          <label>City</label>
-          <mat-form-field appearance="outline">
-            <mat-select formControlName="city">
-              <mat-option value="">-Any-</mat-option>
-              <mat-option *ngFor="let city of cities" [value]="city">{{
-                city
-              }}</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
+          <div class="form-group">
+            <label>Area</label>
+            <mat-form-field
+              [ngStyle]="{ width: role === 'specialist' ? '260px' : 'none' }"
+              appearance="outline"
+            >
+              <mat-select formControlName="area">
+                <mat-option value="">-Any-</mat-option>
+                <mat-option *ngFor="let area of areas" [value]="area">{{
+                  area
+                }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
 
-        <div style="width: 100%" class="form-group">
-          <label>Number of employees</label>
+          <div class="form-group">
+            <label>City</label>
+            <mat-form-field
+              [ngStyle]="{ width: role === 'specialist' ? '260px' : 'none' }"
+              appearance="outline"
+            >
+              <mat-select formControlName="city">
+                <mat-option value="">-Any-</mat-option>
+                <mat-option *ngFor="let city of cities" [value]="city">{{
+                  city
+                }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div
+            *ngIf="role === 'company'"
+            style="width: 100%"
+            class="form-group"
+          >
+            <label>Number of employees</label>
+            <mat-form-field
+              style="max-width: 100% !important ; width: 100%"
+              appearance="outline"
+            >
+              <mat-select formControlName="employee_number">
+                <mat-option value="">-Any-</mat-option>
+                <mat-option
+                  *ngFor="let employeeCount of employeeCounts"
+                  [value]="employeeCount"
+                  >{{ employeeCount }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!-- Start Form Array -->
+    <form
+      *ngIf="role === 'specialist'"
+      class="workExperienceForm"
+      [formGroup]="workExperienceForm"
+    >
+      <h1 class="titel">Work Experience</h1>
+      <div formArrayName="experiences">
+        <div
+          class="experiences-row"
+          *ngFor="let experience of experiencesArray.controls; let i = index"
+          [formGroupName]="i"
+        >
+          <mat-icon class="icon" svgIcon="eye"></mat-icon>
+          <mat-form-field style="width: 310px" appearance="outline">
+            <input
+              matInput
+              type="text"
+              formControlName="work"
+              placeholder="Add your own work experience"
+            />
+            <mat-error>
+              <app-error-viewer
+                [control]="getWorkExperienceControl('work', i)"
+              ></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
           <mat-form-field
-            style="max-width: 100% !important ; width: 100%"
+            (click)="getTypes()"
+            style="width: 110px; cursor: pointer"
             appearance="outline"
           >
-            <mat-select formControlName="employee_number">
-              <mat-option value="">-Any-</mat-option>
-              <mat-option
-                *ngFor="let employeeCount of employeeCounts"
-                [value]="employeeCount"
-                >{{ employeeCount }}</mat-option
-              >
+            <mat-spinner
+              *ngIf="isLoading"
+              matSuffix
+              diameter="20"
+            ></mat-spinner>
+            <mat-select formControlName="type">
+              <mat-option *ngFor="let type of types" [value]="type.id">{{
+                type.name
+              }}</mat-option>
             </mat-select>
           </mat-form-field>
+          <button type="button" (click)="addExperience()">
+            <mat-icon svgIcon="eye"></mat-icon>
+          </button>
+          <button type="button" (click)="removeExperience(i)" *ngIf="i > 0">
+            <mat-icon svgIcon="eye"></mat-icon>
+          </button>
         </div>
       </div>
-
-      <div class="action">
-        <button (click)="submitProfile()" mat-raised-button>
-          {{ accessTranslation + ".submit_profile" | translate }}
-        </button>
-        <a class="link" href="auth/sign-up"
-          >{{ accessTranslation + ".dont_have_account" | translate }}
-          <span class="sub-link">{{
-            accessTranslation + ".create_account" | translate
-          }}</span></a
-        >
-      </div>
     </form>
+    <!-- End Form Array -->
+    <div class="action">
+      <button (click)="submitProfile()" mat-raised-button>
+        {{ accessTranslation + ".submit_profile" | translate }}
+      </button>
+      <a class="link" href="auth/sign-up"
+        >{{ accessTranslation + ".dont_have_account" | translate }}
+        <span class="sub-link">{{
+          accessTranslation + ".create_account" | translate
+        }}</span></a
+      >
+    </div>
   </div>
 </div>

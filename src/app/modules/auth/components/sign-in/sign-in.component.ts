@@ -45,7 +45,7 @@ export class SignInComponent implements OnInit {
       this.auth.signin(data).subscribe((res) => {
         const userData = res.data;
         this.auth.user.next(userData);
-        sessionStorage.setItem('user', JSON.stringify(userData));
+        localStorage.setItem('user', JSON.stringify(userData));
         this.router.navigate(['/specialist/my-articles']);
       });
     }

@@ -33,22 +33,22 @@
         <div style="display: block">
           <mat-form-field appearance="outline">
             <input
-            style="width: 471px;"
+              style="width: 471px"
               matInput
               [type]="hide ? 'password' : 'text'"
               formControlName="password"
             />
+            <mat-error
+              ><app-error-viewer
+                [control]="getControl('password')"
+              ></app-error-viewer
+            ></mat-error>
             <mat-icon
               class="icon"
               (click)="hide = !hide"
               [svgIcon]="hide ? 'eye' : 'password_eye'"
               matSuffix
             ></mat-icon>
-            <mat-error
-              ><app-error-viewer
-                [control]="getControl('password')"
-              ></app-error-viewer
-            ></mat-error>
           </mat-form-field>
         </div>
         <div class="remember">

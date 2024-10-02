@@ -14,9 +14,17 @@ export class VerificationCodeComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
   verificationForm: UntypedFormGroup;
   code = '';
+  userData: any;
   verifyData: { email: any; code: any };
-  constructor(private fb: FormBuilder, public auth: AuthService,private router:Router) {}
-  ngOnInit(): void {}
+  constructor(
+    private fb: FormBuilder,
+    public auth: AuthService,
+    private router: Router
+  ) {}
+  ngOnInit(): void {
+    const userObject = localStorage.getItem('user');
+    this.userData = userObject ? JSON.parse(userObject) : null;
+  }
   onCodeChanged(code: any) {
     this.code = code;
   }
@@ -38,7 +46,8 @@ export class VerificationCodeComponent implements OnInit {
     if (this.code.toString().length === 4) {
       this.verifyData = { email: this.auth.email, code: this.code };
       this.auth.vertifyCode(this.verifyData).subscribe((res) => {
-        this.router.navigate(['auth/profile'])
+        const userRole = res.data.role;
+        this.router.navigate(['auth/profile', userRole]);
       });
     }
   }

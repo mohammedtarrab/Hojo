@@ -5,6 +5,7 @@ import { MyArticlesComponent } from './My Articles/my-articles/my-articles.compo
 import { ArticlesListComponent } from './Blog/blog/blog.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
 import { EditArticleComponent } from './My Articles/edit-article/edit-article.component';
+import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 // specialist
 const routes: Routes = [
   {
@@ -12,9 +13,9 @@ const routes: Routes = [
     component: SpecialistLayoutComponent,
     children: [
       {
-        path:'',
-        redirectTo:"my-articles",
-        pathMatch:'full'
+        path: '',
+        redirectTo: 'my-articles',
+        pathMatch: 'full',
       },
       {
         path: 'my-articles',
@@ -25,8 +26,12 @@ const routes: Routes = [
         component: AddArticleComponent,
       },
       {
-        path: 'edit-article',
+        path: 'edit-article/:id',
         component: EditArticleComponent,
+      },
+      {
+        path: 'article-detail/:id',
+        component: ArticleDetailComponent,
       },
       {
         path: 'articles-list',

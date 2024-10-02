@@ -48,6 +48,17 @@
               color: #ffc107;
             }
           }
+          .publish-status {
+            position: absolute;
+            margin: 0;
+            bottom: 20px;
+            left: 16px;
+            font-size: 15px;
+            color: var(--white-title);
+            letter-spacing: 0px;
+            border-radius: 5px;
+            padding: 6px 17px;
+          }
         }
 
         .article-content {
@@ -76,12 +87,26 @@
             display: flex;
             align-items: center;
             padding-bottom: 3px;
+            position: relative;
             .author-avatar {
               width: 40px;
               height: 40px;
               border-radius: 50%;
               object-fit: cover;
               margin-right: 12px;
+            }
+            .actios {
+              position: absolute;
+              right: -20px;
+              bottom: -25px;
+              &:first-child():hover {
+                background-color: var(--orange);
+                color: white;
+              }
+              &:last-child():hover {
+                background-color: var(--red);
+                color: white;
+              }
             }
 
             .author-info {

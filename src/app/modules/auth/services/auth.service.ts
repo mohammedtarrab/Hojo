@@ -11,8 +11,7 @@ import { Router } from '@angular/router';
 })
 export class AuthService {
   page = 1;
-  limit = 9;
-  email: string = 'email123@gmail.com';
+  email = '';
   filter: any;
   user = new BehaviorSubject<any | null>(null);
   constructor(
@@ -21,30 +20,19 @@ export class AuthService {
     private router: Router
   ) {}
   getGrants(params: any): any {
-    // Ensure you are only creating the base URL once
     let url = this.endPoint.createUrl(`grants/list`);
-
-    // Create query parameters object to hold the filters and page
     const queryParams: any = {};
-
-    // Add the 'page' parameter separately
     queryParams['page'] = params.page;
-
-    // Loop through the params object to add filters
     if (params && Object.keys(params).length > 0) {
       for (let key in params) {
         if (params[key] && key !== 'page') {
-          // Skip 'page' and add valid filters
           if (key !== 'sort' && key !== 'page' && key !== 'order') {
-            queryParams[`filter[${key}]`] = params[key]; // Add filters in 'filter[key]' format
           } else {
-            queryParams[key] = params[key]; // Add 'sort' directly
           }
         }
       }
     }
 
-    // Send the HTTP GET request with constructed URL and query parameters
     return this.http.get(url, { params: queryParams });
   }
   getTopcis() {
@@ -60,22 +48,15 @@ export class AuthService {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
             if (params[key] && key !== 'page') {
-              // Skip 'page' and add valid filters
               if (key !== 'sort' && key !== 'page') {
-                queryParams[`filter[${key}]`] = params[key]; // Add filters in 'filter[key]' format
               } else {
-                queryParams[key] = params[key]; // Add 'sort' directly
               }
             }
           }
         }
       }
     );
-    // Add the 'page' parameter separately
 
-    // Loop through the params object to add filters
-
-    // Send the HTTP GET request with constructed URL and query parameters
     return this.http.get(url, { params: queryParams });
   }
   resendCode(): Observable<any> {
@@ -93,12 +74,9 @@ export class AuthService {
   signin(loginData: any): Observable<any> {
     const url = this.endPoint.createUrl('login');
     return this.http.post(url, loginData);
-    // Store user as JSON string
   }
 
   logout() {
-    this.user.next(null); // Clear user data
-    sessionStorage.removeItem('user'); // Remove from sessionStorage
     this.router.navigate(['/auth/signin']);
   }
   signup(userData) {

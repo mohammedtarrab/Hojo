@@ -3,7 +3,7 @@
     <div class="title">
       <h1 class="total-articles">
         {{ accessTranslation + ".my_articles" | translate }} ({{
-          articles?.totla_count || 0
+          articles?.total_count || 0
         }})
       </h1>
       <p>
@@ -16,7 +16,7 @@
       </p>
     </div>
     <div class="actions">
-      <button mat-raised-button class="add-article-btn">
+      <button (click)="addArticle()" mat-raised-button class="add-article-btn">
         {{ accessTranslation + ".add_article" | translate }}
       </button>
       <mat-icon svgIcon="Ellipse"></mat-icon>
@@ -24,6 +24,20 @@
       <mat-icon svgIcon="lines_group"></mat-icon>
     </div>
   </div>
-  <app-filter [fieldsRow1]="fields1" ></app-filter>
+  <app-filter
+    [fieldsRow1]="fields1"
+    (paginationConfig)="updateFilter($event)"
+  ></app-filter>
 </div>
-<app-articles-list [home]="false"></app-articles-list>
+<div class="c">
+  <app-articles-list
+    *ngIf="articles?.data"
+    [home]="false"
+    [specialistRole]="true"
+    [articles]="articles?.data || []"
+  ></app-articles-list>
+</div>
+<app-pagination
+  [paginationConfig]="paginationConfig"
+  (newData)="updatePage($event)"
+></app-pagination>
