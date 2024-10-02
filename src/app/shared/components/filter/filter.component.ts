@@ -72,7 +72,7 @@ export class FilterComponent implements OnInit {
     const comineGroup = Object.assign(
       {},
       this.filterGroup1.value,
-      this.filterGroup2.value
+      this.filterGroup2?.value
     );
     console.log(comineGroup);
     if (this.filterGroup1 || this.filterGroup2) {

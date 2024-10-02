@@ -42,7 +42,7 @@ export class AuthInterceptorService
   ): Observable<HttpEvent<any>> {
     let combineParams = new HttpParams();
 
-    const storedUser = sessionStorage.getItem('user');
+    const storedUser = localStorage.getItem('user');
     storedUser
       ? this.authenticationService.user.next(JSON.parse(storedUser))
       : null;

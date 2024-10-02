@@ -4,11 +4,19 @@ import {
   FormBuilder,
   FormControl,
   FormGroup,
+  UntypedFormArray,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
-import { area, city, number_employee } from 'src/app/shared/constant/filter.constant';
+import {
+  area,
+  city,
+  number_employee,
+} from 'src/app/shared/constant/filter.constant';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-profile',
@@ -18,15 +26,68 @@ import { area, city, number_employee } from 'src/app/shared/constant/filter.cons
 export class ProfileComponent {
   accessTranslation = availableRoutes.auth;
   profileForm: FormGroup;
-  industries=city;
-  areas=area
-  cities =city;
-  employeeCounts=number_employee;
+  workExperienceForm: UntypedFormGroup;
+  industries = city;
+  areas = area;
+  cities = city;
+  employeeCounts = number_employee;
+  types: any[];
+  role: string;
+  isLoading = false;
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private route: ActivatedRoute
+  ) {
+    this.route.params.subscribe((params) => {
+      this.role = params['role'];
+      this.initializeForm(); // Call a method to initialize the form based on the role
+      this.buildExperienceForm();
+    });
+    this.buildProfileCompanyForm();
 
-  constructor(private fb: FormBuilder , private auth:AuthService) {
-    this.buildProfileForm();
+    // Add an initial experience row
+    this.addExperience(true);
   }
-  buildProfileForm() {
+  buildExperienceForm() {
+    this.workExperienceForm = this.fb.group({
+      experiences: this.fb.array([]), // form array for experiences
+    });
+  }
+  get experiencesArray(): UntypedFormArray {
+    return this.workExperienceForm.get('experiences') as UntypedFormArray;
+  }
+  getTypes() {
+    // this.isLoading = true;
+  }
+  getWorkExperienceGroup(index: number): UntypedFormGroup {
+    return this.experiencesArray.at(index) as UntypedFormGroup;
+  }
+
+  getWorkExperienceControl(control: string, index: number): UntypedFormControl {
+    return this.getWorkExperienceGroup(index).get(
+      control
+    ) as UntypedFormControl;
+  }
+  addExperience(isFirst: boolean = false): void {
+    const experienceGroup = this.fb.group({
+      work: ['', isFirst ? Validators.required : null],
+      type: [''],
+    });
+
+    this.experiencesArray.push(experienceGroup);
+  }
+
+  // Method to remove an experience row
+  removeExperience(index: number): void {
+    this.experiencesArray.removeAt(index);
+  }
+
+  isFirstControlInvalid(): boolean {
+    const firstControl = this.experiencesArray.at(0)?.get('work');
+    return !!firstControl && firstControl.invalid && firstControl.touched;
+  }
+  buildProfileCompanyForm() {
     this.profileForm = this.fb.group({
       image: ['', Validators.required],
       bio: ['', [Validators.required, Validators.maxLength(60)]],
@@ -56,7 +117,22 @@ export class ProfileComponent {
       this.profileForm.markAllAsTouched();
       return;
     } else {
-      this.auth.profile(this.profileForm.value)
+      const profileData = {
+        profile: this.profileForm.value,
+        workExperience: (
+          this.workExperienceForm.get('experiences') as UntypedFormArray
+        ).value,
+      };
+      this.auth.profile(profileData);
+    }
+  }
+
+  initializeForm() {
+    this.buildProfileCompanyForm();
+    if (this.role === 'specialist') {
+      this.buildExperienceForm();
+      this.profileForm.removeControl('industry');
+      this.profileForm.removeControl('employee_number');
     }
   }
 }

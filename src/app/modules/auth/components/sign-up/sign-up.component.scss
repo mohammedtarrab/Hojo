@@ -199,6 +199,11 @@
         }
         mat-form-field {
           width: 264px;
+          .icon {
+            z-index: 100;
+            padding: 0;
+            margin-right: 5px;
+          }
         }
         /* start Update on mat form field */
         ::ng-deep mat-form-field {

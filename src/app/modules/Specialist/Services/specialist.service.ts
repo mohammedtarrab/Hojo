@@ -11,17 +11,24 @@ export class SpecialistService {
     private endpoint: ApiEndpointsService,
     private http: ApiHttpService
   ) {}
-  getMyArticles(page: number, filterObject?: any) {
+  getMyArticles(page: any, filterData?: any) {
+    console.log(page);
     const url = this.endpoint.createUrlWithQueryParameters(
       'my/articles',
       (qs: QueryStringParameters) => {
         qs.push('page', page);
-        if (filterObject) {
-          qs.push('filterObject', filterObject);
+        if (filterData) {
+          qs.push('filterObject', filterData);
         }
       }
     );
     return this.http.get(url);
   }
   getTopics() {}
+  deleteArticle(id) {
+    const url = this.endpoint.createUrlWithPathVariables('article/delete', [
+      id,
+    ]);
+    return this.http.delete(url);
+  }
 }

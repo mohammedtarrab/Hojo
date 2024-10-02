@@ -1,10 +1,11 @@
 import { Component, Injectable, OnInit } from '@angular/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { SpecialistService } from '../../Services/specialist.service';
+import { ActivatedRoute, Router } from '@angular/router';
 export interface MyArticles {
   pending_count: number;
   published_count: number;
-  totla_count: number;
+  total_count: number; // Fixed the typo
   deleted_count: number;
   status: number;
   description: string;
@@ -12,8 +13,14 @@ export interface MyArticles {
   specialist: string;
   specialist_image: string;
   image: string;
-  data: [{ id: number; title: string; topics: [{ id: number; name: string }] }];
+  meta: { last_page: any; current_page: any };
+  data: Array<{
+    id: number;
+    title: string;
+    topics: Array<{ id: number; name: string }>;
+  }>;
 }
+
 @Component({
   selector: 'app-my-articles',
   templateUrl: './my-articles.component.html',
@@ -21,6 +28,8 @@ export interface MyArticles {
 })
 export class MyArticlesComponent implements OnInit {
   accessTranslation = availableRoutes.specialists;
+  paginationConfig = { last_page: 1, current_page: 1 };
+  filterData: any = null;
 
   fields1 = {
     title: {
@@ -60,18 +69,50 @@ export class MyArticlesComponent implements OnInit {
       ],
     },
   };
-
   articles?: MyArticles;
-  meta = { current_page: 1, last_page: 1 };
+  deleted_count: any;
+  pending_count: any;
+  published_count: any;
+  total_count: any;
+  articlesList: {
+    id: number;
+    title: string;
+    topics: Array<{ id: number; name: string }>;
+  }[];
 
-  constructor(private articleService: SpecialistService) {}
+  constructor(
+    private articleService: SpecialistService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
   ngOnInit(): void {
-    this.articleService.getMyArticles(this.meta.current_page).subscribe({
-      next: (res) => {
-        this.articles = res;
-      },
-      error: (error) => {
-      },
-    });
+    this.getMyarticles();
+  }
+  getMyarticles(filterData?) {
+    this.articleService
+      .getMyArticles(this.paginationConfig.current_page, filterData)
+      .subscribe({
+        next: (res: MyArticles) => {
+          this.paginationConfig = res?.meta;
+          this.articles = res;
+          this.deleted_count = res.deleted_count;
+          this.pending_count = res.pending_count;
+          this.published_count = res.published_count;
+          this.total_count = res.total_count;
+          this.articles.data = res.data || []; // Ensure
+        },
+        error: (error) => {},
+      });
+  }
+  addArticle() {
+    this.router.navigate(['../add-article'], { relativeTo: this.route });
+  }
+  updatePage(event) {
+    this.paginationConfig.current_page = event;
+    this.getMyarticles();
+  }
+  updateFilter(event) {
+    this.filterData = event;
+    this.getMyarticles(this.filterData);
   }
 }

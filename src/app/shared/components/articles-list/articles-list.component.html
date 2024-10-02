@@ -5,33 +5,68 @@
     </h1>
     <div class="article-grid">
       <div *ngFor="let article of articles" class="article-card">
-        <div class="article-image">
-          <img [src]="article.image" (error)="onImageError($event)" />
-          <button *ngIf="false" mat-icon-button class="bookmark-button">
-            <mat-icon svgIcon="password_eye" class="icon-bookmark"></mat-icon>
-          </button>
-        </div>
+        <div (click)="detailArticle(article?.id)" class="article-container">
+          <div class="article-image">
+            <img [src]="article.image" (error)="onImageError($event)" />
+            <div
+              [ngStyle]="{
+                background:
+                  article?.status === 1
+                    ? '#DA6427'
+                    : article?.status === 2
+                    ? '#3A6942'
+                    : '#AD2A49'
+              }"
+              class="publish-status"
+              [ngSwitch]="article?.status"
+            >
+              <span class="pending" *ngSwitchCase="1">Pending</span>
+              <span class="published" *ngSwitchCase="2">Published</span>
+              <span class="deleted" *ngSwitchCase="3">Deleted</span>
+            </div>
 
-        <div class="article-content">
-          <span class="category">{{ article.title }}</span>
-          <h2 class="title">
-            <span *ngFor="let topic of article.topics; let isLast = last">
-              {{ topic.name }}<ng-container *ngIf="!isLast"> / </ng-container>
-            </span>
-          </h2>
-          <p class="description">
-            {{ article.description }}
-          </p>
+            <button *ngIf="true" mat-icon-button class="bookmark-button">
+              <mat-icon svgIcon="eye" class="icon-bookmark"></mat-icon>
+            </button>
+          </div>
 
-          <div class="author-details">
-            <img
-              [src]="article.specialist_image"
-              (error)="onImageErrors($event)"
-              class="author-avatar"
-            />
-            <div class="author-info">
-              <span class="author-name">{{ article.specialist }}</span>
-              <span class="publish-date">{{ article.published_date }}</span>
+          <div class="article-content">
+            <span class="category">{{ article.title }}</span>
+            <h2 class="title">
+              <span *ngFor="let topic of article.topics; let isLast = last">
+                {{ topic.name }}<ng-container *ngIf="!isLast"> / </ng-container>
+              </span>
+            </h2>
+            <p class="description">
+              {{ article.description }}
+            </p>
+
+            <div class="author-details">
+              <img
+                [src]="article.specialist_image"
+                (error)="onImageError($event)"
+                class="author-avatar"
+              />
+              <div class="author-info">
+                <span class="author-name">{{ article.specialist }}</span>
+                <span class="publish-date">{{ article.published_date }}</span>
+              </div>
+              <div class="actios">
+                <button
+                  (click)="editArticle($event,article?.id)"
+                  matTooltip="Edit"
+                  mat-icon-button
+                >
+                  <mat-icon svgIcon="eye"></mat-icon>
+                </button>
+                <button
+                  (click)="deleteArticle($event,article?.id)"
+                  matTooltip="Delete"
+                  mat-icon-button
+                >
+                  <mat-icon svgIcon="password_eye"></mat-icon>
+                </button>
+              </div>
             </div>
           </div>
         </div>

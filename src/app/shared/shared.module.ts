@@ -10,6 +10,7 @@ import { NotifierComponent } from './components/notifier/notifier.component';
 import { ImagePickerComponent } from './components/image-picker/image-picker.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { GrantsListComponent } from './components/grants-list/grants-list.component';
+import { DeleteDialogComponent } from './components/delete-dialog/delete-dialog.component';
 import { GrantsComponent } from './components/grants/grants.component';
 import { ArticlesListComponent } from './components/articles-list/articles-list.component';
 import { SpecialistsListComponent } from './components/specialists-list/specialists-list.component';
@@ -36,6 +37,7 @@ const declarations = [
   GrantsListComponent,
   PaginationComponent,
   SpecialistsListComponent,
+  DeleteDialogComponent,
   // SignInComponent
 ];
 

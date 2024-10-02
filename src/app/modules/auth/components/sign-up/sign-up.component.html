@@ -215,16 +215,17 @@
               formControlName="password"
               [type]="hide ? 'password' : 'text'"
             />
-            <mat-icon
-              matSuffix
-              [svgIcon]="hide ? 'password_eye' : 'eye'"
-              (click)="hide = !hide"
-            ></mat-icon>
             <mat-error>
               <app-error-viewer
                 [control]="getControl('password')"
               ></app-error-viewer>
             </mat-error>
+            <mat-icon
+              class="icon"
+              matSuffix
+              [svgIcon]="hide ? 'password_eye' : 'eye'"
+              (click)="hide = !hide"
+            ></mat-icon>
           </mat-form-field>
         </div>
         <div style="margin: 0" class="form-group">
@@ -234,20 +235,21 @@
             }}</mat-label>
             <input
               matInput
+              autocomplete="off"
               formControlName="password_confirmation"
               [type]="hide1 ? 'password' : 'text'"
             />
-            <mat-icon
-              matSuffix
-              [svgIcon]="hide1 ? 'password_eye' : 'eye'"
-              (click)="hide1 = !hide1"
-            ></mat-icon>
-
             <mat-error>
               <app-error-viewer
                 [control]="getControl('password_confirmation')"
               ></app-error-viewer>
             </mat-error>
+            <mat-icon
+              class="icon"
+              matSuffix
+              [svgIcon]="hide1 ? 'password_eye' : 'eye'"
+              (click)="hide1 = !hide1"
+            ></mat-icon>
           </mat-form-field>
         </div>
       </div>

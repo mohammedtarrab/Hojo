@@ -40,9 +40,9 @@ export class AppComponent implements OnInit {
   setAppLanguage() {
     const lang = localStorage.getItem('lang');
     if (lang === 'null' || lang === null || !lang) {
-      this.translate.setDefaultLang('jp');
-      this.translate.use('jp');
-      this.document.documentElement.lang = 'ja';
+      this.translate.setDefaultLang('en');
+      this.translate.use('en');
+      this.document.documentElement.lang = 'en';
     } else {
       this.translate.setDefaultLang(lang);
       this.translate.use(lang);

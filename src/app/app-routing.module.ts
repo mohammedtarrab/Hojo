@@ -14,13 +14,13 @@ const routes: Routes = [
     loadChildren: () =>
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
   },
-  // {
-  //   path: 'specialist', // Lazy load AuthModule
-  //   loadChildren: () =>
-  //     import('./modules/Specialist/specialist-layout.module').then(
-  //       (m) => m.SpecialistLayoutModule
-  //     ),
-  // },
+  {
+    path: 'specialist', // Lazy load AuthModule
+    loadChildren: () =>
+      import('./modules/Specialist/specialist-layout.module').then(
+        (m) => m.SpecialistLayoutModule
+      ),
+  },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
   // {
   //   path: availableRoutes.layout, // Lazy load LayoutModule

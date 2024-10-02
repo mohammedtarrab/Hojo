@@ -7,11 +7,13 @@ import { ArticlesListComponent } from './Blog/blog/blog.component';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MyArticlesComponent } from './My Articles/my-articles/my-articles.component';
+import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 @NgModule({
   declarations: [
     SpecialistLayoutComponent,
     ArticlesListComponent,
     MyArticlesComponent,
+    ArticleDetailComponent,
   ],
   imports: [
     CommonModule,

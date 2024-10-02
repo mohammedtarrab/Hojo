@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { ActivatedRoute, RouterModule, Routes } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { SignInComponent } from './components/sign-in/sign-in.component';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
@@ -8,6 +8,7 @@ import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { VerificationCodeComponent } from './components/verification-code/verification-code.component';
 import { NewPasswordComponent } from './components/new-password/new-password.component';
 import { ProfileComponent } from './components/profile/profile.component';
+import { RoleGuard } from 'src/app/core/guards/role-guard.guard';
 // layout/signIn
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
@@ -32,8 +33,9 @@ const routes: Routes = [
     component: ForgetPasswordComponent,
   },
   {
-    path: 'profile',
+    path: 'profile/:role',
     component: ProfileComponent,
+    canActivate: [RoleGuard],
   },
   // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
