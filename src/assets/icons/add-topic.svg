@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+  <g id="Group_17977" data-name="Group 17977" transform="translate(-1131)">
+    <g id="Group_17975" data-name="Group 17975" transform="translate(-50)">
+      <g id="BG" transform="translate(1181)" fill="#3a6942" stroke="#f0f0f0" stroke-width="1">
+        <rect width="46" height="46" stroke="none"/>
+        <rect x="0.5" y="0.5" width="45" height="45" fill="none"/>
+      </g>
+      <g id="Icon_feather-plus" data-name="Icon feather-plus" transform="translate(1198 17)">
+        <path id="Path_19551" data-name="Path 19551" d="M18,7.5v12" transform="translate(-12 -7.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_19552" data-name="Path 19552" d="M7.5,18h12" transform="translate(-7.5 -12)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

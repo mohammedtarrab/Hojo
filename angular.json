@@ -100,6 +100,9 @@
               "src/assets"
             ],
             "styles": [
+              "src/styles.scss",
+              "node_modules/tinymce/skins/content/default/content.min.css",
+              "node_modules/tinymce/skins/ui/oxide/content.min.css",
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "src/styles.scss"
             ],
