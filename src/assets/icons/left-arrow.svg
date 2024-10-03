@@ -1,0 +1,7 @@
+<svg id="Btn-icon" xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31">
+  <g id="Rectangle_16987" data-name="Rectangle 16987" fill="#fff" stroke="#242a25" stroke-width="1">
+    <rect width="31" height="31" stroke="none"/>
+    <rect x="0.5" y="0.5" width="30" height="30" fill="none"/>
+  </g>
+  <path id="Icon_ionic-md-arrow-back" data-name="Icon ionic-md-arrow-back" d="M20.772,12.45H9.537l5.179-5.179L13.374,5.977l-7.4,7.4,7.4,7.4,1.294-1.295L9.537,14.3H20.772Z" transform="translate(1.649 1.649)" fill="#242a25"/>
+</svg>

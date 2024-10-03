@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
-import { GrantsApiResponse } from 'src/app/modules/auth/interfaces/auth.interface';
+import { Grants, GrantsApiResponse } from 'src/app/modules/auth/interfaces/auth.interface';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { city, order, sort } from '../../constant/filter.constant';
 
@@ -20,7 +20,7 @@ export class GrantsComponent implements OnInit {
   filterGroup1: any;
   filterGroup2: any;
   filterValue: any = {};
-  grants: import('c:/Users/EXPERT/Desktop/hojo/src/app/modules/auth/interfaces/auth.interface').Grants[];
+  grants: Grants[];
   constructor(private auth: AuthService) {}
   ngOnInit(): void {
     this.initFormGroup();

@@ -1,5 +1,6 @@
 @use "assets/styles/_variables";
 @use "assets/styles/__mixins" as mixins;
+@use "../node_modules/font-awesome/scss/font-awesome.scss";
 
 * {
   box-sizing: border-box;
@@ -113,6 +114,10 @@ label {
   .d-f {
     display: flex;
     align-items: center;
+    gap: 1rem;
+  }
+  .m-5 {
+    margin: 0 5px;
   }
   mat-icon {
     padding: 0 !important;
@@ -136,9 +141,7 @@ label {
     top: 10px;
     right: 10px;
   }
-  mat-spinner {
-    margin: 0 5px;
-  }
+
   .no-decor {
     background: transparent;
     border: 0;

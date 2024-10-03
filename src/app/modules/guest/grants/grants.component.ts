@@ -3,7 +3,7 @@ import { AuthService } from '../../auth/services/auth.service';
 import {
   Grants,
   GrantsApiResponse,
-} from 'c:/Users/EXPERT/Desktop/hojo/src/app/modules/auth/interfaces/auth.interface';
+} from '../../auth/interfaces/auth.interface';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import {
   acceptance,

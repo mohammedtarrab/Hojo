@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91.148" height="91.148" viewBox="0 0 91.148 91.148">
+  <defs>
+    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="91.148" height="91.148" filterUnits="userSpaceOnUse">
+      <feOffset dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#101828" flood-opacity="0.031"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Blog_post_card_Frame_Background_)">
+    <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(18 14)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
+      <rect width="55.148" height="55.148" stroke="none"/>
+      <rect x="0.5" y="0.5" width="54.148" height="54.148" fill="none"/>
+    </g>
+  </g>
+</svg>

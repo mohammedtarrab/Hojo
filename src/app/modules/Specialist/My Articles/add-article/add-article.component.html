@@ -1,1 +1,130 @@
-<p>add-article works!</p>
+<!-- <form [formGroup]="editorForm"> -->
+<!-- <angular-editor
+      [placeholder]="'Enter text here...'"
+      formControlName="htmlContent1"
+      [config]="Editorinput"
+    ></angular-editor> -->
+<!-- </form> -->
+<div class="container">
+  <div class="header b-b">
+    <div class="add-article d-f">
+      <button (click)="backToMyArticle()" mat-icon-button>
+        <mat-icon svgIcon="left-arrow"></mat-icon>
+      </button>
+      <h1>Add Article</h1>
+    </div>
+    <div class="actions d-f">
+      <button (click)="publishedArticle()" mat-stroked-button>Publish</button>
+    </div>
+  </div>
+  <form [formGroup]="articleForm" class="form-container">
+    <div class="form-group">
+      <label>Title</label>
+      <mat-form-field appearance="outline">
+        <input
+          formControlName="title"
+          placeholder="Add a title"
+          matInput
+          type="text"
+        />
+        <mat-error>
+          <app-error-viewer [control]="getControl('title')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <mat-form-field appearance="outline">
+        <input
+          formControlName="description"
+          placeholder="Add a Description"
+          matInput
+          type="text"
+        />
+        <mat-error>
+          <app-error-viewer
+            [control]="getControl('description')"
+          ></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="form-group">
+      <label>Content</label>
+      <textarea id="mytextarea"></textarea>
+      <div
+        *ngIf="
+          articleForm.get('content')?.hasError('required') &&
+          articleForm.get('content')?.touched
+        "
+      >
+        <span style="color: red">Content is required</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Grant Type</label>
+      <mat-form-field
+        style="cursor: pointer"
+        (click)="getGrantTypes()"
+        appearance="outline"
+      >
+        <mat-spinner
+          class="spinner m-5"
+          style="margin: 0 10px"
+          matSuffix
+          *ngIf="isLoading"
+          diameter="20"
+        ></mat-spinner>
+        <mat-select placeholder="Add a type" formControlName="grant_type">
+          <mat-option *ngFor="let type of grantType" [value]="type.id"
+            >Any</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+      <div formArrayName="topics" class="form-group">
+        <ng-container *ngFor="let topic of topicsArray.controls; let i = index">
+          <label>Topic</label>
+          <mat-form-field [formGroupName]="i" appearance="outline">
+            <mat-select formControlName="name" placeholder="Add a topic">
+              <mat-option [value]="topic" let topic of Topics></mat-option>
+            </mat-select>
+            <mat-error>
+              <app-error-viewer
+                *ngIf="getArrayControl('topics', 0)"
+              ></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+          <button mat-icon-button (click)="addTopics()">+</button>
+          <button *ngIf="i > 0" mat-icon-button (click)="deleteTopics(i)">
+            -
+          </button>
+        </ng-container>
+      </div>
+
+      <div formArrayName="tags" class="form-group">
+        <label>Tags</label>
+        <div *ngFor="let tag of tagsArray.controls; let j = index">
+          <ng-container [formGroupName]="j">
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="name" placeholder="Add a tag">
+                <mat-option [value]="tag" let tag of Tags></mat-option>
+              </mat-select>
+              <mat-error>
+                <app-error-viewer
+                  *ngIf="getArrayControl('tags', 0)"
+                ></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+            <button mat-icon-button (click)="addTags()">
+              <mat-icon svgIcon="add-topic"></mat-icon>
+            </button>
+            <button *ngIf="j > 0" mat-icon-button (click)="deleteTags(j)">
+              -
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- <div [innerHTML]="sanitizer.bypassSecurityTrustHtml(content)"></div> -->

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91.148" height="91.148" viewBox="0 0 91.148 91.148">
+  <defs>
+    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="91.148" height="91.148" filterUnits="userSpaceOnUse">
+      <feOffset dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#101828" flood-opacity="0.031"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Component_46_97" data-name="Component 46 – 97" transform="translate(18 14)">
+    <g transform="matrix(1, 0, 0, 1, -18, -14)" filter="url(#Blog_post_card_Frame_Background_)">
+      <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(18 14)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
+        <rect width="55.148" height="55.148" stroke="none"/>
+        <rect x="0.5" y="0.5" width="54.148" height="54.148" fill="none"/>
+      </g>
+    </g>
+    <path id="Path_19562" data-name="Path 19562" d="M15.812,4.629,14.8,3.4a1.06,1.06,0,0,0-.84-.4H5.191a1.086,1.086,0,0,0-.847.4L3.336,4.629A1.43,1.43,0,0,0,3,5.557v9.131a1.465,1.465,0,0,0,1.461,1.461H14.688a1.465,1.465,0,0,0,1.461-1.461V5.557A1.43,1.43,0,0,0,15.812,4.629ZM5.367,4.461h8.415l.592.709H4.782l.584-.709ZM4.461,14.688V6.652H14.688v8.035Zm6.172-6.574H8.515V10.3H6.652l2.922,2.922L12.5,10.3H10.633Z" transform="translate(18 18)" fill="#242a25"/>
+  </g>
+</svg>

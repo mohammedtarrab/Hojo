@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164.786" height="164.786" viewBox="0 0 164.786 164.786">
+  <defs>
+    <filter id="Ellipse_5" x="0" y="0" width="164.786" height="164.786" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#498353" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_12007" data-name="Group 12007" transform="translate(-712 -157.717)">
+    <g transform="matrix(1, 0, 0, 1, 712, 157.72)" filter="url(#Ellipse_5)">
+      <circle id="Ellipse_5-2" data-name="Ellipse 5" cx="46.393" cy="46.393" r="46.393" transform="translate(36 34)" fill="#fff"/>
+    </g>
+    <g id="unarchive" transform="translate(771 217.362)">
+      <path id="Icon_ionic-md-alert" data-name="Icon ionic-md-alert" d="M21.934,3.375A18.559,18.559,0,1,0,40.493,21.934,18.614,18.614,0,0,0,21.934,3.375Zm2.141,27.839H19.793V27.645h4.283Zm0-7.852H19.793V11.941h4.283Z" transform="translate(1.625 -1.02)" fill="#ad2a49"/>
+    </g>
+  </g>
+</svg>

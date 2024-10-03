@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91" height="91.429" viewBox="0 0 91 91.429">
+  <defs>
+    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="91" height="91.429" filterUnits="userSpaceOnUse">
+      <feOffset dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#101828" flood-opacity="0.031"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_18029" data-name="Group 18029" transform="translate(-1153.62 -650.377)">
+    <g transform="matrix(1, 0, 0, 1, 1153.62, 650.38)" filter="url(#Blog_post_card_Frame_Background_)">
+      <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(18 14)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
+        <rect width="55" height="55.429" stroke="none"/>
+        <rect x="0.5" y="0.5" width="54" height="54.429" fill="none"/>
+      </g>
+    </g>
+    <path id="Icon_awesome-long-arrow-alt-up" data-name="Icon awesome-long-arrow-alt-up" d="M3.8,7.115V18.072a.435.435,0,0,0,.435.435H6.27a.435.435,0,0,0,.435-.435V7.115H8.377a.871.871,0,0,0,.616-1.487L5.87,2.505a.871.871,0,0,0-1.232,0L1.515,5.628a.871.871,0,0,0,.616,1.487Z" transform="translate(1194.488 681.371)" fill="#242a25"/>
+  </g>
+</svg>
