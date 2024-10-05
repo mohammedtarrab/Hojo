@@ -1,43 +1,51 @@
 <div *ngIf="article; else noArticle" class="article-detail">
-  <!-- Action buttons -->
-  <div class="action-group">
-    <button mat-icon-button>
-      <mat-icon svgIcon="bookmark-fill"></mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon svgIcon="save-profile"></mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon svgIcon="delete-topic"></mat-icon>
-    </button>
-    <button mat-icon-button><mat-icon svgIcon="close"></mat-icon></button>
-    <button mat-icon-button>
-      <mat-icon svgIcon="close-article"></mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon svgIcon="leave-dialog"></mat-icon>
-    </button>
-    <button mat-icon-button><mat-icon svgIcon="bars"></mat-icon></button>
-  </div>
-
   <!-- Article Status -->
   <div class="container">
-    <div *ngIf="article.status" class="article-status-container">
-      <label class="article-status-label">Pending Article</label>
-      <p *ngIf="article.status === 1" class="description">
-        This article has been published. You can choose to delete it or archive
-        it.
+    <div
+      *ngIf="article.status"
+      class="article-status-container"
+      [ngClass]="statusClass(article.status)"
+    >
+      <label class="article-status-label">{{ articleStatus.title }}</label>
+      <p class="description">
+        {{ articleStatus.des }}
       </p>
     </div>
+    <div class="action-group">
+      <button
+        matTooltip="Edit"
+        matTooltipPosition="left"
+        (click)="service.goToArticleDetail(article.id)"
+        class="edit-btn no-decor"
+      >
+        <mat-icon svgIcon="edit-white"></mat-icon>
+      </button>
+      <button
+        matTooltip="Delete"
+        matTooltipPosition="left"
+        (click)="delete(article.id)"
+        class="delete-btn no-decor"
+      >
+        <mat-icon svgIcon="delete-white"></mat-icon>
+      </button>
+    </div>
+
+    <!-- Action buttons -->
 
     <!-- Article Header -->
     <div class="header">
-      <div class="content">
-        <div class="title d-f">
-          <button *ngIf="article.title" mat-icon-button>
-            <mat-icon svgIcon="arrow"></mat-icon>
+      <div class="content-title">
+        <div class="title d-f mb-1">
+          <button
+            (click)="service.goToMyArticle()"
+            class="f-b no-decor"
+            *ngIf="article.title"
+          >
+            <mat-icon svgIcon="left-arrow"></mat-icon>
           </button>
-          <h1>{{ article.title ?? "Untitled Article" }}</h1>
+          <h1>
+            {{ article.title ?? "Untitled Article" }}
+          </h1>
         </div>
         <p class="description">
           {{ article.description ?? "No description available." }}
@@ -45,45 +53,75 @@
       </div>
 
       <!-- Author Details -->
-      <div class="auther b-b" *ngIf="hasAuthor">
+      <div class="auther b-b d-f">
         <div class="auth-detail">
           <img [src]="article.specialist_details.image" alt="Author's photo" />
-          <p>{{ article.specialist_details.name }}</p>
-          <button (click)="follow()" class="no-decor">Follow</button>
-        </div>
-        <div class="published-date" *ngIf="article.published_date">
-          <mat-icon svgIcon=""></mat-icon>
-          <p>{{ article.published_date }}</p>
-        </div>
-        <div class="time-to-read" *ngIf="article.time_to_read">
-          <mat-icon svgIcon=""></mat-icon>
-          <span>{{ article.time_to_read }}</span>
-          <p>min read</p>
+          <!-- <div class="author-details"> -->
+          <span class="author-name">{{ article.specialist_details.name }}</span>
+          <button
+            class="follow-btn"
+            (click)="follow(article.specialist_details.id)"
+          >
+            Follow
+            <!-- {{ article.specialist_details.is_follow ? "Follow" : "UnFollow" }} -->
+          </button>
+          <span class="separator">|</span>
+          <span style="margin: 0 8px !important" class="published-date">
+            <mat-icon class="mr-5" svgIcon="calendar"></mat-icon>
+            {{ article.published_date }}
+          </span>
+          <span class="separator">|</span>
+          <span class="time-to-read">
+            <mat-icon class="mr-5" svgIcon="book-open"></mat-icon>
+            {{ article.time_to_read }}
+          </span>
         </div>
       </div>
 
       <!-- Interactions -->
-      <div class="interactions b-b">
-        <div class="like">
-          <button (click)="like()" mat-icon-button>
-            <mat-icon svgIcon="like"></mat-icon>
-          </button>
-          <span
-            >{{ article.likes ?? 0 }}
-            <p>Likes</p></span
-          >
+      <div class="interactions b-b d-f">
+        <div class="interactions-container">
+          <ng-container class="like">
+            <button
+              class="like-btn"
+              (click)="like(article.id, 'article')"
+              mat-icon-button
+            >
+              <mat-icon
+                class="like-icon"
+                [ngClass]="{ is_like: !!article.is_liked }"
+                svgIcon="like"
+              ></mat-icon>
+            </button>
+            <span style="margin-right: 12px !important"
+              >{{ article.likes ?? 0 }} <span>Likes</span></span
+            >
+          </ng-container>
+          <ng-container class="comment">
+            <mat-icon svgIcon="comment"></mat-icon>
+            <span class="mr-5">{{ article.comments_count ?? 0 }}</span>
+            <span>Comments</span>
+          </ng-container>
         </div>
-        <div class="comment">
-          <mat-icon svgIcon="comment"></mat-icon>
-          <span>{{ article.comments_count ?? 0 }}</span>
-          <p>Comments</p>
-        </div>
-        <mat-icon svgIcon="bookmark"></mat-icon>
+        <button (click)="save(article.id, 'article')" mat-icon-button>
+          <mat-icon
+            class="save-icon"
+            [ngClass]="{ is_saved: !!article.is_saved }"
+            [svgIcon]="!!article.is_saved ? 'bookmark-fill' : 'bookmark-black'"
+          ></mat-icon>
+        </button>
       </div>
     </div>
-
     <!-- Article Content -->
-    <div class="article-content b-b">
+    <div
+      style="padding-bottom: 3rem; margin-bottom: 2rem"
+      class="article-content b-b"
+    >
+      <div class="go-top-btn">
+        <button (click)="scrollToTop()" class="no-decor">
+          <mat-icon svgIcon="top-arrow"></mat-icon>
+        </button>
+      </div>
       <div *ngIf="content; else noContent" [innerHTML]="content"></div>
     </div>
 
@@ -97,6 +135,7 @@
 
     <!-- Topics -->
     <div
+      style="margin: 2rem 0 4rem"
       *ngIf="hasTopics; else noTopics"
       class="topics-content shared-container b-b"
     >
@@ -114,15 +153,138 @@
           <img [src]="art.image" alt="" />
           <div class="detail">
             <h1 class="title">{{ art.title }}</h1>
-            <p class="des">{{ art.description }}</p>
+            <p class="des">
+              A comprehensive overview of the government grants landscape,
+              including how to find apply A comprehensive overview of the
+              government grants landscape, including how to find apply.
+            </p>
           </div>
         </div>
       </div>
     </div>
     <!-- End Author Articles -->
+    <!-- start comment -->
+    <div class="comment-section">
+      <h1 class="comment-count">Comments {{ article.comments_count ?? 0 }}</h1>
+      <div *ngFor="let comment of comments" class="comment-parent">
+        <div class="comment-header">
+          <div class="comment-author-avatar">
+            <span class="avatar-initial"
+              ><img [src]="comment.commenter_image"
+            /></span>
+          </div>
+          <div class="comment-details">
+            <h4 class="comment-author">{{ comment.commenter }}</h4>
+            <p class="comment-time">{{ comment.created_date }}</p>
+          </div>
+        </div>
+        <div class="comment-body">
+          <p>
+            Wow, this article really opened my eyes! I never thought about this
+            from this perspective before. Thanks for sharing such valuable
+            insights!
+          </p>
+        </div>
+        <div class="comment-actions">
+          <span class="comment-likes">{{ comment.likes }} Likes</span>
+          <span class="comment-replies">{{ comment.reply_count }} Replies</span>
+          <button class="reply-btn">Reply</button>
+        </div>
+        <!-- Nested Replies -->
+        <div class="comment-child">
+          <div class="reply" *ngFor="let replay of comment.reply">
+            <div class="reply-header">
+              <div class="replay-author-detail">
+                <div class="reply-author-avatar">
+                  <img [src]="replay.commenter_image" />
+                </div>
+                <div class="reply-details">
+                  <h4 class="reply-author">
+                    {{ replay.commenter }}
+                    <span *ngIf="replay.is_author" class="author-tag"
+                      >Author</span
+                    >
+                  </h4>
+                  <p class="reply-time">
+                    about {{ replay.created_date }} months ago
+                  </p>
+                </div>
+              </div>
+              <div *ngIf="replay.is_author" class="events">
+                <button (click)="editReplay(replay)">
+                  <mat-icon svgIcon="edit-white"></mat-icon>
+                </button>
+                <button (click)="delete(replay.id, 'replay')">
+                  <mat-icon svgIcon="delete-white"></mat-icon>
+                </button>
+              </div>
+            </div>
+            <div class="reply-body">
+              <p>{{ replay.reply }}</p>
+            </div>
+            <div class="reply-actions">
+              <button (click)="like(replay.id, 'article')" mat-icon-button>
+                <mat-icon
+                  [ngClass]="{ is_like: replay.is_like }"
+                  svgIcon="like"
+                ></mat-icon>
+              </button>
+              <span class="reply-likes">{{ replay.likes }} Likes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-more">
+        <button>Show more comments ({{ article.comments_count }})</button>
+      </div>
+    </div>
+    <!-- end comment -->
+
+    <!-- start author section  -->
+    <div class="author-section">
+      <div class="author-info">
+        <div class="author-avatar">
+          <img [src]="article.specialist_details.image" />
+        </div>
+        <div class="author-details">
+          <h2>Written by {{ article.specialist_details.name }}</h2>
+          <p>{{ article.specialist_details.follower_count }} Followers</p>
+        </div>
+        <button
+          (click)="follow(article.specialist_details.id)"
+          class="follow-btn"
+        >
+          Follow
+          <!-- {{ article.specialist_details.is_follow ? "Follow" : "UnFollow" }} -->
+        </button>
+      </div>
+
+      <div class="more-articles">
+        <h3>More from {{ article.specialist_details.name }}</h3>
+        <div class="article-cards">
+          <div
+            *ngFor="
+              let article of article.specialist_details.suggested_articles
+            "
+            class="article-card"
+          >
+            <img [src]="article.image" alt="Navigating Government Grants" />
+            <div class="article-info">
+              <h4>{{ article.title }}</h4>
+              <p>
+                {{ article.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- end author section  -->
   </div>
 </div>
-
+<!-- End Template -->
 <!-- Fallback Template -->
 <ng-template #noArticle>
   <p>No article data available.</p>

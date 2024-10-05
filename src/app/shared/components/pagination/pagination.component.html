@@ -2,7 +2,11 @@
   <div class="pages">
     <div class="arrow">
       <button (click)="goToPrevPage()" class="arrow-btn">
-        <mat-icon svgIcon="arrow" class="arrow-icons" color="accent"></mat-icon>
+        <mat-icon
+          svgIcon="previous"
+          class="arrow-icons"
+          color="accent"
+        ></mat-icon>
         <span>{{ "previous" | translate }}</span>
       </button>
     </div>
@@ -36,7 +40,7 @@
     <div class="arrow">
       <button (click)="goToNextPage()" class="arrow-btn">
         <span>{{ "next" | translate }}</span>
-        <mat-icon svgIcon="arrow" class="arrow-icons" color="accent"></mat-icon>
+        <mat-icon svgIcon="next" class="arrow-icons" color="accent"></mat-icon>
       </button>
     </div>
   </div>

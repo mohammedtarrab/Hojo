@@ -7,14 +7,14 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
-import { AngularEditorConfig } from '@kolkov/angular-editor';
+// import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import tinymce from 'tinymce/tinymce'; // Import TinyMCE
 import 'tinymce/themes/silver/theme';
 import 'tinymce/icons/default';
 import 'tinymce/models/dom';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArticleService } from '../articles.service';
+import { MyArticleService } from '../my-articles.service';
 @Component({
   selector: 'app-add-article',
   // template: ``,
@@ -50,7 +50,7 @@ export class AddArticleComponent implements AfterViewInit {
     private fb: FormBuilder,
     public sanitizer: DomSanitizer,
     private el: ElementRef,
-    private service: ArticleService
+    private service: MyArticleService
   ) {
     this.articleForm = this.fb.group({
       title: ['title', [Validators.required]],

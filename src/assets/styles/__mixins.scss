@@ -118,3 +118,24 @@
   font-size: 24px;
   color: var(--title-heading);
 }
+@mixin hover($color, $background) {
+  ::ng-deep {
+    mat-icon svg g {
+      fill: $background;
+    }
+    mat-icon svg g path {
+      stroke: $color; // Set path stroke to white on hover
+    }
+  }
+}
+@mixin hover-fill($color, $background) {
+  ::ng-deep {
+    mat-icon svg g {
+      fill: $background;
+    }
+    mat-icon svg g path {
+      stroke: $color; // Set path stroke to white on hover
+      fill: $color;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import {
   UntypedFormControl,
   UntypedFormGroup,
 } from '@angular/forms';
+import { finalize, Observable, pipe } from 'rxjs';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 
@@ -30,6 +31,7 @@ export class FilterComponent implements OnInit {
   public filterGroup1: UntypedFormGroup;
   public filterGroup2: UntypedFormGroup;
   page = 1;
+  isLoading: boolean = false;
 
   constructor(private fb: FormBuilder, private service: GuestService) {}
 
@@ -50,12 +52,14 @@ export class FilterComponent implements OnInit {
     const form1 = {};
     if (this.fields1) {
       for (let key in this.fields1) {
+        console.log(key);
         const controlName = this.fields1[key].control;
         if (controlName) {
           form1[controlName] = new UntypedFormControl('');
         }
       }
       this.filterGroup1 = new UntypedFormGroup(form1);
+      console.log(this.filterGroup1);
     }
     if (this.fields2) {
       for (let key in this.fields2) {
@@ -88,12 +92,36 @@ export class FilterComponent implements OnInit {
       //   });
     }
   }
+  getData(field) {
+    if (field?.callApiFunction && (!field?.data || field.data.length == 0)) {
+      this.isLoading = true;
+      (field?.callApiFunction() as any)
+        .pipe(
+          finalize(() => {
+            this.isLoading = false;
+          })
+        )
+        .subscribe((res) => {
+          field.data = res?.data || res;
+        });
+    }
+  }
   validateNumberInput(event): void {
     const invalidChars = ['e', 'E', '+', '-', '='];
     // Prevent invalid characters from being entered
     if (invalidChars.includes(event.key)) {
       event.preventDefault();
       return;
+    }
+  }
+  getWidth(field: any): string {
+    switch (field?.width) {
+      case 'l':
+        return '352px !important';
+      case 'm':
+        return '260px !important';
+      default:
+        return '168px !important';
     }
   }
 }

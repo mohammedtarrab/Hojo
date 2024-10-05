@@ -140,7 +140,7 @@ export const sort = [
 export const status = [
   { id: 1, name: 'Pending' },
   { id: 2, name: 'Published' },
-  { id: 1, name: 'Deleted' },
+  { id: 3, name: 'Deleted' },
 ];
 export const acceptance = [
   { id: 0, name: ' all grants' },

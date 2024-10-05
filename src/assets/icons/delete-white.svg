@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91" height="91.429" viewBox="0 0 91 91.429">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="60" height="60" viewBox="0 0 60 60">
   <defs>
-    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="91" height="91.429" filterUnits="userSpaceOnUse">
+    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="60" height="60" filterUnits="userSpaceOnUse">
       <feOffset dy="4" input="SourceAlpha"/>
       <feGaussianBlur stdDeviation="6" result="blur"/>
       <feFlood flood-color="#101828" flood-opacity="0.031"/>
@@ -8,13 +8,13 @@
       <feComposite in="SourceGraphic"/>
     </filter>
   </defs>
-  <g id="Component_46_66" data-name="Component 46 – 66" transform="translate(18 14)">
-    <g transform="matrix(1, 0, 0, 1, -18, -14)" filter="url(#Blog_post_card_Frame_Background_)">
-      <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(18 14)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
-        <rect width="55" height="55.429" stroke="none"/>
-        <rect x="0.5" y="0.5" width="54" height="54.429" fill="none"/>
+  <g id="Component_46_66" data-name="Component 46 – 66" transform="translate(0)">
+    <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Blog_post_card_Frame_Background_)">
+      <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(0)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
+        <rect width="60" height="60" stroke="none"/>
+        <rect x="0.5" y="0.5" width="59" height="59" fill="none"/>
       </g>
     </g>
-    <path id="Path_19542" data-name="Path 19542" d="M14.429,8.143v8.571H7.571V8.143ZM13.143,3H8.857L8,3.857H5V5.571H17V3.857H14Zm3,3.429H5.857V16.714a1.719,1.719,0,0,0,1.714,1.714h6.857a1.719,1.719,0,0,0,1.714-1.714Z" transform="translate(17 17)" fill="#242a25"/>
+    <path id="Path_19542" data-name="Path 19542" d="M14.429,8.143v8.571H7.571V8.143ZM13.143,3H8.857L8,3.857H5V5.571H17V3.857H14Zm3,3.429H5.857V16.714a1.719,1.719,0,0,0,1.714,1.714h6.857a1.719,1.719,0,0,0,1.714-1.714Z" transform="translate(19 19)" fill="#242a25"/>
   </g>
 </svg>
