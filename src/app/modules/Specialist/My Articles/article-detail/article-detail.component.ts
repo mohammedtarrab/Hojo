@@ -5,7 +5,10 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { articleDetail } from '../../interface/articleDetail.interface';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
-import { comments } from '../../interface/comments.interface';
+import { comments, replay } from '../../interface/comments.interface';
+import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
+import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
+import { UntypedFormControl } from '@angular/forms';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
@@ -13,7 +16,16 @@ import { comments } from '../../interface/comments.interface';
 })
 export class ArticleDetailComponent implements OnInit {
   public article: articleDetail;
+  replayControl: UntypedFormControl;
   public articleStatus: { title: string; des: string };
+  showMoreComments = false;
+  // Create a Subject to hold the API calls
+  private likeSubject = new Subject<{
+    id: string;
+    type: string;
+    comment?: any;
+  }>();
+
   content: SafeHtml;
   comments: comments[];
   constructor(
@@ -32,28 +44,84 @@ export class ArticleDetailComponent implements OnInit {
       this.comments = article.comments;
       this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
     });
+    this.likeSubject
+      .pipe(
+        switchMap(({ id, type, comment }) => {
+          const data = { id: id, type: type };
+
+          // Store previous state to revert in case of failure
+          const previousState = {
+            article: this.article.is_liked,
+            comment: comment ? comment.is_liked : null,
+          };
+
+          // Optimistically update the like state
+          if (type === 'article') {
+            this.article.is_liked = !this.article.is_liked;
+            this.article.likes += this.article.is_liked ? 1 : -1;
+          } else if (comment) {
+            comment.is_liked = !comment.is_liked;
+            comment.likes += comment.is_liked ? 1 : -1;
+          }
+
+          // Make the API call and return the observable
+          return this.service.like(data).pipe(
+            tap(() => {
+              // Successfully liked/unliked, do nothing here
+            }),
+            catchError((error) => {
+              // Restore previous state in case of error
+              if (type === 'article') {
+                this.article.is_liked = previousState.article;
+                this.article.likes += previousState.article ? -1 : 1; // Reverse the like change
+              } else if (comment) {
+                comment.is_liked = previousState.comment;
+                comment.likes += previousState.comment ? -1 : 1; // Reverse the like change
+              }
+              // Log the error (optional)
+              console.error('Like request failed:', error);
+              // Return an empty observable to complete the stream
+              return EMPTY;
+            })
+          );
+        })
+      )
+      .subscribe();
+    this.replayControl = new UntypedFormControl('');
   }
   follow(id) {
-    // const isFollow = this.article.specialist_details.is_follow;
-    // this.article.specialist_details.is_follow = !isFollow;
-    console.log(id);
-    this.service.follow(id).subscribe();
-  }
-  like(id, type) {
-    this.article.is_liked = !this.article.is_liked;
-    if (!!this.article.is_liked) this.article.likes++;
-    else this.article.likes--;
-    const data = { id: id, type: type };
-    this.service.like(data).subscribe((res) => {
+    console.log('hi');
+    const isFollow = this.article.specialist_details.is_follow;
+    this.article.specialist_details.is_follow = !isFollow;
+    this.service.follow(id).subscribe((res) => {
       console.log(res);
     });
   }
+  like(id, type, comment?: any) {
+    this.likeSubject.next({ id, type, comment });
+  }
+
   save(id, type) {
     this.article.is_saved = !this.article.is_saved;
     const data = { id: id, type: type };
     this.service.saved(data).subscribe((res) => {
       console.log(res);
     });
+  }
+  replay(comment?) {
+    this.dialog
+      .openDialog(ReplayComponent, {
+        size: 'l',
+        data: { comment: comment, replay: this.replayControl },
+      })
+      .subscribe((res) => {
+        if (res) {
+          const data = { article_id: this.replayControl.value, id: comment.id };
+          this.service.replayComment(data).subscribe((res) => {
+            console.log(res);
+          });
+        }
+      });
   }
   delete(id, type?) {
     this.dialog

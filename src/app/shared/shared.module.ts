@@ -13,6 +13,7 @@ import { GrantsListComponent } from './components/grants-list/grants-list.compon
 import { DeleteDialogComponent } from './components/delete-dialog/delete-dialog.component';
 import { GrantsComponent } from './components/grants/grants.component';
 import { ArticlesListComponent } from './components/articles-list/articles-list.component';
+import { ReplayComponent } from './dialog/replay/replay.component';
 import { SpecialistsListComponent } from './components/specialists-list/specialists-list.component';
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -38,6 +39,7 @@ const declarations = [
   PaginationComponent,
   SpecialistsListComponent,
   DeleteDialogComponent,
+  ReplayComponent,
   // SignInComponent
 ];
 
