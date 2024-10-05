@@ -1,0 +1,43 @@
+<div class="replay">
+  <div class="header">
+    <h1 class="heading">Reply a comment</h1>
+  </div>
+  <div class="container">
+    <div class="comment-detail">
+      <img
+        [src]="
+          data?.comment?.commenter_image ??
+          '../../../../assets/image/footer.png'
+        "
+      />
+      <div class="detail">
+        <p class="commenter-name">
+          {{ data?.comment?.commenter ?? "Goodwin Brad" }}
+        </p>
+        <p style="color: #737d75">
+          {{ data?.comment?.created_date ?? "2 months ago" }}
+        </p>
+      </div>
+      <p class="content">
+        {{
+          data?.comment?.content ??
+            " Wow, this article really opened my eyes! I never thought about this points from this perspective before. Thanks for sharing such valuable insights!"
+        }}
+      </p>
+    </div>
+    <div class="replay-comment">
+      <mat-form-field>
+        <mat-icon svgIcon="comment" matPrefix></mat-icon>
+        <input
+          type="text"
+          placeholder="-Add your reply-"
+          [formControl]="data.replay"
+        />
+      </mat-form-field>
+    </div>
+    <div class="actions d-f">
+      <button mat-raised-button>Candle</button>
+      <button mat-button>Replay</button>
+    </div>
+  </div>
+</div>
