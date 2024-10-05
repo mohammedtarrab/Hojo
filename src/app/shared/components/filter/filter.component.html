@@ -4,13 +4,8 @@
       <div class="filter-body" *ngFor="let field of getKeys1; let i = index">
         <label>{{ fields1[field]?.label }}</label>
         <mat-form-field
-          [style.width]="
-            fields1[field]?.width === 'l'
-              ? '352px !important'
-              : fields1[field]?.width === 'm'
-              ? '260px !important'
-              : '168px !important'
-          "
+          *ngIf="fields1[field].type !== 'selector'"
+          [style.width]="getWidth(fields1[field])"
           class="icon-container"
           [ngClass]="fields1[field]?.type === 'select' ? 'select' : 'field'"
           appearance="outline"
@@ -35,6 +30,33 @@
             [formControlName]="fields1[field]?.control"
           />
           <mat-icon class="icon" svgIcon="search" matPrefix></mat-icon>
+        </mat-form-field>
+        <mat-form-field
+          appearance="outline"
+          *ngIf="fields1[field].type === 'selector'"
+          (click)="getData(fields1[field])"
+          [style.width]="getWidth(fields1[field])"
+        >
+          <mat-select
+            *ngIf="fields1[field]?.type === 'selector'"
+            [formControlName]="fields1[field]?.control"
+            md-container-class="mySelect"
+            panelClass="dropDown-overlay"
+          >
+            <mat-option value="">-Any-</mat-option>
+            <mat-option
+              *ngFor="let selectorData of fields1[field]?.data"
+              [value]="selectorData.id"
+            >
+              {{ selectorData?.name }}
+            </mat-option>
+          </mat-select>
+          <mat-spinner
+            [diameter]="20"
+            class="input-spinner"
+            *ngIf="isLoading"
+            matSuffix
+          ></mat-spinner>
         </mat-form-field>
       </div>
 
@@ -76,7 +98,7 @@
               [type]="
                 fields2[field]?.typeofInput ? fields2[field]?.typeofInput : ''
               "
-              (input)="validateNumberInput($event)" 
+              (input)="validateNumberInput($event)"
               matInput
               [placeholder]="
                 accessTranslation + '.' + fields2[field]?.placeholder

@@ -9,9 +9,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MyArticlesComponent } from './My Articles/my-articles/my-articles.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
-import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+// import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import { HttpClientModule } from '@angular/common/http';
-import { AngularEditorModule } from '@kolkov/angular-editor';
+// import { AngularEditorModule } from '@kolkov/angular-editor';
 @NgModule({
   declarations: [
     SpecialistLayoutComponent,
@@ -26,9 +26,9 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
     ReactiveFormsModule,
     SharedModule,
     FormsModule,
-    CKEditorModule,
+    // CKEditorModule,
     HttpClientModule,
-    AngularEditorModule,
+    // AngularEditorModule,
   ],
 })
 export class SpecialistLayoutModule {}

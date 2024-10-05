@@ -2,6 +2,7 @@ import { Component, Injectable, OnInit } from '@angular/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { SpecialistService } from '../../Services/specialist.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MyArticleService } from '../my-articles.service';
 export interface MyArticles {
   pending_count: number;
   published_count: number;
@@ -51,12 +52,11 @@ export class MyArticlesComponent implements OnInit {
     },
     topics: {
       label: 'Topics',
-      control: 'topics',
-      type: 'select',
-      options: [
-        { id: 1, name: 'Topic 1' },
-        { id: 2, name: 'Topic 2' },
-      ],
+      control: 'topic',
+      width: 's',
+      type: 'selector',
+      data: [],
+      callApiFunction: () => this.articleService.getTopics(),
     },
     status: {
       label: 'Status',
@@ -81,7 +81,8 @@ export class MyArticlesComponent implements OnInit {
   }[];
 
   constructor(
-    private articleService: SpecialistService,
+    private articleService: MyArticleService,
+    private specialistService: SpecialistService,
     private router: Router,
     private route: ActivatedRoute
   ) {}
@@ -89,7 +90,7 @@ export class MyArticlesComponent implements OnInit {
     this.getMyarticles();
   }
   getMyarticles(filterData?) {
-    this.articleService
+    this.specialistService
       .getMyArticles(this.paginationConfig.current_page, filterData)
       .subscribe({
         next: (res: MyArticles) => {

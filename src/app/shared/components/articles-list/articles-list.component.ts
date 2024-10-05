@@ -17,6 +17,7 @@ export class ArticlesListComponent {
   accessTransition = availableRoutes.layout;
   user_type: any;
   @Input('home') home = true;
+  @Input('role') role = '';
   @Input('articles') articles: any[];
   @Input('specialistRole') specilaistRole: boolean = false;
   constructor(
@@ -43,12 +44,13 @@ export class ArticlesListComponent {
     event.target.src = '../../../../assets/image/back.png';
   }
   detailArticle(id) {
-    console.log(this.user_type);
-    if (this.user_type) {
-      this.router.navigate(['../article-detail', id], {
-        relativeTo: this.route,
-      });
-    } else return;
+    if (this.role !== 'guest') {
+      if (this.user_type) {
+        this.router.navigate(['../article-detail', id], {
+          relativeTo: this.route,
+        });
+      } else return;
+    }
   }
   editArticle(e: Event, id) {
     e.stopPropagation();
@@ -70,5 +72,8 @@ export class ArticlesListComponent {
           });
         }
       });
+  }
+  showEvents(): boolean {
+    return this.role !== 'guest';
   }
 }

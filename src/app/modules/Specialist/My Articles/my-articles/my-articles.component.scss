@@ -21,9 +21,16 @@
     .actions {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 3rem;
       .add-article-btn {
         @include mixins.btn-style(23px 46px, 3px);
+      }
+      .group-icon {
+        width: 46px;
+        scale: 2.35;
+        display: flex;
+        align-items: center;
+        margin-top: 3px !important;
       }
     }
   }

@@ -8,8 +8,9 @@ import { ApiHttpService } from 'src/app/core/services/api-http.service';
 @Injectable({
   providedIn: 'root',
 })
-export class ArticleService {
+export class MyArticleService {
   url = '';
+  skip = { headers: { skip: 'true' } };
   constructor(
     private endpoint: ApiEndpointsService,
     private http: ApiHttpService,
@@ -20,20 +21,39 @@ export class ArticleService {
     this.url = this.endpoint.createUrl('grant/type/list');
     return this.http.get(this.url, { headers: { skip: 'true' } });
   }
-  getTopics() {}
+  getTopics() {
+    this.url = this.endpoint.createUrl('blog/topics');
+    return this.http.get(this.url, this.skip);
+  }
   getTags() {}
   publishArticle(articleContent) {
     this.url = this.endpoint.createUrl('article/store');
     return this.http.post(this.url, articleContent);
   }
   goToMyArticle() {
-    this.router.navigate(['../my-articles'], { relativeTo: this.route });
+    this.router.navigate(['specialist/my-articles']);
   }
   goToArticleDetail(id) {
-    this.router.navigate(['../article-detail', id], { relativeTo: this.route });
+    this.router.navigate(['specialist/edit-article', id]);
   }
   getArticleDetail(id) {
     this.url = this.endpoint.createUrlWithPathVariables('blog/show', [id]);
     return this.http.get(this.url);
+  }
+  like(data) {
+    this.url = this.endpoint.createUrl('blog/toggle-like');
+    return this.http.post(this.url, data, this.skip);
+  }
+  saved(info) {
+    this.url = this.endpoint.createUrl('toggle-save');
+    return this.http.post(this.url, info, this.skip);
+  }
+  follow(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('follow-toggle', [id]);
+    return this.http.post(this.url, this.skip);
+  }
+  delete(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('article/delete', [id]);
+    return this.http.delete(this.url);
   }
 }

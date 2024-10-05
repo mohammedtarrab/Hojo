@@ -19,9 +19,7 @@
       <button (click)="addArticle()" mat-raised-button class="add-article-btn">
         {{ accessTranslation + ".add_article" | translate }}
       </button>
-      <mat-icon svgIcon="Ellipse"></mat-icon>
-      <mat-icon svgIcon="group_lines"></mat-icon>
-      <mat-icon svgIcon="lines_group"></mat-icon>
+      <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
     </div>
   </div>
   <app-filter
@@ -33,6 +31,7 @@
   <app-articles-list
     *ngIf="articles?.data"
     [home]="false"
+    [role]="'specialist'"
     [specialistRole]="true"
     [articles]="articles?.data || []"
   ></app-articles-list>

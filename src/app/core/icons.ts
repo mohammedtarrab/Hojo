@@ -1,4 +1,5 @@
 export const icons = [
+  { name: 'book-open', url: '../assets/icons/book-open.svg' },
   { name: 'bars', url: '../assets/icons/bars.svg' },
   { name: 'leave-dialog', url: '../assets/icons/leave-dialog.svg' },
   { name: 'close-black', url: '../assets/icons/close-black.svg' },

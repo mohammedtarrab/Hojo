@@ -44,7 +44,9 @@
             cursor: pointer;
 
             .icon-bookmark {
-              font-size: 24px;
+              // font-size: 24px;
+              width: 35px;
+              scale: 1;
               color: #ffc107;
             }
           }
@@ -97,46 +99,69 @@
             }
             .actios {
               position: absolute;
-              right: -20px;
-              bottom: -25px;
-              &:first-child():hover {
-                background-color: var(--orange);
-                color: white;
-              }
-              &:last-child():hover {
-                background-color: var(--red);
-                color: white;
+              right: -21px;
+              bottom: -31px;
+              button {
+                width: 55px;
+                height: 55px;
+                mat-icon {
+                  width: 100%;
+                  height: 100%;
+                  scale: 1;
+                }
+                &:first-child:hover {
+                  ::ng-deep {
+                    mat-icon svg g {
+                      fill: var(--orange);
+                    }
+                    mat-icon svg g path {
+                      stroke: white; // Set path stroke to white on hover
+                    }
+                  }
+                }
+
+                &:last-child:hover {
+                  ::ng-deep {
+                    mat-icon svg g {
+                      fill: var(--red);
+                    }
+                    mat-icon svg g path {
+                      stroke: white;
+                      fill: white;
+                    }
+                  }
+                }
               }
             }
+          }
 
-            .author-info {
-              .author-name {
-                display: block;
-                font-weight: 600;
-                color: #101828;
-              }
+          .author-info {
+            .author-name {
+              display: block;
+              font-weight: 600;
+              color: #101828;
+            }
 
-              .publish-date {
-                display: block;
-                font-size: 12px;
-                color: var(--dark-gray);
-              }
+            .publish-date {
+              display: block;
+              font-size: 12px;
+              color: var(--dark-gray);
             }
           }
         }
       }
     }
-    .grants-link-wrapper {
-      width: fit-content;
-      margin: 0 auto;
-    }
+  }
+  .grants-link-wrapper {
+    width: fit-content;
+    margin: 0 auto;
+  }
 
-    .grants-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 18px;
-      color: var(--title-heading);
-    }
+  .grants-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 18px;
+    color: var(--title-heading);
   }
 }

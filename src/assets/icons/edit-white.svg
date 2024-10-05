@@ -1,21 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91.38" height="90.678" viewBox="0 0 91.38 90.678">
-  <defs>
-    <filter id="Blog_post_card_Frame_Background_" x="0" y="0" width="91.38" height="90.678" filterUnits="userSpaceOnUse">
-      <feOffset dy="4" input="SourceAlpha"/>
-      <feGaussianBlur stdDeviation="6" result="blur"/>
-      <feFlood flood-color="#101828" flood-opacity="0.031"/>
-      <feComposite operator="in" in2="blur"/>
-      <feComposite in="SourceGraphic"/>
-    </filter>
-  </defs>
-  <g id="Component_46_67" data-name="Component 46 – 67" transform="translate(18 14)">
-    <g transform="matrix(1, 0, 0, 1, -18, -14)" filter="url(#Blog_post_card_Frame_Background_)">
-      <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" transform="translate(18 14)" fill="#fff" stroke="#f0f0f0" stroke-width="1">
-        <rect width="55.38" height="54.678" stroke="none"/>
-        <rect x="0.5" y="0.5" width="54.38" height="53.678" fill="none"/>
-      </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="Component_46_67" data-name="Component 46 – 67" transform="translate(0 0)">
+    <!-- Main background -->
+    <g id="Blog_post_card_Frame_Background_2" data-name="Blog post card [Frame Background]" fill="#fff" stroke="#f0f0f0" stroke-width="1">
+      <rect width="60" height="60" stroke="none"/>
+      <rect x="0.5" y="0.5" width="59" height="59" fill="none"/>
     </g>
-    <g id="Icon_feather-edit-3" data-name="Icon feather-edit-3" transform="translate(15.5 16.682)">
+    <!-- Edit icon -->
+    <g id="Icon_feather-edit-3" data-name="Icon feather-edit-3" transform="translate(18.5 18.5)">
       <path id="Path_19540" data-name="Path 19540" d="M18,30h8.188" transform="translate(-7.308 -12.004)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
       <path id="Path_19541" data-name="Path 19541" d="M15.208,4.814a1.674,1.674,0,0,1,2.38,0,1.7,1.7,0,0,1,0,2.4L7.673,17.2,4.5,18l.793-3.2Z" transform="translate(0 0)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
     </g>
