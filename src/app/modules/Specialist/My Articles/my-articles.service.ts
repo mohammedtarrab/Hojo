@@ -50,10 +50,16 @@ export class MyArticleService {
   }
   follow(id) {
     this.url = this.endpoint.createUrlWithPathVariables('follow-toggle', [id]);
-    return this.http.post(this.url, this.skip);
+    return this.http.post(this.url, '', this.skip);
   }
   delete(id) {
     this.url = this.endpoint.createUrlWithPathVariables('article/delete', [id]);
     return this.http.delete(this.url);
+  }
+  replayComment(body: { article_id: any; id: any }) {
+    this.url = this.endpoint.createUrlWithPathVariables('comment/reply', [
+      body.id,
+    ]);
+    return this.http.post(this.url, body);
   }
 }

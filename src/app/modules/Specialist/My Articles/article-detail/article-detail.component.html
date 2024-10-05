@@ -1,3 +1,4 @@
+<button (click)="replay()"> Replay</button>
 <div *ngIf="article; else noArticle" class="article-detail">
   <!-- Article Status -->
   <div class="container">
@@ -59,11 +60,10 @@
           <!-- <div class="author-details"> -->
           <span class="author-name">{{ article.specialist_details.name }}</span>
           <button
-            class="follow-btn"
+            class="follow-btn no-decor"
             (click)="follow(article.specialist_details.id)"
           >
-            Follow
-            <!-- {{ article.specialist_details.is_follow ? "Follow" : "UnFollow" }} -->
+            {{ article.specialist_details.is_follow ? "UnFollow" : "Follow" }}
           </button>
           <span class="separator">|</span>
           <span style="margin: 0 8px !important" class="published-date">
@@ -166,12 +166,20 @@
     <!-- start comment -->
     <div class="comment-section">
       <h1 class="comment-count">Comments {{ article.comments_count ?? 0 }}</h1>
-      <div *ngFor="let comment of comments" class="comment-parent">
+
+      <div
+        *ngFor="
+          let comment of showMoreComments
+            ? comments
+            : (comments | slice : 0 : 1)
+        "
+        class="comment-parent"
+      >
         <div class="comment-header">
           <div class="comment-author-avatar">
-            <span class="avatar-initial"
-              ><img [src]="comment.commenter_image"
-            /></span>
+            <span class="avatar-initial">
+              <img [src]="comment.commenter_image" />
+            </span>
           </div>
           <div class="comment-details">
             <h4 class="comment-author">{{ comment.commenter }}</h4>
@@ -180,65 +188,73 @@
         </div>
         <div class="comment-body">
           <p>
-            Wow, this article really opened my eyes! I never thought about this
-            from this perspective before. Thanks for sharing such valuable
-            insights!
+            {{ comment.content }}
+            <!-- Adjusted to use dynamic content -->
           </p>
         </div>
         <div class="comment-actions">
+          <button
+            (click)="like(comment.id, 'comment', comment)"
+            mat-icon-button
+          >
+            <mat-icon svgIcon="like"></mat-icon>
+          </button>
           <span class="comment-likes">{{ comment.likes }} Likes</span>
           <span class="comment-replies">{{ comment.reply_count }} Replies</span>
-          <button class="reply-btn">Reply</button>
+          <button (click)="replay(comment)" class="reply-btn">Reply</button>
         </div>
         <!-- Nested Replies -->
-        <div class="comment-child">
-          <div class="reply" *ngFor="let replay of comment.reply">
+        <div *ngIf="comment.reply.length !== 0" class="comment-child">
+          <div class="reply" *ngFor="let reply of comment.reply">
             <div class="reply-header">
               <div class="replay-author-detail">
                 <div class="reply-author-avatar">
-                  <img [src]="replay.commenter_image" />
+                  <img [src]="reply.commenter_image" />
                 </div>
                 <div class="reply-details">
                   <h4 class="reply-author">
-                    {{ replay.commenter }}
-                    <span *ngIf="replay.is_author" class="author-tag"
+                    {{ reply.commenter }}
+                    <span *ngIf="reply.is_author" class="author-tag"
                       >Author</span
                     >
                   </h4>
                   <p class="reply-time">
-                    about {{ replay.created_date }} months ago
+                    about {{ reply.created_date }} months ago
                   </p>
                 </div>
               </div>
-              <div *ngIf="replay.is_author" class="events">
-                <button (click)="editReplay(replay)">
+              <div *ngIf="reply.is_author" class="events">
+                <button (click)="editReplay(reply)">
                   <mat-icon svgIcon="edit-white"></mat-icon>
                 </button>
-                <button (click)="delete(replay.id, 'replay')">
+                <button (click)="delete(reply.id, 'replay')">
                   <mat-icon svgIcon="delete-white"></mat-icon>
                 </button>
               </div>
             </div>
             <div class="reply-body">
-              <p>{{ replay.reply }}</p>
+              <p>{{ reply.content }}</p>
             </div>
             <div class="reply-actions">
-              <button (click)="like(replay.id, 'article')" mat-icon-button>
-                <mat-icon
-                  [ngClass]="{ is_like: replay.is_like }"
-                  svgIcon="like"
-                ></mat-icon>
+              <button
+                (click)="like(reply.id, 'comment', reply)"
+                mat-icon-button
+              >
+                <mat-icon svgIcon="like"></mat-icon>
               </button>
-              <span class="reply-likes">{{ replay.likes }} Likes</span>
+              <span class="reply-likes">{{ reply.likes }} Likes</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="show-more">
-        <button>Show more comments ({{ article.comments_count }})</button>
+        <button (click)="showMoreComments = !showMoreComments">
+          Show more comments ({{ article.comments_count }})
+        </button>
       </div>
     </div>
+
     <!-- end comment -->
 
     <!-- start author section  -->

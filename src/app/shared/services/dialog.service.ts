@@ -11,7 +11,7 @@ export class DialogService {
   size = {
     s: { width: '30vw', height: '32vh' },
     m: { width: '352px', height: '386px' },
-    l: { width: '50vw', height: '90vh' },
+    l: { width: '536px  ', height: '469px' },
     xl: { width: '90vw', height: '90vh' },
   };
 
