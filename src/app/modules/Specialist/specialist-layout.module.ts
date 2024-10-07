@@ -9,6 +9,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MyArticlesComponent } from './My Articles/my-articles/my-articles.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
+import { AllSpecialistComponent } from './specialist-section/all-specialist/all-specialist.component';
+import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
+import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
+// import { AgGridModule } from 'ag-grid-angular';
+
 // import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import { HttpClientModule } from '@angular/common/http';
 // import { AngularEditorModule } from '@kolkov/angular-editor';
@@ -19,6 +24,9 @@ import { HttpClientModule } from '@angular/common/http';
     MyArticlesComponent,
     ArticleDetailComponent,
     AddArticleComponent,
+    AllSpecialistComponent,
+    SpecialistDetailComponent,
+
   ],
   imports: [
     CommonModule,
@@ -26,9 +34,10 @@ import { HttpClientModule } from '@angular/common/http';
     ReactiveFormsModule,
     SharedModule,
     FormsModule,
-    // CKEditorModule,
     HttpClientModule,
-    // AngularEditorModule,
+    // AgGridModule
+
   ],
+  providers: [CanDeactivateGuard],
 })
 export class SpecialistLayoutModule {}

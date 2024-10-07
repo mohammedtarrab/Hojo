@@ -4,31 +4,28 @@
   </div>
   <div class="container">
     <div class="comment-detail">
-      <img
-        [src]="
-          data?.comment?.commenter_image ??
-          '../../../../assets/image/footer.png'
-        "
-      />
-      <div class="detail">
-        <p class="commenter-name">
-          {{ data?.comment?.commenter ?? "Goodwin Brad" }}
-        </p>
-        <p style="color: #737d75">
-          {{ data?.comment?.created_date ?? "2 months ago" }}
-        </p>
+      <div class="detail d-f">
+        <img class="image" [src]="data.comment.commenter_image" />
+        <div class="commenter-detail">
+          <p style="padding-bottom: 4px !important" class="commenter-name">
+            {{ data.comment.commenter }}
+          </p>
+          <p style="color: #737d75; font-weight: 500">
+            {{ data.comment.created_date }}
+          </p>
+        </div>
       </div>
+
       <p class="content">
-        {{
-          data?.comment?.content ??
-            " Wow, this article really opened my eyes! I never thought about this points from this perspective before. Thanks for sharing such valuable insights!"
-        }}
+        {{ data.comment.content }}
       </p>
     </div>
+
     <div class="replay-comment">
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-icon svgIcon="comment" matPrefix></mat-icon>
         <input
+          matInput
           type="text"
           placeholder="-Add your reply-"
           [formControl]="data.replay"
@@ -36,8 +33,12 @@
       </mat-form-field>
     </div>
     <div class="actions d-f">
-      <button mat-raised-button>Candle</button>
-      <button mat-button>Replay</button>
+      <button class="cancel no-decor" (click)="cancel()" mat-button>
+        Cancel
+      </button>
+      <button class="replay" (click)="replay()" mat-stroked-button>
+        Replay
+      </button>
     </div>
   </div>
 </div>

@@ -1,0 +1,33 @@
+<div
+  *ngIf="activeList === 'followers' || activeList === 'following'"
+  class="person-list"
+>
+  <div
+    *ngFor="
+      let follower of activeList === 'followers'
+        ? followers
+        : activeList === 'following'
+        ? following
+        : []
+    "
+    class="person-row"
+  >
+    <div class="person-detail">
+      <img [src]="follower.image" />
+      <div class="person-definition">
+        <h3 class="name">{{ follower.name }}</h3>
+        <p class="des">
+          {{ follower.bio }}
+        </p>
+      </div>
+    </div>
+    <button
+      *ngIf="follower?.is_specialist"
+      (click)="emitEvent(follower)"
+      mat-stroked-button
+      class="btn"
+    >
+      {{ follower.is_follow ? "UnFollow" : "Follow" }}
+    </button>
+  </div>
+</div>

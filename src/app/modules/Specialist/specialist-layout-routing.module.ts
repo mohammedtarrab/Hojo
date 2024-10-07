@@ -6,6 +6,10 @@ import { ArticlesListComponent } from './Blog/blog/blog.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
 import { EditArticleComponent } from './My Articles/edit-article/edit-article.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
+import { AllSpecialistComponent } from './specialist-section/all-specialist/all-specialist.component';
+import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
+import { AuthGuard } from 'src/app/core/guards/authentication.guard';
+import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 // specialist
 const routes: Routes = [
   {
@@ -27,7 +31,8 @@ const routes: Routes = [
       },
       {
         path: 'edit-article/:id',
-        component: EditArticleComponent,
+        component: AddArticleComponent,
+        // component: EditArticleComponent,
       },
       {
         path: 'article-detail/:id',
@@ -36,6 +41,15 @@ const routes: Routes = [
       {
         path: 'articles-list',
         component: ArticlesListComponent,
+      },
+      {
+        path: 'all-specialist',
+        component: AllSpecialistComponent,
+      },
+      {
+        path: 'specialist-detail/:id',
+        component: SpecialistDetailComponent,
+        canDeactivate: [CanDeactivateGuard],
       },
     ],
   },

@@ -6,6 +6,7 @@ import { AuthenticationService } from './core/services/authentication.service';
 import { TranslateService } from '@ngx-translate/core';
 import { icons } from './core/icons';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { GuestService } from './modules/guest/services/guest-service.service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -20,7 +21,8 @@ export class AppComponent implements OnInit {
     private domSanitizer: DomSanitizer,
     private authenticationService: AuthenticationService,
     private translate: TranslateService,
-    private router: Router
+    private router: Router,
+    private guest: GuestService
   ) {
     this.setAppLanguage();
   }

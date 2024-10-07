@@ -67,25 +67,36 @@
         (click)="getGrantTypes()"
         appearance="outline"
       >
-        <mat-spinner
+        <!-- <mat-spinner
           class="spinner m-5"
           style="margin: 0 10px"
           matSuffix
           *ngIf="isLoading"
           diameter="20"
-        ></mat-spinner>
+        ></mat-spinner> -->
         <mat-select placeholder="Add a type" formControlName="grant_type">
-          <mat-option *ngFor="let type of grantType" [value]="type.id"
-            >Any</mat-option
-          >
+          <mat-option value="">-Any-</mat-option>
+          <mat-option *ngFor="let type of grantType" [value]="type.id">{{
+            type.name
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
       <div formArrayName="topics" class="form-group">
         <ng-container *ngFor="let topic of topicsArray.controls; let i = index">
           <label>Topic</label>
-          <mat-form-field [formGroupName]="i" appearance="outline">
+          <mat-form-field
+            style="cursor: pointer"
+            (click)="getTopics()"
+            [formGroupName]="i"
+            appearance="outline"
+          >
             <mat-select formControlName="name" placeholder="Add a topic">
-              <mat-option [value]="topic" let topic of Topics></mat-option>
+              <mat-option value="">-Any-</mat-option>
+              <mat-option
+                *ngFor="let topic of topicsOption"
+                [value]="topic.name"
+                >{{ topic.name }}</mat-option
+              >
             </mat-select>
             <mat-error>
               <app-error-viewer
@@ -99,14 +110,27 @@
           </button>
         </ng-container>
       </div>
+      <div class="content-name">
+        <div class="name" *ngFor="let obj of topicsArray.value; let i = index">
+          <span>{{ obj.name }}</span>
+          <mat-icon
+            class="icon"
+            (click)="deleteTopics(i)"
+            svgIcon="close"
+          ></mat-icon>
+        </div>
+      </div>
 
       <div formArrayName="tags" class="form-group">
         <label>Tags</label>
         <div *ngFor="let tag of tagsArray.controls; let j = index">
           <ng-container [formGroupName]="j">
-            <mat-form-field appearance="outline">
+            <mat-form-field (click)="getTags()" appearance="outline">
               <mat-select formControlName="name" placeholder="Add a tag">
-                <mat-option [value]="tag" let tag of Tags></mat-option>
+                <mat-option value="">-Any-</mat-option>
+                <mat-option *ngFor="let tag of tagsOption" [value]="tag.name">{{
+                  tag.name
+                }}</mat-option>
               </mat-select>
               <mat-error>
                 <app-error-viewer
@@ -121,6 +145,16 @@
               -
             </button>
           </ng-container>
+        </div>
+      </div>
+      <div class="content-name">
+        <div class="name" *ngFor="let obj of tagsArray.value; let z = index">
+          <span>#{{ obj.name }}</span>
+          <mat-icon
+            class="icon"
+            (click)="deleteTags(z)"
+            svgIcon="close"
+          ></mat-icon>
         </div>
       </div>
     </div>

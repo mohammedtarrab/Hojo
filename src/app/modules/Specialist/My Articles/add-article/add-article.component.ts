@@ -21,12 +21,15 @@ import { MyArticleService } from '../my-articles.service';
   templateUrl: './add-article.component.html',
   styleUrls: ['./add-article.component.scss'],
 })
-export class AddArticleComponent implements AfterViewInit {
-  htmlContentFromBackend: SafeHtml;
+export class AddArticleComponent implements AfterViewInit, OnInit {
+  htmlContentFromBackend: any | SafeHtml;
   articleForm: UntypedFormGroup;
   grantType: any[];
+  public topicsOption: any[];
+  tagsOption: any[];
   content: string = '';
   isLoading = false;
+  articleId: any;
   // public Editorinput: AngularEditorConfig = {
   //   editable: true,
   //   spellcheck: true,
@@ -50,7 +53,9 @@ export class AddArticleComponent implements AfterViewInit {
     private fb: FormBuilder,
     public sanitizer: DomSanitizer,
     private el: ElementRef,
-    private service: MyArticleService
+    private service: MyArticleService,
+    private route: ActivatedRoute,
+    private router: Router
   ) {
     this.articleForm = this.fb.group({
       title: ['title', [Validators.required]],
@@ -64,6 +69,44 @@ export class AddArticleComponent implements AfterViewInit {
         this.fb.group({ name: ['', [Validators.required]] }),
       ]),
     });
+  }
+  ngOnInit(): void {
+    this.articleId = this.route.snapshot.paramMap.get('id');
+    if (this.articleId) {
+      this.service.getArticleDetail(this.articleId).subscribe({
+        next: (res) => {
+          console.log(res.data);
+          this.articleForm.patchValue({
+            title: res.data.title,
+            description: res.data.description,
+            grant_type: 1,
+            content: res.data.content,
+          });
+          // this.htmlContentFromBackend = this.sanitizer.bypassSecurityTrustHtml(
+          //   res.data.content
+          // );
+          // console.log(this.htmlContentFromBackend);
+          tinymce.get('mytextarea')?.setContent(res.data.content);
+          this.articleForm.setControl(
+            'topics',
+            this.fb.array(
+              res.data.topics.map((topic) =>
+                this.fb.group({ name: topic.name })
+              )
+            )
+          );
+          this.articleForm.setControl(
+            'tags',
+            this.fb.array(
+              res.data.tags.map((tag) => this.fb.group({ name: tag.name }))
+            )
+          );
+        },
+        error: () => {
+          this.router.navigate(['specialist/add-article']);
+        },
+      });
+    }
   }
   ngAfterViewInit(): void {
     console.log(this.getArrayControl('topics', 0));
@@ -122,6 +165,7 @@ export class AddArticleComponent implements AfterViewInit {
     this.tagsArray.push(newTags);
   }
   deleteTopics(index) {
+    console.log(index);
     this.topicsArray.removeAt(index);
   }
   deleteTags(index) {
@@ -152,13 +196,40 @@ export class AddArticleComponent implements AfterViewInit {
     this.service.getGrantType().subscribe({
       next: (res) => {
         this.isLoading = false;
-        console.log(res);
         this.grantType = res.data;
       },
       error: (error) => {
         this.isLoading = false;
       },
     });
+  }
+  getTopics() {
+    this.isLoading = true;
+    this.service.getTopics().subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.topicsOption = res.data;
+      },
+      error: (error) => {
+        this.isLoading = false;
+      },
+    });
+  }
+  getTags() {
+    console.log(this.tagsOption);
+    if (this.tagsOption) return;
+    else {
+      this.isLoading = true;
+      this.service.getTags().subscribe({
+        next: (res) => {
+          this.isLoading = false;
+          this.tagsOption = res.data;
+        },
+        error: (error) => {
+          this.isLoading = false;
+        },
+      });
+    }
   }
   public get Topics() {
     return;
@@ -170,11 +241,20 @@ export class AddArticleComponent implements AfterViewInit {
     this.service.goToMyArticle();
   }
   publishedArticle() {
-    const articleContent = this.articleForm.value;
-    this.service.publishArticle(articleContent).subscribe((res) => {
-      console.log(res);
-      this.service.goToArticleDetail(res.id);
-    });
+    if (this.articleId) {
+      const updateArticle = this.articleForm.value;
+      this.service
+        .updateArticleDetail(this.articleId, updateArticle)
+        .subscribe((res) => {
+          console.log();
+          this.router.navigate(['specialist/my-articles']);
+        });
+    } else {
+      const articleContent = this.articleForm.value;
+      this.service.publishArticle(articleContent).subscribe((res) => {
+        this.service.goToArticleDetail(res.id);
+      });
+    }
   }
   //   example_image_upload_handler:any = (blobInfo, progress) => new Promise((resolve, reject) => {
   //   const xhr = new XMLHttpRequest();

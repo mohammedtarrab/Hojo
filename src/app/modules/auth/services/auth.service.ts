@@ -86,7 +86,6 @@ export class AuthService {
   profile(profile) {
     let id;
     this.user.subscribe((res) => {
-      console.log(res);
       id = res.id;
     });
     const url = this.endPoint.createUrlWithPathVariables(

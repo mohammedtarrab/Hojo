@@ -1,4 +1,3 @@
-<button (click)="replay()"> Replay</button>
 <div *ngIf="article; else noArticle" class="article-detail">
   <!-- Article Status -->
   <div class="container">
@@ -56,7 +55,7 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <img [src]="article.specialist_details.image" alt="Author's photo" />
+          <img [src]="article.specialist_details?.image" alt="Author's photo" />
           <!-- <div class="author-details"> -->
           <span class="author-name">{{ article.specialist_details.name }}</span>
           <button

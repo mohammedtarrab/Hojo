@@ -10,4 +10,31 @@
     .actions {
     }
   }
+  .form-group {
+    .content-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      .name {
+        font-style: italic;
+        font-size: 14px;
+        padding: 12px;
+        color: var(--title-heading);
+        border: 1px solid var(--white-light);
+        display: flex;
+        align-items: center;
+      }
+      .icon {
+        cursor: pointer;
+        width: fit-content;
+        height: 16px !important;
+        &svg {
+          width: 20px;
+          height: 20px;
+          scale: 1;
+        }
+      }
+    }
+  }
 }

@@ -1,9 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 export interface Specialist {
   image: string;
   name: string;
   bio: string;
   address: string;
+  id: number;
 }
 @Component({
   selector: 'app-specialists-list',
@@ -14,11 +17,22 @@ export class SpecialistsListComponent implements OnInit {
   @Input('specialists') specialists: Specialist[];
   @Input('accessTranslation') accessTranslation: string;
   @Input('meta') meta: string;
-  @Input('home') home = true;
+  @Input('role') role = '';
 
-  constructor() {}
+  constructor(private router: Router, private guest: GuestService) {}
   ngOnInit(): void {}
   defaultImage(event) {
     event.target.src = '../../../../assets/image/back.png';
+  }
+  specialistsDetail(id) {
+    if (this.role === 'guest') return;
+    else {
+      console.log('hy');
+      console.log(id);
+      this.guest.showFooter.next(false);
+
+      this.guest.showFooterForce = false;
+      this.router.navigate(['specialist/specialist-detail', id]);
+    }
   }
 }

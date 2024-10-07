@@ -1,7 +1,11 @@
 <div class="form-group">
   <div class="filter-container" [formGroup]="filterGroup1">
     <div class="filter-grid-row-1">
-      <div class="filter-body" *ngFor="let field of getKeys1; let i = index">
+      <div
+        style="padding-top: 1.5rem !important"
+        class="filter-body"
+        *ngFor="let field of getKeys1; let i = index"
+      >
         <label>{{ fields1[field]?.label }}</label>
         <mat-form-field
           *ngIf="fields1[field].type !== 'selector'"
@@ -60,7 +64,7 @@
         </mat-form-field>
       </div>
 
-      <div class="fixed-button">
+      <div style="margin-top: 1.5rem !important" class="fixed-button">
         <button (click)="filter()" mat-raised-button>
           {{ accessTranslation + ".search" | translate }}
         </button>

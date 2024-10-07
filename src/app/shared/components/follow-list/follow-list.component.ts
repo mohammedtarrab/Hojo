@@ -1,0 +1,19 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { follower } from 'src/app/modules/Specialist/specialist-section/specialist-detail/specialist-detail.component';
+
+@Component({
+  selector: 'app-follow-list',
+  templateUrl: './follow-list.component.html',
+  styleUrls: ['./follow-list.component.scss'],
+})
+export class FollowListComponent {
+  @Input('activeList') activeList = '';
+  @Output('triggerFollow') triggerFollow: EventEmitter<any> =
+    new EventEmitter<any>();
+  @Input('followers') followers: follower[];
+  @Input('following') following: follower[];
+  emitEvent(follower) {
+    // follower.is_follow = !follower.is_follow;
+    this.triggerFollow.emit(follower);
+  }
+}

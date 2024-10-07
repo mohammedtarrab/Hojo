@@ -18,14 +18,17 @@ export class MyArticleService {
     private route: ActivatedRoute
   ) {}
   getGrantType() {
-    this.url = this.endpoint.createUrl('grant/type/list');
+    this.url = this.endpoint.createUrl('grant/types/list');
     return this.http.get(this.url, { headers: { skip: 'true' } });
   }
   getTopics() {
     this.url = this.endpoint.createUrl('blog/topics');
     return this.http.get(this.url, this.skip);
   }
-  getTags() {}
+  getTags() {
+    this.url = this.endpoint.createUrl('blog/tags');
+    return this.http.get(this.url, this.skip);
+  }
   publishArticle(articleContent) {
     this.url = this.endpoint.createUrl('article/store');
     return this.http.post(this.url, articleContent);
@@ -39,6 +42,10 @@ export class MyArticleService {
   getArticleDetail(id) {
     this.url = this.endpoint.createUrlWithPathVariables('blog/show', [id]);
     return this.http.get(this.url);
+  }
+  updateArticleDetail(id, updateArticle) {
+    this.url = this.endpoint.createUrlWithPathVariables('article/update', [id]);
+    return this.http.put(this.url, updateArticle);
   }
   like(data) {
     this.url = this.endpoint.createUrl('blog/toggle-like');

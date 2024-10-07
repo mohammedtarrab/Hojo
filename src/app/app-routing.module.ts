@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { Route, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './core/guards/authentication.guard';
 import { availableRoutes } from './core/constants/routes';
+import { CanDeactivateGuard } from './core/guards/CanDeactivate.guard';
+import { RoleGuard } from './core/guards/role-guard.guard';
 
 const routes: Routes = [
   {
@@ -20,6 +22,7 @@ const routes: Routes = [
       import('./modules/Specialist/specialist-layout.module').then(
         (m) => m.SpecialistLayoutModule
       ),
+    canActivate: [RoleGuard],
   },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
   // {
