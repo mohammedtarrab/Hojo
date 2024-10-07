@@ -55,7 +55,6 @@ export class AuthGuard  {
 
     // Check if the user is authenticated
     if (userEmail && token) {
-      console.log('have Token');
       return true; // Allow access to LayoutModule
     } else {
       // Redirect to the auth module if not authenticated

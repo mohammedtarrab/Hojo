@@ -13,4 +13,6 @@ export class ReplayComponent {
     public dialogRef: MatDialogRef<ReplayComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { comment: comments; replay: UntypedFormControl }
   ) {}
+  replay(){}
+  cancel(){}
 }

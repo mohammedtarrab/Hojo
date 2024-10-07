@@ -49,12 +49,11 @@ export class SignUpComponent implements OnInit {
     this.auth.signup(this.signupForm.value).subscribe({
       next: (res) => {
         if (res && res.data) {
-          console.log(res);
           const data = JSON.stringify(res.data);
           localStorage.setItem('user', data);
           this.auth.user.next(res.data);
           this.router.navigate(['auth/verification-code']);
-        } else console.log('fuck you');
+        } else console.log();
       },
     });
   }

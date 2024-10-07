@@ -1,0 +1,24 @@
+<div class="work-experience">
+  <div class="title-content d-f">
+    <mat-icon class="icon" svgIcon="work_experience"></mat-icon>
+    <h1 class="title d-f">Work Experience</h1>
+  </div>
+  <div class="table-container">
+    <table class="experience-table">
+      <thead>
+        <tr>
+          <th>Grant Type</th>
+          <th>Work Experience</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let experience of workExperience">
+          <td>{{ experience.grant_type }}</td>
+          <td>
+            {{ experience.description }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

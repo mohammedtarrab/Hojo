@@ -27,15 +27,12 @@ export class ArticlesListComponent {
     private auth: AuthService,
     private dialog: DialogService
   ) {
-    console.log(this.articles);
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        console.log('Navigation ended:', event.url);
       }
     });
   }
   ngOnInit(): void {
-    console.log(localStorage);
     const userJSON = localStorage.getItem('user');
     const userData = userJSON ? JSON.parse(userJSON) : null;
     this.user_type = userData.user_type;
@@ -54,7 +51,7 @@ export class ArticlesListComponent {
   }
   editArticle(e: Event, id) {
     e.stopPropagation();
-    this.router.navigate(['../edit-article', id], { relativeTo: this.route });
+    this.router.navigate(['specialist/edit-article', id]);
   }
   deleteArticle(e: Event, id) {
     e.stopPropagation();
@@ -63,11 +60,8 @@ export class ArticlesListComponent {
         size: 'm',
       })
       .subscribe((res) => {
-        console.log(res);
-        console.log(id);
         if (!!res) {
           this.service.deleteArticle(id).subscribe((res) => {
-            console.log(res);
             this.articles = res.data;
           });
         }

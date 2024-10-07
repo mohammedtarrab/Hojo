@@ -52,14 +52,12 @@ export class FilterComponent implements OnInit {
     const form1 = {};
     if (this.fields1) {
       for (let key in this.fields1) {
-        console.log(key);
         const controlName = this.fields1[key].control;
         if (controlName) {
           form1[controlName] = new UntypedFormControl('');
         }
       }
       this.filterGroup1 = new UntypedFormGroup(form1);
-      console.log(this.filterGroup1);
     }
     if (this.fields2) {
       for (let key in this.fields2) {
@@ -78,7 +76,6 @@ export class FilterComponent implements OnInit {
       this.filterGroup1.value,
       this.filterGroup2?.value
     );
-    console.log(comineGroup);
     if (this.filterGroup1 || this.filterGroup2) {
       this.paginationConfig.emit(comineGroup);
       // this.service

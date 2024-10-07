@@ -36,6 +36,9 @@ p {
   color: var(--title-heading);
   margin-bottom: 8px !important;
   text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .location {

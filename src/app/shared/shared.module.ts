@@ -12,14 +12,18 @@ import { PaginationComponent } from './components/pagination/pagination.componen
 import { GrantsListComponent } from './components/grants-list/grants-list.component';
 import { DeleteDialogComponent } from './components/delete-dialog/delete-dialog.component';
 import { GrantsComponent } from './components/grants/grants.component';
+import { WorkExperienceComponent } from './components/work-experience/work-experience.component';
+import { FollowListComponent } from './components/follow-list/follow-list.component';
 import { ArticlesListComponent } from './components/articles-list/articles-list.component';
 import { ReplayComponent } from './dialog/replay/replay.component';
 import { SpecialistsListComponent } from './components/specialists-list/specialists-list.component';
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FilterComponent } from './components/filter/filter.component';
+import { RoleGuard } from '../core/guards/role-guard.guard';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
+import { GuestService } from '../modules/guest/services/guest-service.service';
 export function playerFactory() {
   return player;
 }
@@ -40,6 +44,8 @@ const declarations = [
   SpecialistsListComponent,
   DeleteDialogComponent,
   ReplayComponent,
+  WorkExperienceComponent,
+  FollowListComponent,
   // SignInComponent
 ];
 
@@ -53,6 +59,6 @@ const declarations = [
     LottieModule.forRoot({ player: playerFactory }),
   ], // Import CommonModule here, but don't include it in exports
   exports: [...declarations, MaterialModule, TranslateModule, LottieModule], // Export declarations so they can be used in other modules
-  providers: [],
+  providers: [RoleGuard,GuestService],
 })
 export class SharedModule {}

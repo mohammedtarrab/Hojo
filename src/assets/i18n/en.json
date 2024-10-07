@@ -2,6 +2,7 @@
   "previous": "Previous",
   "next": "Next",
   "filter": {
+    "name": "Name",
     "enter_title": "Enter Title",
     "enter_amount": "Enter Amount",
     "enter_name": "Enter Name",
@@ -116,7 +117,8 @@
     "request_specialist": "Request Specialist",
     "all_specialist": "All Specialist",
     "more_filter": "More Filter",
-    "search": "Search"
+    "search": "Search",
+    "read_more": "Read More"
   },
   "specialists": {
     "my_articles": "My Articles",

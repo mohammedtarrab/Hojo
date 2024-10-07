@@ -37,7 +37,6 @@ export class ArticleDetailComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getArticleDetail(id).subscribe((res) => {
-      console.log(res);
       const article: articleDetail = res.data;
       this.handleStatus(article.status);
       this.article = article;
@@ -79,7 +78,6 @@ export class ArticleDetailComponent implements OnInit {
                 comment.likes += previousState.comment ? -1 : 1; // Reverse the like change
               }
               // Log the error (optional)
-              console.error('Like request failed:', error);
               // Return an empty observable to complete the stream
               return EMPTY;
             })
@@ -90,11 +88,9 @@ export class ArticleDetailComponent implements OnInit {
     this.replayControl = new UntypedFormControl('');
   }
   follow(id) {
-    console.log('hi');
     const isFollow = this.article.specialist_details.is_follow;
     this.article.specialist_details.is_follow = !isFollow;
     this.service.follow(id).subscribe((res) => {
-      console.log(res);
     });
   }
   like(id, type, comment?: any) {
@@ -105,7 +101,6 @@ export class ArticleDetailComponent implements OnInit {
     this.article.is_saved = !this.article.is_saved;
     const data = { id: id, type: type };
     this.service.saved(data).subscribe((res) => {
-      console.log(res);
     });
   }
   replay(comment?) {
@@ -118,7 +113,6 @@ export class ArticleDetailComponent implements OnInit {
         if (res) {
           const data = { article_id: this.replayControl.value, id: comment.id };
           this.service.replayComment(data).subscribe((res) => {
-            console.log(res);
           });
         }
       });
@@ -131,7 +125,6 @@ export class ArticleDetailComponent implements OnInit {
       .subscribe((accept) => {
         if (accept) {
           this.service.delete(id).subscribe((res) => {
-            console.log(res);
             if (!type || type === undefined || type === null)
               this.service.goToMyArticle();
           });

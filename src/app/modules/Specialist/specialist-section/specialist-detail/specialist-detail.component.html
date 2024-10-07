@@ -1,0 +1,81 @@
+<div *ngIf="specialistDetail" class="specialist-detail">
+  <div class="container">
+    <mat-icon
+      (click)="leave()"
+      class="left-arrow"
+      svgIcon="left-arrow"
+    ></mat-icon>
+    <!-- <div class="header">
+      <div class="title-contnent d-f mb-8">
+        <h1 class="title">
+          Community Infrastructure Improvement Grant (24 Specialist)
+        </h1>
+      </div>
+      <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p>
+    </div> -->
+    <div class="profile-container">
+      <div class="profile-image">
+        <img class="image" [src]="specialistDetail.image" />
+      </div>
+      <div class="profile-card">
+        <div class="profile-info">
+          <div class="profile-name">
+            <h1 class="name">
+              {{
+                activeList.length === 0
+                  ? specialistDetail.name
+                  : activeList === "followers"
+                  ? "followers (" + specialistDetail.followers_count + ")"
+                  : "Following (" + specialistDetail.following_count + ")"
+              }}
+              <span class="circle"></span>
+              <button (click)="follow(specialistDetail)" class="no-decor">
+                {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
+              </button>
+            </h1>
+          </div>
+
+          <div *ngIf="activeList.length === 0" class="follow d-f">
+            <span class="Followers">
+              {{ specialistDetail.followers_count }}
+              <button (click)="activeList = 'followers'" class="no-decor">
+                Followers
+              </button></span
+            >
+            <span class="Following"
+              >{{ specialistDetail.following_count }}
+              <button (click)="activeList = 'following'" class="no-decor">
+                Following
+              </button></span
+            >
+          </div>
+          <ng-container *ngIf="activeList.length === 0">
+            <p class="location shared">
+              <mat-icon svgIcon="location"></mat-icon>
+              {{ specialistDetail.address }}
+            </p>
+            <p class="email shared">
+              <mat-icon svgIcon="email"></mat-icon>
+              {{ specialistDetail.email }}
+            </p>
+            <p class="description b-b pb-1">
+              {{ specialistDetail.bio }}
+            </p>
+            <div class="work-experience pt-1">
+              <app-work-experience
+                [workExperience]="specialistDetail.experience"
+              ></app-work-experience>
+            </div>
+          </ng-container>
+          <app-follow-list
+            *ngIf="activeList.length !== 0"
+            (triggerFollow)="follow($event)"
+            [activeList]="activeList"
+            [followers]="specialistDetail.followers"
+            [following]="specialistDetail.following"
+          ></app-follow-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

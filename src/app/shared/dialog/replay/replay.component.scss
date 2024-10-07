@@ -1,10 +1,12 @@
+@use "../../../../assets/styles/_mixins" as mixin;
 .replay {
   .header {
-    max-height: 82px;
+    height: 82px;
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
     padding-left: 2rem;
+    background-color: var(--main-color);
     .heading {
       font-size: 18px;
       font-weight: bold;
@@ -16,21 +18,55 @@
     margin-bottom: 40px;
     padding: 0 30px;
     .comment-detail {
-      margin-bottom: 92px;
+      margin-bottom: 90px;
       .detail {
+        padding-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--title-heading);
+        .image {
+          height: 48px;
+          width: 48px;
+          border-radius: 50%;
+        }
         &:first-child {
           font-weight: bold;
-          margin-bottom: 0.5rem;
-          color: var(--title-heading);
+          margin-bottom: 1rem;
         }
       }
-      .content{
-        font-size: 1rem;
+      .content {
+        font-size: 14px;
         color: var(--title-heading);
+        line-height: 1.3;
       }
     }
     .replay-comment {
       margin-bottom: 40px;
+    }
+    .replay-comment {
+      @include mixin.none-radius-dialog;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      button {
+        width: 100%;
+        height: 46px;
+        font-size: 14px;
+      }
+      .cancel {
+        border: 0;
+        border-radius: 0;
+      }
+      .replay {
+        max-width: 225px;
+        background-color: var(--primary-green);
+        color: white;
+        border-radius: 0;
+          height: 46px;
+      }
     }
   }
 }

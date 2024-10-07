@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
@@ -7,6 +8,9 @@ import { ApiHttpService } from 'src/app/core/services/api-http.service';
   providedIn: 'root',
 })
 export class SpecialistService {
+  skip = { headers: { skip: 'true' } };
+  // followSubject = new Subject<{ id: any }>();
+  url = '';
   constructor(
     private endpoint: ApiEndpointsService,
     private http: ApiHttpService
@@ -30,5 +34,39 @@ export class SpecialistService {
       id,
     ]);
     return this.http.delete(url);
+  }
+  grantType() {
+    const url = this.endpoint.createUrl('grant/types/list');
+    return this.http.get(url, this.skip);
+  }
+  getSpecialist(current_page, filter?) {
+    let url = this.endpoint.createUrlWithQueryParameters(
+      `specialists/list`,
+      (qs: QueryStringParameters) => {
+        if (filter) {
+          for (let key in filter) {
+            if (filter[key]) {
+              qs.push(`filter[${key}]`, filter[key]);
+            }
+          }
+        }
+        qs.push('page', current_page);
+      }
+    );
+    return this.http.get(url);
+  }
+  getSpecialistDetail(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('specialists/details', [
+      id,
+    ]);
+    return this.http.get(this.url);
+  }
+  like(data) {
+    this.url = this.endpoint.createUrl('blog/toggle-like');
+    return this.http.post(this.url, data, this.skip);
+  }
+  follow(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('follow-toggle', [id]);
+    return this.http.post(this.url, '', this.skip);
   }
 }

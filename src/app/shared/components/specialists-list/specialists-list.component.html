@@ -1,5 +1,10 @@
 <div class="specialist-list">
-  <div class="card" *ngFor="let specialist of specialists">
+  <div
+    class="card"
+    *ngFor="let specialist of specialists"
+    [style.cursor]="role !== 'guest' ? 'pointer' : 'default'"
+    (click)="specialistsDetail(specialist.id)"
+  >
     <div style="margin: 0 20px" class="card-content">
       <img
         [src]="specialist?.image"
@@ -7,14 +12,14 @@
         class="card-img"
       />
       <h3>{{ specialist.name }}</h3>
-      <p>{{ specialist.bio }}</p>
+      <p style="height: 20px;" class="bio">{{ specialist.bio }}</p>
       <p class="location">
         <mat-icon svgIcon="location"></mat-icon>
 
         {{ specialist.address }}
       </p>
       <button class="btn btn-primary">
-        {{ accessTranslation + ".request_specialist" | translate }}
+        {{ role === "guest" ? "Request Specialist" : "Read More" }}
       </button>
     </div>
   </div>

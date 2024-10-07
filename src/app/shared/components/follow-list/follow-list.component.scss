@@ -1,0 +1,41 @@
+.person-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  img {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+  }
+  .person-definition {
+    .name {
+      color: #101828;
+      font-weight: 600;
+    }
+    .des {
+      color: #959a96;
+    }
+  }
+}
+.person-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--white-light);
+  &:last-child {
+    border-bottom: none;
+  }
+}
+button {
+  font-size: 14px;
+  font-weight: bold;
+  width: 100px;
+  padding: 0 50 px;
+  height: 40px;
+  letter-spacing: 0.21px;
+  color: var(--white-title) !important;
+  background-color: var(--primary-green);
+  border-radius: 0;
+  margin-top: 10px !important;
+}

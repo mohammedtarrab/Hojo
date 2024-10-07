@@ -1,0 +1,31 @@
+@use "../../../../../assets/styles/_mixins" as mixins;
+.all-specialist {
+  .specialist-container {
+    margin-top: 48px;
+    padding: 0 139px;
+    .header {
+      border-bottom: 1px solid var(--white-light);
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding-bottom: 1rem;
+      .title {
+        .count-specialist {
+          @include mixins.total-heading;
+          margin-bottom: 10px !important;
+        }
+      }
+      .icons {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        .group-icon {
+          width: 46px;
+          scale: 2.35;
+          display: flex;
+          align-items: center;
+          margin-top: 3px !important;
+        }
+      }
+    }
+  }
+}

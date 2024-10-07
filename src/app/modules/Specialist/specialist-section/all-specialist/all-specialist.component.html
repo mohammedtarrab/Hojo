@@ -1,0 +1,36 @@
+<div class="all-specialist">
+  <div class="specialist-container">
+    <div class="header d-f b-b">
+      <div class="title">
+        <h1 class="count-specialist">All Specialist ({{ all_specialist }})</h1>
+      </div>
+      <div class="icons">
+        <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
+      </div>
+    </div>
+
+    <div class="container-filter">
+      <app-filter
+        [fieldsRow1]="filterObject"
+        [metaData]="paginationConfig"
+        (paginationConfig)="updateFilter($event)"
+      ></app-filter>
+    </div>
+    <div class="specialists-container b-b">
+      <app-specialists-list
+        [specialists]="specialist"
+        [role]="'specialist'"
+        [accessTranslation]="'guest'"
+      ></app-specialists-list>
+    </div>
+    <div
+      style="padding-bottom: 70px; margin-bottom: 1rem"
+      class="pagination-container"
+    >
+      <app-pagination
+        [paginationConfig]="paginationConfig"
+        (newData)="updatePage($event)"
+      ></app-pagination>
+    </div>
+  </div>
+</div>

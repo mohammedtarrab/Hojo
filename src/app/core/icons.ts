@@ -1,4 +1,6 @@
 export const icons = [
+  { name: 'work_experience', url: '../assets/icons/work_experience.svg' },
+  { name: 'email', url: '../assets/icons/email.svg' },
   { name: 'book-open', url: '../assets/icons/book-open.svg' },
   { name: 'bars', url: '../assets/icons/bars.svg' },
   { name: 'leave-dialog', url: '../assets/icons/leave-dialog.svg' },
@@ -32,7 +34,7 @@ export const icons = [
   { name: 'left-arrow', url: '../assets/icons/left-arrow.svg' },
 
   //
-  // 
+  //
   { name: 'assistance', url: '../assets/icons/grant-assistance.svg' },
   { name: 'matching', url: '../assets/icons/grant-matching.svg' },
   { name: 'save', url: '../assets/icons/save.svg' },

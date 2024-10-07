@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
-import { BehaviorSubject, map, Observable, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 
@@ -11,6 +11,8 @@ import { FormGroup } from '@angular/forms';
 })
 export class GuestService {
   home: boolean;
+  showFooter = new BehaviorSubject<boolean>(true);
+  showFooterForce: boolean;
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
@@ -27,7 +29,6 @@ export class GuestService {
 
     // Add the 'page' parameter separately
     queryParams['page'] = params.page;
-
     // Loop through the params object to add filters
     if (params && Object.keys(params).length > 0) {
       for (let key in params) {

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -20,7 +19,7 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { LayoutModule } from './modules/layout/layout.module';
 import { AuthInterceptorService } from './core/http-interceptor/interceptor.interceptor';
 import { SharedModule } from './shared/shared.module';
-import { LoaderComponent } from './core/components/loader/loader.component'; 
+import { LoaderComponent } from './core/components/loader/loader.component';
 
 @NgModule({
   declarations: [AppComponent,LoaderComponent],

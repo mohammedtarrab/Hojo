@@ -80,7 +80,6 @@ export class SpecialistComponent implements OnInit {
   getSpecialist() {
     const params = { ...this.filterValue, page: this.metaData.current_page };
     this.service.getSpecialist(params).subscribe((res) => {
-      console.log(res);
       this.specialists = res.data;
       this.metaData = res.meta;
       this.all_specialist = res?.all_specialist;
