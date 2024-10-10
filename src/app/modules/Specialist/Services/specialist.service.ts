@@ -3,6 +3,7 @@ import { Subject } from 'rxjs';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
+import { Observable } from 'tinymce';
 
 @Injectable({
   providedIn: 'root',
@@ -28,12 +29,23 @@ export class SpecialistService {
     );
     return this.http.get(url);
   }
-  getTopics() {}
+  getTopics() {
+    this.url = this.endpoint.createUrl('blog/topics');
+    return this.http.get(this.url, this.skip);
+  }
+  getSpecialists() {
+    this.url = this.endpoint.createUrl('specialists');
+    return this.http.get(this.url, this.skip);
+  }
   deleteArticle(id) {
     const url = this.endpoint.createUrlWithPathVariables('article/delete', [
       id,
     ]);
     return this.http.delete(url);
+  }
+  saveArticle(info) {
+    this.url = this.endpoint.createUrl('toggle-save');
+    return this.http.post(this.url, info, this.skip);
   }
   grantType() {
     const url = this.endpoint.createUrl('grant/types/list');

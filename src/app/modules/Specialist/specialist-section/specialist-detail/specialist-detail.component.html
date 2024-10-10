@@ -1,18 +1,24 @@
 <div *ngIf="specialistDetail" class="specialist-detail">
   <div class="container">
-    <mat-icon
-      (click)="leave()"
-      class="left-arrow"
-      svgIcon="left-arrow"
-    ></mat-icon>
-    <!-- <div class="header">
-      <div class="title-contnent d-f mb-8">
+    <div class="header">
+      <div class="title-contnent d-f mb-8 pb-8">
+        <mat-icon
+          (click)="leave()"
+          class="left-arrow"
+          svgIcon="left-arrow"
+        ></mat-icon>
         <h1 class="title">
-          Community Infrastructure Improvement Grant (24 Specialist)
+          {{
+            activeList.length === 0
+              ? specialistDetail.name + " Details"
+              : activeList === "followers"
+              ? "My Followers "
+              : "My Following "
+          }}
         </h1>
       </div>
-      <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p>
-    </div> -->
+      <!-- <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p> -->
+    </div>
     <div class="profile-container">
       <div class="profile-image">
         <img class="image" [src]="specialistDetail.image" />
@@ -25,14 +31,14 @@
                 activeList.length === 0
                   ? specialistDetail.name
                   : activeList === "followers"
-                  ? "followers (" + specialistDetail.followers_count + ")"
+                  ? "Followers (" + specialistDetail.followers_count + ")"
                   : "Following (" + specialistDetail.following_count + ")"
               }}
-              <span class="circle"></span>
-              <button (click)="follow(specialistDetail)" class="no-decor">
-                {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
-              </button>
             </h1>
+            <span class="circle"></span>
+            <button (click)="follow(specialistDetail)" class="no-decor">
+              {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
+            </button>
           </div>
 
           <div *ngIf="activeList.length === 0" class="follow d-f">

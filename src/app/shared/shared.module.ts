@@ -8,6 +8,7 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { NotifierComponent } from './components/notifier/notifier.component';
 import { ImagePickerComponent } from './components/image-picker/image-picker.component';
+import { SavedArticleComponent } from './components/saved-article/saved-article.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { GrantsListComponent } from './components/grants-list/grants-list.component';
 import { DeleteDialogComponent } from './components/delete-dialog/delete-dialog.component';
@@ -45,6 +46,7 @@ const declarations = [
   DeleteDialogComponent,
   ReplayComponent,
   WorkExperienceComponent,
+  SavedArticleComponent,
   FollowListComponent,
   // SignInComponent
 ];

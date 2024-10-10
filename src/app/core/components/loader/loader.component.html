@@ -1,5 +1,6 @@
-<div class="spinner-loader" *ngIf="opened" style="z-index: 10000">
+<div class="spinner-loader" *ngIf="opened" style="z-index: 1000000">
     <ng-lottie [options]="loaderSvg" class="loader"></ng-lottie>
     <!-- <mat-spinner></mat-spinner> -->
   </div>
+  <div *ngIf="opened" class="spinner-loader-backdrop"style="z-index: 1000000" ></div>
   

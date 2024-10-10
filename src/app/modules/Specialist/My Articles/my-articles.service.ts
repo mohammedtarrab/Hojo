@@ -63,10 +63,21 @@ export class MyArticleService {
     this.url = this.endpoint.createUrlWithPathVariables('article/delete', [id]);
     return this.http.delete(this.url);
   }
-  replayComment(body: { article_id: any; id: any }) {
-    this.url = this.endpoint.createUrlWithPathVariables('comment/reply', [
-      body.id,
+  replayComment(body: { article_id: any; content: any }) {
+    this.url = this.endpoint.createUrlWithPathVariables('blog/comment/reply', [
+      body.article_id,
     ]);
     return this.http.post(this.url, body);
+  }
+  sendCommit(body) {
+    this.url = this.endpoint.createUrl('blog/comment/add');
+    return this.http.post(this.url, body, this.skip);
+  }
+  deleteComment(commentId) {
+    this.url = this.endpoint.createUrlWithPathVariables(
+      'blog/comment/delete',
+      commentId
+    );
+    return this.http.delete(this.url);
   }
 }

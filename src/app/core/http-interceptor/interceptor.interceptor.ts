@@ -46,12 +46,13 @@ export class AuthInterceptorService
     storedUser
       ? this.authenticationService.user.next(JSON.parse(storedUser))
       : null;
-    if (!req.url.includes('svg') || !req.headers.has('skip')) {
+    if (!req.url.includes('svg') && !req.headers.has('skip')) {
       this.loaderService.setLoading(true, req.url);
-    }
-    if (req.headers.has('skip')) {
-      this.loaderService.setLoading(false, req.url);
-    }
+    } else this.loaderService.setLoading(false, req.url);
+
+    // if (req.headers.has('skip')) {
+    //   this.loaderService.setLoading(false, req.url);
+    // }
     return this.authenticationService.user.pipe(
       take(1),
       exhaustMap((user) => {
@@ -87,33 +88,29 @@ export class AuthInterceptorService
           map((event: HttpResponse<any>) => {
             if (event instanceof HttpResponse) {
               if (event.status === 200 && event.body?.message) {
-                if (event?.body?.is_not_delete?.length > 0)
-                  this.notifier.showNotification(
-                    event.body.message,
-                    'success',
-                    true
-                  );
-                else
-                  this.notifier.showNotification(
-                    event.body.message,
-                    'success',
-                    true
-                  );
-              }
-              this.loaderService.setLoading(false, req.url);
-            }
-            if (event.status === 200 && event.body?.message) {
-              if (event?.body?.is_not_delete?.length > 0) {
-                // Handle your condition
-              }
-            } else {
-              if (event.body?.message)
+                // if (event?.body?.is_not_delete?.length > 0)
                 this.notifier.showNotification(
                   event.body.message,
-                  'error',
+                  'success',
                   true
                 );
+                // else {
+                //   if (event.status !== 200 && event.body?.message)
+                //     this.notifier.showNotification(
+                //       event.body.message,
+                //       'error',
+                //       true
+                //     );
+                // }
+                // else
+                //   this.notifier.showNotification(
+                //     event.body.message,
+                //     'success',
+                //     true
+                //   );
+              }
             }
+            this.loaderService.setLoading(false, req.url);
             return event;
           }),
           catchError((error) => {
@@ -125,9 +122,9 @@ export class AuthInterceptorService
             //   // Handle validation error
             // }
 
-            // if (error.status === 401) {
-            //   this.authenticationService.logout();
-            // }
+            if (error.status === 401) {
+              this.authenticationService.logout();
+            }
 
             // if (error.status === 500) {
             //   // Handle server error

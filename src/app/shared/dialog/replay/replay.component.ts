@@ -11,8 +11,13 @@ import { comments } from 'src/app/modules/Specialist/interface/comments.interfac
 export class ReplayComponent {
   constructor(
     public dialogRef: MatDialogRef<ReplayComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { comment: comments; replay: UntypedFormControl }
+    @Inject(MAT_DIALOG_DATA)
+    public data: { comment: comments; replay: UntypedFormControl }
   ) {}
-  replay(){}
-  cancel(){}
+  replay() {
+    this.dialogRef.close(true);
+  }
+  cancel() {
+    this.dialogRef.close(false);
+  }
 }

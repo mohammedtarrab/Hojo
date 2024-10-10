@@ -1,8 +1,9 @@
 <div *ngIf="article; else noArticle" class="article-detail">
   <!-- Article Status -->
   <div class="container">
+    <!-- is_author -->
     <div
-      *ngIf="article.status"
+      *ngIf="is_author"
       class="article-status-container"
       [ngClass]="statusClass(article.status)"
     >
@@ -11,7 +12,8 @@
         {{ articleStatus.des }}
       </p>
     </div>
-    <div class="action-group">
+    <!-- is_author -->
+    <div *ngIf="is_author" class="action-group">
       <button
         matTooltip="Edit"
         matTooltipPosition="left"
@@ -55,9 +57,10 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <img [src]="article.specialist_details?.image" alt="Author's photo" />
+          <img [src]="article.specialist_details.image" alt="Author's photo" />
           <!-- <div class="author-details"> -->
           <span class="author-name">{{ article.specialist_details.name }}</span>
+          <!-- <span class="circle"></span> -->
           <button
             class="follow-btn no-decor"
             (click)="follow(article.specialist_details.id)"
@@ -83,12 +86,12 @@
           <ng-container class="like">
             <button
               class="like-btn"
-              (click)="like(article.id, 'article')"
+              (click)="like(article, 'article')"
               mat-icon-button
             >
               <mat-icon
                 class="like-icon"
-                [ngClass]="{ is_like: !!article.is_liked }"
+                [ngClass]="{ is_liked: !!article.is_liked }"
                 svgIcon="like"
               ></mat-icon>
             </button>
@@ -144,45 +147,47 @@
       </div>
     </div>
 
-    <!-- Start Author Articles -->
-    <div *ngIf="suggestedArticles.length > 0" class="Authors-articles">
-      <h1>More from {{ article.specialist_details.name }}</h1>
-      <div class="article-content d-f">
-        <div *ngFor="let art of suggestedArticles" class="article-detail">
-          <img [src]="art.image" alt="" />
-          <div class="detail">
-            <h1 class="title">{{ art.title }}</h1>
-            <p class="des">
-              A comprehensive overview of the government grants landscape,
-              including how to find apply A comprehensive overview of the
-              government grants landscape, including how to find apply.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- End Author Articles -->
     <!-- start comment -->
-    <div class="comment-section">
-      <h1 class="comment-count">Comments {{ article.comments_count ?? 0 }}</h1>
+    <div #comment class="comment-section">
+      <h1 class="comment-count mb-2">
+        Comments ({{ article.comments_count ?? 0 }})
+      </h1>
 
       <div
         *ngFor="
           let comment of showMoreComments
             ? comments
-            : (comments | slice : 0 : 1)
+            : (comments | slice : 0 : 1);
+          let index = index
         "
         class="comment-parent"
       >
         <div class="comment-header">
-          <div class="comment-author-avatar">
-            <span class="avatar-initial">
-              <img [src]="comment.commenter_image" />
-            </span>
+          <div class="comment-explain">
+            <div class="comment-author-avatar">
+              <span class="avatar-initial">
+                <img [src]="comment.commenter_image" />
+              </span>
+            </div>
+            <div class="comment-details">
+              <div class="d-f">
+                <h4 class="comment-author mb-8">{{ comment.commenter }}</h4>
+                <span class="author-comment" *ngIf="is_author_comment">Author</span>
+              </div>
+              <h5 class="comment-time">{{ comment.created_date }}</h5>
+            </div>
           </div>
-          <div class="comment-details">
-            <h4 class="comment-author">{{ comment.commenter }}</h4>
-            <p class="comment-time">{{ comment.created_date }}</p>
+          <div *ngIf="is_author_comment" class="is_author_comment">
+            <button matTooltip="Edit" class="comment-btn no-decor">
+              <mat-icon svgIcon="edit-white"></mat-icon>
+            </button>
+            <button
+              matTooltip="Delete"
+              (click)="deleteComment(comment.id, index)"
+              class="comment-btn no-decor"
+            >
+              <mat-icon svgIcon="delete-white"></mat-icon>
+            </button>
           </div>
         </div>
         <div class="comment-body">
@@ -192,34 +197,48 @@
           </p>
         </div>
         <div class="comment-actions">
-          <button
-            (click)="like(comment.id, 'comment', comment)"
-            mat-icon-button
-          >
-            <mat-icon svgIcon="like"></mat-icon>
-          </button>
-          <span class="comment-likes">{{ comment.likes }} Likes</span>
-          <span class="comment-replies">{{ comment.reply_count }} Replies</span>
+          <div class="first-section">
+            <button
+              (click)="like(comment, 'comment')"
+              mat-icon-button
+              class="like-btn"
+            >
+              <mat-icon
+                class="like-icon"
+                [ngClass]="{ is_liked: !!comment.is_liked }"
+                svgIcon="like"
+              ></mat-icon>
+            </button>
+            <span class="comment-likes mr-1">{{ comment.likes }} Likes</span>
+            <span class="comment-replies"
+              >{{ comment.reply_count }} Replies</span
+            >
+          </div>
+
           <button (click)="replay(comment)" class="reply-btn">Reply</button>
         </div>
         <!-- Nested Replies -->
         <div *ngIf="comment.reply.length !== 0" class="comment-child">
-          <div class="reply" *ngFor="let reply of comment.reply">
+          <div
+            [ngClass]="{ 'allow-border': comment.reply.length > 0 }"
+            class="reply"
+            *ngFor="let reply of comment.reply"
+          >
             <div class="reply-header">
-              <div class="replay-author-detail">
+              <div class="replay-author-detail d-f">
                 <div class="reply-author-avatar">
                   <img [src]="reply.commenter_image" />
                 </div>
                 <div class="reply-details">
-                  <h4 class="reply-author">
+                  <h4 class="reply-author mb-8">
                     {{ reply.commenter }}
                     <span *ngIf="reply.is_author" class="author-tag"
                       >Author</span
                     >
                   </h4>
-                  <p class="reply-time">
+                  <h5 class="reply-time">
                     about {{ reply.created_date }} months ago
-                  </p>
+                  </h5>
                 </div>
               </div>
               <div *ngIf="reply.is_author" class="events">
@@ -236,10 +255,15 @@
             </div>
             <div class="reply-actions">
               <button
-                (click)="like(reply.id, 'comment', reply)"
+                (click)="like(reply, 'comment')"
                 mat-icon-button
+                class="like-btn"
               >
-                <mat-icon svgIcon="like"></mat-icon>
+                <mat-icon
+                  class="like-icon"
+                  [ngClass]="{ is_liked: !!reply.is_liked }"
+                  svgIcon="like"
+                ></mat-icon>
               </button>
               <span class="reply-likes">{{ reply.likes }} Likes</span>
             </div>
@@ -251,6 +275,30 @@
         <button (click)="showMoreComments = !showMoreComments">
           Show more comments ({{ article.comments_count }})
         </button>
+        <mat-icon
+          [ngStyle]="{
+            transform: showMoreComments ? 'rotate(180deg)' : 'none'
+          }"
+          svgIcon="down-arrow"
+        ></mat-icon>
+      </div>
+      <div
+        class="replay-comment"
+        [ngClass]="{ 'disabled-comment': pendingComment }"
+      >
+        <mat-form-field aria-disabled="true" appearance="outline">
+          <mat-icon svgIcon="comment" matPrefix></mat-icon>
+          <input
+            matInput
+            type="text"
+            [disabled]="pendingComment"
+            placeholder="-Add your Comment-"
+            [formControl]="commentControl"
+          />
+        </mat-form-field>
+        <button (click)="sendComment(article.id)" class="comment-btn no-decor">
+          <mat-icon svgIcon="save-profile"></mat-icon>
+        </button>
       </div>
     </div>
 
@@ -259,20 +307,22 @@
     <!-- start author section  -->
     <div class="author-section">
       <div class="author-info">
-        <div class="author-avatar">
+        <div class="author-avatar mb-1">
           <img [src]="article.specialist_details.image" />
         </div>
         <div class="author-details">
-          <h2>Written by {{ article.specialist_details.name }}</h2>
-          <p>{{ article.specialist_details.follower_count }} Followers</p>
+          <div class="author-details-style">
+            <h2>Written by {{ article.specialist_details.name }}</h2>
+            <p>{{ article.specialist_details.follower_count }} Followers</p>
+          </div>
+          <button
+            mat-stroked-button
+            (click)="follow(article.specialist_details.id)"
+            class="follow-btn"
+          >
+            {{ article.specialist_details.is_follow ? "UnFollow" : "Follow" }}
+          </button>
         </div>
-        <button
-          (click)="follow(article.specialist_details.id)"
-          class="follow-btn"
-        >
-          Follow
-          <!-- {{ article.specialist_details.is_follow ? "Follow" : "UnFollow" }} -->
-        </button>
       </div>
 
       <div class="more-articles">
@@ -284,7 +334,10 @@
             "
             class="article-card"
           >
-            <img [src]="article.image" alt="Navigating Government Grants" />
+            <div class="image-container">
+              <img src="../../../../../assets/image/footer.png" />
+            </div>
+
             <div class="article-info">
               <h4>{{ article.title }}</h4>
               <p>
@@ -295,7 +348,6 @@
         </div>
       </div>
     </div>
-
     <!-- end author section  -->
   </div>
 </div>

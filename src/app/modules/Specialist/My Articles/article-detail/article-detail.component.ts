@@ -1,4 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { MyArticleService } from '../my-articles.service';
 import { ActivatedRoute, Route, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -8,23 +14,25 @@ import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/d
 import { comments, replay } from '../../interface/comments.interface';
 import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
-import { UntypedFormControl } from '@angular/forms';
+import { FormControl, UntypedFormControl } from '@angular/forms';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
   styleUrls: ['./article-detail.component.scss'],
 })
 export class ArticleDetailComponent implements OnInit {
+  @ViewChild('comment') comment: ElementRef;
+  commentControl: FormControl;
   public article: articleDetail;
   replayControl: UntypedFormControl;
+  is_author: boolean;
+  is_author_comment: boolean;
+  like_type = '';
+  pendingComment: boolean;
   public articleStatus: { title: string; des: string };
   showMoreComments = false;
   // Create a Subject to hold the API calls
-  private likeSubject = new Subject<{
-    id: string;
-    type: string;
-    comment?: any;
-  }>();
+  private likeSubject = new Subject<any>();
 
   content: SafeHtml;
   comments: comments[];
@@ -33,52 +41,32 @@ export class ArticleDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
     private dialog: DialogService
-  ) {}
+  ) {
+    this.commentControl = new FormControl('');
+  }
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getArticleDetail(id).subscribe((res) => {
       const article: articleDetail = res.data;
       this.handleStatus(article.status);
       this.article = article;
+      this.is_author = res.is_author;
       this.comments = article.comments;
       this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
     });
     this.likeSubject
       .pipe(
-        switchMap(({ id, type, comment }) => {
-          const data = { id: id, type: type };
+        switchMap((object) => {
+          console.log(object.is_liked);
+          object.is_liked = !object.is_liked;
+          if (object.is_liked) object.likes++;
+          else object.likes--;
 
-          // Store previous state to revert in case of failure
-          const previousState = {
-            article: this.article.is_liked,
-            comment: comment ? comment.is_liked : null,
-          };
-
-          // Optimistically update the like state
-          if (type === 'article') {
-            this.article.is_liked = !this.article.is_liked;
-            this.article.likes += this.article.is_liked ? 1 : -1;
-          } else if (comment) {
-            comment.is_liked = !comment.is_liked;
-            comment.likes += comment.is_liked ? 1 : -1;
-          }
-
-          // Make the API call and return the observable
+          const data = { id: object.id, type: this.like_type };
+          console.log(object);
           return this.service.like(data).pipe(
-            tap(() => {
-              // Successfully liked/unliked, do nothing here
-            }),
+            tap(() => {}),
             catchError((error) => {
-              // Restore previous state in case of error
-              if (type === 'article') {
-                this.article.is_liked = previousState.article;
-                this.article.likes += previousState.article ? -1 : 1; // Reverse the like change
-              } else if (comment) {
-                comment.is_liked = previousState.comment;
-                comment.likes += previousState.comment ? -1 : 1; // Reverse the like change
-              }
-              // Log the error (optional)
-              // Return an empty observable to complete the stream
               return EMPTY;
             })
           );
@@ -90,20 +78,20 @@ export class ArticleDetailComponent implements OnInit {
   follow(id) {
     const isFollow = this.article.specialist_details.is_follow;
     this.article.specialist_details.is_follow = !isFollow;
-    this.service.follow(id).subscribe((res) => {
-    });
+    this.service.follow(id).subscribe((res) => {});
   }
-  like(id, type, comment?: any) {
-    this.likeSubject.next({ id, type, comment });
+  like(object, type: string) {
+    this.like_type = type;
+    this.likeSubject.next(object);
   }
 
   save(id, type) {
     this.article.is_saved = !this.article.is_saved;
     const data = { id: id, type: type };
-    this.service.saved(data).subscribe((res) => {
-    });
+    this.service.saved(data).subscribe((res) => {});
   }
   replay(comment?) {
+    this.replayControl.setValue('');
     this.dialog
       .openDialog(ReplayComponent, {
         size: 'l',
@@ -111,12 +99,32 @@ export class ArticleDetailComponent implements OnInit {
       })
       .subscribe((res) => {
         if (res) {
-          const data = { article_id: this.replayControl.value, id: comment.id };
-          this.service.replayComment(data).subscribe((res) => {
+          // window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          const data = {
+            article_id: comment.id,
+            content: this.replayControl.value,
+          };
+          this.service.replayComment(data).subscribe({
+            next: (res) => {
+              this.scrollToComment();
+              console.log(res);
+              this.article.comments = res.data;
+            },
+            error: () => {
+              this.scrollToComment();
+            },
           });
         }
       });
   }
+
+  scrollToComment() {
+    // Get the element's position and scroll to it
+    const elementPosition = this.comment.nativeElement.offsetTop;
+    window.scrollTo({ top: elementPosition, behavior: 'smooth' });
+  }
+
   delete(id, type?) {
     this.dialog
       .openDialog(DeleteDialogComponent, {
@@ -132,6 +140,44 @@ export class ArticleDetailComponent implements OnInit {
       });
   }
   editReplay(replay) {}
+  deleteComment(commentId, index) {
+    this.dialog
+      .openDialog(DeleteDialogComponent, {
+        size: 'm',
+      })
+      .subscribe((res) => {
+        if (res) {
+          this.service.deleteComment(commentId).subscribe((res) => {
+            // this.comments.slice(index);
+            this.comments = res.comments;
+            this.article.comments_count = res.comments_count;
+          });
+        } else return;
+      });
+  }
+  sendComment(articleId) {
+    if (this.commentControl.value.length === 0) return;
+    this.pendingComment = true;
+    const body = { article_id: articleId, content: this.commentControl.value };
+    this.commentControl.disable();
+    console.log(this.comments);
+    this.service.sendCommit(body).subscribe({
+      next: (res) => {
+        this.commentControl.enable();
+        this.pendingComment = false;
+        console.log(res);
+        this.commentControl.reset();
+        this.article.comments = res.data;
+        this.comments.push(res.data);
+        console.log(this.article.comments);
+        this.article.comments_count = res.comments_count;
+      },
+      error: () => {
+        this.commentControl.enable();
+        this.pendingComment = false;
+      },
+    });
+  }
   handleStatus(status: number): void {
     switch (status) {
       case 1:
@@ -177,6 +223,7 @@ export class ArticleDetailComponent implements OnInit {
       behavior: 'smooth',
     });
   }
+
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
   }

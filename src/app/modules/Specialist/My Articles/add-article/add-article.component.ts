@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
+  FormGroup,
   UntypedFormArray,
   UntypedFormControl,
   UntypedFormGroup,
@@ -30,6 +31,9 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
   content: string = '';
   isLoading = false;
   articleId: any;
+  editMode = false;
+  load = false;
+  loader = false;
   // public Editorinput: AngularEditorConfig = {
   //   editable: true,
   //   spellcheck: true,
@@ -58,9 +62,9 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
     private router: Router
   ) {
     this.articleForm = this.fb.group({
-      title: ['title', [Validators.required]],
-      description: ['description', [Validators.required]],
-      content: ['content', [Validators.required]],
+      title: ['', [Validators.required]],
+      description: ['', [Validators.required]],
+      content: ['', [Validators.required]],
       grant_type: ['', [Validators.required]],
       topics: this.fb.array([
         this.fb.group({ name: ['', Validators.required] }),
@@ -71,8 +75,10 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
     });
   }
   ngOnInit(): void {
+    console.log(this.getArrayControl('topics', 0));
     this.articleId = this.route.snapshot.paramMap.get('id');
     if (this.articleId) {
+      this.editMode = true;
       this.service.getArticleDetail(this.articleId).subscribe({
         next: (res) => {
           console.log(res.data);
@@ -186,10 +192,10 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
     ) as UntypedFormGroup;
   }
 
-  getArrayControl(array, index: number): UntypedFormControl {
-    return (this.getArrayGroup(array, index) as UntypedFormGroup).get(
+  getArrayControl(array, index: number): FormControl {
+    return (this.getArrayGroup(array, index) as FormGroup).get(
       'name'
-    ) as UntypedFormControl;
+    ) as FormControl;
   }
   getGrantTypes() {
     this.isLoading = true;
@@ -204,25 +210,28 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
     });
   }
   getTopics() {
-    this.isLoading = true;
-    this.service.getTopics().subscribe({
-      next: (res) => {
-        this.isLoading = false;
-        this.topicsOption = res.data;
-      },
-      error: (error) => {
-        this.isLoading = false;
-      },
-    });
+    if (this.topicsOption) return;
+    else {
+      this.loader = true;
+      this.service.getTopics().subscribe({
+        next: (res) => {
+          this.loader = false;
+          this.topicsOption = res.data;
+        },
+        error: (error) => {
+          this.isLoading = false;
+        },
+      });
+    }
   }
   getTags() {
     console.log(this.tagsOption);
     if (this.tagsOption) return;
     else {
-      this.isLoading = true;
+      this.load = true;
       this.service.getTags().subscribe({
         next: (res) => {
-          this.isLoading = false;
+          this.load = false;
           this.tagsOption = res.data;
         },
         error: (error) => {

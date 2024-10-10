@@ -1,5 +1,5 @@
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import 'ag-grid-enterprise';
+// import 'ag-grid-enterprise';
 
 import { AppModule } from './app/app.module';
 

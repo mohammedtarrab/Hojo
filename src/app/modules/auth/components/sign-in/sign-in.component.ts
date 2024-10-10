@@ -38,15 +38,21 @@ export class SignInComponent implements OnInit {
   }
   signin() {
     if (this.loginForm.valid) {
+      const remember: boolean = this.loginForm.value.remember;
       const data = {
         email: this.loginForm.value.email,
         password: this.loginForm.value.password,
+        remember_me: this.loginForm.value.remember,
       };
       this.auth.signin(data).subscribe((res) => {
         const userData = res.data;
+        if (remember) {
+          localStorage.setItem('user', JSON.stringify(userData));
+        } else sessionStorage.setItem('user', JSON.stringify(userData));
         this.auth.user.next(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
-        this.router.navigate(['/specialist/my-articles']);
+        if (userData.user_type === 'specialist') {
+          this.router.navigate(['specialist/my-articles']);
+        }
       });
     }
   }

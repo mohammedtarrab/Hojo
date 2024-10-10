@@ -23,7 +23,7 @@ const routes: Routes = [
         component: HomePageComponent,
       },
       {
-        path: availableRoutes.specialists, // Specialists path
+        path: 'all-specialists', // Specialists path
         component: SpecialistComponent,
       },
       {

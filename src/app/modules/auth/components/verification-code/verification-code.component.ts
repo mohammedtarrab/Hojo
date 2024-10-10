@@ -14,6 +14,7 @@ export class VerificationCodeComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
   verificationForm: UntypedFormGroup;
   code = '';
+  email: string;
   userData: any;
   verifyData: { email: any; code: any };
   constructor(
@@ -22,6 +23,7 @@ export class VerificationCodeComponent implements OnInit {
     private router: Router
   ) {}
   ngOnInit(): void {
+    this.email = this.auth.email;
     const userObject = localStorage.getItem('user');
     this.userData = userObject ? JSON.parse(userObject) : null;
   }

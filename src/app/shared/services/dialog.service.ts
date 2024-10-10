@@ -9,7 +9,7 @@ import { take } from 'rxjs';
 })
 export class DialogService {
   size = {
-    s: { width: '30vw', height: '32vh' },
+    s: { width: '376px', height: '557px' },
     m: { width: '352px', height: '386px' },
     l: { width: '536px  ', height: '469px' },
     xl: { width: '90vw', height: '90vh' },
