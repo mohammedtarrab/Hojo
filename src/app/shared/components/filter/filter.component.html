@@ -1,6 +1,8 @@
 <div class="form-group">
   <div class="filter-container" [formGroup]="filterGroup1">
-    <div class="filter-grid-row-1">
+    <div
+      class="filter-grid-row-1"
+    >
       <div
         style="padding-top: 1.5rem !important"
         class="filter-body"
@@ -58,7 +60,7 @@
           <mat-spinner
             [diameter]="20"
             class="input-spinner"
-            *ngIf="isLoading"
+            *ngIf="fields1[field]?.isLoading"
             matSuffix
           ></mat-spinner>
         </mat-form-field>

@@ -4,31 +4,30 @@
       <p (click)="onLogoClick()" class="logo">Hojokinkensaku</p>
       <ul class="paths">
         <li>
-          <a href="'guest/grants' ">{{
-            accessTransition + ".grants" | translate
+          <a (click)="navigateToHome()">{{
+            usreType === "guest"
+              ? (accessTranslation + ".grants" | translate)
+              : (accessTranslation + ".my-article" | translate)
           }}</a>
         </li>
         <li>
-          <a href="'guest/specialists' ">{{
-            accessTransition + ".specialist" | translate
+          <a (click)="navigateTo('all-specialist')">{{
+            accessTranslation + ".specialists" | translate
           }}</a>
         </li>
         <li>
-          <span>{{ accessTransition + ".about_us" | translate }}</span>
+          <span>{{ accessTranslation + ".about_us" | translate }}</span>
+        </li>
+        <li *ngIf="usreType === 'guest'">
+          <span>{{ accessTranslation + ".how_it_works" | translate }}</span>
         </li>
         <li>
-          <span>{{ accessTransition + ".how_it_works" | translate }}</span>
+          <a (click)="navigateTo('blog')">
+            {{ accessTranslation + ".blog" | translate }}</a
+          >
         </li>
         <li>
-          <a href="'guest/articles' ">{{
-            accessTransition + ".blog" | translate
-          }}</a>
-        </li>
-        <li>
-          <span>{{ accessTransition + ".faq" | translate }}</span>
-        </li>
-        <li>
-          <span>{{ accessTransition + ".contact_us" | translate }}</span>
+          <span>{{ accessTranslation + ".faq" | translate }}</span>
         </li>
       </ul>
       <ul class="social-media">

@@ -4,7 +4,9 @@
     background-image: url("../../../../assets/image/footer.png");
     padding: 80px 130px 50px;
     // padding: 90px 130px 50px;
-
+    a {
+      cursor: pointer;
+    }
     .nav {
       display: flex;
       justify-content: space-between;

@@ -47,7 +47,15 @@
               // font-size: 24px;
               width: 35px;
               scale: 1;
-              color: #ffc107;
+            } 
+            ::ng-deep {
+              .icon-bookmark-save {
+                svg {
+                  path {
+                    fill: var(--orange);
+                  }
+                }
+              }
             }
           }
           .publish-status {

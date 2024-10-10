@@ -18,6 +18,8 @@ export class ArticlesListComponent {
   user_type: any;
   @Input('home') home = true;
   @Input('role') role = '';
+  @Input('path') path: string;
+  @Input('canEdit') canEdit = true;
   @Input('articles') articles: any[];
   @Input('specialistRole') specilaistRole: boolean = false;
   constructor(
@@ -36,18 +38,15 @@ export class ArticlesListComponent {
     const userJSON = localStorage.getItem('user');
     const userData = userJSON ? JSON.parse(userJSON) : null;
     this.user_type = userData.user_type;
+    console.log(this.route.snapshot.url);
+    console.log(this.route.snapshot);
   }
   onImageError(event) {
     event.target.src = '../../../../assets/image/back.png';
   }
   detailArticle(id) {
-    if (this.role !== 'guest') {
-      if (this.user_type) {
-        this.router.navigate(['../article-detail', id], {
-          relativeTo: this.route,
-        });
-      } else return;
-    }
+    if (this.role === 'guest') return;
+    this.router.navigate(['specialist/article-detail', id]);
   }
   editArticle(e: Event, id) {
     e.stopPropagation();
@@ -67,7 +66,13 @@ export class ArticlesListComponent {
         }
       });
   }
+  saveArticle(e, article) {
+    e.stopPropagation();
+    article.is_saved = !article.is_saved;
+    const info = { id: article.id, type: 'article' };
+    this.service.saveArticle(info).subscribe();
+  }
   showEvents(): boolean {
-    return this.role !== 'guest';
+    return this.role !== 'guest' && this.canEdit;
   }
 }

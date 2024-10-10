@@ -31,7 +31,6 @@ export class FilterComponent implements OnInit {
   public filterGroup1: UntypedFormGroup;
   public filterGroup2: UntypedFormGroup;
   page = 1;
-  isLoading: boolean = false;
 
   constructor(private fb: FormBuilder, private service: GuestService) {}
 
@@ -91,11 +90,12 @@ export class FilterComponent implements OnInit {
   }
   getData(field) {
     if (field?.callApiFunction && (!field?.data || field.data.length == 0)) {
-      this.isLoading = true;
+      field.isLoading = true;
+      console.log(field.isLoading);
       (field?.callApiFunction() as any)
         .pipe(
           finalize(() => {
-            this.isLoading = false;
+            field.isLoading = false;
           })
         )
         .subscribe((res) => {

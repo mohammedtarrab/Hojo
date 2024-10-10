@@ -1,0 +1,21 @@
+<div *ngIf="!noData" class="saved-articles-container">
+    <h2>Saved Articles</h2>
+    
+    <div class="article-item" *ngFor="let article of articles">
+      <img [src]="article.image" alt="Article Image" class="article-image">
+      
+      <div class="article-info">
+        <p class="article-title">{{ article.title }}</p>
+        <p class="article-author">by {{ article.author }}</p>
+      </div>
+      
+      <button class="bookmark-button">
+        <mat-icon *ngIf="article.bookmarked">bookmark</mat-icon>
+        <mat-icon *ngIf="!article.bookmarked">bookmark_border</mat-icon>
+      </button>
+    </div>
+  </div>
+  <div class="spinner">
+    <mat-spinner *ngIf="noData" diameter="50"></mat-spinner>
+  </div>
+  

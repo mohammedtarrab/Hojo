@@ -4,7 +4,9 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-
+    a {
+      cursor: pointer;
+    }
     .logo {
       color: var(--white-title);
       font-weight: bold;
@@ -27,18 +29,21 @@
           color: var(--white-light);
           letter-spacing: 0.14px;
         }
-        span{
+        span {
           cursor: default;
         }
       }
     }
-    .sign-up {
+    .sign-up,
+    .authorize {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 18px;
       overflow: hidden;
-
+      cursor: pointer;
+    }
+    .authorize {
       button {
         padding: 1.3em 18px !important;
         border-radius: 0;
