@@ -48,8 +48,9 @@ export class VerificationCodeComponent implements OnInit {
     if (this.code.toString().length === 4) {
       this.verifyData = { email: this.auth.email, code: this.code };
       this.auth.vertifyCode(this.verifyData).subscribe((res) => {
-        const userRole = res.data.role;
-        this.router.navigate(['auth/profile', userRole]);
+        const userId = res.data.id;
+        this.auth.user.next(res.data);
+        this.router.navigate(['auth/profile', userId]);
       });
     }
   }

@@ -15,7 +15,6 @@ const routes: Routes = [
     path: 'guest', // Lazy load AuthModule
     loadChildren: () =>
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
-    // canActivate: [RoleGuard],
   },
   {
     path: 'specialist', // Lazy load AuthModule

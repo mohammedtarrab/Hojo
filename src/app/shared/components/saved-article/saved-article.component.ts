@@ -52,6 +52,7 @@ export class SavedArticleComponent implements OnInit {
     this.service.savedPost().subscribe({
       next: (res) => {
         this.noData = false;
+        console.log(res);
         this.savedArticles = res.data;
       },
       error: () => {

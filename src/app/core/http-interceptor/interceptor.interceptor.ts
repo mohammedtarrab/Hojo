@@ -10,7 +10,7 @@ import {
 import { take, exhaustMap, map, filter } from 'rxjs/operators';
 import { catchError } from 'rxjs/operators';
 import { Subscription, throwError, Observable } from 'rxjs';
-import { AuthenticationService } from '../services/authentication.service';
+import { AuthenticationService, User } from '../services/authentication.service';
 import { IUser } from '../interfaces/user.interface';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
@@ -18,6 +18,7 @@ import { LoaderService } from '../services/spinner-loading';
 import { notifierService } from 'src/app/shared/components/notifier/notifier.service';
 import { availableRoutes } from '../constants/routes';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { loadCKEditorCloud } from '@ckeditor/ckeditor5-angular';
 
 @Injectable()
 export class AuthInterceptorService
@@ -25,7 +26,7 @@ export class AuthInterceptorService
 {
   combineParams = new HttpParams();
   translationAccess = availableRoutes.layout;
-
+  user:any;
   constructor(
     private authenticationService: AuthService,
     private translate: TranslateService,
@@ -34,7 +35,9 @@ export class AuthInterceptorService
     private notifier: notifierService
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // this.user = JSON.parse(localStorage.getItem('user')) 
+  }
 
   intercept(
     req: HttpRequest<any>,

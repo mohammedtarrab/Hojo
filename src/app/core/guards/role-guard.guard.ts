@@ -21,13 +21,15 @@ export class RoleGuard implements CanActivate {
   ): Observable<boolean> {
     return this.auth.user.pipe(
       map((user) => {
+        if(!user) this.router.navigate(['guest/home'])
         console.log(user);
-        const role = route.params['role'];
+        const id = route.params['id'];
         // Check if the route is for specialists and the user's role matches
         if (user?.user_type && user?.user_type === 'Specialist') {
           return true;
         } else {
-          // Redirect to guest home if not a specialist
+          // this.auth.user.next(null);
+          // localStorage.clear();
           this.router.navigate(['guest/home']);
           return false;
         }

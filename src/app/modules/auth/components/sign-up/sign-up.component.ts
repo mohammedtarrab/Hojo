@@ -49,9 +49,10 @@ export class SignUpComponent implements OnInit {
     this.auth.signup(this.signupForm.value).subscribe({
       next: (res) => {
         if (res && res.data) {
-          const data = JSON.stringify(res.data);
-          localStorage.setItem('user', data);
-          this.auth.user.next(res.data);
+          // const data = JSON.stringify(res.data);
+          // localStorage.setItem('user', data);
+          // this.auth.user.next(res.data);
+          this.auth.email = res.data.email;
           this.router.navigate(['auth/verification-code']);
         } else console.log();
       },

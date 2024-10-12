@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 })
 export class AuthService {
   page = 1;
-  email:any;
+  email: any;
   filter: any;
   user = new BehaviorSubject<any | null>(null);
   constructor(
@@ -26,8 +26,11 @@ export class AuthService {
     if (params && Object.keys(params).length > 0) {
       for (let key in params) {
         if (params[key] && key !== 'page') {
+          if (key === 'sort' || key === 'order') {
+            queryParams[`${key}`] = params[key];
+          }
           if (key !== 'sort' && key !== 'page' && key !== 'order') {
-          } else {
+            queryParams[`filter[${key}]`] = params[key];
           }
         }
       }
@@ -76,7 +79,7 @@ export class AuthService {
   logout() {
     localStorage.clear();
     this.user.next(null);
-    this.router.navigate(['/auth/signin']);
+    this.router.navigate(['auth/sign-in']);
   }
   signup(userData) {
     const url = this.endPoint.createUrl('register');

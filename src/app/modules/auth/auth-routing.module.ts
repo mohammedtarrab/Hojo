@@ -33,15 +33,10 @@ const routes: Routes = [
     component: ForgetPasswordComponent,
   },
   {
-    path: 'profile',
+    path: 'profile/:id',
     component: ProfileComponent,
     canActivate: [AuthGuard],
   },
-  // {
-  //   path: 'profile/:role',
-  //   component: ProfileComponent,
-  //   canActivate: [AuthGuard],
-  // },
   // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // {

@@ -50,7 +50,7 @@ export class SignInComponent implements OnInit {
           localStorage.setItem('user', JSON.stringify(userData));
         } else sessionStorage.setItem('user', JSON.stringify(userData));
         this.auth.user.next(userData);
-        if (userData.user_type === 'specialist') {
+        if (userData.user_type === 'Specialist') {
           this.router.navigate(['specialist/my-articles']);
         }
       });
