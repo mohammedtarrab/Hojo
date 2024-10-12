@@ -61,7 +61,7 @@
                 <span class="author-name">{{ article.specialist }}</span>
                 <span class="publish-date">{{ article.published_date }}</span>
               </div>
-              <div class="actios" *ngIf="showEvents()">
+              <div class="actios" *ngIf="showEvents() && article.status !== 3">
                 <button
                   class="no-decor"
                   (click)="editArticle($event, article?.id)"

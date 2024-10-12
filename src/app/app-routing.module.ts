@@ -15,7 +15,6 @@ const routes: Routes = [
     path: 'guest', // Lazy load AuthModule
     loadChildren: () =>
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
-    // canActivate: [RoleGuard],
   },
   {
     path: 'specialist', // Lazy load AuthModule
@@ -24,6 +23,14 @@ const routes: Routes = [
         (m) => m.SpecialistLayoutModule
       ),
     canActivate: [RoleGuard],
+  },
+  {
+    path: 'company', // Lazy load AuthModule
+    loadChildren: () =>
+      import('./modules/Company/company-module.module').then(
+        (m) => m.CompanyModule
+      ),
+    // canActivate: [RoleGuard],
   },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
   // {

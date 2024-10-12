@@ -1,0 +1,25 @@
+.total-grants {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 56px;
+    border-bottom: 1px solid var(--white-light);
+    padding-bottom: 2.2rem;
+    .all-grants {
+      letter-spacing: 0.12px;
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--title-heading);
+    }
+    .icon-container {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        .group-icon {
+          width: 46px;
+          scale: 2;
+          display: flex;
+          align-items: center;
+          margin-top: 3px !important;
+        }
+      }
+  }

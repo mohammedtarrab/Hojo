@@ -34,7 +34,9 @@
       background: var(--white);
       box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
       width: 100%;
-
+      mat-icon {
+        margin-right: 12px !important;
+      }
       .grant-header {
         position: relative;
         padding: 0;
@@ -75,8 +77,11 @@
           padding-bottom: 1rem;
           font-weight: bold;
           font-size: 19px;
+          border-bottom: 1px solid var(--white-light);
         }
-
+        .grant-date {
+          margin-top: 1rem;
+        }
         .grant-date,
         .grant-time {
           display: flex;

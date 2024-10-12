@@ -22,7 +22,7 @@ import { SharedModule } from './shared/shared.module';
 import { LoaderComponent } from './core/components/loader/loader.component';
 
 @NgModule({
-  declarations: [AppComponent,LoaderComponent],
+  declarations: [AppComponent, LoaderComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

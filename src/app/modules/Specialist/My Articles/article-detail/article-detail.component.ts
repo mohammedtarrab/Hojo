@@ -109,7 +109,7 @@ export class ArticleDetailComponent implements OnInit {
             next: (res) => {
               this.scrollToComment();
               console.log(res);
-              this.article.comments = res.data;
+              this.comments = res.data;
             },
             error: () => {
               this.scrollToComment();

@@ -15,6 +15,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 10px 1rem;
+
       .article-card {
         padding: 1.5rem 21px;
         width: 100%;
@@ -24,7 +25,7 @@
         overflow: hidden;
         background-color: #fff;
         border: 1px solid #f0f0f0;
-
+        position: relative;
         .article-image {
           position: relative;
           overflow: hidden;
@@ -47,7 +48,7 @@
               // font-size: 24px;
               width: 35px;
               scale: 1;
-            } 
+            }
             ::ng-deep {
               .icon-bookmark-save {
                 svg {
@@ -97,7 +98,6 @@
             display: flex;
             align-items: center;
             padding-bottom: 3px;
-            position: relative;
             .author-avatar {
               width: 40px;
               height: 40px;
@@ -107,8 +107,10 @@
             }
             .actios {
               position: absolute;
-              right: -21px;
-              bottom: -31px;
+              right: 0;
+              bottom: 0;
+              height: 55px;
+              width: 110px;
               button {
                 width: 55px;
                 height: 55px;

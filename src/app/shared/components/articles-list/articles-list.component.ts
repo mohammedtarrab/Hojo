@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { SpecialistService } from 'src/app/modules/Specialist/Services/specialist.service';
 import { DialogService } from '../../services/dialog.service';
 import { DeleteDialogComponent } from '../delete-dialog/delete-dialog.component';
+import { articleDetail } from 'src/app/modules/Specialist/interface/articleDetail.interface';
 
 @Component({
   selector: 'app-articles-list',
@@ -35,9 +36,9 @@ export class ArticlesListComponent {
     });
   }
   ngOnInit(): void {
-    const userJSON = localStorage.getItem('user');
+    const userJSON = localStorage?.getItem('user');
     const userData = userJSON ? JSON.parse(userJSON) : null;
-    this.user_type = userData.user_type;
+    this.user_type = userData?.user_type ? userData.user_type : 'guest';
     console.log(this.route.snapshot.url);
     console.log(this.route.snapshot);
   }
@@ -73,6 +74,6 @@ export class ArticlesListComponent {
     this.service.saveArticle(info).subscribe();
   }
   showEvents(): boolean {
-    return this.role !== 'guest' && this.canEdit;
+    return this.role !== 'guest' && this.canEdit ;
   }
 }

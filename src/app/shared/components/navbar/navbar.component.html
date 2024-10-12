@@ -6,7 +6,7 @@
     <ul class="paths">
       <li>
         <a (click)="navigateToHome()">{{
-          usreType === "guest"
+          usreType === "guest" || homePage
             ? (accessTranslation + ".grants" | translate)
             : (accessTranslation + ".my-article" | translate)
         }}</a>
@@ -19,7 +19,7 @@
       <li>
         <span>{{ accessTranslation + ".about_us" | translate }}</span>
       </li>
-      <li *ngIf="usreType === 'guest'">
+      <li *ngIf="homePage">
         <span>{{ accessTranslation + ".how_it_works" | translate }}</span>
       </li>
       <li>
