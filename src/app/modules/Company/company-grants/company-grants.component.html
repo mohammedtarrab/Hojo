@@ -1,0 +1,40 @@
+<div class="container">
+  <app-title [title]="'Grants'" [total]="allGrants"></app-title>
+
+  <app-filter
+    class="filter"
+    [fieldsRow1]="filterGroup1"
+    [fieldsRow2]="filterGroup2"
+    [endPoint]="'grants/list'"
+    [metaData]="metaData"
+    [guest]="true"
+    (paginationConfig)="catchFilter($event)"
+  ></app-filter>
+  <div class="grants-list">
+    <h1 class="search-result">
+      {{ accessTranslation + ".search_result" | translate }} ({{
+        searchResults
+      }})
+    </h1>
+    <h1
+      style="padding-top: 1.5rem"
+      *ngIf="grants?.length === 0"
+      class="search-result"
+    >
+      No Data To Show
+    </h1>
+    <app-grants-list
+      class="grants-list"
+      [accessTranslation]="accessTranslation"
+      [guestRole]="false"
+      [grants]="grants"
+      [click]="true"
+    ></app-grants-list>
+  </div>
+  <div>
+    <app-pagination
+      [paginationConfig]="metaData"
+      (newData)="applyChanges($event)"
+    ></app-pagination>
+  </div>
+</div>

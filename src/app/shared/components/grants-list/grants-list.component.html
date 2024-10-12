@@ -5,7 +5,12 @@
     </h1>
 
     <div class="grants-list">
-      <mat-card *ngFor="let grant of grants" class="grant-card">
+      <mat-card
+        [style.cursor]="click ? 'pointer' : 'default'"
+        (click)="grantDetails(grant.id)"
+        *ngFor="let grant of grants"
+        class="grant-card"
+      >
         <mat-card-header class="grant-header">
           <!-- <img class="grant-image" [src]="grant.image" alt="Grant Image" /> -->
 

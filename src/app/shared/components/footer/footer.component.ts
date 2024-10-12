@@ -13,6 +13,7 @@ import { GuestService } from 'src/app/modules/guest/services/guest-service.servi
 export class FooterComponent implements OnInit {
   accessTranslation = availableRoutes.layout;
   @Input('usreType') usreType: string;
+  @Input('homePage') homePage: boolean;
   user: any;
   parentRoute: string;
   sub: Subscription;

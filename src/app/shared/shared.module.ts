@@ -21,6 +21,7 @@ import { SpecialistsListComponent } from './components/specialists-list/speciali
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FilterComponent } from './components/filter/filter.component';
+import { TitleComponent } from './components/title/title.component';
 import { RoleGuard } from '../core/guards/role-guard.guard';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
@@ -48,6 +49,7 @@ const declarations = [
   WorkExperienceComponent,
   SavedArticleComponent,
   FollowListComponent,
+  TitleComponent
   // SignInComponent
 ];
 

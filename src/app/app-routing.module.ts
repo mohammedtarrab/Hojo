@@ -24,6 +24,14 @@ const routes: Routes = [
       ),
     canActivate: [RoleGuard],
   },
+  {
+    path: 'company', // Lazy load AuthModule
+    loadChildren: () =>
+      import('./modules/Company/company-module.module').then(
+        (m) => m.CompanyModule
+      ),
+    // canActivate: [RoleGuard],
+  },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
   // {
   //   path: availableRoutes.layout, // Lazy load LayoutModule

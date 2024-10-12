@@ -1,0 +1,275 @@
+<div class="grant-details-container">
+  <div class="header">
+    <div class="header-container-contnent d-f mb-8">
+      <mat-icon
+        (click)="leave()"
+        class="left-arrow"
+        svgIcon="left-arrow"
+      ></mat-icon>
+      <h1 class="heading">TARRAB</h1>
+    </div>
+    <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p>
+  </div>
+  <div class="container">
+    <div class="left-section">
+      <!-- start Grant details -->
+      <div class="grant-details">
+        <div class="title-container">
+          <span class="circle"></span>
+          <h4>Grant Details</h4>
+        </div>
+        <ul>
+          <!-- date -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="calendar"></mat-icon>
+              <div class="details-info">
+                <p class="from">From</p>
+                <span class="date">13th Jan 2021</span>
+              </div>
+              <div class="to-date">
+                <p class="to">To</p>
+                <span class="date">14th Jan 2021</span>
+              </div>
+            </div>
+            <div class="deadline-container">
+              <h5 class="deadline">2 days left to close</h5>
+            </div>
+          </li>
+          <!-- hours -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="clock"></mat-icon>
+              <div class="details-info">
+                <p class="from">From</p>
+                <span class="date">13th Jan 2021</span>
+              </div>
+              <div class="to-date">
+                <p class="to">To</p>
+                <span class="date">14th Jan 2021</span>
+              </div>
+            </div>
+          </li>
+          <!-- location -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="location"></mat-icon>
+              <div class="details-info">
+                <p class="from">Location</p>
+                <span class="date">Tokyo / Osaka / Nationwide</span>
+              </div>
+            </div>
+          </li>
+          <!-- employees -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="user"></mat-icon>
+              <div class="details-info">
+                <p class="from">Employees</p>
+                <span class="date">Less than 20 employees</span>
+              </div>
+            </div>
+            <div class="deadline-container">
+              <h5 class="deadline">You have more than 20 employees</h5>
+            </div>
+          </li>
+          <!-- grant rate -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="bars"></mat-icon>
+              <div class="details-info">
+                <p class="from">Grant Rate</p>
+                <span class="date">20%</span>
+              </div>
+            </div>
+          </li>
+          <!-- max limit -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="calendar"></mat-icon>
+              <div class="details-info">
+                <p class="from">Max Limit</p>
+                <span class="date">¥ 10000000</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- end Grant details -->
+
+      <!-- start other Details -->
+      <ul class="other-details">
+        <!-- Purpose -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Purpose</h4>
+          </div>
+          <p class="description">
+            Aim to improve productivity and ensure sustainable development of
+            small businesses
+          </p>
+        </li>
+        <!-- Purpose Details -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Purpose Details</h4>
+          </div>
+          <p class="description">
+            Aim to improve productivity and ensure sustainable development of
+            small businesses
+          </p>
+        </li>
+
+        <!-- Use Purpose -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Use Purpose</h4>
+          </div>
+          <p class="description">
+            Aim to improve productivity and ensure sustainable development of
+            small businesses
+          </p>
+        </li>
+        <!-- industry -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>industry</h4>
+          </div>
+          <p class="description">
+            Aim to improve productivity and ensure sustainable development of
+            small businesses
+          </p>
+        </li>
+        <!-- Target Period -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Target Period</h4>
+          </div>
+          <p class="description">
+            Aim to improve productivity and ensure sustainable development of
+            small businesses
+          </p>
+        </li>
+        <!-- Contact Information -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Contact Information</h4>
+          </div>
+          <p class="details mb-1">
+            <mat-icon class="icon" svgIcon="calendar"></mat-icon> 990.061.3918
+            x70649
+          </p>
+          <p class="details">
+            <mat-icon class="icon" svgIcon="calendar"></mat-icon>02-56-98-406
+          </p>
+        </li>
+      </ul>
+      <!-- end other Details -->
+    </div>
+    <div class="right-section">
+      <div class="right-section-container">
+        <div class="right-section-header">
+          <h4>Recommended specialists</h4>
+          <p class="total">7 Specialist</p>
+        </div>
+        <!-- start specialist section -->
+        <div class="all-recommended">
+          <!-- *ngFor="let specilaist of specialists" -->
+          <div
+            (click)="specialistDetails(specilaist.id)"
+            *ngFor="let specilaist of specialists"
+            class="recommended"
+          >
+            <img class="image" src="../../../../../assets/image/footer.png" />
+            <div class="recommended-details">
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <p class="title">Dare Madeline</p>
+              <p class="des">
+                Proficient in grant application and government funding.
+              </p>
+            </div>
+          </div>
+          <a class="link" href="company/specialist">See more specialist</a>
+        </div>
+        <!-- end specialist section -->
+
+        <!-- start grants section -->
+        <div class="right-section-header">
+          <h4>Recommended articles</h4>
+          <p class="total">7 Articles</p>
+        </div>
+        <div class="all-recommended">
+          <!-- *ngFor="let specilaist of specialists" -->
+          <div
+            (click)="articleDetails(article.id)"
+            *ngFor="let article of articles"
+            class="recommended"
+          >
+            <img class="image" src="../../../../../assets/image/footer.png" />
+            <div class="recommended-details">
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <p style="font-weight: bold" class="title-bold">Dare Madeline</p>
+              <p class="des">
+                Proficient in grant application and government funding.
+              </p>
+            </div>
+          </div>
+          <a class="link" href="company/articles">See more articles</a>
+        </div>
+        <!-- end grants section -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic -->
+<!-- <div class="grant-details-container">
+    <div class="header">
+      <div class="header-container-content d-f mb-8">
+        <mat-icon (click)="leave()" class="left-arrow" svgIcon="left-arrow"></mat-icon>
+        <h1 class="heading">TARRAB</h1>
+      </div>
+      <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p>
+    </div>
+  
+    <div class="container">
+      <div class="grant-details">
+        <div class="title-container">
+          <span class="circle"></span>
+          <h4>Grant Details</h4>
+        </div>
+        <ul>
+          <li *ngFor="let detail of grantDetails">
+            <div class="details">
+              <mat-icon class="icon" [svgIcon]="detail.icon"></mat-icon>
+              <div class="details-info">
+                <p>{{ detail.label }}</p>
+                <span class="info">{{ detail.value }}</span>
+              </div>
+              <div *ngIf="detail.extraInfo" class="extra-info">
+                <span>{{ detail.extraInfo }}</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+  
+      <ul class="other-details">
+        <li *ngFor="let section of otherDetails">
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>{{ section.title }}</h4>
+          </div>
+          <p class="description">{{ section.description }}</p>
+        </li>
+      </ul>
+    </div>
+  </div> -->
