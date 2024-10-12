@@ -1,5 +1,7 @@
 @use "../../../../assets/styles/_mixins" as mixin;
 .replay {
+  height: 100%;
+  overflow: hidden;
   .header {
     height: 82px;
     margin-bottom: 1.5rem;
@@ -18,7 +20,7 @@
     margin-bottom: 40px;
     padding: 0 30px;
     .comment-detail {
-      margin-bottom: 90px;
+      margin-bottom: 40px;
       .detail {
         padding-top: 5px;
         display: flex;
@@ -42,7 +44,7 @@
       }
     }
     .replay-comment {
-      margin-bottom: 40px;
+      margin-bottom: 20px;
     }
     .replay-comment {
       @include mixin.none-radius-dialog;

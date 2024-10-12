@@ -18,7 +18,6 @@ export class QueryStringParameters {
    * @param {Object} value - The parameter value.
    */
   public push(key: string, value: Object): void {
-    console.log(value);
     value = encodeURIComponent(value.toString());
     this.paramsAndValues.push([key, value].join('='));
   }

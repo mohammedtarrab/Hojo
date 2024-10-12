@@ -5,7 +5,7 @@
   .container {
     position: relative;
     max-width: 740px;
-    margin: 0 auto;
+    margin: 0 auto 150px;
     .action-group {
       position: absolute;
       top: 0;
@@ -115,57 +115,141 @@
       position: relative;
     }
     // start comment
+    //
     .comment-section {
+      border-bottom: 1px solid var(--white-light);
+      padding-bottom: 4rem;
+      h4 {
+        font-size: 14px !important;
+        font-weight: bold;
+        color: var(--title-heading);
+      }
+      h5 {
+        font-size: 14px !important;
+        color: #888 !important;
+      }
+      p {
+        font-size: 1rem !important;
+        color: var(--title-heading) !important;
+      }
+      .comment-parent {
+        margin-right: 20px;
+        transition: opacity 0.3s ease;
+        padding-bottom: 1rem;
+        // border-bottom: 1px solid var(--white-light);
+        margin-bottom: 1rem;
+
+        button {
+          width: 30px;
+          height: 30px;
+          padding: 0;
+
+          mat-icon {
+            scale: 0.6;
+          }
+        }
+        // &:last-child {
+        //   border: 0;
+        // }
+      }
+      .like-btn {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        ::ng-deep {
+          .is_liked {
+            svg {
+              path {
+                fill: var(--main-color);
+                stroke: white;
+              }
+            }
+          }
+        }
+      }
+      h4 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+      }
+
+      p {
+        margin: 0;
+      }
       .comment,
       .reply {
+        padding: 2rem 0 15px;
         border-bottom: 1px solid #e0e0e0;
-        padding: 15px 0;
+        &:last-child {
+          border-bottom: 0;
+        }
       }
+      // .allow-border {
+      // }
       .comment-count {
         font-size: 18px;
         font-weight: bold;
         margin-bottom: 2rem;
       }
-      .comment-header,
-      .reply-header {
+      .comment-header {
         display: flex;
         align-items: center;
-        margin-bottom: 8px;
+        justify-content: space-between;
+        margin-bottom: 14px !important;
+
+        .comment-explain {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+        .is_author_comment {
+          display: flex;
+          align-items: center;
+          .comment-btn {
+            width: 2rem;
+            height: 2rem;
+            mat-icon {
+              width: 100%;
+              height: 100%;
+              scale: 1;
+            }
+          }
+        }
       }
 
       .comment-author-avatar,
       .reply-author-avatar {
         background-color: #ccc;
-        width: 40px;
-        height: 40px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 18px;
         color: white;
-        margin-right: 10px;
         img {
           width: 100%;
           height: 100%;
           border-radius: 50%;
         }
       }
-
+      .reply-author-avatar {
+        width: 32px;
+        height: 32px;
+      }
+      .comment-author-avatar {
+        width: 48px;
+        height: 48px;
+      }
+      .author-comment {
+        margin-bottom: 0.5rem;
+        color: var(--white-light);
+        background-color: var(--primary-green);
+        padding: 2px 7px;
+        font-size: 12px;
+        font-weight: bold;
+      }
       .comment-details,
       .reply-details {
-        h4 {
-          margin: 0;
-          font-size: 16px;
-          display: flex;
-          align-items: center;
-        }
-        p {
-          margin: 0;
-          font-size: 12px;
-          color: #888;
-        }
-
         .author-tag {
           background-color: #50b848;
           color: white;
@@ -176,24 +260,27 @@
         }
       }
 
-      .comment-body,
+      .comment-body {
+        margin-bottom: 22px;
+      }
       .reply-body {
-        margin-bottom: 10px;
+        margin-bottom: 22px;
+        width: 600px;
+        padding-left: 2.8rem;
         p {
-          margin: 0;
-          font-size: 14px;
-          color: #333;
+          width: 600px;
         }
       }
 
-      .comment-actions,
-      .reply-actions {
+      .comment-actions {
         display: flex;
-        gap: 10px;
-        font-size: 12px;
-        color: #888;
-
-        .reply-btn {
+        align-items: center;
+        justify-content: space-between;
+        span {
+          margin-bottom: 4px;
+        }
+        .reply-btn,
+        .like-btn {
           background: none;
           border: none;
           color: #555;
@@ -203,37 +290,130 @@
           }
         }
       }
+      .reply-actions {
+        display: flex;
+        align-items: center;
+        width: 590px;
+        margin: 0 auto;
 
+        span {
+          margin-bottom: 4px;
+        }
+      }
+      .first-section {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
       .comment-child {
         padding-left: 40px;
+        box-shadow: 0 0 8px 0 #f0f0f0;
+        border-left: 3px solid #e7e7e7;
+        margin-top: 1.5rem;
+        margin-left: 1rem;
+        h4 {
+          font-size: 14px !important;
+          font-weight: bold;
+          color: var(--title-heading);
+        }
+        h5 {
+          font-size: 14px !important;
+          color: #888 !important;
+        }
+        p {
+          font-size: 1rem !important;
+          color: var(--title-heading) !important;
+        }
       }
 
       .show-more {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
         text-align: center;
+        width: 100%;
+        background: var(--white-light);
+        padding: 13px 0;
+        margin: 1.5rem 0;
         button {
-          background-color: transparent;
           border: none;
-          color: #555;
-          font-size: 14px;
+          color: var(--title-heading);
+          font-size: 16px;
+          cursor: pointer;
+          letter-spacing: 0.24px;
           cursor: pointer;
           &:hover {
             text-decoration: underline;
           }
         }
       }
+      .replay-comment {
+        display: flex;
+        align-items: center;
+        ::ng-deep mat-form-field {
+          width: 100%;
+          mat-icon {
+            border-right: 2px solid var(--white-light);
+            margin-left: 1rem !important;
+            padding-right: 1rem !important;
+            margin-right: 0.5rem !important;
+          }
+          .mat-mdc-text-field-wrapper {
+            height: 46px;
+            .mat-mdc-form-field-flex {
+              input::placeholder {
+                color: var(
+                  --title-heading
+                ); /* Replace with your desired color */
+                font-size: 14px;
+                font-style: italic;
+                opacity: 1; /* For better visibility (optional) */
+              }
+              .mdc-notched-outline--no-label {
+                .mdc-notched-outline__leading {
+                  border-radius: 0;
+                  border-color: var(--white-light);
+                }
+                .mdc-notched-outline__trailing {
+                  border-radius: 0;
+                  border-color: var(--white-light);
+                }
+              }
+            }
+          }
+        }
+        .comment-btn {
+          width: 46px;
+          height: 46px;
+          margin-bottom: 1.2rem;
+          mat-icon {
+            width: 100%;
+            height: 100%;
+            scale: 1;
+          }
+        }
+      }
+      .disabled-comment {
+        opacity: 0.3;
+      }
     }
     // end comment
     // start author section
     .author-section {
       padding: 20px;
-      margin-top: 4rem;
+      margin-top: 20px;
 
+      h2,
+      h3 {
+        font-weight: bold;
+        font-size: 1.5rem;
+        color: var(--title-heading);
+        margin-bottom: 0.5rem !important;
+        letter-spacing: -0.48px;
+      }
       .author-info {
-        display: flex;
-        align-items: center;
-        border-bottom: 1px solid #e0e0e0;
-        padding-bottom: 20px;
-        margin-bottom: 20px;
+        border-bottom: 1px solid var(--white-light);
+        padding-bottom: 40px;
 
         .author-avatar {
           margin-right: 20px;
@@ -245,69 +425,70 @@
         }
 
         .author-details {
-          h2 {
-            margin: 0;
-            font-size: 20px;
-            color: #333;
-          }
+          display: flex;
+          justify-content: space-between;
           p {
             margin: 5px 0 0 0;
-            font-size: 14px;
-            color: #666;
+            // font-size: 1rem;
+            // color: #666;
           }
-        }
 
-        .follow-btn {
-          background-color: #50b848;
-          color: white;
-          border: none;
-          border-radius: 5px;
-          padding: 10px 20px;
-          font-size: 14px;
-          margin-left: auto;
-          cursor: pointer;
-
-          &:hover {
-            background-color: #45a03e;
+          .follow-btn {
+            font-size: 14px;
+            font-weight: bold;
+            width: 90px;
+            height: 40px;
+            letter-spacing: 0.21px;
+            color: var(--white-title) !important;
+            background-color: var(--primary-green);
+            border-radius: 0;
           }
         }
       }
 
       .more-articles {
+        margin-top: 4rem;
         h3 {
-          font-size: 18px;
-          margin-bottom: 20px;
-          color: #333;
+          font-weight: 900 !important;
+          margin-bottom: 2rem !important;
         }
-
         .article-cards {
           display: flex;
-          gap: 20px;
+          align-items: center;
+          gap: 1rem;
 
           .article-card {
-            background-color: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            overflow: hidden;
-            width: 250px;
+            .image-container {
+              width: 352px;
+              height: 178px;
+              overflow: hidden;
 
-            img {
-              width: 100%;
-              height: auto;
+              img {
+                width: 100%;
+                height: 100%;
+                border-radius: 8px;
+              }
             }
 
             .article-info {
-              padding: 15px;
+              margin-top: 12px;
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+              padding-left: 5px;
 
               h4 {
-                font-size: 16px;
-                margin: 0 0 10px;
-                color: #333;
+                font-size: 1rem;
+                font-weight: bold;
+                color: var(--title-heading);
               }
 
               p {
-                font-size: 14px;
-                color: #666;
+                font-size: 12px;
+                color: var(--dark-gray);
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
               }
             }
           }
@@ -374,7 +555,13 @@
         display: flex;
         align-items: center;
         gap: 5px;
-
+        .circle {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          margin: 0 10px;
+          background-color: var(--white-light);
+        }
         img {
           width: 37px;
           height: 37px;
@@ -391,7 +578,9 @@
           border: none;
           background: none;
           text-decoration: none;
-          color: #0073e6;
+          width: 55px;
+          margin: 0 0.5rem;
+          color: var(--primary-green);
         }
         mat-icon {
           scale: 0.5;
@@ -431,40 +620,22 @@
           height: 30px;
           padding: 0;
           ::ng-deep {
-            .is_like {
-              svg path {
-                fill: var(--main-color);
-                stroke: white;
+            .is_liked {
+              svg {
+                path {
+                  fill: var(--main-color);
+                  stroke: white;
+                }
               }
             }
           }
         }
-        .like,
-        .comment-parent {
+        .like {
           display: flex;
           align-items: center;
           margin-right: 20px;
-          transition: opacity 0.3s ease; /* Adjust the duration and easing function as needed */
-
-          button {
-            width: 30px;
-            height: 30px;
-            padding: 0;
-
-            mat-icon {
-              scale: 0.6;
-            }
-          }
-
-          span {
-            font-weight: bold;
-            font-size: 14px;
-            margin-right: 8px;
-
-            &:last-child {
-              font-weight: normal;
-            }
-          }
+          transition: opacity 0.3s ease;
+          padding-bottom: 1rem;
         }
       }
 

@@ -24,6 +24,7 @@
   },
   "layout": {
     "signin": "Sign In",
+    "my-article":"My Article",
     "end-required": "End Required",
     "hojo": "Hojokikensaku",
     "grants": "Grants",

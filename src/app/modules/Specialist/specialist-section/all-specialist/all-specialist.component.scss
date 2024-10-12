@@ -7,7 +7,7 @@
       border-bottom: 1px solid var(--white-light);
       justify-content: space-between;
       margin-bottom: 40px;
-      padding-bottom: 1rem;
+      padding-bottom: 2rem;
       .title {
         .count-specialist {
           @include mixins.total-heading;
@@ -20,7 +20,8 @@
         gap: 3rem;
         .group-icon {
           width: 46px;
-          scale: 2.35;
+          scale: 2;
+          // scale: 2.35;
           display: flex;
           align-items: center;
           margin-top: 3px !important;

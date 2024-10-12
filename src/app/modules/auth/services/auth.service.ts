@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 })
 export class AuthService {
   page = 1;
-  email = '';
+  email:any;
   filter: any;
   user = new BehaviorSubject<any | null>(null);
   constructor(
@@ -40,24 +40,21 @@ export class AuthService {
     return this.http.get(url, { headers: { skip: 'true' } });
   }
   getArticles(params: any): Observable<any> {
-    const queryParams: any = {};
-    queryParams['page'] = params.page;
     const url = this.endPoint.createUrlWithQueryParameters(
       'blog/list',
       (qs: QueryStringParameters) => {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
             if (params[key] && key !== 'page') {
-              if (key !== 'sort' && key !== 'page') {
-              } else {
-              }
+              qs.push(`filter[${key}]`, params[key]);
             }
           }
+          qs.push('page', params['page']);
         }
       }
     );
 
-    return this.http.get(url, { params: queryParams });
+    return this.http.get(url);
   }
   resendCode(): Observable<any> {
     const url = this.endPoint.createUrl('resend-activation-code');
@@ -77,6 +74,8 @@ export class AuthService {
   }
 
   logout() {
+    localStorage.clear();
+    this.user.next(null);
     this.router.navigate(['/auth/signin']);
   }
   signup(userData) {
@@ -101,5 +100,9 @@ export class AuthService {
   newPassword(data) {
     const url = this.endPoint.createUrl('reset/password');
     return this.http.post(url, data);
+  }
+  savedPost() {
+    const url = this.endPoint.createUrl('saved/list');
+    return this.http.get(url, { headers: { skip: 'true' } });
   }
 }

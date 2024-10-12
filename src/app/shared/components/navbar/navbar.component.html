@@ -1,27 +1,29 @@
 <nav class="navbar">
   <div class="container">
-    <a href="guest/home" class="logo">{{
+    <a (click)="navigateTo('home')" class="logo">{{
       accessTranslation + ".hojo" | translate
     }}</a>
     <ul class="paths">
       <li>
-        <a href="guest/grants">{{
-          accessTranslation + ".grants" | translate
+        <a (click)="navigateToHome()">{{
+          usreType === "guest"
+            ? (accessTranslation + ".grants" | translate)
+            : (accessTranslation + ".my-article" | translate)
         }}</a>
       </li>
       <li>
-        <a href="guest/specialist">{{
+        <a (click)="navigateTo('all-specialist')">{{
           accessTranslation + ".specialists" | translate
         }}</a>
       </li>
       <li>
         <span>{{ accessTranslation + ".about_us" | translate }}</span>
       </li>
-      <li>
+      <li *ngIf="usreType === 'guest'">
         <span>{{ accessTranslation + ".how_it_works" | translate }}</span>
       </li>
       <li>
-        <a href="guest/articles">
+        <a (click)="navigateTo('blog')">
           {{ accessTranslation + ".blog" | translate }}</a
         >
       </li>
@@ -29,16 +31,18 @@
         <span>{{ accessTranslation + ".faq" | translate }}</span>
       </li>
     </ul>
-    <div class="sign-up">
+    <div *ngIf="!homePage" class="sign-up">
       <mat-icon svgIcon="profile"></mat-icon>
-      <mat-icon svgIcon="bookmark-nav"></mat-icon>
+      <mat-icon (click)="articleSaved()" svgIcon="bookmark-nav"></mat-icon>
       <mat-icon svgIcon="notify"></mat-icon>
-      <!-- <button mat-stroked-button (click)="signIn()">
-        {{ accessTranslation + ".signin" | translate}}
+    </div>
+    <div class="authorize" *ngIf="homePage">
+      <button mat-stroked-button (click)="signIn()">
+        {{ accessTranslation + ".signin" | translate }}
       </button>
       <button mat-stroked-button (click)="signUp()">
         {{ accessTranslation + ".create-account" | translate }}
-      </button> -->
+      </button>
     </div>
   </div>
 </nav>

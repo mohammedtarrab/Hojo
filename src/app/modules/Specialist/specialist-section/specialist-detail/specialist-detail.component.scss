@@ -45,22 +45,26 @@
     }
   }
   .profile-name {
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.5rem;
     .name {
       letter-spacing: 0.2px;
       color: var(--title-heading);
       font-size: 20px;
       font-weight: bold;
-      .circle {
-        margin: 0 0.5rem;
-        width: 5px;
-        height: 5px;
-        background-color: var(--light-gray);
-      }
-      button {
-        color: var(--primary-green);
-        letter-spacing: 0.12px;
-        font-size: 12px;
-      }
+    }
+    .circle {
+      margin: 0 0.5rem;
+      width: 6px;
+      height: 6px;
+      background-color: var(--light-gray);
+      border-radius: 50%;
+    }
+    button {
+      color: var(--primary-green);
+      letter-spacing: 0.12px;
+      font-size: 12px;
     }
   }
   .profile-info {

@@ -8,19 +8,21 @@
 <div class="container">
   <div class="header b-b">
     <div class="add-article d-f">
-      <button (click)="backToMyArticle()" mat-icon-button>
-        <mat-icon svgIcon="left-arrow"></mat-icon>
+      <button class="go-back no-decor" (click)="backToMyArticle()">
+        <mat-icon class="left-arrow" svgIcon="left-arrow"></mat-icon>
       </button>
-      <h1>Add Article</h1>
+      <h1 class="title">Add Article</h1>
     </div>
     <div class="actions d-f">
-      <button (click)="publishedArticle()" mat-stroked-button>Publish</button>
+      <button class="publish" (click)="publishedArticle()" mat-stroked-button>
+        Publish
+      </button>
     </div>
   </div>
   <form [formGroup]="articleForm" class="form-container">
     <div class="form-group">
       <label>Title</label>
-      <mat-form-field appearance="outline">
+      <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="title"
           placeholder="Add a title"
@@ -34,7 +36,7 @@
     </div>
     <div class="form-group">
       <label>Description</label>
-      <mat-form-field appearance="outline">
+      <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="description"
           placeholder="Add a Description"
@@ -48,7 +50,7 @@
         </mat-error>
       </mat-form-field>
     </div>
-    <div class="form-group">
+    <div class="form-group mb-1">
       <label>Content</label>
       <textarea id="mytextarea"></textarea>
       <div
@@ -63,6 +65,7 @@
     <div class="form-group">
       <label>Grant Type</label>
       <mat-form-field
+        class="control-field"
         style="cursor: pointer"
         (click)="getGrantTypes()"
         appearance="outline"
@@ -80,81 +83,117 @@
             type.name
           }}</mat-option>
         </mat-select>
+        <mat-error>
+          <app-error-viewer
+            *ngIf="getControl('grant_type')"
+            [control]="getControl('grant_type')"
+          ></app-error-viewer>
+        </mat-error>
       </mat-form-field>
-      <div formArrayName="topics" class="form-group">
+
+      <div formArrayName="topics" class="form-group-array">
         <ng-container *ngFor="let topic of topicsArray.controls; let i = index">
           <label>Topic</label>
-          <mat-form-field
-            style="cursor: pointer"
-            (click)="getTopics()"
-            [formGroupName]="i"
-            appearance="outline"
-          >
-            <mat-select formControlName="name" placeholder="Add a topic">
-              <mat-option value="">-Any-</mat-option>
-              <mat-option
-                *ngFor="let topic of topicsOption"
-                [value]="topic.name"
-                >{{ topic.name }}</mat-option
-              >
-            </mat-select>
-            <mat-error>
-              <app-error-viewer
-                *ngIf="getArrayControl('topics', 0)"
-              ></app-error-viewer>
-            </mat-error>
-          </mat-form-field>
-          <button mat-icon-button (click)="addTopics()">+</button>
-          <button *ngIf="i > 0" mat-icon-button (click)="deleteTopics(i)">
-            -
-          </button>
-        </ng-container>
-      </div>
-      <div class="content-name">
-        <div class="name" *ngFor="let obj of topicsArray.value; let i = index">
-          <span>{{ obj.name }}</span>
-          <mat-icon
-            class="icon"
-            (click)="deleteTopics(i)"
-            svgIcon="close"
-          ></mat-icon>
-        </div>
-      </div>
+          <div class="container-array">
+            <mat-form-field
+              style="cursor: pointer"
+              (click)="getTopics()"
+              [formGroupName]="i"
+              appearance="outline"
+            >
+              <mat-spinner
+                *ngIf="loader"
+                style="margin: 0 10px !important"
+                matSuffix
+                diameter="25"
+              ></mat-spinner>
 
-      <div formArrayName="tags" class="form-group">
-        <label>Tags</label>
-        <div *ngFor="let tag of tagsArray.controls; let j = index">
-          <ng-container [formGroupName]="j">
-            <mat-form-field (click)="getTags()" appearance="outline">
-              <mat-select formControlName="name" placeholder="Add a tag">
+              <mat-select formControlName="name" placeholder="Add a topic">
                 <mat-option value="">-Any-</mat-option>
-                <mat-option *ngFor="let tag of tagsOption" [value]="tag.name">{{
-                  tag.name
-                }}</mat-option>
+                <mat-option
+                  *ngFor="let topic of topicsOption"
+                  [value]="topic.name"
+                  >{{ topic.name }}</mat-option
+                >
               </mat-select>
               <mat-error>
                 <app-error-viewer
-                  *ngIf="getArrayControl('tags', 0)"
+                  *ngIf="getArrayControl('topics', 0)"
+                  [control]="getArrayControl('topics', 0)"
                 ></app-error-viewer>
               </mat-error>
             </mat-form-field>
-            <button mat-icon-button (click)="addTags()">
+            <button class="add-topic-btn no-decor" (click)="addTopics()">
               <mat-icon svgIcon="add-topic"></mat-icon>
             </button>
-            <button *ngIf="j > 0" mat-icon-button (click)="deleteTags(j)">
-              -
+            <button class="no-decor" *ngIf="i > 0" (click)="deleteTopics(i)">
+              <mat-icon svgIcon="delete-topic"></mat-icon>
             </button>
+          </div>
+        </ng-container>
+      </div>
+      <!--  -->
+      <div *ngIf="editMode" class="content-name">
+        <div class="name" *ngFor="let obj of topicsArray.value; let i = index">
+          <span>{{ obj.name }}</span>
+          <button class="delete-content no-decor">
+            <mat-icon
+              class="icon"
+              (click)="deleteTopics(i)"
+              svgIcon="close"
+            ></mat-icon>
+          </button>
+        </div>
+      </div>
+      <!--  -->
+      <div formArrayName="tags" class="form-group-array">
+        <label>Tags</label>
+        <div *ngFor="let tag of tagsArray.controls; let j = index">
+          <ng-container [formGroupName]="j">
+            <div class="container-array">
+              <mat-form-field (click)="getTags()" appearance="outline">
+                <mat-spinner
+                  *ngIf="load"
+                  style="margin: 0 10px !important"
+                  matSuffix
+                  diameter="25"
+                ></mat-spinner>
+                <mat-select formControlName="name" placeholder="Add a tag">
+                  <mat-option value="">-Any-</mat-option>
+                  <mat-option
+                    *ngFor="let tag of tagsOption"
+                    [value]="tag.name"
+                    >{{ tag.name }}</mat-option
+                  >
+                </mat-select>
+                <mat-error>
+                  <app-error-viewer
+                    *ngIf="getArrayControl('tags', 0)"
+                    [control]="getArrayControl('tags', 0)"
+                  ></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+              <button class="no-decor" (click)="addTags()">
+                <mat-icon svgIcon="add-topic"></mat-icon>
+              </button>
+              <button class="no-decor" *ngIf="j > 0" (click)="deleteTags(j)">
+                <mat-icon svgIcon="delete-topic"></mat-icon>
+              </button>
+            </div>
           </ng-container>
         </div>
       </div>
-      <div class="content-name">
+      <!-- statr update -->
+      <div *ngIf="editMode" class="content-name">
         <div class="name" *ngFor="let obj of tagsArray.value; let z = index">
           <span>#{{ obj.name }}</span>
-          <mat-icon
-            class="icon"
-            (click)="deleteTags(z)"
-            svgIcon="close"
-          ></mat-icon>
+          <button class="delete-content no-decor">
+            <mat-icon
+              class="icon"
+              (click)="deleteTags(z)"
+              svgIcon="close"
+            ></mat-icon>
+          </button>
         </div>
       </div>
     </div>

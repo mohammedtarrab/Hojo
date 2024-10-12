@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, inject } from '@angular/core';
 import {
   FormBuilder,
   UntypedFormControl,
@@ -6,7 +6,12 @@ import {
 } from '@angular/forms';
 import { Articles } from '../../auth/interfaces/auth.interface';
 import { AuthService } from '../../auth/services/auth.service';
+import { InjectionToken } from '@angular/core';
+import { SpecialistService } from '../../Specialist/Services/specialist.service';
+import { order } from 'src/app/shared/constant/filter.constant';
+import { MyArticleService } from '../../Specialist/My Articles/my-articles.service';
 
+export const BLOG_DATA = new InjectionToken<any>('blogData');
 @Component({
   selector: 'app-blog',
   templateUrl: './blog.component.html',
@@ -14,24 +19,49 @@ import { AuthService } from '../../auth/services/auth.service';
 })
 export class BlogComponent implements OnInit {
   blogFliterGroup: UntypedFormGroup;
+  fields1: any;
+  path: string;
+  blogData = inject(BLOG_DATA);
+  user_type: string;
   paginationConfig = { current_page: 1, last_page: 1 };
   isLoading = false;
+  isLoader = false;
   articles: Articles[];
+  specialists: { id: any; name: string }[];
   fitler;
-  constructor(private fb: FormBuilder, private auth: AuthService) {}
+  orders = order;
+  topics: any;
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private specialistSer: SpecialistService
+  ) {}
   ngOnInit(): void {
+    this.user_type = this.blogData.user_type
+      ? this.blogData.user_type
+      : 'guest';
+    this.path = this.blogData.path ? this.blogData.path : '';
     this.buildFormGroup();
     this.getArticles();
   }
   // Dummy topics for dropdown, you can fetch these dynamically
-  topics: any;
   buildFormGroup() {
-    this.blogFliterGroup = this.fb.group({
-      topic: [''],
-      title: [''],
-    });
+    if (this.user_type && this.user_type === 'specialist') {
+      this.blogFliterGroup = this.fb.group({
+        topic: [''],
+        specialist: [''],
+        order: [''],
+        title: [''],
+      });
+    } else {
+      this.blogFliterGroup = this.fb.group({
+        topic: [''],
+        title: [''],
+      });
+    }
   }
   getData(event) {
+    if (this.topics) return;
     this.isLoading = true;
     this.auth.getTopcis().subscribe({
       next: (res) => {
@@ -43,7 +73,14 @@ export class BlogComponent implements OnInit {
       },
     });
   }
-
+  getspecilaist() {
+    if (this.specialists) return;
+    this.isLoader = true;
+    this.specialistSer.getSpecialists().subscribe((res) => {
+      this.isLoader = false;
+      this.specialists = res.data;
+    });
+  }
   getArticles() {
     const params = {
       ...this.blogFliterGroup.value,
@@ -56,6 +93,7 @@ export class BlogComponent implements OnInit {
     });
   }
   onSearch() {
+    console.log(this.blogFliterGroup.value);
     this.getArticles();
   }
 }

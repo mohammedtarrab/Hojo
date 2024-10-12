@@ -19,13 +19,54 @@
         >
         </mat-spinner>
         <mat-select formControlName="topic" class="topic-dropdown">
-          <mat-option value="">~ Any ~</mat-option>
+          <mat-option value="">-Any Topics-</mat-option>
           <mat-option *ngFor="let topic of topics" [value]="topic.id">
             {{ topic.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
-      <mat-form-field class="search_query" appearance="outline">
+
+      <mat-form-field
+        *ngIf="user_type && user_type === 'specialist'"
+        (click)="getspecilaist()"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-spinner
+          style="margin-right: 10px"
+          [diameter]="20"
+          *ngIf="isLoader"
+          matSuffix
+        >
+        </mat-spinner>
+        <mat-select formControlName="specialist" class="topic-dropdown">
+          <mat-option value="">-Any Specialist- </mat-option>
+          <mat-option
+            *ngFor="let specialist of specialists"
+            [value]="specialist.id"
+          >
+            {{ specialist.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        *ngIf="user_type && user_type === 'specialist'"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-select formControlName="order" class="topic-dropdown">
+          <mat-option value="">-Any Order- </mat-option>
+          <mat-option *ngFor="let order of orders" [value]="order">
+            {{ order }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field
+        style="width: 315px !important ; max-width: 315px !important"
+        class="search_query"
+        appearance="outline"
+      >
         <input
           formControlName="title"
           type="text"
@@ -43,9 +84,10 @@
     <app-articles-list
       class="articles-list"
       [home]="false"
-      [role]="'guest'"
+      [role]="user_type"
+      [canEdit]="false"
       [articles]="articles"
-      appearance="outline"
+      [path]="path"
     ></app-articles-list>
   </div>
 </div>

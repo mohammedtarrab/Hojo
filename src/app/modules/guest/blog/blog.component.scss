@@ -17,12 +17,22 @@
 .blog-header {
   text-align: center;
   padding: 40px 20px;
+  ::ng-deep .mat-option .mdc-list-item__primary-text {
+    font-size: 14px !important; /* Adjust this size as needed */
+  }
   .search-group {
+    ::ng-deep .mat-option .mdc-list-item__primary-text {
+      font-size: 14px !important; /* Adjust this size as needed */
+    }
     @include mixins.none-radius;
     @include mixins.heigh-form-input;
     @include mixins.heigh-form-select;
     display: flex;
     justify-content: center;
+    mat-form-field {
+      width: 168px !important;
+      max-width: 168px !important;
+    }
     .topics {
       max-width: 134px;
     }

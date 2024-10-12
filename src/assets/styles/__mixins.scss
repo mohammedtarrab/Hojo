@@ -43,6 +43,18 @@
               fill: black;
             }
           }
+          .mat-mdc-select-min-line {
+            font-size: 14px;
+          }
+          .cdk-overlay-pane {
+            .ng-trigger.ng-trigger-transformPanel {
+              mat-option {
+                .mdc-list-item__primary-text {
+                  font-size: 14px;
+                }
+              }
+            }
+          }
         }
         input {
           font-size: 14px;
@@ -83,6 +95,7 @@
   background-color: var(--primary-green);
   border-radius: 0;
   margin-top: 10px !important;
+  @content;
 }
 @mixin btn-style($padding, $margin) {
   font-size: 14px;
@@ -146,7 +159,7 @@
       border-right: 2px solid var(--white-light);
       margin-left: 1rem !important;
       padding-right: 1rem !important;
-      margin-right: .5rem !important;
+      margin-right: 0.5rem !important;
     }
     .mat-mdc-text-field-wrapper {
       height: 120px;
@@ -170,6 +183,5 @@
       }
     }
   }
-
   @content;
 }

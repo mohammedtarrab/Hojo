@@ -35,6 +35,7 @@ export class ForgetPasswordComponent {
       const email = this.getControl().value;
       this.auth.forgetPassword(this.email.value).subscribe((res: any) => {
         this.auth.email = this.email.value 
+        this.router.navigate(['auth/verification-code'])
       });
     } else {
       this.email.markAsTouched();
