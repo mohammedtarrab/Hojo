@@ -1,0 +1,7 @@
+<app-custom-dialog
+  [icon]="'close_dialog'"
+  [title]="'Logout Confirmation'"
+  [message]="'Are you sure you want to log out of your account'"
+  [event]="'Logout'"
+  (eventEmitter)="closeDialgo($event)"
+></app-custom-dialog>

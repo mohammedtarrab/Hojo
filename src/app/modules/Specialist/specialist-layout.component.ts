@@ -13,9 +13,9 @@ export class SpecialistLayoutComponent implements OnInit {
   private auth = inject(AuthService);
   usreType: string;
   ngOnInit(): void {
-    this.auth.user.subscribe((user) => {
-      this.usreType = user.user_type;
-    });
+    // this.auth.user.subscribe((user) => {
+    //   this.usreType = user.user_type.lo;
+    // });
   }
   // columnDefs:ColDef[] = [
   //   { field: 'make' },

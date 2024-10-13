@@ -1,4 +1,12 @@
-import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AnimationOptions } from 'ngx-lottie';
 /** Shared template for viewing any dialog in this app. here we manage the container (template) config. */
@@ -8,16 +16,24 @@ import { AnimationOptions } from 'ngx-lottie';
   styleUrls: ['./custom-dialog.component.scss'],
 })
 export class CustomDialogComponent implements OnInit {
-  @Input() headerTemplate: TemplateRef<any>;
-  @Input() sectionTemplate: TemplateRef<any>[];
-  @Input() messageTemplate: TemplateRef<any>;
-  @Input() footerTemplate: TemplateRef<any>;
+  // @Input() headerTemplateIocn: TemplateRef<any>;
+  // @Input() sectionTemplate: TemplateRef<any>[];
+  // @Input() titleTemplate: TemplateRef<any>;
+  // @Input() messageTemplate: TemplateRef<any>;
+  // @Input() footerTemplate: TemplateRef<any>;
+  // @Input() hideClose: boolean;
+  // @Input() hideCloseIcon: boolean = false;
+  // @Input() centralize: boolean;
+  // @Input() centralizeFooter: boolean;
+
+  @Input() icon: string;
+  @Input() title: string;
+  @Input() message: string;
+  @Input() event: any;
   @Input() dialogRef: MatDialogRef<any>;
-  @Input() hideClose: boolean;
-  @Input() hideCloseIcon: boolean = false;
-  @Input() centralize: boolean;
-  @Input() centralizeFooter: boolean;
   @Input() data: any;
+  @Output() eventEmitter: EventEmitter<boolean> = new EventEmitter<boolean>();
+
   @ViewChild('dialogContainer') dialogContainer: HTMLElement;
 
   // loaderSvg: AnimationOptions = {
@@ -33,5 +49,12 @@ export class CustomDialogComponent implements OnInit {
   ngOnInit(): void {
     const activeElement = document.activeElement as HTMLElement;
     activeElement.blur();
+  }
+  triggerEvent(event) {
+    this.eventEmitter.emit(true);
+  }
+  onDelete() {}
+  onCancel() {
+    this.eventEmitter.emit(false);
   }
 }

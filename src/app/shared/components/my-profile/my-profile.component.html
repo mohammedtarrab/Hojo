@@ -12,7 +12,8 @@
 <div class="language-toggle">
   <button
     class="language-btn"
-    (click)="setActiveLanguage('en')"
+    (click)="changeLang('en')"
+    style="border-right: 0"
     [ngClass]="{ active: activeLanguage === 'en' }"
     mat-stroked-button
   >
@@ -21,7 +22,7 @@
   <button
     class="language-btn"
     [ngClass]="{ active: activeLanguage === 'jp' }"
-    (click)="setActiveLanguage('jp')"
+    (click)="changeLang('jp')"
     mat-stroked-button
   >
     Japanese
@@ -46,10 +47,10 @@
 </div>
 
 <div class="profile-actions">
-  <button mat-button class="logout-btn no-decor">
+  <button (click)="logout()" mat-button class="logout-btn no-decor">
     <i class="material-icons">exit_to_app</i> Logout
   </button>
-  <button mat-button class="edit-btn no-decor">
+  <button (click)="navigateToEditProfile()" mat-button class="edit-btn no-decor">
     <i class="material-icons">edit</i> Edit Profile
   </button>
 </div>

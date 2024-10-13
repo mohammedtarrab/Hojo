@@ -27,7 +27,7 @@
       </mat-form-field>
 
       <mat-form-field
-        *ngIf="user_type && user_type === 'specialist'"
+        *ngIf="user_type && user_type !== 'guest'"
         (click)="getspecilaist()"
         class="topics"
         appearance="outline"
@@ -51,7 +51,7 @@
       </mat-form-field>
 
       <mat-form-field
-        *ngIf="user_type && user_type === 'specialist'"
+        *ngIf="user_type && user_type !== 'guest'"
         class="topics"
         appearance="outline"
       >

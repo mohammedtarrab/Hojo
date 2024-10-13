@@ -1,18 +1,19 @@
 <nav class="navbar">
   <div class="container">
-    <a (click)="navigateTo('home')" class="logo">{{
+    <a (click)="navigateToHome()" class="logo">{{
       accessTranslation + ".hojo" | translate
     }}</a>
     <ul class="paths">
       <li>
         <a (click)="navigateToHome()">{{
-          usreType === "guest" || homePage
+          usreType !== "specialist"
             ? (accessTranslation + ".grants" | translate)
             : (accessTranslation + ".my-article" | translate)
         }}</a>
       </li>
+
       <li>
-        <a (click)="navigateTo('all-specialist')">{{
+        <a (click)="navigateTo('all-specialists')">{{
           accessTranslation + ".specialists" | translate
         }}</a>
       </li>

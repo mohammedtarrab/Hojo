@@ -65,7 +65,6 @@
   }
 }
 .employee-info {
-  padding-left: 1.5rem;
   max-height: 200px;
   overflow-y: auto;
   ::-webkit-scrollbar {
@@ -74,17 +73,24 @@
 
   /* Hide scrollbar for Firefox */
   scrollbar-width: none; /* Hide scrollbar for Firefox */
-
   .shared {
     border-bottom: 1px solid var(--white-light);
     padding-bottom: 1rem;
     margin-bottom: 14px;
+    padding-left: 1.5rem;
+    &:last-child {
+      margin-bottom: 0;
+      border: 0;
+    }
   }
   li {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
   h4 {
     font-weight: bold;
@@ -98,10 +104,20 @@
   }
 }
 .profile-actions {
+  box-shadow: 1px -4px 4px #00000009;
+  background: #ffffff;
+  margin-right: 0.5rem;
+
   button {
     width: 50%;
+    height: 50px;
     font-weight: bold;
     font-size: 14px;
+    letter-spacing: 0.21px;
+    margin-top: 4px;
+    .material-icons {
+      margin-right: 0.5rem;
+    }
   }
   .logout-btn {
     color: var(--red);

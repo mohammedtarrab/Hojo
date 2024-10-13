@@ -40,19 +40,12 @@ export class CompanyBlogComponent implements OnInit {
   }
   // Dummy topics for dropdown, you can fetch these dynamically
   buildFormGroup() {
-    if (this.user_type && this.user_type === 'specialist') {
-      this.blogFliterGroup = this.fb.group({
-        topic: [''],
-        specialist: [''],
-        order: [''],
-        title: [''],
-      });
-    } else {
-      this.blogFliterGroup = this.fb.group({
-        topic: [''],
-        title: [''],
-      });
-    }
+    this.blogFliterGroup = this.fb.group({
+      topic: [''],
+      specialist: [''],
+      order: [''],
+      title: [''],
+    });
   }
   getData(event) {
     if (this.topics) return;
@@ -81,7 +74,6 @@ export class CompanyBlogComponent implements OnInit {
       page: this.paginationConfig.current_page,
     };
     this.auth.getArticles(params).subscribe((res: any) => {
-      console.log(res);
       this.articles = res.data;
       this.paginationConfig = res.meta;
     });

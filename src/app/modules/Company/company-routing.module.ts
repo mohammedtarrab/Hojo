@@ -55,7 +55,7 @@ const routes: Routes = [
       },
     ],
   },
-  { path: '**', component: CompanyLayoutComponent },
+  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
 @NgModule({

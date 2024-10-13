@@ -4,6 +4,7 @@ import { AuthGuard } from './core/guards/authentication.guard';
 import { availableRoutes } from './core/constants/routes';
 import { CanDeactivateGuard } from './core/guards/CanDeactivate.guard';
 import { RoleGuard } from './core/guards/role-guard.guard';
+import { EditProfileComponent } from './shared/components/edit-profile/edit-profile.component';
 
 const routes: Routes = [
   {
@@ -33,6 +34,7 @@ const routes: Routes = [
     // canActivate: [RoleGuard],
   },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
+  { path: ':user_type/edit-profile/:id', component: EditProfileComponent },
   // {
   //   path: availableRoutes.layout, // Lazy load LayoutModule
   //   loadChildren: () =>
