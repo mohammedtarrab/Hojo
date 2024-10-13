@@ -1,1 +1,94 @@
-<p>company-blog works!</p>
+<div class="blog-container">
+  <div class="blog-header">
+    <div class="blog-title">
+      <span class="blog-badge">Our blog</span>
+      <h1>Resources and insights</h1>
+      <p>The latest industry news, interviews, technologies, and resources.</p>
+    </div>
+    <div [formGroup]="blogFliterGroup" class="search-group">
+      <mat-form-field
+        (click)="getData($event)"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-spinner
+          style="margin-right: 10px"
+          [diameter]="20"
+          *ngIf="isLoading"
+          matSuffix
+        >
+        </mat-spinner>
+        <mat-select formControlName="topic" class="topic-dropdown">
+          <mat-option value="">-Any Topics-</mat-option>
+          <mat-option *ngFor="let topic of topics" [value]="topic.id">
+            {{ topic.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        *ngIf="user_type && user_type === 'specialist'"
+        (click)="getspecilaist()"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-spinner
+          style="margin-right: 10px"
+          [diameter]="20"
+          *ngIf="isLoader"
+          matSuffix
+        >
+        </mat-spinner>
+        <mat-select formControlName="specialist" class="topic-dropdown">
+          <mat-option value="">-Any Specialist- </mat-option>
+          <mat-option
+            *ngFor="let specialist of specialists"
+            [value]="specialist.id"
+          >
+            {{ specialist.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        *ngIf="user_type && user_type === 'specialist'"
+        class="topics"
+        appearance="outline"
+      >
+        <mat-select formControlName="order" class="topic-dropdown">
+          <mat-option value="">-Any Order- </mat-option>
+          <mat-option *ngFor="let order of orders" [value]="order">
+            {{ order }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field
+        style="width: 315px !important ; max-width: 315px !important"
+        class="search_query"
+        appearance="outline"
+      >
+        <input
+          formControlName="title"
+          type="text"
+          placeholder="Search"
+          class="search-input"
+          matInput
+        />
+      </mat-form-field>
+      <button mat-raised-button (click)="onSearch()" class="search-btn">
+        Search
+      </button>
+    </div>
+  </div>
+  <div class="c">
+    <app-articles-list
+      class="articles-list"
+      [home]="false"
+      [role]="user_type"
+      [canEdit]="false"
+      [articles]="articles"
+      [path]="path"
+    ></app-articles-list>
+  </div>
+</div>
+<app-pagination [paginationConfig]="paginationConfig"></app-pagination>

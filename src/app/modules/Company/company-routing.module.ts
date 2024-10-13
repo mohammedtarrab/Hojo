@@ -3,10 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { CompanyLayoutComponent } from './company-layout.component';
 import { CompanyGrantsComponent } from './company-grants/company-grants.component';
 import { CompanySpecialistComponent } from './company-specialist/company-specialist.component';
-import { CompanyBlogComponent } from './company-blog/company-blog.component';
+import {
+  BLOG_DATA,
+  CompanyBlogComponent,
+} from './company-blog/company-blog.component';
 import { CompanyGrantDetailsComponent } from './company-grants/company-grant-details/company-grant-details.component';
 import { CompanyArticleDetailsComponent } from './company-blog/company-article-details/company-article-details.component';
 import { CompanySpecialistDetailsComponent } from './company-specialist/company-specialist-details/company-specialist-details.component';
+import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 
 const routes: Routes = [
   {
@@ -27,19 +31,26 @@ const routes: Routes = [
         component: CompanyGrantDetailsComponent,
       },
       {
-        path: 'specilaist',
+        path: 'all-specialists',
         component: CompanySpecialistComponent,
+        canDeactivate: [CanDeactivateGuard],
       },
       {
-        path: 'specilaist/details/:id',
+        path: 'specialist-details/:id',
         component: CompanySpecialistDetailsComponent,
       },
       {
         path: 'blog',
         component: CompanyBlogComponent,
+        providers: [
+          {
+            provide: BLOG_DATA,
+            useValue: { user_type: 'company', path: 'blog' },
+          },
+        ],
       },
       {
-        path: 'article/details/:id',
+        path: 'article-details/:id',
         component: CompanyArticleDetailsComponent,
       },
     ],

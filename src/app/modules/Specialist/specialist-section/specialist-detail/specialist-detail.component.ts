@@ -69,7 +69,7 @@ export class SpecialistDetailComponent
     if (this.activeList.length !== 0) this.activeList = '';
     else {
       this.guestService.showFooterForce = true;
-      this.router.navigate(['specialist/all-specialist']);
+      this.router.navigate(['specialist/all-specialists']);
     }
   }
   follow(specialist) {

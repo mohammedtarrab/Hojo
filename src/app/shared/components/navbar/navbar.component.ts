@@ -52,7 +52,8 @@ export class NavbarComponent implements OnInit {
     this.router.navigate([`${this.parentRoute}/${childRoute}`]);
   }
   navigateToHome() {
-    if (this.usreType === 'guest' || this.usreType === 'company')
+    console.log(this.usreType);
+    if (this.usreType === 'guest' || this.usreType === 'Company')
       this.router.navigate([`${this.parentRoute}/grants`]);
     else this.router.navigate([`${this.parentRoute}/my-articles`]);
   }
@@ -64,7 +65,7 @@ export class NavbarComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe((result) => {});
   }
-  myProfile(){
+  myProfile() {
     const dialogRef = this.dialog.open(MyProfileComponent, {
       width: '332px', // Set dialog width
       height: '550px', // Set dialog height

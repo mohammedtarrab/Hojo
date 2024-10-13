@@ -46,8 +46,9 @@ export class ArticlesListComponent {
     event.target.src = '../../../../assets/image/back.png';
   }
   detailArticle(id) {
+    console.log(this.path);
     if (this.role === 'guest') return;
-    this.router.navigate(['specialist/article-detail', id]);
+    this.router.navigate([`${this.path}/article-details`, id]);
   }
   editArticle(e: Event, id) {
     e.stopPropagation();
@@ -74,6 +75,6 @@ export class ArticlesListComponent {
     this.service.saveArticle(info).subscribe();
   }
   showEvents(): boolean {
-    return this.role !== 'guest' && this.canEdit ;
+    return this.role !== 'guest' && this.canEdit;
   }
 }

@@ -1,0 +1,88 @@
+.specialist-detail {
+  margin: 55px 0;
+}
+.container {
+  margin: 0 139px;
+  span,
+  button,
+  p {
+    color: var(--title-heading);
+    font-size: 12px;
+  }
+  .left-arrow {
+    width: 31px;
+    height: 31px;
+    scale: 1;
+    cursor: pointer;
+  }
+  .header {
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--white-light);
+    // padding-top: 10px;
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--title-heading);
+    }
+    .deadline {
+      font-size: 1rem;
+      letter-spacing: 0.08px;
+      color: var(--title-heading);
+      padding-bottom: 10px;
+    }
+  }
+  .profile-container {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: auto 1fr;
+    padding-top: 1rem;
+  }
+  .profile-image {
+    .image {
+      width: 260px;
+      height: 260px;
+    }
+  }
+  .profile-name {
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    .name {
+      letter-spacing: 0.2px;
+      color: var(--title-heading);
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .circle {
+      margin: 0 0.5rem;
+      width: 6px;
+      height: 6px;
+      background-color: var(--light-gray);
+      border-radius: 50%;
+    }
+    button {
+      color: var(--primary-green);
+      letter-spacing: 0.12px;
+      font-size: 12px;
+    }
+  }
+  .profile-info {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    .follow {
+      margin-bottom: 1rem;
+    }
+    .shared {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 10px !important;
+      color: var(--title-heading);
+    }
+    .description {
+      margin-top: 17px !important;
+      max-width: 698px;
+    }
+  }
+}

@@ -19,7 +19,8 @@ import { ArticlesListComponent } from './components/articles-list/articles-list.
 import { ReplayComponent } from './dialog/replay/replay.component';
 import { SpecialistsListComponent } from './components/specialists-list/specialists-list.component';
 import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+
 import { FilterComponent } from './components/filter/filter.component';
 import { TitleComponent } from './components/title/title.component';
 import { RoleGuard } from '../core/guards/role-guard.guard';
@@ -51,7 +52,7 @@ const declarations = [
   SavedArticleComponent,
   FollowListComponent,
   TitleComponent,
-  MyProfileComponent
+  MyProfileComponent,
   // SignInComponent
 ];
 
@@ -62,9 +63,10 @@ const declarations = [
     MaterialModule,
     TranslateModule,
     ReactiveFormsModule,
+    FormsModule,
     LottieModule.forRoot({ player: playerFactory }),
   ], // Import CommonModule here, but don't include it in exports
-  exports: [...declarations, MaterialModule, TranslateModule, LottieModule], // Export declarations so they can be used in other modules
-  providers: [RoleGuard,GuestService],
+  exports: [...declarations, MaterialModule, TranslateModule, LottieModule,ReactiveFormsModule], // Export declarations so they can be used in other modules
+  providers: [RoleGuard, GuestService],
 })
 export class SharedModule {}

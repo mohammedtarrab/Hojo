@@ -44,15 +44,18 @@ export class SignInComponent implements OnInit {
         password: this.loginForm.value.password,
         remember_me: this.loginForm.value.remember,
       };
-      this.auth.signin(data).subscribe((res) => {
-        const userData = res.data;
-        if (remember) {
-          localStorage.setItem('user', JSON.stringify(userData));
-        } else sessionStorage.setItem('user', JSON.stringify(userData));
-        this.auth.user.next(userData);
-        if (userData.user_type === 'Specialist') {
-          this.router.navigate(['specialist/my-articles']);
-        }
+      this.auth.signin(data).subscribe({
+        next: (res) => {
+          const userData = res.data;
+          if (remember) {
+            localStorage.setItem('user', JSON.stringify(userData));
+          } else sessionStorage.setItem('user', JSON.stringify(userData));
+          this.auth.user.next(userData);
+          if (userData.user_type === 'Specialist') {
+            this.router.navigate(['specialist/my-articles']);
+          } else if (userData.user_type === 'Company')
+            this.router.navigate(['company/grants']);
+        },
       });
     }
   }
