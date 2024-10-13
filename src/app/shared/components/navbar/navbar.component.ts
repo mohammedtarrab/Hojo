@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { DialogService } from '../../services/dialog.service';
 import { SavedArticleComponent } from '../saved-article/saved-article.component';
 import { MatDialog } from '@angular/material/dialog';
+import { MyProfileComponent } from '../my-profile/my-profile.component';
 
 @Component({
   selector: 'app-navbar',
@@ -25,15 +26,16 @@ export class NavbarComponent implements OnInit {
     private dialog: MatDialog
   ) {}
   ngOnInit(): void {
+    this.user = localStorage.getItem('user');
+    if (this.user) this.user = JSON.parse(this.user);
+    else {
+      this.user = JSON.parse(sessionStorage.getItem('user') as any);
+    }
     this.parentRoute = this.usreType ? this.usreType.toLowerCase() : 'guest';
-    console.log(this.parentRoute);
     this.auth.user.subscribe((user) => {
       if (user) this.usreType = user.user_type;
       else this.usreType = 'guest';
     });
-    // const user = localStorage?.getItem('user');
-    // if (user) this.user = JSON.parse(user);
-    // console.log(this.user);
   }
 
   signIn() {
@@ -50,7 +52,7 @@ export class NavbarComponent implements OnInit {
     this.router.navigate([`${this.parentRoute}/${childRoute}`]);
   }
   navigateToHome() {
-    if (this.usreType === 'guest')
+    if (this.usreType === 'guest' || this.usreType === 'company')
       this.router.navigate([`${this.parentRoute}/grants`]);
     else this.router.navigate([`${this.parentRoute}/my-articles`]);
   }
@@ -58,10 +60,16 @@ export class NavbarComponent implements OnInit {
     const dialogRef = this.dialog.open(SavedArticleComponent, {
       width: '380px', // Set dialog width
       height: '540px', // Set dialog height
-      position: { top: '90px', right: '150px' }, // Control dialog position
+      position: { top: '90px', right: '125px' }, // Control dialog position
     });
-    dialogRef.afterClosed().subscribe((result) => {
-      console.log('The dialog was closed');
+    dialogRef.afterClosed().subscribe((result) => {});
+  }
+  myProfile(){
+    const dialogRef = this.dialog.open(MyProfileComponent, {
+      width: '332px', // Set dialog width
+      height: '550px', // Set dialog height
+      position: { top: '90px', right: '125px' }, // Control dialog position
     });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }

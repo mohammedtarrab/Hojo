@@ -1,0 +1,55 @@
+<div class="profile-header">
+  <div class="profile-def">
+    <img class="profile-image" src="../../../../assets/image/footer.png" />
+    <h4 class="name">Padberg Amiya</h4>
+  </div>
+</div>
+
+<div class="grant-des">
+  <p class="des">Adept at navigating complex grant processes,</p>
+  <p class="following">25 Following</p>
+</div>
+<div class="language-toggle">
+  <button
+    class="language-btn"
+    (click)="setActiveLanguage('en')"
+    [ngClass]="{ active: activeLanguage === 'en' }"
+    mat-stroked-button
+  >
+    English
+  </button>
+  <button
+    class="language-btn"
+    [ngClass]="{ active: activeLanguage === 'jp' }"
+    (click)="setActiveLanguage('jp')"
+    mat-stroked-button
+  >
+    Japanese
+  </button>
+</div>
+<div class="employee-info">
+  <ul class="concat-info shared">
+    <h4>Contact Information</h4>
+    <li *ngFor="let info of [1, 1, 1, 1]">
+      <mat-icon class="icon" svgIcon="location"></mat-icon>
+      <span>padberg.amiya.77#gmail.com</span>
+    </li>
+  </ul>
+  <div class="number-employee shared">
+    <h4 class="">Number of employyes</h4>
+    <span>Less than 20 Employee.</span>
+  </div>
+  <div class="industry shared">
+    <h4>Industry</h4>
+    <span>Construction</span>
+  </div>
+</div>
+
+<div class="profile-actions">
+  <button mat-button class="logout-btn no-decor">
+    <i class="material-icons">exit_to_app</i> Logout
+  </button>
+  <button mat-button class="edit-btn no-decor">
+    <i class="material-icons">edit</i> Edit Profile
+  </button>
+</div>
