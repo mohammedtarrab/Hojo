@@ -1,0 +1,113 @@
+.profile-header {
+  background-color: var(--main-color);
+  height: 50px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 5.2rem;
+}
+.profile-def {
+  align-items: center;
+  justify-content: center;
+  padding-left: 20%;
+  padding-top: 20px;
+  .profile-image {
+    width: 73px;
+    height: 73px;
+    left: 50%;
+    top: 48%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+  }
+  .name {
+    margin-right: 65px !important;
+    font-weight: bold;
+    color: var(--title-heading);
+  }
+}
+.grant-des {
+  text-align: center;
+  max-width: 196px;
+  margin: 0 auto 20px;
+  .des {
+    margin: 0 auto !important;
+    color: var(--title-heading);
+    font-weight: 500;
+    letter-spacing: 0.21px;
+    margin-bottom: 12px !important;
+  }
+  .following {
+    color: var(--title-heading);
+    font-weight: 500;
+  }
+}
+.language-toggle {
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--white-light);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  .language-btn {
+    letter-spacing: 0.21px;
+    color: var(--title-heading);
+    font-size: 14px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    width: 120px;
+    height: 46px;
+    &.active {
+      color: #ffffff;
+      background-color: #498353;
+    }
+  }
+}
+.employee-info {
+  padding-left: 1.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  ::-webkit-scrollbar {
+    width: 0; /* Remove the scrollbar */
+  }
+
+  /* Hide scrollbar for Firefox */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+
+  .shared {
+    border-bottom: 1px solid var(--white-light);
+    padding-bottom: 1rem;
+    margin-bottom: 14px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  h4 {
+    font-weight: bold;
+    color: var(--title-heading);
+    margin-bottom: 1rem !important;
+  }
+  span {
+    font-size: 12px;
+    letter-spacing: 0.12px;
+    color: var(--title-heading);
+  }
+}
+.profile-actions {
+  button {
+    width: 50%;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .logout-btn {
+    color: var(--red);
+    border-right: 1px solid var(--light-gray);
+  }
+  .edit-btn {
+    color: var(--title-heading);
+  }
+}

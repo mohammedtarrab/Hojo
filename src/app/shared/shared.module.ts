@@ -26,6 +26,7 @@ import { RoleGuard } from '../core/guards/role-guard.guard';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { GuestService } from '../modules/guest/services/guest-service.service';
+import { MyProfileComponent } from './components/my-profile/my-profile.component';
 export function playerFactory() {
   return player;
 }
@@ -49,7 +50,8 @@ const declarations = [
   WorkExperienceComponent,
   SavedArticleComponent,
   FollowListComponent,
-  TitleComponent
+  TitleComponent,
+  MyProfileComponent
   // SignInComponent
 ];
 

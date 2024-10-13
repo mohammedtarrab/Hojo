@@ -31,12 +31,12 @@
         <span>{{ accessTranslation + ".faq" | translate }}</span>
       </li>
     </ul>
-    <div *ngIf="!homePage" class="sign-up">
-      <mat-icon svgIcon="profile"></mat-icon>
+    <div *ngIf="usreType !== 'guest'" class="sign-up">
+      <mat-icon (click)="myProfile()" svgIcon="profile"></mat-icon>
       <mat-icon (click)="articleSaved()" svgIcon="bookmark-nav"></mat-icon>
       <mat-icon svgIcon="notify"></mat-icon>
     </div>
-    <div class="authorize" *ngIf="homePage">
+    <div class="authorize" *ngIf="homePage && usreType === 'guest'">
       <button mat-stroked-button (click)="signIn()">
         {{ accessTranslation + ".signin" | translate }}
       </button>
