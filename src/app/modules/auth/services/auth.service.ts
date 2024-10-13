@@ -5,6 +5,7 @@ import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { Articles, GrantsApiResponse } from '../interfaces/auth.interface';
 import { BehaviorSubject, map, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 
 @Injectable({
   providedIn: 'root',
@@ -13,12 +14,15 @@ export class AuthService {
   page = 1;
   email: any;
   filter: any;
+  userType: string;
   user = new BehaviorSubject<any | null>(null);
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
-    private router: Router
-  ) {}
+    public router: Router,
+    public dialog: MatDialog
+  ) {
+  }
   getGrants(params: any): any {
     let url = this.endPoint.createUrl(`grants/list`);
     const queryParams: any = {};
@@ -48,7 +52,8 @@ export class AuthService {
       (qs: QueryStringParameters) => {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
-            if (params[key] && key !== 'page') {
+            if (key === 'order') qs.push(key, params[key]);
+            if (params[key] && key !== 'page' && key !== 'order') {
               qs.push(`filter[${key}]`, params[key]);
             }
           }
@@ -77,9 +82,20 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.clear();
-    this.user.next(null);
-    this.router.navigate(['auth/sign-in']);
+    this.logoutApi().subscribe({
+      next: () => {
+        localStorage.clear();
+        sessionStorage.clear();
+        this.user.next(null);
+        this.dialog.closeAll();
+        // this.router.navigate(['auth/sign-in']);
+        this.router.navigate(['guest/home']);
+      },
+    });
+  }
+  logoutApi() {
+    const url = this.endPoint.createUrl('logout');
+    return this.http.post(url);
   }
   signup(userData) {
     const url = this.endPoint.createUrl('register');

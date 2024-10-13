@@ -65,6 +65,7 @@
     "search_result": "Search results "
   },
   "auth": {
+    "tarrab": "Tarrab",
     "save": "Save",
     "rememberMe": "Remember Me",
     "confirm_password": "Confirm Password",

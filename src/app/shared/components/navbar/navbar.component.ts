@@ -31,11 +31,13 @@ export class NavbarComponent implements OnInit {
     else {
       this.user = JSON.parse(sessionStorage.getItem('user') as any);
     }
-    this.parentRoute = this.usreType ? this.usreType.toLowerCase() : 'guest';
-    this.auth.user.subscribe((user) => {
-      if (user) this.usreType = user.user_type;
-      else this.usreType = 'guest';
-    });
+    if (this.user) {
+      this.usreType = this.user.user_type.toLowerCase();
+      this.parentRoute = this.user.user_type.toLowerCase();
+    } else {
+      this.usreType = 'guest';
+      this.parentRoute = 'guest';
+    }
   }
 
   signIn() {
@@ -46,14 +48,10 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['auth/sign-up']); // Use relative path from current route
   }
   navigateTo(childRoute) {
-    if (this.usreType === 'guest' && childRoute === 'home') {
-      this.router.navigate([`${this.parentRoute}/${childRoute}`]);
-    }
     this.router.navigate([`${this.parentRoute}/${childRoute}`]);
   }
   navigateToHome() {
-    console.log(this.usreType);
-    if (this.usreType === 'guest' || this.usreType === 'Company')
+    if (this.usreType !== 'specialist')
       this.router.navigate([`${this.parentRoute}/grants`]);
     else this.router.navigate([`${this.parentRoute}/my-articles`]);
   }
@@ -68,8 +66,8 @@ export class NavbarComponent implements OnInit {
   myProfile() {
     const dialogRef = this.dialog.open(MyProfileComponent, {
       width: '332px', // Set dialog width
-      height: '550px', // Set dialog height
-      position: { top: '90px', right: '125px' }, // Control dialog position
+      height: '560px', // Set dialog height
+      position: { top: '75px', right: '125px' }, // Control dialog position
     });
     dialogRef.afterClosed().subscribe((result) => {});
   }

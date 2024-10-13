@@ -46,7 +46,7 @@ export class BlogComponent implements OnInit {
   }
   // Dummy topics for dropdown, you can fetch these dynamically
   buildFormGroup() {
-    if (this.user_type && this.user_type === 'specialist') {
+    if (this.user_type && this.user_type !== 'guest') {
       this.blogFliterGroup = this.fb.group({
         topic: [''],
         specialist: [''],

@@ -23,6 +23,8 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { FilterComponent } from './components/filter/filter.component';
 import { TitleComponent } from './components/title/title.component';
+import { EditProfileComponent } from './components/edit-profile/edit-profile.component';
+import { LogoutComponent } from './components/logout/logout.component';
 import { RoleGuard } from '../core/guards/role-guard.guard';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
@@ -53,6 +55,8 @@ const declarations = [
   FollowListComponent,
   TitleComponent,
   MyProfileComponent,
+  EditProfileComponent,
+  LogoutComponent,
   // SignInComponent
 ];
 
@@ -66,7 +70,13 @@ const declarations = [
     FormsModule,
     LottieModule.forRoot({ player: playerFactory }),
   ], // Import CommonModule here, but don't include it in exports
-  exports: [...declarations, MaterialModule, TranslateModule, LottieModule,ReactiveFormsModule], // Export declarations so they can be used in other modules
+  exports: [
+    ...declarations,
+    MaterialModule,
+    TranslateModule,
+    LottieModule,
+    ReactiveFormsModule,
+  ], // Export declarations so they can be used in other modules
   providers: [RoleGuard, GuestService],
 })
 export class SharedModule {}

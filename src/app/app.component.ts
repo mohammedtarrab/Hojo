@@ -52,10 +52,5 @@ export class AppComponent implements OnInit {
       this.document.documentElement.lang = 'en';
     }
   }
-  changeLang() {
-    let lang = this.translate.currentLang;
-    lang === 'jp' ? (lang = 'en') : (lang = 'jp');
-    this.translate.use(lang);
-    localStorage.setItem('lang', lang);
-  }
+
 }

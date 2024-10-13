@@ -27,7 +27,6 @@
       </mat-form-field>
 
       <mat-form-field
-        *ngIf="user_type && user_type === 'specialist'"
         (click)="getspecilaist()"
         class="topics"
         appearance="outline"
@@ -50,11 +49,7 @@
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field
-        *ngIf="user_type && user_type === 'specialist'"
-        class="topics"
-        appearance="outline"
-      >
+      <mat-form-field class="topics" appearance="outline">
         <mat-select formControlName="order" class="topic-dropdown">
           <mat-option value="">-Any Order- </mat-option>
           <mat-option *ngFor="let order of orders" [value]="order">
