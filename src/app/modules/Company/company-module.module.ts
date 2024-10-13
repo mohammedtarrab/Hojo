@@ -10,7 +10,6 @@ import { CompanySpecialistComponent } from './company-specialist/company-special
 import { CompanyArticleDetailsComponent } from './company-blog/company-article-details/company-article-details.component';
 import { CompanySpecialistDetailsComponent } from './company-specialist/company-specialist-details/company-specialist-details.component';
 import { CompanyGrantDetailsComponent } from './company-grants/company-grant-details/company-grant-details.component';
-
 @NgModule({
   declarations: [
     CompanyBlogComponent,
@@ -21,6 +20,6 @@ import { CompanyGrantDetailsComponent } from './company-grants/company-grant-det
     CompanySpecialistDetailsComponent,
     CompanyGrantDetailsComponent,
   ],
-  imports: [CommonModule, CompanyRoutingModule,SharedModule],
+  imports: [CommonModule, CompanyRoutingModule, SharedModule],
 })
 export class CompanyModule {}

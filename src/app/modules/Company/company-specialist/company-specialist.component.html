@@ -1,1 +1,26 @@
-<p>company-specialist works!</p>
+<div class="container">
+  <app-title [title]="'specialist'" [total]="50"></app-title>
+  <div class="container-filter">
+    <app-filter
+      [fieldsRow1]="filterObject"
+      [metaData]="paginationConfig"
+      (paginationConfig)="updateFilter($event)"
+    ></app-filter>
+  </div>
+  <div class="specialists-container b-b">
+    <app-specialists-list
+      [specialists]="specialist"
+      [role]="'company'"
+      [accessTranslation]="'guest'"
+    ></app-specialists-list>
+  </div>
+  <div
+    style="padding-bottom: 70px; margin-bottom: 1rem"
+    class="pagination-container"
+  >
+    <app-pagination
+      [paginationConfig]="paginationConfig"
+      (newData)="updatePage($event)"
+    ></app-pagination>
+  </div>
+</div>

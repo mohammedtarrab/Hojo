@@ -26,13 +26,12 @@ export class SpecialistsListComponent implements OnInit {
   }
   specialistsDetail(id) {
     if (this.role === 'guest') return;
-    else {
-      console.log('hy');
-      console.log(id);
+    else if (this.role === 'company') {
+      this.router.navigate(['company/specialist-details', id]);
+    } else {
       this.guest.showFooter.next(false);
-
       this.guest.showFooterForce = false;
-      this.router.navigate(['specialist/specialist-detail', id]);
+      this.router.navigate(['specialist/specialist-details', id]);
     }
   }
 }

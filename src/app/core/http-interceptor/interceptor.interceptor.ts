@@ -10,7 +10,10 @@ import {
 import { take, exhaustMap, map, filter } from 'rxjs/operators';
 import { catchError } from 'rxjs/operators';
 import { Subscription, throwError, Observable } from 'rxjs';
-import { AuthenticationService, User } from '../services/authentication.service';
+import {
+  AuthenticationService,
+  User,
+} from '../services/authentication.service';
 import { IUser } from '../interfaces/user.interface';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
@@ -26,7 +29,7 @@ export class AuthInterceptorService
 {
   combineParams = new HttpParams();
   translationAccess = availableRoutes.layout;
-  user:any;
+  user: any;
   constructor(
     private authenticationService: AuthService,
     private translate: TranslateService,
@@ -36,7 +39,7 @@ export class AuthInterceptorService
   ) {}
 
   ngOnInit(): void {
-    // this.user = JSON.parse(localStorage.getItem('user')) 
+    // this.user = JSON.parse(localStorage.getItem('user'))
   }
 
   intercept(
@@ -129,11 +132,17 @@ export class AuthInterceptorService
               this.authenticationService.logout();
             }
 
-            // if (error.status === 500) {
-            //   // Handle server error
-            // } else if (!req.url.includes('svg') && !window.navigator.onLine) {
-            //   // Handle offline error
-            // }
+            if (error.status === 500) {
+              this.notifier.showNotification(
+                this.translate.instant('notification.internal-error'),
+                'error'
+              );
+            } else if (!req.url.includes('svg') && !window.navigator.onLine) {
+              this.notifier.showNotification(
+                this.translate.instant('notification.network-error'),
+                'warning'
+              );
+            }
             if (error?.error?.message) {
               this.notifier.showNotification(
                 this.translate.instant(error?.error?.message),

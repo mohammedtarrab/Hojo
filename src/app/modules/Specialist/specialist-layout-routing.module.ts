@@ -36,7 +36,7 @@ const routes: Routes = [
         // component: EditArticleComponent,
       },
       {
-        path: 'article-detail/:id',
+        path: 'article-details/:id',
         component: ArticleDetailComponent,
       },
       {
@@ -54,7 +54,7 @@ const routes: Routes = [
         component: AllSpecialistComponent,
       },
       {
-        path: 'specialist-detail/:id',
+        path: 'specialist-details/:id',
         component: SpecialistDetailComponent,
         canDeactivate: [CanDeactivateGuard],
       },
