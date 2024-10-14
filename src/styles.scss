@@ -120,6 +120,11 @@ label {
     align-items: center;
     gap: 1rem;
   }
+  .s-b {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
   .m-5 {
     margin: 0 5px;
   }
@@ -161,6 +166,9 @@ label {
   .mb-2 {
     margin-bottom: 2rem !important;
   }
+  .mb-2 {
+    margin-bottom: 2rem !important;
+  }
   .mb-8 {
     margin-bottom: 0.5rem !important;
   }
@@ -173,11 +181,17 @@ label {
   .pb-1 {
     padding-bottom: 1rem;
   }
+  .pb-2 {
+    padding-bottom: 2rem;
+  }
   .pb-8 {
     padding-bottom: 0.5rem !important;
   }
   .mr-5 {
     margin-right: 5px !important;
+  }
+  .mr-8 {
+    margin-right: 8px !important;
   }
   .f-b {
     display: flex;

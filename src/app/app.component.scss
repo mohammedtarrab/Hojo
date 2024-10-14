@@ -61,7 +61,6 @@
 
 /* ==> Start update mat select <==*/
 // ::ng-deep mat-form-field {
-//   /* border: 0; */
 //   mat-select {
 //     transform: translateY(-4px);
 //     .mat-mdc-select-trigger {
@@ -100,20 +99,10 @@
 //     }
 //   }
 // }
-// ::ng-deep .my-select-panel-class {
-//   .cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
-//     .cdk-overlay-connected-position-bounding-box {
-//       .cdk-overlay-pane {
-//         .cdk-overlay-pane.mdc-menu-surface.mat-mdc-select-panel {
-//           .mat-mdc-option .mdc-list-item__primary-text {
-//             font-size: 14px;
-//           }
-//         }
-//       }
-//     }
-//   }
-// }
+/* ==> update on mat options <==*/
 // ::ng-deep .my-select-panel-class .mat-mdc-option .mdc-list-item__primary-text {
 //   font-size: 14px;
 // }
+/* ==> update on mat options <==*/
+
 /* ==> End update mat select <==*/
