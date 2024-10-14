@@ -20,9 +20,8 @@ export class AuthService {
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
     public router: Router,
-    public dialog: MatDialog
-  ) {
-  }
+    public dialog: MatDialog,
+  ) {}
   getGrants(params: any): any {
     let url = this.endPoint.createUrl(`grants/list`);
     const queryParams: any = {};
@@ -123,5 +122,8 @@ export class AuthService {
   savedPost() {
     const url = this.endPoint.createUrl('saved/list');
     return this.http.get(url, { headers: { skip: 'true' } });
+  }
+  editProfile(profileInfo){
+    const url = this.endPoint.createUrl
   }
 }

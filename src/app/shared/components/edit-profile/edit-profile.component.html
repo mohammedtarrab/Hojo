@@ -1,1 +1,161 @@
-<p>edit-profile works!</p>
+<div class="parent-conainer">
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <button (click)="cancel()" class="navigate no-decor">
+          <mat-icon class="left-icon" svgIcon="left-arrow"></mat-icon>
+        </button>
+        <h1 class="title">Edit Profile</h1>
+      </div>
+      <button (click)="save()" class="save no-decor">
+        <mat-icon svgIcon="save-profile"></mat-icon>
+      </button>
+    </div>
+    <div class="edit-profile">
+      <form [formGroup]="profileForm">
+        <div class="profile-info b-b pb-2 mb-2">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="">First Name</label>
+              <mat-form-field appearance="outline">
+                <input
+                  autocomplete="off"
+                  formControlName="first_name"
+                  matInput
+                />
+                <mat-error>
+                  <app-error-viewer
+                    [control]="getControl('first_name')"
+                  ></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="form-group">
+              <label for="">Last Name</label>
+              <mat-form-field appearance="outline">
+                <input
+                  autocomplete="off"
+                  formControlName="last_name"
+                  matInput
+                />
+                <mat-error>
+                  <app-error-viewer
+                    [control]="getControl('last_name')"
+                  ></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="">Password</label>
+              <mat-form-field appearance="outline">
+                <input
+                  formControlName="password"
+                  autocomplete="off"
+                  [type]="hide ? 'password' : 'text'"
+                  matInput
+                />
+                <mat-icon
+                  class="mr-8"
+                  style="cursor: pointer"
+                  (click)="hide = !hide"
+                  matSuffix
+                  [svgIcon]="hide ? 'eye' : 'password_eye'"
+                ></mat-icon>
+                <mat-error>
+                  <app-error-viewer
+                    [control]="getControl('password')"
+                  ></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-group">
+              <a href="">Change Password</a>
+            </div>
+          </div>
+        </div>
+
+        <!--  -->
+        <div class="form-group">
+          <label for="">Profile Picture</label>
+          <div class="image-picker">
+            <app-image-picker
+              [imageControl]="getControl('image')"
+            ></app-image-picker>
+            <p class="select-profile">Select Profile</p>
+          </div>
+        </div>
+        <div class="form-group mb-1">
+          <div class="bio-row s-b">
+            <label>Bio </label>
+            <span class="number-chart">{{
+              getControl("bio").value.length + "/" + "60"
+            }}</span>
+          </div>
+          <!-- <mat-form-field appearance="outline"> -->
+          <textarea
+            matInput
+            class="bio-text"
+            autocomplete="off"
+            formControlName="bio"
+            maxlength="60"
+          ></textarea>
+          <!-- </mat-form-field> -->
+        </div>
+        <!-- three row form -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Industry</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="industry">
+                <mat-option [value]="industry" *ngFor="let industry of industries">{{
+                  industry
+                }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>Area</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="area">
+                <mat-option [value]="area" *ngFor="let area of areas">{{ area }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>City</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="city">
+                <mat-option [value]="city" *ngFor="let city of cities">{{ city }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Number of employees</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="number">
+              <mat-option [value]="number" *ngFor="let number of numbers">{{
+                number
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="actions">
+          <button class="edit-btn" mat-stroked-button (click)="cancel()">
+            Cancel
+          </button>
+          <button class="save-btn" mat-stroked-button (click)="save()">
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

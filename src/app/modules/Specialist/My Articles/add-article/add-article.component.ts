@@ -73,6 +73,7 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
         this.fb.group({ name: ['', [Validators.required]] }),
       ]),
     });
+    this.buildTinyMce()
   }
   ngOnInit(): void {
     console.log(this.getArrayControl('topics', 0));
@@ -116,51 +117,7 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
   }
   ngAfterViewInit(): void {
     console.log(this.getArrayControl('topics', 0));
-    tinymce.init({
-      selector: '#mytextarea',
-      plugins: 'lists link image code',
-      readonly: false,
-      toolbar:
-        'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
-      // images_upload_url: '/upload',
-      // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
-      setup: (editor) => {
-        editor.on('change', () => {
-          // this.content = editor.getContent();
-          this.articleForm.get('content')?.setValue(editor.getContent());
-          this.articleForm.get('content')?.markAsTouched();
-        });
-      },
-      file_picker_callback: (callback, value, meta) => {
-        if (meta['filetype'] === 'image') {
-          const input = document.createElement('input');
-          input.setAttribute('type', 'file');
-          input.setAttribute('accept', 'image/*');
-          input.onchange = () => {
-            if (input.files && input.files.length > 0) {
-              // Check if files are selected
-              const file = input.files[0];
-              const reader = new FileReader();
-              reader.onload = (e) => {
-                const target = e.target;
-                if (target && typeof target.result === 'string') {
-                  // Ensure target is not null and result is a string
-                  callback(target.result, {
-                    alt: file.name,
-                  });
-                } else {
-                  console.error(
-                    'Error: The file could not be read as a string.'
-                  );
-                }
-              };
-              reader.readAsDataURL(file);
-            }
-          };
-          input.click();
-        }
-      },
-    });
+ 
   }
   addTopics() {
     const newTopics = this.fb.group({ name: '' });
@@ -264,6 +221,53 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
         this.service.goToArticleDetail(res.id);
       });
     }
+  }
+  buildTinyMce(){
+    tinymce.init({
+      selector: '#mytextarea',
+      plugins: 'lists link image code',
+      readonly: false,
+      toolbar:
+        'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
+      // images_upload_url: '/upload',
+      // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
+      setup: (editor) => {
+        editor.on('change', () => {
+          // this.content = editor.getContent();
+          this.articleForm.get('content')?.setValue(editor.getContent());
+          this.articleForm.get('content')?.markAsTouched();
+        });
+      },
+      file_picker_callback: (callback, value, meta) => {
+        if (meta['filetype'] === 'image') {
+          const input = document.createElement('input');
+          input.setAttribute('type', 'file');
+          input.setAttribute('accept', 'image/*');
+          input.onchange = () => {
+            if (input.files && input.files.length > 0) {
+              // Check if files are selected
+              const file = input.files[0];
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                const target = e.target;
+                if (target && typeof target.result === 'string') {
+                  // Ensure target is not null and result is a string
+                  callback(target.result, {
+                    alt: file.name,
+                  });
+                } else {
+                  console.error(
+                    'Error: The file could not be read as a string.'
+                  );
+                }
+              };
+              reader.readAsDataURL(file);
+            }
+          };
+          input.click();
+        }
+      },
+    });
   }
   //   example_image_upload_handler:any = (blobInfo, progress) => new Promise((resolve, reject) => {
   //   const xhr = new XMLHttpRequest();
