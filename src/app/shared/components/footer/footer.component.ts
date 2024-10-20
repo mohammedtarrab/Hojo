@@ -23,25 +23,17 @@ export class FooterComponent implements OnInit {
   showFooter: boolean;
   showFooterForce = false;
   ngOnInit(): void {
-    this.parentRoute = this.usreType ? this.usreType.toLowerCase() : 'guest';
-    // const user = localStorage?.getItem('user');
-    // if (user) this.user = JSON.parse(user);
+    this.usreType = this.auth.userType || 'guest';
+    console.log(this.usreType);
+    this.parentRoute = this.auth.userType || 'guest';
     const url = this.router.url.toString();
     if (!url.includes('specialist-detail')) {
       this.service.showFooterForce = true;
-      this.showFooterForce = this.service.showFooterForce;
     }
-    this.sub = this.service.showFooter.subscribe((res) => {
-      if (!res) this.service.showFooterForce = false;
-      this.showFooter = res;
-    });
   }
   onLogoClick(): void {
-    if (this.service.home) {
-      this.scrollToTop();
-    } else {
-      this.router.navigate(['/guest/home']);
-    }
+    this.scrollToTop();
+    this.router.navigate([`${this.parentRoute}/`]);
   }
   scrollToTop(): void {
     window.scrollTo({
@@ -50,6 +42,8 @@ export class FooterComponent implements OnInit {
     });
   }
   navigateTo(childRoute) {
+    console.log(this.parentRoute);
+    console.log(childRoute);
     this.scrollToTop();
     if (this.usreType === 'guest' && childRoute === 'home') {
       this.router.navigate([`${this.parentRoute}/${childRoute}`]);
@@ -58,7 +52,7 @@ export class FooterComponent implements OnInit {
   }
   navigateToHome() {
     this.scrollToTop();
-    if (this.usreType === 'guest')
+    if (this.usreType !== 'specialist')
       this.router.navigate([`${this.parentRoute}/grants`]);
     else this.router.navigate([`${this.parentRoute}/my-articles`]);
   }

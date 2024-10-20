@@ -4,7 +4,8 @@ export interface specialistDetails {
   image: any;
   bio: string;
   follower_count: number;
-  is_follow: any;
+  is_follow: boolean;
+  is_author:boolean;
   suggested_articles: suggestedArticles[];
 }
 export interface suggestedArticles {

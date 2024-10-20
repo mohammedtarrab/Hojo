@@ -5,6 +5,7 @@ import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
+import { follower } from '../../Specialist/specialist-section/specialist-detail/specialist-detail.component';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,11 @@ import { FormGroup } from '@angular/forms';
 export class GuestService {
   home: boolean;
   showFooter = new BehaviorSubject<boolean>(true);
-  showFooterForce: boolean;
+  showFooterForce: boolean = true;
+  activeList = '';
+  sourceComponent = '';
+  following: follower[];
+
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,

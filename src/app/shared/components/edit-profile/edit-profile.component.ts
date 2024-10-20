@@ -1,7 +1,15 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  QueryList,
+  ViewChild,
+} from '@angular/core';
 import {
   FormBuilder,
   FormControl,
+  UntypedFormArray,
   UntypedFormControl,
   UntypedFormGroup,
   Validators,
@@ -13,26 +21,52 @@ import {
   number_employee,
 } from '../../constant/filter.constant';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-edit-profile',
   templateUrl: './edit-profile.component.html',
   styleUrls: ['./edit-profile.component.scss'],
 })
-export class EditProfileComponent {
+export class EditProfileComponent implements OnInit {
+  @ViewChild('experienceContainer') experienceContainer: QueryList<ElementRef>; // Get the form container reference
+
+  workExperienceForm: UntypedFormGroup;
   profileForm: UntypedFormGroup;
   hide = true;
   industries = industry;
   areas = area;
   cities = city;
   numbers = number_employee;
+  sub: Subscription;
+  user_type: any;
   constructor(private fb: FormBuilder, private auth: AuthService) {
     this.buildForm();
+    this.buildExperienceForm();
+  }
+  ngOnInit(): void {
+    this.user_type = this.auth.userType;
+    console.log(this.user_type);
+    this.auth.getUserDetails(false).subscribe((res) => {
+      const { following, ...userDetails } = res.data;
+      console.log(userDetails);
+      this.profileForm.patchValue({
+        first_name: userDetails.first_name,
+        last_name: userDetails.last_name,
+        image: userDetails.image,
+        bio: userDetails.bio,
+        industry: userDetails.industry,
+        area: userDetails.area,
+        city: userDetails.city,
+        number_of_employee: userDetails.number_of_employee,
+      });
+    });
   }
   save() {
+    console.log(this.profileForm.valid);
     if (this.profileForm.valid) {
-      console.log(this.profileForm.value);
-    }
+      this.auth.savedUserDetails(this.profileForm.value).subscribe();
+    } else this.profileForm.markAllAsTouched();
   }
   cancel() {
     this.auth.router.navigate(['../']);
@@ -41,23 +75,60 @@ export class EditProfileComponent {
     this.profileForm = this.fb.group({
       first_name: ['', [Validators.required]],
       last_name: ['', [Validators.required]],
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(20),
-        ],
-      ],
-      image: [''], 
+      image: [''],
       bio: ['', [Validators.maxLength(60)]],
       industry: [''],
       area: [''],
       city: [''],
-      number: [''],
+      number_of_employee: [''],
     });
   }
   getControl(control): FormControl {
     return this.profileForm.get(control) as FormControl;
   }
+  buildExperienceForm() {
+    this.workExperienceForm = this.fb.group({
+      experiences: this.fb.array([]), // form array for experiences
+    });
+  }
+  get experiencesArray(): UntypedFormArray {
+    return this.workExperienceForm.get('experiences') as UntypedFormArray;
+  }
+  getWorkExperienceGroup(index: number): UntypedFormGroup {
+    return this.experiencesArray.at(index) as UntypedFormGroup;
+  }
+
+  getWorkExperienceControl(control: string, index: number): UntypedFormControl {
+    return this.getWorkExperienceGroup(index).get(
+      control
+    ) as UntypedFormControl;
+  }
+  addExperience(isFirst: boolean = false): void {
+    const experienceGroup = this.fb.group({
+      work: ['', isFirst ? Validators.required : null],
+      type: [isFirst ? 1 : ''],
+    });
+
+    this.experiencesArray.push(experienceGroup);
+    // this.cd.detectChanges();
+    setTimeout(() => {
+      this.scrollToBottom();
+    });
+  }
+
+  scrollToBottom(): void {
+    if (this.experienceContainer && this.experienceContainer.length > 0) {
+      const lastExperience: ElementRef = this.experienceContainer.last;
+      lastExperience.nativeElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Method to remove an experience row
+  removeExperience(index: number): void {
+    this.experiencesArray.removeAt(index);
+  }
+
+  // ngOnDestroy(): void {
+  //   this.sub.unsubscribe();
+  // }
 }

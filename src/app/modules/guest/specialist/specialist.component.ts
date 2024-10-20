@@ -96,7 +96,7 @@ export class SpecialistComponent implements OnInit {
     this.getSpecialist(); // Load initial data
   }
   initFormGroup() {
-    (this.filterGroup1 = {
+    this.filterGroup1 = {
       name: {
         label: 'name',
         placeholder: 'enter_name',
@@ -104,69 +104,85 @@ export class SpecialistComponent implements OnInit {
         width: 'l',
         control: 'name',
       },
-      Sort: {
-        label: 'sort',
+      Area: {
+        label: 'area',
         type: 'select',
-        options: sort,
-        width: 's',
-        control: 'sort',
+        options: area,
+        control: 'area',
+        width: 'm',
       },
-      Order: {
-        label: 'order',
+      City: {
+        label: 'city',
         type: 'select',
-        options: order,
-        width: 's',
-        control: 'order',
+        options: city,
+        control: 'city',
+        width: 'm',
       },
-      Acceptance: {
-        label: 'acceptance',
-        type: 'select',
-        options: acceptance,
-        width: 's',
-        control: 'acceptance',
-      },
-    }),
-      (this.filterGroup2 = {
-        // Deadline: {
-        //   label: 'deadline',
-        //   type: 'select',
-        //   options: [
-        //     { id: 1, name: 'Japan' },
-        //     { id: 1, name: 'Japan' },
-        //     { id: 1, name: 'Japan' },
-        //   ],
-        //   control: 'deadline',
-        //   width: 'm',
-        // },
-        Industry: {
-          label: 'industry',
-          type: 'select',
-          options: industry,
-          control: 'industry',
-          width: 'm',
-        },
-        Area: {
-          label: 'area',
-          type: 'select',
-          options: area,
-          control: 'area',
-          width: 'm',
-        },
-        City: {
-          label: 'city',
-          type: 'select',
-          options: city,
-          control: 'city',
-          width: 'm',
-        },
-        Amount: {
-          label: 'amount',
-          placeholder: 'enter_amount',
-          type: 'input',
-          typeofInput: 'number',
-          control: 'amount',
-          width: 'm',
-        },
-      });
+    };
+    // Sort: {
+    //   label: 'sort',
+    //   type: 'select',
+    //   options: sort,
+    //   width: 's',
+    //   control: 'sort',
+    // },
+    // Order: {
+    //   label: 'order',
+    //   type: 'select',
+    //   options: order,
+    //   width: 's',
+    //   control: 'order',
+    // },
+    // Acceptance: {
+    //   label: 'acceptance',
+    //   type: 'select',
+    //   options: acceptance,
+    //   width: 's',
+    //   control: 'acceptance',
+    // },
+
+    // ),
+    // (this.filterGroup2 = {
+    //   Deadline: {
+    //     label: 'deadline',
+    //     type: 'select',
+    //     options: [
+    //       { id: 1, name: 'Japan' },
+    //       { id: 1, name: 'Japan' },
+    //       { id: 1, name: 'Japan' },
+    //     ],
+    //     control: 'deadline',
+    //     width: 'm',
+    //   },
+    //   Industry: {
+    //     label: 'industry',
+    //     type: 'select',
+    //     options: industry,
+    //     control: 'industry',
+    //     width: 'm',
+    //   },
+    //   Area: {
+    //     label: 'area',
+    //     type: 'select',
+    //     options: area,
+    //     control: 'area',
+    //     width: 'm',
+    //   },
+    //   City: {
+    //     label: 'city',
+    //     type: 'select',
+    //     options: city,
+    //     control: 'city',
+    //     width: 'm',
+    //   },
+    //   Amount: {
+    //     label: 'amount',
+    //     placeholder: 'enter_amount',
+    //     type: 'input',
+    //     typeofInput: 'number',
+    //     control: 'amount',
+    //     width: 'm',
+    //   },
+    // });
   }
 }

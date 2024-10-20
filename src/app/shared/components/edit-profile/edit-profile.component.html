@@ -1,3 +1,4 @@
+<app-navbar [usreType]="user_type" [homePage]="false"></app-navbar>
 <div class="parent-conainer">
   <div class="container">
     <div class="header">
@@ -48,7 +49,7 @@
           </div>
 
           <div class="form-row">
-            <div class="form-group">
+            <!-- <div class="form-group">
               <label for="">Password</label>
               <mat-form-field appearance="outline">
                 <input
@@ -70,10 +71,10 @@
                   ></app-error-viewer>
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div> -->
 
-            <div class="form-group">
-              <a href="">Change Password</a>
+            <div class="form-group link">
+              <a href="auth/change-password">Change Password</a>
             </div>
           </div>
         </div>
@@ -96,6 +97,7 @@
             }}</span>
           </div>
           <!-- <mat-form-field appearance="outline"> -->
+
           <textarea
             matInput
             class="bio-text"
@@ -107,13 +109,15 @@
         </div>
         <!-- three row form -->
         <div class="form-row">
-          <div class="form-group">
+          <div *ngIf="user_type === 'company'" class="form-group">
             <label>Industry</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="industry">
-                <mat-option [value]="industry" *ngFor="let industry of industries">{{
-                  industry
-                }}</mat-option>
+                <mat-option
+                  [value]="industry"
+                  *ngFor="let industry of industries"
+                  >{{ industry }}</mat-option
+                >
               </mat-select>
             </mat-form-field>
           </div>
@@ -122,7 +126,9 @@
             <label>Area</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="area">
-                <mat-option [value]="area" *ngFor="let area of areas">{{ area }}</mat-option>
+                <mat-option [value]="area" *ngFor="let area of areas">{{
+                  area
+                }}</mat-option>
               </mat-select>
             </mat-form-field>
           </div>
@@ -131,21 +137,73 @@
             <label>City</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="city">
-                <mat-option [value]="city" *ngFor="let city of cities">{{ city }}</mat-option>
+                <mat-option [value]="city" *ngFor="let city of cities">{{
+                  city
+                }}</mat-option>
               </mat-select>
             </mat-form-field>
           </div>
         </div>
 
-        <div class="form-group mb-2">
+        <div *ngIf="user_type === 'company'" class="form-group mb-2">
           <label>Number of employees</label>
           <mat-form-field appearance="outline">
-            <mat-select formControlName="number">
-              <mat-option [value]="number" *ngFor="let number of numbers">{{
+            <mat-select formControlName="number_of_employee">
+              <mat-option value="number" *ngFor="let number of numbers">{{
                 number
               }}</mat-option>
             </mat-select>
           </mat-form-field>
+        </div>
+        <div
+          class="experience"
+          *ngIf="true"
+          class="workExperienceForm"
+          [formGroup]="workExperienceForm"
+        >
+          <h1 class="titel">Work Experience</h1>
+          <div formArrayName="experiences">
+            <div
+              #experienceContainer
+              class="experiences-row"
+              *ngFor="
+                let experience of experiencesArray.controls;
+                let i = index
+              "
+              [formGroupName]="i"
+            >
+              <mat-icon class="icon" svgIcon="bars"></mat-icon>
+              <mat-form-field style="width: 310px" appearance="outline">
+                <input
+                  matInput
+                  type="text"
+                  formControlName="work"
+                  placeholder="Add your own work experience"
+                />
+                <mat-error>
+                  <app-error-viewer
+                    [control]="getWorkExperienceControl('work', i)"
+                  ></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+              <div class="actions">
+                <button
+                  style="margin-right: 4px"
+                  type="button"
+                  (click)="addExperience()"
+                >
+                  <mat-icon svgIcon="add-topic"></mat-icon>
+                </button>
+                <button
+                  type="button"
+                  (click)="removeExperience(i)"
+                  *ngIf="i > 0"
+                >
+                  <mat-icon svgIcon="delete-topic"></mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="actions">
           <button class="edit-btn" mat-stroked-button (click)="cancel()">

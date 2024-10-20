@@ -11,7 +11,7 @@
       <button class="go-back no-decor" (click)="backToMyArticle()">
         <mat-icon class="left-arrow" svgIcon="left-arrow"></mat-icon>
       </button>
-      <h1 class="title">Add Article</h1>
+      <h1 class="title">{{ editMode ? "Edit " : "Add " }}Article</h1>
     </div>
     <div class="actions d-f">
       <button class="publish" (click)="publishedArticle()" mat-stroked-button>
@@ -52,7 +52,11 @@
     </div>
     <div class="form-group mb-1">
       <label>Content</label>
-      <textarea id="mytextarea"></textarea>
+      <editor
+        apiKey="juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn"
+        [init]="init"
+        formControlName="content"
+      />
       <div
         *ngIf="
           articleForm.get('content')?.hasError('required') &&

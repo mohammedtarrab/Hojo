@@ -1,5 +1,12 @@
 // profile-form.component.ts
-import { Component } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  OnInit,
+  QueryList,
+  ViewChild,
+} from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -23,7 +30,9 @@ import { ActivatedRoute } from '@angular/router';
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
+  @ViewChild('experienceContainer') experienceContainer: QueryList<ElementRef>; // Get the form container reference
+
   accessTranslation = availableRoutes.auth;
   profileForm: FormGroup;
   workExperienceForm: UntypedFormGroup;
@@ -36,8 +45,9 @@ export class ProfileComponent {
   isLoading = false;
   constructor(
     private fb: FormBuilder,
-    private auth: AuthService,
-    private route: ActivatedRoute
+    public auth: AuthService,
+    private route: ActivatedRoute,
+    private cd: ChangeDetectorRef
   ) {
     this.route.params.subscribe((params) => {
       this.role = params['role'];
@@ -49,6 +59,9 @@ export class ProfileComponent {
     // Add an initial experience row
     this.addExperience(true);
   }
+  ngOnInit(): void {
+    this.getTypes();
+  }
   buildExperienceForm() {
     this.workExperienceForm = this.fb.group({
       experiences: this.fb.array([]), // form array for experiences
@@ -58,7 +71,13 @@ export class ProfileComponent {
     return this.workExperienceForm.get('experiences') as UntypedFormArray;
   }
   getTypes() {
-    // this.isLoading = true;
+    if (this.types) return;
+    // experience['isLoading'] = true;
+    this.auth.getGrantType().subscribe((res) => {
+      console.log(res.data);
+      // experience['isLoading'] = false;
+      this.types = res.data;
+    });
   }
   getWorkExperienceGroup(index: number): UntypedFormGroup {
     return this.experiencesArray.at(index) as UntypedFormGroup;
@@ -72,10 +91,21 @@ export class ProfileComponent {
   addExperience(isFirst: boolean = false): void {
     const experienceGroup = this.fb.group({
       work: ['', isFirst ? Validators.required : null],
-      type: [''],
+      type: [isFirst ? 1 : ''],
     });
 
     this.experiencesArray.push(experienceGroup);
+    // this.cd.detectChanges();
+    setTimeout(() => {
+      this.scrollToBottom();
+    });
+  }
+
+  scrollToBottom(): void {
+    if (this.experienceContainer && this.experienceContainer.length > 0) {
+      const lastExperience: ElementRef = this.experienceContainer.last;
+      lastExperience.nativeElement.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   // Method to remove an experience row
@@ -96,11 +126,6 @@ export class ProfileComponent {
       city: [''],
       employee_number: [''],
     });
-  }
-  onSubmit() {
-    if (this.profileForm.valid) {
-      // Submit form logic
-    }
   }
 
   onFileSelected(event: any) {
@@ -123,7 +148,7 @@ export class ProfileComponent {
           this.workExperienceForm.get('experiences') as UntypedFormArray
         ).value,
       };
-      this.auth.profile(profileData);
+      this.auth.updateProfile(profileData);
     }
   }
 

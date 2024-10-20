@@ -56,7 +56,7 @@ export class NewPasswordComponent {
         code: this.code,
       };
       this.auth.newPassword(formData).subscribe((res) => {
-        this.router.navigate(['auth/sign-in']);
+        this.router.navigate(['../']);
       });
     }
   }

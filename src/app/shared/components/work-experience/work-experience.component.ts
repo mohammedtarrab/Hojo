@@ -1,9 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, Inject, Input } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 export interface workExperience {
   id: any;
-  description:any;
-  grant_type:any;
+  description: any;
+  grant_type: any;
 }
 @Component({
   selector: 'app-work-experience',

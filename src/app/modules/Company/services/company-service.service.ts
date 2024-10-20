@@ -62,4 +62,8 @@ export class CompanyService {
     if (num === 0) return this.http.get(url);
     else return this.http.get(url.split('[').join('filter['));
   }
+  getGrantDetails(id) {
+    const url = this.endPoint.createUrlWithPathVariables('grants/detail', [id]);
+    return this.http.get(url);
+  }
 }

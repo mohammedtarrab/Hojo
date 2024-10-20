@@ -34,7 +34,7 @@
               <mat-icon
                 (click)="saveArticle($event, article)"
                 svgIcon="bookmark-my-article"
-                [ngClass]="{ 'icon-bookmark-save': article.is_saved }"
+                  [ngClass]="{ 'icon-bookmark-save': article.is_saved }"
                 class="icon-bookmark"
               ></mat-icon>
             </button>
@@ -84,7 +84,7 @@
       </div>
     </div>
     <div *ngIf="home" class="grants-link-wrapper">
-      <a class="grants-link" href="guest/blog">
+      <a class="grants-link" href="guest/blogs">
         {{ accessTransition + ".all-articles" | translate }}
         <mat-icon
           class="icon-arrow"

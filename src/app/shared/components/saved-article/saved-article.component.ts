@@ -1,4 +1,10 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { DeleteDialogComponent } from '../delete-dialog/delete-dialog.component';
@@ -9,51 +15,32 @@ import { DeleteDialogComponent } from '../delete-dialog/delete-dialog.component'
   styleUrls: ['./saved-article.component.scss'],
 })
 export class SavedArticleComponent implements OnInit {
+  @ViewChild('articlesTemplate', { static: true })
+  articlesTemplate!: TemplateRef<any>;
+  @ViewChild('grantsTemplate', { static: true })
+  grantsTemplate!: TemplateRef<any>;
+  currentTemplate: TemplateRef<any>;
+
+  isArticlesTab: boolean = true; // Initialize to true, since Articles tab is selected first
   noData = false;
   savedArticles: any[];
-  articles = [
-    {
-      title: 'Navigating Government Grants',
-      author: 'Olivia Rhye',
-      image: '../../../../assets/image/footer.png',
-      bookmarked: true,
-    },
-    {
-      title: 'Understanding Startup Funding',
-      author: 'John Doe',
-      image: '../../../../assets/image/footer.png',
-      bookmarked: true,
-    },
-    {
-      title: 'Marketing Strategies for 2024',
-      author: 'Jane Smith',
-      image: '../../../../assets/image/footer.png',
-      bookmarked: false,
-    },
-    {
-      title: 'Latest Trends in Tech Industry',
-      author: 'Michael Blake',
-      image: '../',
-      bookmarked: true,
-    },
-    {
-      title: 'Remote Work Best Practices',
-      author: 'Susan Lee',
-      image: '../../../../assets/image/footer.png',
-      bookmarked: false,
-    },
-  ];
+  savedGrants: any[] = [];
   constructor(
-    private service: AuthService,
+    public service: AuthService,
     public dialogRef: MatDialogRef<DeleteDialogComponent>
-  ) {}
+  ) {
+    this.currentTemplate = this.articlesTemplate;
+  }
   ngOnInit(): void {
     this.noData = true;
     this.service.savedPost().subscribe({
       next: (res) => {
         this.noData = false;
         console.log(res);
-        this.savedArticles = res.data;
+        this.savedArticles = res.data.articles;
+        if (res.data.grants) this.savedGrants = res.data.grants;
+        console.log(this.savedArticles);
+        console.log(this.savedGrants);
       },
       error: () => {
         this.savedArticles = [];
@@ -61,5 +48,22 @@ export class SavedArticleComponent implements OnInit {
         this.dialogRef.close();
       },
     });
+  }
+  deleteArticle(id, i, type) {
+    const info = { id: id, type: type };
+    if (type === 'article') {
+      this.savedArticles.splice(i, 1);
+      this.service.deleteSavedArticle(info).subscribe();
+    } else {
+      this.savedGrants.splice(i, 1);
+      this.service.deleteSavedArticle(info).subscribe();
+    }
+  }
+  onTabChange(event: any) {
+    if (event.index === 0) {
+      this.isArticlesTab = true; // Show articles
+    } else if (event.index === 1) {
+      this.isArticlesTab = false; // Show grants
+    }
   }
 }

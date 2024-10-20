@@ -9,8 +9,9 @@ import { AllSpecialistComponent } from './specialist-section/all-specialist/all-
 import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
 import { AuthGuard } from 'src/app/core/guards/authentication.guard';
 import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
-import { BLOG_DATA } from '../guest/blog/blog.component'; // Adjust the path as necessary
+// import { BLOG_DATA } from '../guest/blog/blog.component'; // Adjust the path as necessary
 import { BlogComponent } from '../guest/blog/blog.component';
+import { EditProfileComponent } from 'src/app/shared/components/edit-profile/edit-profile.component';
 // specialist
 const routes: Routes = [
   {
@@ -40,17 +41,21 @@ const routes: Routes = [
         component: ArticleDetailComponent,
       },
       {
-        path: 'blog',
+        path: 'blogs',
         component: BlogComponent,
-        providers: [
-          {
-            provide: BLOG_DATA,
-            useValue: { user_type: 'specialist', path: 'blog' },
-          },
-        ],
+        data: {
+          user_type: 'specialist',
+          path: 'blogs ',
+        },
+        // providers: [
+        //   {
+        //     provide: BLOG_DATA,
+        //     useValue: { user_type: 'specialist', path: 'blogs ' },
+        //   },
+        // ],
       },
       {
-        path: 'all-specialist',
+        path: 'all-specialists',
         component: AllSpecialistComponent,
       },
       {
@@ -58,13 +63,17 @@ const routes: Routes = [
         component: SpecialistDetailComponent,
         canDeactivate: [CanDeactivateGuard],
       },
+      {
+        path: ':user_type/edit-profile/:id',
+        component: EditProfileComponent,
+      },
     ],
   },
-  {
-    path: '**',
-    redirectTo: 'my-articles',
-    pathMatch: 'full',
-  },
+  // {
+  //   path: '**',
+  //   `re`directTo: 'my-articles',
+  //   pathMatch: 'full',
+  // },
 ];
 
 @NgModule({

@@ -18,6 +18,7 @@ export interface Grants {
   subsidy_max_limit: number;
   title: string;
   industry: string;
+  is_saved: boolean;
   target_area_search: string;
   target_number_of_employees: any;
 }

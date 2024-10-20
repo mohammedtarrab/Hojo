@@ -6,6 +6,7 @@ import { DialogService } from '../../services/dialog.service';
 import { SavedArticleComponent } from '../saved-article/saved-article.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MyProfileComponent } from '../my-profile/my-profile.component';
+import { map, take, tap } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -26,6 +27,18 @@ export class NavbarComponent implements OnInit {
     private dialog: MatDialog
   ) {}
   ngOnInit(): void {
+    this.auth.user.pipe(
+      take(1),
+      tap((res) => {
+        if (res) {
+          this.usreType = res.user_type.toLowerCase();
+          this.parentRoute = res.user_type.toLowerCase();
+        } else {
+          this.usreType = 'guest';
+          this.parentRoute = 'guest';
+        }
+      })
+    );
     this.user = localStorage.getItem('user');
     if (this.user) this.user = JSON.parse(this.user);
     else {
@@ -48,7 +61,17 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['auth/sign-up']); // Use relative path from current route
   }
   navigateTo(childRoute) {
-    this.router.navigate([`${this.parentRoute}/${childRoute}`]);
+    console.log(this.parentRoute);
+    console.log(childRoute);
+    this.router
+      .navigate([`${this.parentRoute}/${childRoute}`])
+      .then((success) => {
+        if (success) {
+          console.log('Navigation to ' + childRoute + ' successful');
+        } else {
+          console.log('Navigation failed');
+        }
+      });
   }
   navigateToHome() {
     if (this.usreType !== 'specialist')

@@ -5,6 +5,8 @@ import { availableRoutes } from './core/constants/routes';
 import { CanDeactivateGuard } from './core/guards/CanDeactivate.guard';
 import { RoleGuard } from './core/guards/role-guard.guard';
 import { EditProfileComponent } from './shared/components/edit-profile/edit-profile.component';
+import { GuestGuard } from './core/guards/guest-guard.guard';
+import { MyFollowingComponent } from './shared/components/my-following/my-following.component';
 
 const routes: Routes = [
   {
@@ -16,6 +18,7 @@ const routes: Routes = [
     path: 'guest', // Lazy load AuthModule
     loadChildren: () =>
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
+    // canActivate: [GuestGuard],
   },
   {
     path: 'specialist', // Lazy load AuthModule
@@ -23,7 +26,7 @@ const routes: Routes = [
       import('./modules/Specialist/specialist-layout.module').then(
         (m) => m.SpecialistLayoutModule
       ),
-    canActivate: [RoleGuard],
+    // canActivate: [RoleGuard],
   },
   {
     path: 'company', // Lazy load AuthModule
@@ -35,6 +38,7 @@ const routes: Routes = [
   },
   { path: '', redirectTo: availableRoutes.guest, pathMatch: 'full' },
   { path: ':user_type/edit-profile/:id', component: EditProfileComponent },
+  { path: 'my-following', component: MyFollowingComponent },
   // {
   //   path: availableRoutes.layout, // Lazy load LayoutModule
   //   loadChildren: () =>

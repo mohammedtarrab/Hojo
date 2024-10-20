@@ -41,14 +41,14 @@ export class MyArticlesComponent implements OnInit {
       control: 'title',
     },
     sort: {
-      label: 'Sort',
+      label: 'Order',
       type: 'select',
       options: [
         { id: 1, name: 'Ascending' },
         { id: 2, name: 'Descending' },
       ],
       width: 's',
-      control: 'sort',
+      control: 'order',
     },
     topics: {
       label: 'Topics',
@@ -106,13 +106,14 @@ export class MyArticlesComponent implements OnInit {
       });
   }
   addArticle() {
-    this.router.navigate(['../add-article'], { relativeTo: this.route });
+    this.router.navigate(['specialist/add-article']);
   }
   updatePage(event) {
     this.paginationConfig.current_page = event;
     this.getMyarticles();
   }
   updateFilter(event) {
+    console.log(event);
     this.filterData = event;
     this.getMyarticles(this.filterData);
   }

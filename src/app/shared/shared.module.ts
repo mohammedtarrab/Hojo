@@ -23,6 +23,8 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { FilterComponent } from './components/filter/filter.component';
 import { TitleComponent } from './components/title/title.component';
+import { MyFollowingComponent } from './components/my-following/my-following.component';
+import { ChangePasswordComponent } from './components/change-password/change-password.component';
 import { EditProfileComponent } from './components/edit-profile/edit-profile.component';
 import { LogoutComponent } from './components/logout/logout.component';
 import { RoleGuard } from '../core/guards/role-guard.guard';
@@ -30,6 +32,7 @@ import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { GuestService } from '../modules/guest/services/guest-service.service';
 import { MyProfileComponent } from './components/my-profile/my-profile.component';
+import { WorkExperienceDialogComponent } from './dialog/work-experience-dialog/work-experience-dialog.component';
 export function playerFactory() {
   return player;
 }
@@ -57,7 +60,10 @@ const declarations = [
   MyProfileComponent,
   EditProfileComponent,
   LogoutComponent,
-  // SignInComponent
+  MyFollowingComponent,
+  ChangePasswordComponent,
+  WorkExperienceComponent,
+  WorkExperienceDialogComponent
 ];
 
 @NgModule({

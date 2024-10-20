@@ -173,7 +173,7 @@ label {
     margin-bottom: 0.5rem !important;
   }
   .mr-1 {
-    margin-right: 1rem;
+    margin-right: 1rem !important;
   }
   .pt-1 {
     padding-top: 1rem;
@@ -196,5 +196,8 @@ label {
   .f-b {
     display: flex;
     justify-content: center;
+  }
+  .p-r {
+    position: relative;
   }
 }

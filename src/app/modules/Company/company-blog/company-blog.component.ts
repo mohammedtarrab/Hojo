@@ -4,7 +4,6 @@ import { AuthService } from '../../auth/services/auth.service';
 import { FormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Articles } from '../../auth/interfaces/auth.interface';
 import { order } from 'src/app/shared/constant/filter.constant';
-export const BLOG_DATA = new InjectionToken<any>('blogData');
 
 @Component({
   selector: 'app-company-blog',
@@ -15,7 +14,6 @@ export class CompanyBlogComponent implements OnInit {
   blogFliterGroup: UntypedFormGroup;
   fields1: any;
   path: string;
-  blogData = inject(BLOG_DATA);
   user_type: string;
   paginationConfig = { current_page: 1, last_page: 1 };
   isLoading = false;
@@ -29,13 +27,10 @@ export class CompanyBlogComponent implements OnInit {
     private fb: FormBuilder,
     private auth: AuthService,
     private specialistSer: SpecialistService
-  ) {}
-  ngOnInit(): void {
-    this.user_type = this.blogData.user_type
-      ? this.blogData.user_type
-      : 'guest';
-    this.path = this.user_type ? this.user_type : '';
+  ) {
     this.buildFormGroup();
+  }
+  ngOnInit(): void {
     this.getArticles();
   }
   // Dummy topics for dropdown, you can fetch these dynamically
@@ -79,7 +74,6 @@ export class CompanyBlogComponent implements OnInit {
     });
   }
   onSearch() {
-    console.log(this.blogFliterGroup.value);
     this.getArticles();
   }
 }

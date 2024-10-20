@@ -1,4 +1,4 @@
-<div *ngIf="specialistDetail" class="specialist-detail">
+<div *ngIf="specialistDetail || companyDtails" class="specialist-detail">
   <div class="container">
     <div class="header">
       <div class="title-contnent d-f mb-8 pb-8">
@@ -8,54 +8,65 @@
           svgIcon="left-arrow"
         ></mat-icon>
         <h1 class="title">
-          {{
-            activeList.length === 0
-              ? specialistDetail.name + " Details"
-              : activeList === "followers"
-              ? "My Followers "
-              : "My Following "
-          }}
+          {{ assignTitle() }}
         </h1>
       </div>
       <!-- <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p> -->
     </div>
     <div class="profile-container">
       <div class="profile-image">
-        <img class="image" [src]="specialistDetail.image" />
+        <img
+          class="image"
+          [src]="
+            specialistDetail ? specialistDetail.image : companyDtails.image
+          "
+        />
       </div>
       <div class="profile-card">
         <div class="profile-info">
-          <div class="profile-name">
+          <div *ngIf="data === null || undefined" class="profile-name">
             <h1 class="name">
               {{
-                activeList.length === 0
+                guestService.activeList.length === 0
                   ? specialistDetail.name
-                  : activeList === "followers"
+                  : guestService.activeList === "followers"
                   ? "Followers (" + specialistDetail.followers_count + ")"
                   : "Following (" + specialistDetail.following_count + ")"
               }}
             </h1>
-            <span class="circle"></span>
-            <button (click)="follow(specialistDetail)" class="no-decor">
-              {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
-            </button>
+            <ng-container *ngIf="guestService.activeList.length === 0">
+              <span class="circle"></span>
+              <button (click)="follow(specialistDetail)" class="no-decor">
+                {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
+              </button>
+            </ng-container>
           </div>
-
-          <div *ngIf="activeList.length === 0" class="follow d-f">
+          <div *ngIf="data" class="profile-name with-data">
+            <h1 class="name">
+              {{ "My Following (" + companyDtails.following_count + ")" }}
+            </h1>
+          </div>
+          <div *ngIf="guestService.activeList.length === 0" class="follow d-f">
             <span class="Followers">
               {{ specialistDetail.followers_count }}
-              <button (click)="activeList = 'followers'" class="no-decor">
+              <button
+                (click)="guestService.activeList = 'followers'"
+                class="no-decor"
+              >
                 Followers
               </button></span
             >
             <span class="Following"
               >{{ specialistDetail.following_count }}
-              <button (click)="activeList = 'following'" class="no-decor">
+              <button
+                (click)="guestService.activeList = 'following'"
+                class="no-decor"
+              >
                 Following
               </button></span
             >
           </div>
-          <ng-container *ngIf="activeList.length === 0">
+          <ng-container *ngIf="guestService.activeList.length === 0">
             <p class="location shared">
               <mat-icon svgIcon="location"></mat-icon>
               {{ specialistDetail.address }}
@@ -67,18 +78,18 @@
             <p class="description b-b pb-1">
               {{ specialistDetail.bio }}
             </p>
-            <div class="work-experience pt-1">
+            <div *ngIf="!data" class="work-experience pt-1">
               <app-work-experience
                 [workExperience]="specialistDetail.experience"
               ></app-work-experience>
             </div>
           </ng-container>
           <app-follow-list
-            *ngIf="activeList.length !== 0"
+            *ngIf="guestService.activeList.length !== 0"
             (triggerFollow)="follow($event)"
-            [activeList]="activeList"
-            [followers]="specialistDetail.followers"
-            [following]="specialistDetail.following"
+            [activeList]="guestService.activeList"
+            [followers]="specialistDetail?.followers || []"
+            [following]="specialistDetail?.following || followingData || []"
           ></app-follow-list>
         </div>
       </div>

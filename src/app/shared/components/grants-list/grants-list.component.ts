@@ -4,6 +4,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { Grants } from 'src/app/modules/auth/interfaces/auth.interface';
 import { GrantsApiResponse } from 'src/app/modules/auth/interfaces/auth.interface';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { SpecialistService } from 'src/app/modules/Specialist/Services/specialist.service';
 @Component({
   selector: 'app-grants-list',
   templateUrl: './grants-list.component.html',
@@ -11,12 +12,16 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
 })
 export class GrantsListComponent implements OnInit {
   @Input('grants') grants: Grants[] = [];
-  @Input('guestRole') guestRole = true;
+  @Input('guestRole') guestRole: boolean = false;
   @Input('accessTranslation') accessTranslation: string;
   @Input('click') click: boolean = false;
 
   page = 1;
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+    private service: SpecialistService
+  ) {}
   ngOnInit(): void {
     // this.auth.getGrants(this.page).subscribe((res: GrantsApiResponse) => {
     //   this.grants = res.data.slice(0, 3);
@@ -34,5 +39,11 @@ export class GrantsListComponent implements OnInit {
   grantDetails(id) {
     if (!this.click) return;
     this.router.navigate(['company/grant/details', id]);
+  }
+  saveArticle(e, article) {
+    e.stopPropagation();
+    article.is_saved = !article.is_saved;
+    const info = { id: article.id, type: 'grant' };
+    this.service.saveArticle(info).subscribe();
   }
 }

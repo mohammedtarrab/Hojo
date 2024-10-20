@@ -1,4 +1,10 @@
-import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  AfterViewInit,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -10,19 +16,68 @@ import {
 } from '@angular/forms';
 // import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import tinymce from 'tinymce/tinymce'; // Import TinyMCE
+import tinymce, { Editor } from 'tinymce/tinymce'; // Import TinyMCE
 import 'tinymce/themes/silver/theme';
 import 'tinymce/icons/default';
 import 'tinymce/models/dom';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MyArticleService } from '../my-articles.service';
+import { EditorComponent } from '@tinymce/tinymce-angular';
 @Component({
   selector: 'app-add-article',
   // template: ``,
   templateUrl: './add-article.component.html',
   styleUrls: ['./add-article.component.scss'],
 })
-export class AddArticleComponent implements AfterViewInit, OnInit {
+export class AddArticleComponent implements OnInit {
+  editor: Editor;
+  init: EditorComponent['init'] = {
+    selector: '#mytextarea',
+    plugins: 'lists link image code',
+    readonly: false,
+    api_key: 'juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn',
+    toolbar:
+      'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
+    // images_upload_url: '/upload',
+    // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
+    setup: (editor) => {
+      editor.on('change', () => {
+        this.content = editor.getContent();
+        this.articleForm.get('content')?.setValue(editor.getContent());
+        this.articleForm.get('content')?.markAsTouched();
+      });
+    },
+    ai_request: (request, respondWith) =>
+      respondWith.string(() =>
+        Promise.reject('See docs to implement AI Assistant')
+      ),
+
+    file_picker_callback: (callback, value, meta) => {
+      if (meta['filetype'] === 'image') {
+        const input = document.createElement('input');
+        input.setAttribute('type', 'file');
+        input.setAttribute('accept', 'image/*');
+        input.onchange = () => {
+          if (input.files && input.files.length > 0) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const target = e.target;
+              if (target && typeof target.result === 'string') {
+                callback(target.result, {
+                  alt: file.name,
+                });
+              } else {
+                console.error('Error: The file could not be read as a string.');
+              }
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+        input.click();
+      }
+    },
+  };
   htmlContentFromBackend: any | SafeHtml;
   articleForm: UntypedFormGroup;
   grantType: any[];
@@ -73,10 +128,10 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
         this.fb.group({ name: ['', [Validators.required]] }),
       ]),
     });
-    this.buildTinyMce()
   }
   ngOnInit(): void {
     console.log(this.getArrayControl('topics', 0));
+    // this.buildTinyMce();
     this.articleId = this.route.snapshot.paramMap.get('id');
     if (this.articleId) {
       this.editMode = true;
@@ -94,6 +149,7 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
           // );
           // console.log(this.htmlContentFromBackend);
           tinymce.get('mytextarea')?.setContent(res.data.content);
+
           this.articleForm.setControl(
             'topics',
             this.fb.array(
@@ -114,10 +170,7 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
         },
       });
     }
-  }
-  ngAfterViewInit(): void {
-    console.log(this.getArrayControl('topics', 0));
- 
+    this.buildTinyMce();
   }
   addTopics() {
     const newTopics = this.fb.group({ name: '' });
@@ -212,8 +265,7 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
       this.service
         .updateArticleDetail(this.articleId, updateArticle)
         .subscribe((res) => {
-          console.log();
-          this.router.navigate(['specialist/my-articles']);
+          this.router.navigate(['specialist/']);
         });
     } else {
       const articleContent = this.articleForm.value;
@@ -222,11 +274,12 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
       });
     }
   }
-  buildTinyMce(){
-    tinymce.init({
-      selector: '#mytextarea',
+  buildTinyMce(): any {
+    return tinymce.init({
+      selector: 'mytextarea',
       plugins: 'lists link image code',
       readonly: false,
+      api_key: 'juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn',
       toolbar:
         'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
       // images_upload_url: '/upload',
@@ -238,6 +291,11 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
           this.articleForm.get('content')?.markAsTouched();
         });
       },
+      ai_request: (request, respondWith) =>
+        respondWith.string(() =>
+          Promise.reject('See docs to implement AI Assistant')
+        ),
+
       file_picker_callback: (callback, value, meta) => {
         if (meta['filetype'] === 'image') {
           const input = document.createElement('input');
@@ -245,13 +303,11 @@ export class AddArticleComponent implements AfterViewInit, OnInit {
           input.setAttribute('accept', 'image/*');
           input.onchange = () => {
             if (input.files && input.files.length > 0) {
-              // Check if files are selected
               const file = input.files[0];
               const reader = new FileReader();
               reader.onload = (e) => {
                 const target = e.target;
                 if (target && typeof target.result === 'string') {
-                  // Ensure target is not null and result is a string
                   callback(target.result, {
                     alt: file.name,
                   });

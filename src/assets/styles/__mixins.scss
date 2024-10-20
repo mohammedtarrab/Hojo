@@ -185,3 +185,80 @@
   }
   @content;
 }
+
+@mixin tarrab {
+  .form-group {
+    width: 100%;
+
+    // Target mat-form-field globally using ::ng-deep
+    ::ng-deep mat-form-field {
+      width: 100%;
+
+      .mat-mdc-text-field-wrapper.mdc-text-field.mdc-text-field--outlined {
+        height: 46px;
+        display: flex;
+        align-items: center;
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__trailing {
+          border-color: var(--white-light);
+          border-radius: 0;
+        }
+      }
+
+      &.mat-form-field-invalid .mdc-notched-outline__leading,
+      &.mat-form-field-invalid .mdc-notched-outline__trailing {
+        border-color: red !important;
+      }
+    }
+  }
+}
+
+/* ==> Start update mat select <==*/
+// ::ng-deep mat-form-field {
+//   mat-select {
+//     transform: translateY(-4px);
+//     .mat-mdc-select-trigger {
+//       .mat-mdc-select-value {
+//         font-size: 14px !important;
+//       }
+//     }
+//     .cdk-overlay-pane {
+//       .cdk-overlay-pane.mdc-menu-surface.mat-mdc-select-panel {
+//         mat-option {
+//           font-size: 12px;
+//         }
+//       }
+//     }
+//   }
+
+//   .mat-mdc-text-field-wrapper.mdc-text-field.mdc-text-field--outlined {
+//     height: 40px;
+//     .mat-mdc-form-field-flex {
+//       .mdc-notched-outline.mdc-notched-outline--upgraded.ng-star-inserted {
+//         top: 3px;
+//         .mdc-notched-outline__notch {
+//           top: 7px;
+//           border-radius: 0;
+//           border-right: 0;
+//           display: flex;
+//           width: fit-content !important;
+//           padding: 0;
+//           label {
+//             font-size: 14px;
+//             padding-top: 2px;
+//             cursor: pointer;
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+/* ==> update on mat options <==*/
+// ::ng-deep .my-select-panel-class .mat-mdc-option .mdc-list-item__primary-text {
+//   font-size: 14px;
+// }
+/* ==> update on mat options <==*/
+
+/* ==> End update mat select <==*/
+
