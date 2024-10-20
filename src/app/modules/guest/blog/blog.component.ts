@@ -10,8 +10,9 @@ import { InjectionToken } from '@angular/core';
 import { SpecialistService } from '../../Specialist/Services/specialist.service';
 import { order } from 'src/app/shared/constant/filter.constant';
 import { MyArticleService } from '../../Specialist/My Articles/my-articles.service';
+import { ActivatedRoute } from '@angular/router';
 
-export const BLOG_DATA = new InjectionToken<any>('blogData');
+// export const BLOG_DATA = new InjectionToken<any>('blogData');
 @Component({
   selector: 'app-blog',
   templateUrl: './blog.component.html',
@@ -21,7 +22,7 @@ export class BlogComponent implements OnInit {
   blogFliterGroup: UntypedFormGroup;
   fields1: any;
   path: string;
-  blogData = inject(BLOG_DATA);
+  // blogData = inject(BLOG_DATA);
   user_type: string;
   paginationConfig = { current_page: 1, last_page: 1 };
   isLoading = false;
@@ -34,15 +35,21 @@ export class BlogComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
+    private route: ActivatedRoute,
     private specialistSer: SpecialistService
-  ) {}
-  ngOnInit(): void {
-    this.user_type = this.blogData.user_type
-      ? this.blogData.user_type
-      : 'guest';
-    this.path = this.blogData.path ? this.blogData.path : '';
+  ) {
     this.buildFormGroup();
-    this.getArticles();
+  }
+  ngOnInit(): void {
+    this.route.data.subscribe((data) => {
+      this.user_type = data['user_type'] || 'guest';
+      this.path = data['path'] || '';
+
+      console.log('User Type:', this.user_type);
+      console.log('Path:', this.path);
+
+      this.getArticles();
+    });
   }
   // Dummy topics for dropdown, you can fetch these dynamically
   buildFormGroup() {

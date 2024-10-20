@@ -52,9 +52,14 @@ export class SignUpComponent implements OnInit {
           // const data = JSON.stringify(res.data);
           // localStorage.setItem('user', data);
           // this.auth.user.next(res.data);
-          this.auth.email = res.data.email;
+          const data = {
+            email: res.data.eamil,
+            user_type: res.data.user_type.toLowerCase(),
+            id: res.data.id,
+          };
+          this.auth.intialUserDetail(data);
           this.router.navigate(['auth/verification-code']);
-        } else console.log();
+        }
       },
     });
   }

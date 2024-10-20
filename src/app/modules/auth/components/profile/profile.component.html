@@ -56,7 +56,7 @@
         </div>
 
         <div class="filters">
-          <div *ngIf="role === 'company'" class="form-group">
+          <div *ngIf="auth.userType === 'company'" class="form-group">
             <label>Industry</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="industry">
@@ -101,7 +101,7 @@
           </div>
 
           <div
-            *ngIf="role === 'company'"
+            *ngIf="auth.userType === 'company'"
             style="width: 100%"
             class="form-group"
           >
@@ -125,18 +125,19 @@
     </div>
     <!-- Start Form Array -->
     <form
-      *ngIf="role === 'specialist'"
+      *ngIf="auth.userType === 'specialist'"
       class="workExperienceForm"
       [formGroup]="workExperienceForm"
     >
       <h1 class="titel">Work Experience</h1>
       <div formArrayName="experiences">
         <div
+          #experienceContainer
           class="experiences-row"
           *ngFor="let experience of experiencesArray.controls; let i = index"
           [formGroupName]="i"
         >
-          <mat-icon class="icon" svgIcon="eye"></mat-icon>
+          <mat-icon class="icon" svgIcon="bars"></mat-icon>
           <mat-form-field style="width: 310px" appearance="outline">
             <input
               matInput
@@ -151,27 +152,33 @@
             </mat-error>
           </mat-form-field>
           <mat-form-field
-            (click)="getTypes()"
             style="width: 110px; cursor: pointer"
             appearance="outline"
           >
-            <mat-spinner
-              *ngIf="isLoading"
+            <!-- <mat-spinner
+              *ngIf="experience['isLoading']"
               matSuffix
+              style="margin: 0 8px"
               diameter="20"
-            ></mat-spinner>
+            ></mat-spinner> -->
             <mat-select formControlName="type">
               <mat-option *ngFor="let type of types" [value]="type.id">{{
                 type.name
               }}</mat-option>
             </mat-select>
           </mat-form-field>
-          <button type="button" (click)="addExperience()">
-            <mat-icon svgIcon="eye"></mat-icon>
-          </button>
-          <button type="button" (click)="removeExperience(i)" *ngIf="i > 0">
-            <mat-icon svgIcon="eye"></mat-icon>
-          </button>
+          <div class="actions">
+            <button
+              style="margin-right: 4px"
+              type="button"
+              (click)="addExperience()"
+            >
+              <mat-icon svgIcon="add-topic"></mat-icon>
+            </button>
+            <button type="button" (click)="removeExperience(i)" *ngIf="i > 0">
+              <mat-icon svgIcon="delete-topic"></mat-icon>
+            </button>
+          </div>
         </div>
       </div>
     </form>

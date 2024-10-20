@@ -1,18 +1,19 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import {
   CanActivate,
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
   Router,
 } from '@angular/router';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, Subscription } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class RoleGuard implements CanActivate {
+export class RoleGuard implements CanActivate, OnDestroy {
+  sub: Subscription;
   constructor(private router: Router, private auth: AuthService) {}
 
   canActivate(
@@ -20,9 +21,10 @@ export class RoleGuard implements CanActivate {
     state: RouterStateSnapshot
   ): Observable<boolean> {
     return this.auth.user.pipe(
+      take(1),
       map((user) => {
-        if(!user) this.router.navigate(['guest/home'])
         console.log(user);
+        if (!user) this.router.navigate(['guest/home']);
         const id = route.params['id'];
         // Check if the route is for specialists and the user's role matches
         if (user?.user_type && user?.user_type === 'Specialist') {
@@ -31,10 +33,13 @@ export class RoleGuard implements CanActivate {
           // this.auth.user.next(null);
           // localStorage.clear();
           this.router.navigate(['guest/home']);
-          return false;
+          return true;
         }
       })
     );
+  }
+  ngOnDestroy(): void {
+    this.auth.user.unsubscribe();
   }
 }
 // Check if the role is either 'specialist' or 'company'

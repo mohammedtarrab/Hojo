@@ -23,7 +23,9 @@ export class AuthGuard {
     state: RouterStateSnapshot
   ): Observable<boolean> {
     return this.auth.user.pipe(
+      take(1),
       map((user) => {
+        console.log('ss');
         const role = route.params['role'];
         // Check if the route is for specialists and the user's role matches
         if (user && user.email&&user.user_type==='Specialist') {

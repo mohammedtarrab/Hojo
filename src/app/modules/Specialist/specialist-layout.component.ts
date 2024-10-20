@@ -10,7 +10,6 @@ import { AuthService } from '../auth/services/auth.service';
   styleUrls: ['./specialist-layout.component.scss'],
 })
 export class SpecialistLayoutComponent implements OnInit {
-  private auth = inject(AuthService);
   usreType: string;
   ngOnInit(): void {
     // this.auth.user.subscribe((user) => {

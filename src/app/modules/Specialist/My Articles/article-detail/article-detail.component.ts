@@ -14,6 +14,7 @@ import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/d
 import { comments, replay } from '../../interface/comments.interface';
 import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
+
 import { FormControl, UntypedFormControl } from '@angular/forms';
 @Component({
   selector: 'app-article-detail',
@@ -22,12 +23,15 @@ import { FormControl, UntypedFormControl } from '@angular/forms';
 })
 export class ArticleDetailComponent implements OnInit {
   @ViewChild('comment') comment: ElementRef;
+  newCommentControl: FormControl;
   commentControl: FormControl;
+
   public article: articleDetail;
   replayControl: UntypedFormControl;
   is_author: boolean;
   is_author_comment: boolean;
   like_type = '';
+  comment_count: number;
   pendingComment: boolean;
   public articleStatus: { title: string; des: string };
   showMoreComments = false;
@@ -36,12 +40,14 @@ export class ArticleDetailComponent implements OnInit {
 
   content: SafeHtml;
   comments: comments[];
+  editCommentMode: boolean = false;
   constructor(
     public service: MyArticleService,
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
     private dialog: DialogService
   ) {
+    this.newCommentControl = new FormControl('');
     this.commentControl = new FormControl('');
   }
   ngOnInit(): void {
@@ -49,6 +55,8 @@ export class ArticleDetailComponent implements OnInit {
     this.service.getArticleDetail(id).subscribe((res) => {
       const article: articleDetail = res.data;
       this.handleStatus(article.status);
+      this.comment_count = article.comments_count - 1;
+      if (this.comment_count < 0) this.comment_count = 0;
       this.article = article;
       this.is_author = res.is_author;
       this.comments = article.comments;
@@ -57,13 +65,11 @@ export class ArticleDetailComponent implements OnInit {
     this.likeSubject
       .pipe(
         switchMap((object) => {
-          console.log(object.is_liked);
           object.is_liked = !object.is_liked;
           if (object.is_liked) object.likes++;
           else object.likes--;
 
           const data = { id: object.id, type: this.like_type };
-          console.log(object);
           return this.service.like(data).pipe(
             tap(() => {}),
             catchError((error) => {
@@ -108,7 +114,6 @@ export class ArticleDetailComponent implements OnInit {
           this.service.replayComment(data).subscribe({
             next: (res) => {
               this.scrollToComment();
-              console.log(res);
               this.comments = res.data;
             },
             error: () => {
@@ -155,25 +160,50 @@ export class ArticleDetailComponent implements OnInit {
         } else return;
       });
   }
+
+  editComment(currentComment) {
+    currentComment['editMode'] = true;
+    this.commentControl.setValue(currentComment.content);
+  }
+  updateComment(currentComment) {
+    currentComment['pendingComment'] = true;
+    const data = { id: currentComment.id, content: this.commentControl.value };
+    const previousComment = currentComment.content;
+    this.service.updateComment(data).subscribe({
+      next: (res) => {
+        currentComment['pendingComment'] = true;
+        console.log(res);
+        currentComment.content = this.commentControl.value;
+        currentComment['editMode'] = false;
+        this.commentControl.setValue('');
+      },
+      error: () => {
+        currentComment['pendingComment'] = true;
+        currentComment.content = previousComment;
+        currentComment['editMode'] = false;
+        this.commentControl.setValue('');
+      },
+    });
+  }
   sendComment(articleId) {
-    if (this.commentControl.value.length === 0) return;
+    if (this.newCommentControl.value.length === 0) return;
     this.pendingComment = true;
-    const body = { article_id: articleId, content: this.commentControl.value };
-    this.commentControl.disable();
-    console.log(this.comments);
+    const body = {
+      article_id: articleId,
+      content: this.newCommentControl.value,
+    };
+    this.newCommentControl.disable();
     this.service.sendCommit(body).subscribe({
       next: (res) => {
-        this.commentControl.enable();
+        this.newCommentControl.enable();
         this.pendingComment = false;
-        console.log(res);
-        this.commentControl.reset();
+        this.newCommentControl.reset();
         this.article.comments = res.data;
         this.comments.push(res.data);
-        console.log(this.article.comments);
         this.article.comments_count = res.comments_count;
       },
       error: () => {
-        this.commentControl.enable();
+        this.newCommentControl.enable();
         this.pendingComment = false;
       },
     });
@@ -217,13 +247,20 @@ export class ArticleDetailComponent implements OnInit {
         return '';
     }
   }
+
   scrollToTop(): void {
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
   }
-
+  get commentCount() {
+    let comment_count: any;
+    comment_count = this.article.comments_count;
+    comment_count--;
+    if (comment_count < 0) this.comment_count = 0;
+    return comment_count;
+  }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
   }

@@ -7,7 +7,7 @@ import { MatDialogRef } from '@angular/material/dialog';
   styleUrls: ['./delete-dialog.component.scss'],
 })
 export class DeleteDialogComponent {
-  constructor(public dialogRef: MatDialogRef<DeleteDialogComponent>) {}
+  constructor(private dialogRef: MatDialogRef<DeleteDialogComponent>) {}
 
   // Method for when the delete button is clicked
   onDelete(): void {

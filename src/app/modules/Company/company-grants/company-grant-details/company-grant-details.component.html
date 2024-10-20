@@ -1,4 +1,4 @@
-<div class="grant-details-container">
+<div *ngIf="grantDetail" class="grant-details-container">
   <div class="header">
     <div class="header-container-contnent d-f mb-8">
       <mat-icon
@@ -6,9 +6,9 @@
         class="left-arrow"
         svgIcon="left-arrow"
       ></mat-icon>
-      <h1 class="heading">TARRAB</h1>
+      <h1 class="heading">{{ grantDetail.title }}</h1>
     </div>
-    <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p>
+    <p class="deadline">Project deadline at {{ grantDetail.dead_line }}</p>
   </div>
   <div class="container">
     <div class="left-section">
@@ -25,11 +25,13 @@
               <mat-icon class="icon" svgIcon="calendar"></mat-icon>
               <div class="details-info">
                 <p class="from">From</p>
-                <span class="date">13th Jan 2021</span>
+                <span class="date">{{
+                  grantDetail.acceptance_start_date
+                }}</span>
               </div>
               <div class="to-date">
                 <p class="to">To</p>
-                <span class="date">14th Jan 2021</span>
+                <span class="date">{{ grantDetail.acceptance_end_date }}</span>
               </div>
             </div>
             <div class="deadline-container">
@@ -42,11 +44,13 @@
               <mat-icon class="icon" svgIcon="clock"></mat-icon>
               <div class="details-info">
                 <p class="from">From</p>
-                <span class="date">13th Jan 2021</span>
+                <span class="date">{{
+                  grantDetail.acceptance_start_time
+                }}</span>
               </div>
               <div class="to-date">
                 <p class="to">To</p>
-                <span class="date">14th Jan 2021</span>
+                <span class="date">{{ grantDetail.acceptance_end_time }}</span>
               </div>
             </div>
           </li>
@@ -56,7 +60,7 @@
               <mat-icon class="icon" svgIcon="location"></mat-icon>
               <div class="details-info">
                 <p class="from">Location</p>
-                <span class="date">Tokyo / Osaka / Nationwide</span>
+                <span class="date">{{ grantDetail.location }}</span>
               </div>
             </div>
           </li>
@@ -66,11 +70,15 @@
               <mat-icon class="icon" svgIcon="user"></mat-icon>
               <div class="details-info">
                 <p class="from">Employees</p>
-                <span class="date">Less than 20 employees</span>
+                <span class="date"
+                  >Less than {{ grantDetail.employee_number }} employees</span
+                >
               </div>
             </div>
             <div class="deadline-container">
-              <h5 class="deadline">You have more than 20 employees</h5>
+              <h5 class="deadline">
+                You have more than {{ grantDetail.employee_number }} employees
+              </h5>
             </div>
           </li>
           <!-- grant rate -->
@@ -79,7 +87,7 @@
               <mat-icon class="icon" svgIcon="bars"></mat-icon>
               <div class="details-info">
                 <p class="from">Grant Rate</p>
-                <span class="date">20%</span>
+                <span class="date"> {{ grantDetail.rate }}%</span>
               </div>
             </div>
           </li>
@@ -89,7 +97,7 @@
               <mat-icon class="icon" svgIcon="calendar"></mat-icon>
               <div class="details-info">
                 <p class="from">Max Limit</p>
-                <span class="date">¥ 10000000</span>
+                <span class="date">¥ {{ grantDetail.max_limit }}</span>
               </div>
             </div>
           </li>
@@ -106,8 +114,7 @@
             <h4>Purpose</h4>
           </div>
           <p class="description">
-            Aim to improve productivity and ensure sustainable development of
-            small businesses
+            {{ grantDetail.use_purpose }}
           </p>
         </li>
         <!-- Purpose Details -->
@@ -129,8 +136,7 @@
             <h4>Use Purpose</h4>
           </div>
           <p class="description">
-            Aim to improve productivity and ensure sustainable development of
-            small businesses
+            {{ grantDetail.use_purpose }}
           </p>
         </li>
         <!-- industry -->
@@ -182,21 +188,21 @@
         <div class="all-recommended">
           <!-- *ngFor="let specilaist of specialists" -->
           <div
+            *ngFor="let specilaist of suggestedSpecialists"
             (click)="specialistDetails(specilaist.id)"
-            *ngFor="let specilaist of specialists"
             class="recommended"
           >
-            <img class="image" src="../../../../../assets/image/footer.png" />
+            <img class="image" [src]="specilaist.image" />
             <div class="recommended-details">
               <!-- <p class="titel">{{specilaist.name}}</p> -->
               <!-- <p class="titel">{{specilaist.name}}</p> -->
-              <p class="title">Dare Madeline</p>
+              <p class="title">{{ specilaist.name }}</p>
               <p class="des">
-                Proficient in grant application and government funding.
+                {{ specilaist.bio }}
               </p>
             </div>
           </div>
-          <a class="link" href="company/specialist">See more specialist</a>
+          <a class="link" href="company/all-specialists">See more specialist</a>
         </div>
         <!-- end specialist section -->
 
@@ -208,21 +214,23 @@
         <div class="all-recommended">
           <!-- *ngFor="let specilaist of specialists" -->
           <div
+            *ngFor="let article of suggestedArticles"
             (click)="articleDetails(article.id)"
-            *ngFor="let article of articles"
             class="recommended"
           >
-            <img class="image" src="../../../../../assets/image/footer.png" />
+            <img class="image" [src]="article.image" />
             <div class="recommended-details">
               <!-- <p class="titel">{{specilaist.name}}</p> -->
               <!-- <p class="titel">{{specilaist.name}}</p> -->
-              <p style="font-weight: bold" class="title-bold">Dare Madeline</p>
+              <p style="font-weight: bold" class="title-bold">
+                {{ article.title }}
+              </p>
               <p class="des">
-                Proficient in grant application and government funding.
+                {{ article.description }}
               </p>
             </div>
           </div>
-          <a class="link" href="company/articles">See more articles</a>
+          <a class="link" href="company/blogs">See more articles</a>
         </div>
         <!-- end grants section -->
       </div>

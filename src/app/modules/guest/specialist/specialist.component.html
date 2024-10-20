@@ -6,13 +6,11 @@
       }})
     </h1>
     <span class="icon-container">
-      <mat-icon svgIcon="Ellipse"></mat-icon>
-      <mat-icon svgIcon="group_lines"></mat-icon>
+      <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
     </span>
   </div>
   <app-filter
     [fieldsRow1]="filterGroup1"
-    [fieldsRow2]="filterGroup2"
     [endPoint]="'specialists/list'"
     [guest]="true"
     [metaData]="metaData"
@@ -20,6 +18,7 @@
   ></app-filter>
   <app-specialists-list
     [specialists]="specialists"
+    [role]="'guest'"
     [accessTranslation]="accessTranslation"
   ></app-specialists-list>
   <app-pagination

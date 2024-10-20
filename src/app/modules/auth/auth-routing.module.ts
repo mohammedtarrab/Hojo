@@ -9,6 +9,7 @@ import { VerificationCodeComponent } from './components/verification-code/verifi
 import { NewPasswordComponent } from './components/new-password/new-password.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { RoleGuard } from 'src/app/core/guards/role-guard.guard';
+import { ChangePasswordComponent } from 'src/app/shared/components/change-password/change-password.component';
 // layout/signIn
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },
@@ -29,13 +30,17 @@ const routes: Routes = [
     component: NewPasswordComponent,
   },
   {
+    path: 'change-password',
+    component:ChangePasswordComponent ,
+  },
+  {
     path: availableRoutes.forget_password,
     component: ForgetPasswordComponent,
   },
   {
     path: 'profile/:id',
     component: ProfileComponent,
-    canActivate: [AuthGuard],
+    // canActivate: [AuthGuard],
   },
   // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },

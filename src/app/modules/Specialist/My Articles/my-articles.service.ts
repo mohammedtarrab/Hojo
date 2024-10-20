@@ -60,24 +60,34 @@ export class MyArticleService {
     return this.http.post(this.url, '', this.skip);
   }
   delete(id) {
+    console.log(id);
     this.url = this.endpoint.createUrlWithPathVariables('article/delete', [id]);
     return this.http.delete(this.url);
   }
   replayComment(body: { article_id: any; content: any }) {
+    const content = { content: body.content };
     this.url = this.endpoint.createUrlWithPathVariables('blog/comment/reply', [
       body.article_id,
     ]);
-    return this.http.post(this.url, body);
+    return this.http.post(this.url, content);
   }
   sendCommit(body) {
     this.url = this.endpoint.createUrl('blog/comment/add');
     return this.http.post(this.url, body, this.skip);
   }
   deleteComment(commentId) {
+    console.log('Delete Come here');
     this.url = this.endpoint.createUrlWithPathVariables(
       'blog/comment/delete',
-      commentId
+      [commentId]
     );
     return this.http.delete(this.url);
+  }
+  updateComment(data) {
+    const content = { content: data.content };
+    this.url = this.endpoint.createUrlWithPathVariables('blog/comment/update', [
+      data.id,
+    ]);
+    return this.http.put(this.url, content, this.skip);
   }
 }

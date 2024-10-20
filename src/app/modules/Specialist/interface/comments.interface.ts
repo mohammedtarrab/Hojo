@@ -9,6 +9,7 @@ export interface comments {
   reply: replay[];
   reply_count: any;
   is_author: boolean;
+  is_owner: boolean;
   is_liked: boolean;
 }
 export interface replay {
@@ -16,11 +17,13 @@ export interface replay {
   commenter: any;
   commenter_image: any;
   parent_comment_id: any;
-  is_author: boolean;
   content: any;
   likes: any;
   created_date: any;
   reply_count: any;
   is_liked: boolean;
+  is_author: boolean;
+  is_owner: boolean;
+
   // reply: replay[];
 }

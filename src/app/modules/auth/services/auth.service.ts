@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
@@ -13,15 +13,46 @@ import { MatDialog } from '@angular/material/dialog';
 export class AuthService {
   page = 1;
   email: any;
-  filter: any;
   userType: string;
+  userID: any;
+  filter: any;
+  skip = { headers: { skip: 'true' } };
   user = new BehaviorSubject<any | null>(null);
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
     public router: Router,
-    public dialog: MatDialog,
-  ) {}
+    public dialog: MatDialog
+  ) {
+    const user = JSON.parse(
+      (localStorage.getItem('user') || sessionStorage.getItem('user')) as any
+    );
+    console.log(user);
+    this.intialUserDetail(user);
+  }
+
+  intialUserDetail(data: any) {
+    if (data) {
+      this.email = data.email;
+      this.userType = data.user_type.toLowerCase();
+      this.userID = data.id;
+    }
+  }
+  logoutAuto() {
+    this.user.subscribe({
+      next: (res) => {
+        if (res) {
+          this.userType = res.user_type.toLowerCase();
+          if (this.userType === 'company') this.router.navigate(['company/']);
+          if (this.userType === 'specialist')
+            this.router.navigate(['specialist/']);
+        } else {
+          this.userType = 'guest';
+          this.router.navigate(['auth/sign-in']);
+        }
+      },
+    });
+  }
   getGrants(params: any): any {
     let url = this.endPoint.createUrl(`grants/list`);
     const queryParams: any = {};
@@ -43,6 +74,10 @@ export class AuthService {
   }
   getTopcis() {
     const url = this.endPoint.createUrl('blog/topics');
+    return this.http.get(url, { headers: { skip: 'true' } });
+  }
+  getGrantType() {
+    const url = this.endPoint.createUrl('grant/types/list');
     return this.http.get(url, { headers: { skip: 'true' } });
   }
   getArticles(params: any): Observable<any> {
@@ -83,9 +118,9 @@ export class AuthService {
   logout() {
     this.logoutApi().subscribe({
       next: () => {
+        this.user.next(null);
         localStorage.clear();
         sessionStorage.clear();
-        this.user.next(null);
         this.dialog.closeAll();
         // this.router.navigate(['auth/sign-in']);
         this.router.navigate(['guest/home']);
@@ -100,16 +135,12 @@ export class AuthService {
     const url = this.endPoint.createUrl('register');
     return this.http.post(url, userData);
   }
-  profile(profile) {
-    let id;
-    this.user.subscribe((res) => {
-      id = res.id;
-    });
+  updateProfile(body) {
     const url = this.endPoint.createUrlWithPathVariables(
-      'company/update/profile',
-      id
+      `${this.userType}/update/profile`,
+      [this.userID]
     );
-    return this.http.post(url, profile);
+    return this.http.post(url, body);
   }
   forgetPassword(email) {
     const url = this.endPoint.createUrl('password/reset/code');
@@ -123,7 +154,28 @@ export class AuthService {
     const url = this.endPoint.createUrl('saved/list');
     return this.http.get(url, { headers: { skip: 'true' } });
   }
-  editProfile(profileInfo){
-    const url = this.endPoint.createUrl
+  editProfile(profileInfo) {
+    const url = this.endPoint.createUrl;
+  }
+  getUserDetails(skip) {
+    console.log(this.userType);
+    const url = this.endPoint.createUrl(`${this.userType}/profile`);
+
+    return skip
+      ? this.http.get(url, { headers: { skip: 'true' } })
+      : this.http.get(url);
+  }
+  savedUserDetails(userDetails) {
+    console.log(userDetails);
+    const url = this.endPoint.createUrl('company/update/profile');
+    return this.http.post(url, userDetails);
+  }
+  deleteSavedArticle(info) {
+    const url = this.endPoint.createUrl('toggle-save');
+    return this.http.post(url, info, this.skip);
+  }
+  changePassword(passwordData) {
+    const url = this.endPoint.createUrl('change/password');
+    return this.http.post(url, passwordData);
   }
 }

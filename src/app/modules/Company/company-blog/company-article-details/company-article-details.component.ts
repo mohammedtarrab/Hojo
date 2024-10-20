@@ -60,13 +60,11 @@ export class CompanyArticleDetailsComponent implements OnInit {
     this.likeSubject
       .pipe(
         switchMap((object) => {
-          console.log(object.is_liked);
           object.is_liked = !object.is_liked;
           if (object.is_liked) object.likes++;
           else object.likes--;
 
           const data = { id: object.id, type: this.like_type };
-          console.log(object);
           return this.service.like(data).pipe(
             tap(() => {}),
             catchError((error) => {
@@ -111,7 +109,6 @@ export class CompanyArticleDetailsComponent implements OnInit {
           this.service.replayComment(data).subscribe({
             next: (res) => {
               this.scrollToComment();
-              console.log(res);
               this.comments = res.data;
             },
             error: () => {
@@ -163,16 +160,13 @@ export class CompanyArticleDetailsComponent implements OnInit {
     this.pendingComment = true;
     const body = { article_id: articleId, content: this.commentControl.value };
     this.commentControl.disable();
-    console.log(this.comments);
     this.service.sendCommit(body).subscribe({
       next: (res) => {
         this.commentControl.enable();
         this.pendingComment = false;
-        console.log(res);
         this.commentControl.reset();
         this.article.comments = res.data;
         this.comments.push(res.data);
-        console.log(this.article.comments);
         this.article.comments_count = res.comments_count;
       },
       error: () => {

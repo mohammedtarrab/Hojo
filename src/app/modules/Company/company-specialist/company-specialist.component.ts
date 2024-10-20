@@ -1,15 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { area, city } from 'src/app/shared/constant/filter.constant';
 import { SpecialistService } from '../../Specialist/Services/specialist.service';
 import { Specialist } from 'src/app/shared/components/specialists-list/specialists-list.component';
+import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
+import { AuthService } from '../../auth/services/auth.service';
+import { GuestService } from '../../guest/services/guest-service.service';
 
 @Component({
   selector: 'app-company-specialist',
   templateUrl: './company-specialist.component.html',
   styleUrls: ['./company-specialist.component.scss'],
 })
-export class CompanySpecialistComponent {
-  constructor(private service: SpecialistService) {}
+export class CompanySpecialistComponent implements OnInit{
+  constructor(
+    private service: SpecialistService,
+    private guest: GuestService
+  ) {}
   specialist: Specialist[];
   all_specialist: any;
   paginationConfig = { current_page: 1, last_page: 1 };
@@ -51,21 +57,18 @@ export class CompanySpecialistComponent {
     },
   };
   ngOnInit(): void {
-    console.log('tarrab');
     this.allSpecialist();
   }
   allSpecialist(filter?) {
     this.service
       .getSpecialist(this.paginationConfig.current_page, filter)
       .subscribe((res) => {
-        console.log(res);
         this.specialist = res.data;
         this.paginationConfig = res.meta;
         this.all_specialist = res.all_specialist;
       });
   }
   updateFilter(event) {
-    console.log(event);
     this.allSpecialist(event);
   }
   updatePage(event) {

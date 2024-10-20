@@ -4,8 +4,28 @@ import { catchError, EMPTY, Subject, switchMap, tap } from 'rxjs';
 import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 import { SpecialistService } from 'src/app/modules/Specialist/Services/specialist.service';
-import { specialistDetail } from 'src/app/modules/Specialist/specialist-section/specialist-detail/specialist-detail.component';
+import {
+  follower,
+  specialistDetail,
+} from 'src/app/modules/Specialist/specialist-section/specialist-detail/specialist-detail.component';
 
+export interface CompanyDetails {
+  Status: any;
+  area: any;
+  bio: any;
+  city: any;
+  email: any;
+  first_name: any;
+  following: follower[];
+  following_count: any;
+  id: any;
+  image: any;
+  industry: any;
+  last_name: any;
+  mobile_number: any;
+  number_of_employee: any;
+  phone_number: any;
+}
 @Component({
   selector: 'app-company-specialist-details',
   templateUrl: './company-specialist-details.component.html',
@@ -14,50 +34,82 @@ import { specialistDetail } from 'src/app/modules/Specialist/specialist-section/
 export class CompanySpecialistDetailsComponent
   implements CanComponentDeactivate, OnInit
 {
-  activeList = '';
-  specialistDetail: specialistDetail;
+  specialistDetail: specialistDetail | any;
+  my_profile: boolean;
   private followSubject = new Subject<{ specialist: any }>();
   followers = false;
   following = false;
+  followingData: follower[];
+  otherDetails: any;
+  companyDtails: CompanyDetails;
+  data: any;
   specialistId: string | null;
+  canDeactivate(): boolean {
+    console.log('canDeactivate called, setting showFooterForce to true');
+    this.guestService.showFooterForce = true;
+    return true;
+  }
   constructor(
     private service: SpecialistService,
-    private guestService: GuestService,
+    public guestService: GuestService,
     private router: Router,
     private route: ActivatedRoute
   ) {
-    this.specialistId = this.route.snapshot.paramMap.get('id');
-    this.service.getSpecialistDetail(this.specialistId).subscribe((res) => {
-      this.specialistDetail = res.data;
-    });
+    this.specialistId = this.route?.snapshot?.paramMap.get('id');
   }
   ngOnInit(): void {
-    console.log('Detail');
-    console.log(this.guestService.showFooterForce);
-    // this.guestService.showFooter.next(false);
-    // this.guestService.showFooterForce = false;
     this.nextFollow();
+    this.route.data.subscribe((data) => {
+      this.data = data['source'];
+      this.guestService.showFooterForce = false;
+      if (this.data) {
+        this.service.getCompanyProfile().subscribe((res) => {
+          const { following, ...otherData } = res.data;
+          this.companyDtails = res.data;
+          console.log(following);
+          this.followingData = following;
+          this.otherDetails = otherData;
+          this.guestService.activeList = 'following';
+        });
+        return;
+      } else {
+        this.service.getSpecialistDetail(this.specialistId).subscribe((res) => {
+          this.specialistDetail = res.data;
+          this.my_profile = res.data.my_profile;
+        });
+      }
+    });
+    console.log(this.data);
   }
+
   leave() {
-    if (this.activeList.length !== 0) this.activeList = '';
+    if (this.data) {
+      this.router.navigate(['../']);
+      return;
+    }
+    if (this.guestService.activeList.length !== 0)
+      this.guestService.activeList = '';
     else {
-      this.guestService.showFooterForce = true;
       this.router.navigate(['company/all-specialists']);
     }
   }
   follow(specialist) {
+    console.log(specialist);
     this.followSubject.next(specialist);
   }
   nextFollow() {
     this.followSubject
       .pipe(
         switchMap((specialist: any) => {
-          const previousState = this.specialistDetail.is_follow;
+          const previousState =
+            this.specialistDetail?.is_follow || specialist.is_follow;
           specialist.is_follow = !specialist.is_follow;
           return this.service.follow(specialist.id).pipe(
             tap(() => {}),
             catchError((error) => {
-              this.specialistDetail.is_follow = previousState;
+              if (this.specialistDetail)
+                this.specialistDetail.is_follow = previousState;
+              else specialist.is_follow = previousState;
               return EMPTY;
             })
           );
@@ -65,8 +117,12 @@ export class CompanySpecialistDetailsComponent
       )
       .subscribe();
   }
-  canDeactivate(): boolean {
-    this.guestService.showFooter.next(true);
-    return true;
+  assignTitle(): string {
+    if (this.guestService.activeList.length === 0)
+      return this.specialistDetail.name + ' Details';
+    if (this.guestService.activeList === 'followers') {
+      return this.my_profile ? 'My' + 'Followers' : 'Followers';
+    }
+    return this.my_profile ? 'My' + 'Following' : 'Following';
   }
 }

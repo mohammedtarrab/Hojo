@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SpecialistService } from '../../Services/specialist.service';
 import { area, city } from 'src/app/shared/constant/filter.constant';
+import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 export interface Specialist {
   address: string;
   bio: string;
@@ -14,7 +15,8 @@ export interface Specialist {
   styleUrls: ['./all-specialist.component.scss'],
 })
 export class AllSpecialistComponent implements OnInit {
-  constructor(private service: SpecialistService) {}
+  constructor(private service: SpecialistService) {
+  }
   specialist: Specialist[];
   all_specialist: any;
   paginationConfig = { current_page: 1, last_page: 1 };
@@ -56,6 +58,7 @@ export class AllSpecialistComponent implements OnInit {
     },
   };
   ngOnInit(): void {
+
     this.allSpecialist();
   }
   allSpecialist(filter?) {

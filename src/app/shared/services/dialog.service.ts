@@ -12,7 +12,7 @@ export class DialogService {
     s: { width: '376px', height: '557px' },
     m: { width: '352px', height: '386px' },
     l: { width: '536px  ', height: '469px' },
-    xl: { width: '90vw', height: '90vh' },
+    xl: { width: '720px', height: '438px' },
   };
 
   constructor(private dialog: MatDialog) {}

@@ -12,6 +12,8 @@ import { AddArticleComponent } from './My Articles/add-article/add-article.compo
 import { AllSpecialistComponent } from './specialist-section/all-specialist/all-specialist.component';
 import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
 import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
+import { EditorComponent } from '@tinymce/tinymce-angular';
+
 // import { AgGridModule } from 'ag-grid-angular';
 
 // import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
@@ -35,6 +37,8 @@ import { HttpClientModule } from '@angular/common/http';
     SharedModule,
     FormsModule,
     HttpClientModule,
+    EditorComponent
+
     // AgGridModule
 
   ],

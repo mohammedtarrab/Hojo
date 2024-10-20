@@ -5,10 +5,10 @@
         {{ accessTranslation + ".all_grants" | translate }} ({{ allGrants }})
       </h1>
       <span class="icon-container">
-        <mat-icon svgIcon="group-icon"></mat-icon>
+        <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
       </span>
     </div>
-    
+
     <app-filter
       class="filter"
       [fieldsRow1]="filterGroup1"
@@ -24,15 +24,19 @@
           searchResults
         }})
       </h1>
-      <h1 style="padding-top: 1.5rem;" *ngIf="grants?.length===0" class="search-result">
+      <h1
+        style="padding-top: 1.5rem"
+        *ngIf="grants?.length === 0"
+        class="search-result"
+      >
         No Data To Show
       </h1>
-        <app-grants-list
+      <app-grants-list
         class="grants-list"
-          [accessTranslation]="accessTranslation"
-          [guestRole]="false"
-          [grants]="grants"
-        ></app-grants-list>
+        [accessTranslation]="accessTranslation"
+        [guestRole]="true"
+        [grants]="grants"
+      ></app-grants-list>
     </div>
   </div>
 </div>

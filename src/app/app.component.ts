@@ -7,11 +7,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { icons } from './core/icons';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { GuestService } from './modules/guest/services/guest-service.service';
+import { AuthService } from './modules/auth/services/auth.service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-
 })
 export class AppComponent implements OnInit {
   title = 'Hojo';
@@ -20,19 +20,18 @@ export class AppComponent implements OnInit {
     @Inject(DOCUMENT) private document: Document,
     private matIconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer,
-    private authenticationService: AuthenticationService,
+    private auth: AuthService,
     private translate: TranslateService,
     private router: Router,
     private guest: GuestService
   ) {
-    this.setAppLanguage();
   }
   ngOnInit(): void {
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // console.log('Navigation ended:', event.url);
-      }
-    });
+    // this.router.events.subscribe((event) => {
+      //   if (event instanceof NavigationEnd) {
+        //   }
+        // });
+        this.setAppLanguage();
     icons.forEach((icon) => {
       this.matIconRegistry.addSvgIcon(
         icon.name,
@@ -52,5 +51,4 @@ export class AppComponent implements OnInit {
       this.document.documentElement.lang = 'en';
     }
   }
-
 }

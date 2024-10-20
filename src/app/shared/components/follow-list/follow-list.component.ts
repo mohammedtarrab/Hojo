@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { follower } from 'src/app/modules/Specialist/specialist-section/specialist-detail/specialist-detail.component';
 
 @Component({
@@ -6,14 +6,17 @@ import { follower } from 'src/app/modules/Specialist/specialist-section/speciali
   templateUrl: './follow-list.component.html',
   styleUrls: ['./follow-list.component.scss'],
 })
-export class FollowListComponent {
+export class FollowListComponent implements OnInit {
   @Input('activeList') activeList = '';
   @Output('triggerFollow') triggerFollow: EventEmitter<any> =
     new EventEmitter<any>();
-  @Input('followers') followers: follower[];
+  @Input('followers') followers?: follower[];
   @Input('following') following: follower[];
   emitEvent(follower) {
     // follower.is_follow = !follower.is_follow;
     this.triggerFollow.emit(follower);
+  }
+  ngOnInit(): void {
+    console.log(this.following);
   }
 }

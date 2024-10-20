@@ -16,6 +16,15 @@
   }
   .icon-container {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 3rem;
+    .group-icon {
+      width: 46px;
+      scale: 2;
+      // scale: 2.35;
+      display: flex;
+      align-items: center;
+      margin-top: 3px !important;
+    }
   }
 }

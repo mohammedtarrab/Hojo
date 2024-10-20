@@ -34,14 +34,14 @@ export class ForgetPasswordComponent {
     if (this.email.valid) {
       const email = this.getControl().value;
       this.auth.forgetPassword(this.email.value).subscribe((res: any) => {
-        this.auth.email = this.email.value 
-        this.router.navigate(['auth/verification-code'])
+        this.auth.email = this.email.value;
+        this.router.navigate(['auth/new-password']);
       });
     } else {
       this.email.markAsTouched();
     }
   }
   cancle() {
-    this.router.navigate([availableRoutes.auth + '/' + availableRoutes.signin]);
+    this.router.navigate(['../']);
   }
 }

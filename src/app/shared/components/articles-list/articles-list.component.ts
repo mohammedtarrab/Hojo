@@ -1,5 +1,5 @@
 import { Dialog } from '@angular/cdk/dialog';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Articles } from 'src/app/modules/auth/interfaces/auth.interface';
@@ -8,13 +8,14 @@ import { SpecialistService } from 'src/app/modules/Specialist/Services/specialis
 import { DialogService } from '../../services/dialog.service';
 import { DeleteDialogComponent } from '../delete-dialog/delete-dialog.component';
 import { articleDetail } from 'src/app/modules/Specialist/interface/articleDetail.interface';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-articles-list',
   templateUrl: './articles-list.component.html',
   styleUrls: ['./articles-list.component.scss'],
 })
-export class ArticlesListComponent {
+export class ArticlesListComponent implements OnDestroy {
   accessTransition = availableRoutes.layout;
   user_type: any;
   @Input('home') home = true;
@@ -23,6 +24,7 @@ export class ArticlesListComponent {
   @Input('canEdit') canEdit = true;
   @Input('articles') articles: any[];
   @Input('specialistRole') specilaistRole: boolean = false;
+  sub: Subscription;
   constructor(
     private router: Router,
     public route: ActivatedRoute,
@@ -36,19 +38,17 @@ export class ArticlesListComponent {
     });
   }
   ngOnInit(): void {
-    const userJSON = localStorage?.getItem('user');
-    const userData = userJSON ? JSON.parse(userJSON) : null;
-    this.user_type = userData?.user_type ? userData.user_type : 'guest';
-    console.log(this.route.snapshot.url);
-    console.log(this.route.snapshot);
+    this.sub = this.auth.user.subscribe((res) => {
+      if (res) this.user_type = res.user_type.toLowerCase();
+      else this.user_type = 'guest';
+    });
   }
   onImageError(event) {
     event.target.src = '../../../../assets/image/back.png';
   }
   detailArticle(id) {
-    console.log(this.path);
     if (this.role === 'guest') return;
-    this.router.navigate([`${this.path}/article-details`, id]);
+    this.router.navigate([`${this.user_type}/article-details`, id]);
   }
   editArticle(e: Event, id) {
     e.stopPropagation();
@@ -76,5 +76,8 @@ export class ArticlesListComponent {
   }
   showEvents(): boolean {
     return this.role !== 'guest' && this.canEdit;
+  }
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 }

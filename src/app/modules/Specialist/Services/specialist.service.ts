@@ -17,13 +17,17 @@ export class SpecialistService {
     private http: ApiHttpService
   ) {}
   getMyArticles(page: any, filterData?: any) {
-    console.log(page);
     const url = this.endpoint.createUrlWithQueryParameters(
       'my/articles',
       (qs: QueryStringParameters) => {
         qs.push('page', page);
         if (filterData) {
-          qs.push('filterObject', filterData);
+          for (const key in filterData) {
+            if (filterData[key] && key !== 'order') {
+              qs.push(`filter[${key}]`, filterData[key]);
+            }
+            if (key === 'order') qs.push(key, filterData[key]);
+          }
         }
       }
     );
@@ -72,6 +76,10 @@ export class SpecialistService {
       id,
     ]);
     return this.http.get(this.url);
+  }
+  getCompanyProfile() {
+    const url = this.endpoint.createUrl(`company/profile`);
+    return this.http.get(url);
   }
   like(data) {
     this.url = this.endpoint.createUrl('blog/toggle-like');

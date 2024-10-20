@@ -11,22 +11,35 @@
         *ngFor="let grant of grants"
         class="grant-card"
       >
-        <mat-card-header class="grant-header">
-          <!-- <img class="grant-image" [src]="grant.image" alt="Grant Image" /> -->
+        <!-- <mat-card-header class="grant-header">
 
-          <div class="grant-actions">
-            <span class="grant-amount">{{
-              "&#165;" + " " + grant.subsidy_max_limit
-            }}</span>
-            <mat-icon class="icon-save" svgIcon="save"></mat-icon>
-          </div>
-        </mat-card-header>
+          <button class="bookmark-button no-decor">
+            <mat-icon
+              (click)="saveArticle($event, grant)"
+              svgIcon="bookmark-my-article"
+              class="icon-bookmark"
+            ></mat-icon>
+          </button>
+        </mat-card-header> -->
 
         <mat-card-content class="grant-content">
-          <h3 class="grant-title">{{ grant.title }}</h3>
+          <div class="header p-r">
+            <button
+              *ngIf="guestRole === false"
+              class="bookmark-button no-decor"
+            >
+              <mat-icon
+                (click)="saveArticle($event, grant)"
+                svgIcon="bookmark-my-article"
+                class="icon-bookmark"
+                [ngClass]="{ 'icon-bookmark-save': grant.is_saved }"
+              ></mat-icon>
+            </button>
+            <h3 class="grant-title">{{ grant.title }}</h3>
+          </div>
           <div style="padding-bottom: 12px" class="grant-date">
             <div class="grant-date-item">
-              <mat-icon class="calendar" svgIcon="calendar"></mat-icon>
+              <mat-icon class="icon" svgIcon="calendar"></mat-icon>
               <div class="date-details">
                 <p class="date-label">
                   {{ accessTranslation + ".from" | translate }}
@@ -44,7 +57,7 @@
           </div>
 
           <div class="grant-location">
-            <mat-icon class="icon-location" svgIcon="location"></mat-icon>
+            <mat-icon class="icon" svgIcon="location"></mat-icon>
             <div class="location-details">
               <p class="location-label">
                 {{ accessTranslation + ".location" | translate }}
@@ -55,7 +68,7 @@
 
           <div class="grant-time">
             <div class="grant-time-item">
-              <mat-icon class="icon-clock" svgIcon="clock"></mat-icon>
+              <mat-icon class="icon" svgIcon="clock"></mat-icon>
               <div class="time-details">
                 <p class="time-label">
                   {{ accessTranslation + ".from" | translate }}

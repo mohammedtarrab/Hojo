@@ -41,7 +41,6 @@ export class VerificationCodeComponent implements OnInit {
   }
   resendCode() {
     this.auth.resendCode().subscribe((res) => {
-      console.log(res);
     });
   }
   verifyCode() {

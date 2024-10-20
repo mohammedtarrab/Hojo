@@ -6,6 +6,7 @@ import { HomePageComponent } from './home-page/home-page.component';
 import { BlogComponent } from './blog/blog.component';
 import { GrantsComponent } from './grants/grants.component';
 import { GuestLayoutComponent } from './guest-layout/guest-layout.component';
+// import { BLOG_DATA } from '../Company/company-blog/company-blog.component';
 
 // Guest
 const routes: Routes = [
@@ -27,8 +28,18 @@ const routes: Routes = [
         component: SpecialistComponent,
       },
       {
-        path: 'articles', // Blog path
+        path: 'blogs', // Blog path
         component: BlogComponent,
+        data: {
+          user_type: 'guest',
+          path: 'blogs ',
+        },
+        // providers: [
+        //   {
+        //     provide: BLOG_DATA,
+        //     useValue: { user_type: 'guest', path: 'blogs ' },
+        //   },
+        // ],
       },
       {
         path: availableRoutes.grants, // Grants path
