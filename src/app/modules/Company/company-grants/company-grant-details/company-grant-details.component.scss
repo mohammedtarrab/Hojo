@@ -10,12 +10,10 @@
       color: var(--title-heading);
     }
     .deadline {
-      font-size: 1rem;
+      font-size: 1rem !important;
       letter-spacing: 0.08px;
       color: var(--title-heading);
       padding-bottom: 10px;
-      color: var(--title-heading);
-      font-size: 12px;
     }
     .left-arrow {
       width: 31px;

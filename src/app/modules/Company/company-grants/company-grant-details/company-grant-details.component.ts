@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from '../../services/company-service.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Location } from '@angular/common';
 export interface grantDetails {
   id: any;
   sub_id: any;
@@ -33,32 +35,47 @@ export class CompanyGrantDetailsComponent implements OnInit {
   suggestedArticles: any[];
   suggested_specialists_count: number;
   suggested_articles_count: number;
+  htmlContent: string = '';
+  sanitizedHtml: SafeHtml;
+  grant_type: any = 0;
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private service: CompanyService
+    private service: CompanyService,
+    private sanitizer: DomSanitizer,
+    private location: Location
   ) {}
   ngOnInit(): void {
     this.grantDetails();
   }
   leave() {
-    this.router.navigate(['specialist/all-specialist']);
+    this.location.back();
   }
   articleDetails(id) {
-    this.router.navigate(['company/article/details', id]);
+    console.log(id);
+    this.router.navigate(['company/article-details', id]);
   }
   specialistDetails(id) {
-    this.router.navigate(['company/specialist/details', id]);
+    console.log(id);
+    this.router.navigate(['company/specialist-details', id]);
   }
   grantDetails() {
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getGrantDetails(id).subscribe((res) => {
-      console.log('res');
       this.grantDetail = res.data;
+      this.htmlContent = this.grantDetail.details;
+      this.sanitizeHtml();
+      if (res.data.grant_type === '-') this.grant_type = 0;
+      else this.grant_type = res.data.grant_type;
       this.suggestedSpecialists = res.suggested_specialists;
       this.suggestedArticles = res.suggested_articles;
       this.suggested_specialists_count = res.suggested_specialists_count;
       this.suggested_articles_count = res.suggested_articles_count;
     });
+  }
+  sanitizeHtml() {
+    this.sanitizedHtml = this.sanitizer.bypassSecurityTrustHtml(
+      this.htmlContent
+    );
   }
 }

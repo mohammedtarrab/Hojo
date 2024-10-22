@@ -8,6 +8,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import {
+  FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -21,6 +22,7 @@ import { AuthService } from '../../services/auth.service';
 import {
   area,
   city,
+  industry,
   number_employee,
 } from 'src/app/shared/constant/filter.constant';
 import { ActivatedRoute } from '@angular/router';
@@ -36,7 +38,7 @@ export class ProfileComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
   profileForm: FormGroup;
   workExperienceForm: UntypedFormGroup;
-  industries = city;
+  industries = industry;
   areas = area;
   cities = city;
   employeeCounts = number_employee;
@@ -50,17 +52,15 @@ export class ProfileComponent implements OnInit {
     private cd: ChangeDetectorRef
   ) {
     this.route.params.subscribe((params) => {
-      this.role = params['role'];
-      this.initializeForm(); // Call a method to initialize the form based on the role
+      this.initializeForm();
       this.buildExperienceForm();
     });
-    this.buildProfileCompanyForm();
 
-    // Add an initial experience row
     this.addExperience(true);
   }
   ngOnInit(): void {
     this.getTypes();
+    console.log(this.auth.userType);
   }
   buildExperienceForm() {
     this.workExperienceForm = this.fb.group({
@@ -90,7 +90,7 @@ export class ProfileComponent implements OnInit {
   }
   addExperience(isFirst: boolean = false): void {
     const experienceGroup = this.fb.group({
-      work: ['', isFirst ? Validators.required : null],
+      description: ['', isFirst ? Validators.required : null],
       type: [isFirst ? 1 : ''],
     });
 
@@ -124,7 +124,7 @@ export class ProfileComponent implements OnInit {
       industry: [''],
       area: [''],
       city: [''],
-      employee_number: [''],
+      number_of_employee: [''],
     });
   }
 
@@ -137,27 +137,59 @@ export class ProfileComponent implements OnInit {
   getControl(control: string): FormControl {
     return this.profileForm.get(control) as FormControl;
   }
+  // submitProfile() {
+  //   if (this.profileForm.invalid) {
+  //     this.profileForm.markAllAsTouched();
+  //     return;
+  //   } else {
+  //     const profileData = {
+  //       profile: this.profileForm.value,
+  //       workExperience: (
+  //         this.workExperienceForm.get('experiences') as UntypedFormArray
+  //       ).value,
+  //     };
+  //     this.auth.updateProfile(profileData).subscribe((res) => {
+  //       this.auth.router.navigate(['guest/']);
+  //     });
+  //   }
+  // }
+
   submitProfile() {
-    if (this.profileForm.invalid) {
-      this.profileForm.markAllAsTouched();
-      return;
+    if (this.profileForm.valid) {
+      const formData = new FormData();
+      for (const key in this.profileForm.value) {
+        if (this.profileForm.value.hasOwnProperty(key) && key !== 'image') {
+          formData.append(key, this.profileForm.value[key]);
+        }
+      }
+
+      // Append experiences
+      if (this.auth.userType === 'specialist') {
+        const experiences = (
+          this.workExperienceForm.get('experiences') as FormArray
+        ).value;
+        formData.append('experiences', JSON.stringify(experiences));
+      }
+
+      const imageFile = this.getControl('image').value;
+      if (imageFile) {
+        formData.append('image', imageFile);
+      }
+
+      this.auth.updateProfile(formData).subscribe((res) => {
+        this.auth.router.navigate(['guest/']);
+      });
     } else {
-      const profileData = {
-        profile: this.profileForm.value,
-        workExperience: (
-          this.workExperienceForm.get('experiences') as UntypedFormArray
-        ).value,
-      };
-      this.auth.updateProfile(profileData);
+      this.profileForm.markAllAsTouched();
     }
   }
 
   initializeForm() {
     this.buildProfileCompanyForm();
-    if (this.role === 'specialist') {
+    if (this.auth.userType === 'specialist') {
       this.buildExperienceForm();
       this.profileForm.removeControl('industry');
-      this.profileForm.removeControl('employee_number');
+      this.profileForm.removeControl('number_of_employee');
     }
   }
 }

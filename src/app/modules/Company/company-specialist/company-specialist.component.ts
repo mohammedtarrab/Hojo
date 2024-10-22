@@ -5,16 +5,20 @@ import { Specialist } from 'src/app/shared/components/specialists-list/specialis
 import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
 import { AuthService } from '../../auth/services/auth.service';
 import { GuestService } from '../../guest/services/guest-service.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-company-specialist',
   templateUrl: './company-specialist.component.html',
   styleUrls: ['./company-specialist.component.scss'],
 })
-export class CompanySpecialistComponent implements OnInit{
+export class CompanySpecialistComponent implements OnInit {
+  filters: any;
   constructor(
     private service: SpecialistService,
-    private guest: GuestService
+    private guest: GuestService,
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
   specialist: Specialist[];
   all_specialist: any;
@@ -57,8 +61,20 @@ export class CompanySpecialistComponent implements OnInit{
     },
   };
   ngOnInit(): void {
-    this.allSpecialist();
+    this.route.queryParams.subscribe((params) => {
+      if (params) this.allSpecialist(params);
+      else this.allSpecialist();
+    });
+    // this.clearQueryParams();
   }
+
+  // clearQueryParams(): void {
+  //   // This will remove the query parameters and navigate to the same route
+  //   this.router.navigate([], {
+  //     queryParams: {},
+  //     queryParamsHandling: 'merge', // Optionally merge with existing query params
+  //   });
+  // }
   allSpecialist(filter?) {
     this.service
       .getSpecialist(this.paginationConfig.current_page, filter)

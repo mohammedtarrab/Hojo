@@ -39,17 +39,19 @@
           class="article-item"
           *ngFor="let grant of savedGrants; let i = index"
         >
-          <img [src]="grant.image" alt="Article Image" class="article-image" />
+          <!-- <img [src]="grant.image" alt="Article Image" class="article-image" /> -->
           <div class="article-info">
-            <p class="article-title">{{ grant.title }}</p>
-            <p class="article-author">by {{ grant.specialist }}</p>
+            <p class="article-title grant">{{ grant.title }}</p>
+            <!-- <p class="article-author">by {{ grant.specialist }}</p> -->
           </div>
-          <button
-            (click)="deleteArticle(grant.id, i, 'grant')"
-            class="bookmark-button"
-          >
-            <mat-icon svgIcon="bookmark-fill"></mat-icon>
-          </button>
+          <div>
+            <button
+              (click)="deleteArticle(grant.id, i, 'grant')"
+              class="bookmark-button"
+            >
+              <mat-icon svgIcon="bookmark-fill"></mat-icon>
+            </button>
+          </div>
         </div>
       </ng-container>
     </mat-tab>

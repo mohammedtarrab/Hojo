@@ -24,7 +24,7 @@
       </div>
       <div class="profile-card">
         <div class="profile-info">
-          <div *ngIf="data === null || undefined" class="profile-name">
+          <div *ngIf="data === null || data ===undefined" class="profile-name">
             <h1 class="name">
               {{
                 guestService.activeList.length === 0
@@ -36,7 +36,7 @@
             </h1>
             <ng-container *ngIf="guestService.activeList.length === 0">
               <span class="circle"></span>
-              <button (click)="follow(specialistDetail)" class="no-decor">
+              <button (click)="follow(specialistDetail,true)" class="no-decor">
                 {{ specialistDetail.is_follow ? "UnFollow" : "Follow" }}
               </button>
             </ng-container>

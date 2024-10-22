@@ -1,14 +1,21 @@
 <div *ngIf="grantDetail" class="grant-details-container">
   <div class="header">
     <div class="header-container-contnent d-f mb-8">
-      <mat-icon
-        (click)="leave()"
-        class="left-arrow"
-        svgIcon="left-arrow"
-      ></mat-icon>
+      <div>
+        <mat-icon
+          (click)="leave()"
+          class="left-arrow"
+          svgIcon="left-arrow"
+        ></mat-icon>
+      </div>
       <h1 class="heading">{{ grantDetail.title }}</h1>
     </div>
-    <p class="deadline">Project deadline at {{ grantDetail.dead_line }}</p>
+    <p class="deadline">
+      Project deadline at
+      <span style="color: #498353; font-size: 1rem; font-weight: 600">
+        {{ grantDetail.dead_line }}</span
+      >
+    </p>
   </div>
   <div class="container">
     <div class="left-section">
@@ -107,28 +114,6 @@
 
       <!-- start other Details -->
       <ul class="other-details">
-        <!-- Purpose -->
-        <li>
-          <div class="title-container">
-            <span class="circle"></span>
-            <h4>Purpose</h4>
-          </div>
-          <p class="description">
-            {{ grantDetail.use_purpose }}
-          </p>
-        </li>
-        <!-- Purpose Details -->
-        <li>
-          <div class="title-container">
-            <span class="circle"></span>
-            <h4>Purpose Details</h4>
-          </div>
-          <p class="description">
-            Aim to improve productivity and ensure sustainable development of
-            small businesses
-          </p>
-        </li>
-
         <!-- Use Purpose -->
         <li>
           <div class="title-container">
@@ -139,41 +124,12 @@
             {{ grantDetail.use_purpose }}
           </p>
         </li>
-        <!-- industry -->
         <li>
           <div class="title-container">
             <span class="circle"></span>
-            <h4>industry</h4>
+            <h4>Details</h4>
           </div>
-          <p class="description">
-            Aim to improve productivity and ensure sustainable development of
-            small businesses
-          </p>
-        </li>
-        <!-- Target Period -->
-        <li>
-          <div class="title-container">
-            <span class="circle"></span>
-            <h4>Target Period</h4>
-          </div>
-          <p class="description">
-            Aim to improve productivity and ensure sustainable development of
-            small businesses
-          </p>
-        </li>
-        <!-- Contact Information -->
-        <li>
-          <div class="title-container">
-            <span class="circle"></span>
-            <h4>Contact Information</h4>
-          </div>
-          <p class="details mb-1">
-            <mat-icon class="icon" svgIcon="calendar"></mat-icon> 990.061.3918
-            x70649
-          </p>
-          <p class="details">
-            <mat-icon class="icon" svgIcon="calendar"></mat-icon>02-56-98-406
-          </p>
+          <p [innerHTML]="sanitizedHtml" class="description"></p>
         </li>
       </ul>
       <!-- end other Details -->
@@ -182,7 +138,7 @@
       <div class="right-section-container">
         <div class="right-section-header">
           <h4>Recommended specialists</h4>
-          <p class="total">7 Specialist</p>
+          <p class="total">{{ suggested_specialists_count }} Specialist</p>
         </div>
         <!-- start specialist section -->
         <div class="all-recommended">
@@ -202,14 +158,20 @@
               </p>
             </div>
           </div>
-          <a class="link" href="company/all-specialists">See more specialist</a>
+          <a
+            class="link"
+            [routerLink]="['/company/all-specialists']"
+            [queryParams]="{ grant_type: grant_type }"
+          >
+            See more specialists
+          </a>
         </div>
         <!-- end specialist section -->
 
         <!-- start grants section -->
         <div class="right-section-header">
           <h4>Recommended articles</h4>
-          <p class="total">7 Articles</p>
+          <p class="total">{{ suggested_articles_count }} Articles</p>
         </div>
         <div class="all-recommended">
           <!-- *ngFor="let specilaist of specialists" -->

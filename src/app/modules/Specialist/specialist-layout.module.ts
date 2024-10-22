@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { SpecialistLayoutRoutingModule } from './specialist-layout-routing.module';
@@ -13,13 +13,13 @@ import { AllSpecialistComponent } from './specialist-section/all-specialist/all-
 import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
 import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 import { EditorComponent } from '@tinymce/tinymce-angular';
-
 // import { AgGridModule } from 'ag-grid-angular';
 
 // import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import { HttpClientModule } from '@angular/common/http';
 // import { AngularEditorModule } from '@kolkov/angular-editor';
 @NgModule({
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   declarations: [
     SpecialistLayoutComponent,
     BlogComponent,
@@ -28,7 +28,6 @@ import { HttpClientModule } from '@angular/common/http';
     AddArticleComponent,
     AllSpecialistComponent,
     SpecialistDetailComponent,
-
   ],
   imports: [
     CommonModule,
@@ -37,11 +36,9 @@ import { HttpClientModule } from '@angular/common/http';
     SharedModule,
     FormsModule,
     HttpClientModule,
-    EditorComponent
-
+    EditorComponent,
     // AgGridModule
-
   ],
-  providers: [CanDeactivateGuard],
+  // providers: [CanDeactivateGuard],
 })
 export class SpecialistLayoutModule {}

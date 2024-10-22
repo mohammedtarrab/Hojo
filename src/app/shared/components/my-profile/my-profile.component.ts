@@ -21,7 +21,7 @@ export interface profileDetails {
   industry: any;
   following_count: any;
   followers_count?: any;
-  experiance_count?: any;
+  experiences_count?: any;
 }
 @Component({
   selector: 'app-my-profile',
@@ -78,6 +78,9 @@ export class MyProfileComponent implements OnInit {
         const { following, ...dataWithoutFollowing } = res.data;
         this.guestService.following = following;
         this.profileDetails = dataWithoutFollowing;
+        this.experience = dataWithoutFollowing.experience;
+        console.log(this.profileDetails);
+        console.log(res.data);
       },
       error: () => {
         this.profileDetails = null;

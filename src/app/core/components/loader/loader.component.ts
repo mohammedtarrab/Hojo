@@ -19,8 +19,6 @@ export class LoaderComponent {
   constructor(private loaderService: LoaderService) {}
   ngOnInit(): void {
     this.loadSubscription = this.loaderService.isLoading.pipe(delay(0)).subscribe(value => {
-      console.log('hi gyes');
-      console.log(value);
       this.opened = value;
     });
   }

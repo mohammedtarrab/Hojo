@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./image-picker.component.scss'],
 })
 export class ImagePickerComponent implements OnInit {
-  @Input() imageControl: AbstractControl;
+  @Input() imageControl: AbstractControl | any;
   public imgSrc: string;
 
   constructor(
@@ -38,5 +38,6 @@ export class ImagePickerComponent implements OnInit {
         );
       }
     }
+    console.log(this.imageControl.value);
   }
 }

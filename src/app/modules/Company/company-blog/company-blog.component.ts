@@ -76,4 +76,8 @@ export class CompanyBlogComponent implements OnInit {
   onSearch() {
     this.getArticles();
   }
+  applyChanges(page: any) {
+    this.paginationConfig.current_page = page; // Update the current page
+    this.getArticles(); // Fetch the gran
+  }
 }

@@ -15,7 +15,7 @@ import { comments, replay } from '../../interface/comments.interface';
 import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 
-import { FormControl, UntypedFormControl } from '@angular/forms';
+import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
@@ -25,13 +25,12 @@ export class ArticleDetailComponent implements OnInit {
   @ViewChild('comment') comment: ElementRef;
   newCommentControl: FormControl;
   commentControl: FormControl;
-
+  replayControl: FormControl;
   public article: articleDetail;
-  replayControl: UntypedFormControl;
   is_author: boolean;
   is_author_comment: boolean;
   like_type = '';
-  comment_count: number;
+  moreCommentCount: any;
   pendingComment: boolean;
   public articleStatus: { title: string; des: string };
   showMoreComments = false;
@@ -40,7 +39,7 @@ export class ArticleDetailComponent implements OnInit {
 
   content: SafeHtml;
   comments: comments[];
-  editCommentMode: boolean = false;
+  editMode: boolean = false;
   constructor(
     public service: MyArticleService,
     private route: ActivatedRoute,
@@ -48,17 +47,19 @@ export class ArticleDetailComponent implements OnInit {
     private dialog: DialogService
   ) {
     this.newCommentControl = new FormControl('');
-    this.commentControl = new FormControl('');
+    this.commentControl = new FormControl('', [Validators.required]);
+    this.replayControl = new FormControl('');
   }
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getArticleDetail(id).subscribe((res) => {
       const article: articleDetail = res.data;
       this.handleStatus(article.status);
-      this.comment_count = article.comments_count - 1;
-      if (this.comment_count < 0) this.comment_count = 0;
       this.article = article;
-      this.is_author = res.is_author;
+      this.moreCommentCount = article.comments_count - 1;
+      if (this.moreCommentCount < 0) this.moreCommentCount = 0;
+      this.is_author = article.specialist_details.is_author;
+      console.log(this.is_author);
       this.comments = article.comments;
       this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
     });
@@ -96,7 +97,7 @@ export class ArticleDetailComponent implements OnInit {
     const data = { id: id, type: type };
     this.service.saved(data).subscribe((res) => {});
   }
-  replay(comment?) {
+  replay(comment: comments) {
     this.replayControl.setValue('');
     this.dialog
       .openDialog(ReplayComponent, {
@@ -113,8 +114,10 @@ export class ArticleDetailComponent implements OnInit {
           };
           this.service.replayComment(data).subscribe({
             next: (res) => {
-              this.scrollToComment();
+              // this.scrollToComment();
               this.comments = res.data;
+              // comment.reply.push(res.data);
+              comment.reply_count++;
             },
             error: () => {
               this.scrollToComment();
@@ -130,7 +133,7 @@ export class ArticleDetailComponent implements OnInit {
     window.scrollTo({ top: elementPosition, behavior: 'smooth' });
   }
 
-  delete(id, type?) {
+  deleteArtilce(id, type?) {
     this.dialog
       .openDialog(DeleteDialogComponent, {
         size: 'm',
@@ -145,47 +148,62 @@ export class ArticleDetailComponent implements OnInit {
       });
   }
   editReplay(replay) {}
-  deleteComment(commentId, index) {
-    this.dialog
-      .openDialog(DeleteDialogComponent, {
-        size: 'm',
-      })
-      .subscribe((res) => {
-        if (res) {
-          this.service.deleteComment(commentId).subscribe((res) => {
-            // this.comments.slice(index);
-            this.comments = res.comments;
-            this.article.comments_count = res.comments_count;
-          });
-        } else return;
-      });
+  closeEdit(field) {
+    field['editMode'] = false;
+    this.editMode = false;
   }
-
   editComment(currentComment) {
+    if (this.editMode) return;
     currentComment['editMode'] = true;
+    this.editMode = true;
     this.commentControl.setValue(currentComment.content);
   }
   updateComment(currentComment) {
+    if (this.commentControl.invalid) return;
     currentComment['pendingComment'] = true;
     const data = { id: currentComment.id, content: this.commentControl.value };
     const previousComment = currentComment.content;
     this.service.updateComment(data).subscribe({
       next: (res) => {
-        currentComment['pendingComment'] = true;
+        currentComment['pendingComment'] = false;
+        this.editMode = false;
         console.log(res);
         currentComment.content = this.commentControl.value;
         currentComment['editMode'] = false;
         this.commentControl.setValue('');
       },
       error: () => {
-        currentComment['pendingComment'] = true;
+        currentComment['pendingComment'] = false;
         currentComment.content = previousComment;
         currentComment['editMode'] = false;
         this.commentControl.setValue('');
       },
     });
   }
+  deleteRplay(reply, j) {}
+  deleteComment(comment, index) {
+    if (this.editMode) return;
+    this.dialog
+      .openDialog(DeleteDialogComponent, {
+        size: 'm',
+        data: {
+          title: 'comment',
+        },
+      })
+      .subscribe((res) => {
+        if (res) {
+          console.log(res);
+          this.service.deleteComment(comment.id).subscribe((res) => {
+            // this.comments.slice(index, 1);
+            this.comments = res.data;
+            this.article.comments_count--;
+            if (this.moreCommentCount !== 0) this.moreCommentCount--;
+          });
+        } else return;
+      });
+  }
   sendComment(articleId) {
+    console.log(this.newCommentControl.value.length);
     if (this.newCommentControl.value.length === 0) return;
     this.pendingComment = true;
     const body = {
@@ -193,14 +211,17 @@ export class ArticleDetailComponent implements OnInit {
       content: this.newCommentControl.value,
     };
     this.newCommentControl.disable();
+    console.log('asaas');
     this.service.sendCommit(body).subscribe({
       next: (res) => {
+        console.log('hiiiii');
         this.newCommentControl.enable();
         this.pendingComment = false;
         this.newCommentControl.reset();
         this.article.comments = res.data;
         this.comments.push(res.data);
         this.article.comments_count = res.comments_count;
+        this.moreCommentCount = res.comments_count - 1;
       },
       error: () => {
         this.newCommentControl.enable();
@@ -235,6 +256,7 @@ export class ArticleDetailComponent implements OnInit {
         };
     }
   }
+
   statusClass(status: number): string {
     switch (status) {
       case 1:
@@ -247,19 +269,14 @@ export class ArticleDetailComponent implements OnInit {
         return '';
     }
   }
-
   scrollToTop(): void {
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
   }
-  get commentCount() {
-    let comment_count: any;
-    comment_count = this.article.comments_count;
-    comment_count--;
-    if (comment_count < 0) this.comment_count = 0;
-    return comment_count;
+  leave() {
+    this.service.router.navigate([`../`]);
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
