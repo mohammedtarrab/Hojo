@@ -27,30 +27,21 @@ export class NavbarComponent implements OnInit {
     private dialog: MatDialog
   ) {}
   ngOnInit(): void {
-    this.auth.user.pipe(
-      take(1),
-      tap((res) => {
-        if (res) {
-          this.usreType = res.user_type.toLowerCase();
-          this.parentRoute = res.user_type.toLowerCase();
-        } else {
-          this.usreType = 'guest';
-          this.parentRoute = 'guest';
-        }
-      })
-    );
-    this.user = localStorage.getItem('user');
-    if (this.user) this.user = JSON.parse(this.user);
-    else {
-      this.user = JSON.parse(sessionStorage.getItem('user') as any);
-    }
-    if (this.user) {
-      this.usreType = this.user.user_type.toLowerCase();
-      this.parentRoute = this.user.user_type.toLowerCase();
-    } else {
-      this.usreType = 'guest';
-      this.parentRoute = 'guest';
-    }
+    // this.auth.user.pipe(
+    //   take(1),
+    //   tap((res) => {
+    //     console.log(res.access_token);
+    //     console.log(!!res.access_token);
+    //     if (res && !!res.access_token) {
+    //       this.usreType = res.user_type.toLowerCase();
+    //       this.parentRoute = res.user_type.toLowerCase();
+    //     } else {
+    //       this.usreType = 'guest';
+    //       this.parentRoute = 'guest';
+    //     }
+    //   })
+    // );
+    this.initializeUserSession();
   }
 
   signIn() {
@@ -93,5 +84,22 @@ export class NavbarComponent implements OnInit {
       position: { top: '75px', right: '125px' }, // Control dialog position
     });
     dialogRef.afterClosed().subscribe((result) => {});
+  }
+  initializeUserSession() {
+    const storedUser =
+      localStorage.getItem('user') || sessionStorage.getItem('user');
+    const defaultRoute = 'guest';
+
+    if (storedUser) {
+      const { access_token, status, user_type } = JSON.parse(storedUser);
+
+      if (status === 1 && access_token) {
+        this.usreType = this.parentRoute = user_type.toLowerCase();
+      } else {
+        this.usreType = this.parentRoute = defaultRoute;
+      }
+    } else {
+      this.usreType = this.parentRoute = defaultRoute;
+    }
   }
 }

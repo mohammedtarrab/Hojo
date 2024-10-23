@@ -53,7 +53,7 @@ export class SignUpComponent implements OnInit {
           // localStorage.setItem('user', data);
           // this.auth.user.next(res.data);
           const data = {
-            email: res.data.eamil,
+            email: res.data.email,
             user_type: res.data.user_type.toLowerCase(),
             id: res.data.id,
           };

@@ -9,10 +9,12 @@ import { CompanyArticleDetailsComponent } from './company-blog/company-article-d
 import { CompanySpecialistDetailsComponent } from './company-specialist/company-specialist-details/company-specialist-details.component';
 import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 import { MyFollowingComponent } from 'src/app/shared/components/my-following/my-following.component';
+import { GuestGuard } from 'src/app/core/guards/guest-guard.guard';
 
 const routes: Routes = [
   {
     path: '',
+    // canActivate: [GuestGuard],
     component: CompanyLayoutComponent,
     children: [
       {

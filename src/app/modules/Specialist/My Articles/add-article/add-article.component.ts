@@ -4,8 +4,10 @@ import {
   AfterViewInit,
   ElementRef,
   ViewChild,
+  inject,
 } from '@angular/core';
 import {
+  FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -23,6 +25,8 @@ import 'tinymce/models/dom';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MyArticleService } from '../my-articles.service';
 import { EditorComponent } from '@tinymce/tinymce-angular';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { MatChipInputEvent } from '@angular/material/chips';
 @Component({
   selector: 'app-add-article',
   // template: ``,
@@ -40,10 +44,23 @@ export class AddArticleComponent implements OnInit {
       'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
     // images_upload_url: '/upload',
     // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
-    setup: (editor) => {
+    forced_root_block: 'p',
+    content_style: 'p { margin: 0; padding: 0; line-height: 1.2; }',
+
+    ssetup: (editor) => {
+      // Handle 'Enter' key behavior
+      editor.on('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault(); // Prevent the default behavior
+          editor.execCommand('InsertParagraph'); // Insert a new paragraph
+        }
+      });
+
+      // Handle content changes
       editor.on('change', () => {
-        this.content = editor.getContent();
-        this.articleForm.get('content')?.setValue(editor.getContent());
+        const content = editor.getContent();
+        this.content = content;
+        this.articleForm.get('content')?.setValue(content);
         this.articleForm.get('content')?.markAsTouched();
       });
     },
@@ -83,6 +100,9 @@ export class AddArticleComponent implements OnInit {
   grantType: any[];
   public topicsOption: any[];
   tagsOption: any[];
+  topicsChips: any[] = [];
+  announcer = inject(LiveAnnouncer);
+
   content: string = '';
   isLoading = false;
   articleId: any;
@@ -121,16 +141,11 @@ export class AddArticleComponent implements OnInit {
       description: ['', [Validators.required]],
       content: ['', [Validators.required]],
       grant_type: ['', [Validators.required]],
-      topics: this.fb.array([
-        this.fb.group({ name: ['', Validators.required] }),
-      ]),
-      tags: this.fb.array([
-        this.fb.group({ name: ['', [Validators.required]] }),
-      ]),
+      topics: this.fb.array([]), // Initialize as an empty array
+      tags: this.fb.array([]), // Initialize as an empty array
     });
   }
   ngOnInit(): void {
-    console.log(this.getArrayControl('topics', 0));
     // this.buildTinyMce();
     this.articleId = this.route.snapshot.paramMap.get('id');
     if (this.articleId) {
@@ -141,7 +156,7 @@ export class AddArticleComponent implements OnInit {
           this.articleForm.patchValue({
             title: res.data.title,
             description: res.data.description,
-            grant_type: 1,
+            grant_type: res.data.grant_type_id,
             content: res.data.content,
           });
           // this.htmlContentFromBackend = this.sanitizer.bypassSecurityTrustHtml(
@@ -149,7 +164,7 @@ export class AddArticleComponent implements OnInit {
           // );
           // console.log(this.htmlContentFromBackend);
           tinymce.get('mytextarea')?.setContent(res.data.content);
-
+          this.getGrantTypes();
           this.articleForm.setControl(
             'topics',
             this.fb.array(
@@ -171,6 +186,7 @@ export class AddArticleComponent implements OnInit {
       });
     }
     this.buildTinyMce();
+    this.getGrantTypes();
   }
   addTopics() {
     const newTopics = this.fb.group({ name: '' });
@@ -196,17 +212,20 @@ export class AddArticleComponent implements OnInit {
   getControl(control) {
     return this.articleForm.get(control);
   }
+  getArray(array): UntypedFormArray {
+    return this.articleForm.get(array) as UntypedFormArray;
+  }
   getArrayGroup(array, index: number): UntypedFormGroup {
     return (this.articleForm.get(array) as UntypedFormArray).at(
       index
     ) as UntypedFormGroup;
   }
 
-  getArrayControl(array, index: number): FormControl {
-    return (this.getArrayGroup(array, index) as FormGroup).get(
-      'name'
-    ) as FormControl;
-  }
+  // getArrayControl(array, index: number): UntypedFormControl {
+  //   return (this.getArrayGroup(array, index) as FormGroup).get(
+  //     'name'
+  //   ) as UntypedFormControl;
+  // }
   getGrantTypes() {
     this.isLoading = true;
     this.service.getGrantType().subscribe({
@@ -216,6 +235,7 @@ export class AddArticleComponent implements OnInit {
       },
       error: (error) => {
         this.isLoading = false;
+        this.grantType = [];
       },
     });
   }
@@ -259,19 +279,24 @@ export class AddArticleComponent implements OnInit {
   backToMyArticle() {
     this.service.goToMyArticle();
   }
-  publishedArticle() {
-    if (this.articleId) {
-      const updateArticle = this.articleForm.value;
-      this.service
-        .updateArticleDetail(this.articleId, updateArticle)
-        .subscribe((res) => {
-          this.router.navigate(['specialist/']);
-        });
+  publishedArticle(): any {
+    if (this.articleForm.invalid) {
+      this.articleForm.markAllAsTouched();
+      return;
     } else {
-      const articleContent = this.articleForm.value;
-      this.service.publishArticle(articleContent).subscribe((res) => {
-        this.service.goToArticleDetail(res.id);
-      });
+      if (this.articleId) {
+        const updateArticle = this.articleForm.value;
+        this.service
+          .updateArticleDetail(this.articleId, updateArticle)
+          .subscribe((res) => {
+            this.router.navigate(['specialist/']);
+          });
+      } else {
+        const articleContent = this.articleForm.value;
+        this.service.publishArticle(articleContent).subscribe((res) => {
+          this.service.goToArticleDetail(res.id);
+        });
+      }
     }
   }
   buildTinyMce(): any {
@@ -324,6 +349,50 @@ export class AddArticleComponent implements OnInit {
         }
       },
     });
+  }
+
+  removechip(chip: any) {
+    const index = this.topicsArray.controls.findIndex(
+      (control) => control.value.name === chip.name
+    );
+    if (index >= 0) {
+      this.topicsArray.removeAt(index);
+      this.announcer.announce(`removed ${chip}`);
+    }
+  }
+
+  addChip(event: MatChipInputEvent) {
+    const value = (event.value || '').trim();
+
+    // Add our keyword only if the value is not empty
+    if (value) {
+      this.topicsArray.push(
+        this.fb.group({ name: [value, Validators.required] })
+      );
+      event.chipInput!.clear(); // Clear the input value
+    }
+  }
+
+  removetag(chip: any) {
+    const index = this.tagsArray.controls.findIndex(
+      (control) => control.value.name === chip.name
+    );
+    if (index >= 0) {
+      this.tagsArray.removeAt(index);
+      this.announcer.announce(`removed ${chip}`);
+    }
+  }
+
+  addtag(event: MatChipInputEvent) {
+    const value = (event.value || '').trim();
+
+    // Add our keyword only if the value is not empty
+    if (value) {
+      this.tagsArray.push(
+        this.fb.group({ name: [value, Validators.required] })
+      );
+      event.chipInput!.clear(); // Clear the input value
+    }
   }
   //   example_image_upload_handler:any = (blobInfo, progress) => new Promise((resolve, reject) => {
   //   const xhr = new XMLHttpRequest();

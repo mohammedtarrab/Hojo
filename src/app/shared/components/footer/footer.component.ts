@@ -23,9 +23,7 @@ export class FooterComponent implements OnInit {
   showFooter: boolean;
   showFooterForce = false;
   ngOnInit(): void {
-    this.usreType = this.auth.userType || 'guest';
-    console.log(this.usreType);
-    this.parentRoute = this.auth.userType || 'guest';
+    this.initializeUserSession();
     const url = this.router.url.toString();
     if (!url.includes('specialist-detail')) {
       this.service.showFooterForce = true;
@@ -49,6 +47,23 @@ export class FooterComponent implements OnInit {
       this.router.navigate([`${this.parentRoute}/${childRoute}`]);
     }
     this.router.navigate([`${this.parentRoute}/${childRoute}`]);
+  }
+  initializeUserSession() {
+    const storedUser =
+      localStorage.getItem('user') || sessionStorage.getItem('user');
+    const defaultRoute = 'guest';
+
+    if (storedUser) {
+      const { access_token, status, user_type } = JSON.parse(storedUser);
+
+      if (status === 1 && access_token) {
+        this.usreType = this.parentRoute = user_type.toLowerCase();
+      } else {
+        this.usreType = this.parentRoute = defaultRoute;
+      }
+    } else {
+      this.usreType = this.parentRoute = defaultRoute;
+    }
   }
   navigateToHome() {
     this.scrollToTop();

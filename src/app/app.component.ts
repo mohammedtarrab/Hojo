@@ -24,20 +24,20 @@ export class AppComponent implements OnInit {
     private translate: TranslateService,
     private router: Router,
     private guest: GuestService
-  ) {
-  }
+  ) {}
   ngOnInit(): void {
     // this.router.events.subscribe((event) => {
-      //   if (event instanceof NavigationEnd) {
-        //   }
-        // });
-        this.setAppLanguage();
+    //   if (event instanceof NavigationEnd) {
+    //   }
+    // });
+    this.setAppLanguage();
     icons.forEach((icon) => {
       this.matIconRegistry.addSvgIcon(
         icon.name,
         this.domSanitizer.bypassSecurityTrustResourceUrl(icon.url)
       );
     });
+    // this.auth.user.next(null);
   }
   setAppLanguage() {
     const lang = localStorage.getItem('lang');

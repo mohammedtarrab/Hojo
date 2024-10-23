@@ -93,23 +93,36 @@ export class CompanySpecialistDetailsComponent
       this.router.navigate(['company/all-specialists']);
     }
   }
-  follow(specialist) {
-    console.log(specialist);
+  follow(specialist, follower?: boolean) {
+    if (follower) specialist['tarrab'] = true;
     this.followSubject.next(specialist);
   }
   nextFollow() {
     this.followSubject
       .pipe(
         switchMap((specialist: any) => {
-          const previousState =
-            this.specialistDetail?.is_follow || specialist.is_follow;
+          console.log(specialist);
+          const previousState = this.specialistDetail.is_follow;
           specialist.is_follow = !specialist.is_follow;
+          if (specialist.tarrab) {
+            if (specialist.is_follow) this.specialistDetail.followers_count++;
+            else this.specialistDetail.followers_count--;
+          }
+          if (specialist.followingI) {
+            if (specialist.is_follow) this.specialistDetail.following_count++;
+            else this.specialistDetail.following_count--;
+          }
           return this.service.follow(specialist.id).pipe(
-            tap(() => {}),
+            tap((res) => {
+              if (specialist.tarrab) {
+                this.specialistDetail.followers = res.followers;
+              }
+              // if (specialist.followingI) {
+              //   this.specialistDetail.following = res.followings;
+              // }
+            }),
             catchError((error) => {
-              if (this.specialistDetail)
-                this.specialistDetail.is_follow = previousState;
-              else specialist.is_follow = previousState;
+              this.specialistDetail.is_follow = previousState;
               return EMPTY;
             })
           );
@@ -117,6 +130,7 @@ export class CompanySpecialistDetailsComponent
       )
       .subscribe();
   }
+
   assignTitle(): string {
     if (this.guestService.activeList.length === 0)
       return this.specialistDetail.name + ' Details';

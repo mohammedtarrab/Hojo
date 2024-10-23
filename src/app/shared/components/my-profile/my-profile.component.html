@@ -13,14 +13,14 @@
 
   <div class="grant-des">
     <p class="des">{{ profileDetails.bio }}</p>
-    <div [ngClass]="{ space: !!profileDetails.followers_count }">
+    <div [ngClass]="{ space: profileDetails.followers_count !== undefined }">
       <p class="following">
         {{ profileDetails.following_count }}
         <button (click)="navigate('following')" class="no-decor">
           Following
         </button>
       </p>
-      <p *ngIf="profileDetails.followers_count !==undefined" class="following">
+      <p *ngIf="profileDetails.followers_count !== undefined" class="following">
         {{ profileDetails.followers_count }}
         <button (click)="navigate('followers')" class="no-decor">
           Followers
@@ -85,7 +85,7 @@
         </button>
       </div>
       <span
-        >You added a {{ profileDetails.experiance_count }} work experiance</span
+        >You added a {{ profileDetails.experiences_count }} work experiance</span
       >
     </div>
   </div>

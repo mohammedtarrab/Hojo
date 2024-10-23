@@ -137,8 +137,8 @@
             <label>City</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="city">
-                <mat-option [value]="city" *ngFor="let city of cities">{{
-                  city
+                <mat-option [value]="cityObj" *ngFor="let cityObj of cities">{{
+                  cityObj
                 }}</mat-option>
               </mat-select>
             </mat-form-field>
@@ -149,23 +149,22 @@
           <label>Number of employees</label>
           <mat-form-field appearance="outline">
             <mat-select formControlName="number_of_employee">
-              <mat-option value="number" *ngFor="let number of numbers">{{
+              <mat-option [value]="number" *ngFor="let number of numbers">{{
                 number
               }}</mat-option>
             </mat-select>
           </mat-form-field>
         </div>
         <div
-          class="experience"
-          *ngIf="true"
+          *ngIf="user_type === 'specialist'"
           class="workExperienceForm"
           [formGroup]="workExperienceForm"
         >
-          <h1 class="titel">Work Experience</h1>
+          <h1 class="titel mb-1">Work Experience</h1>
           <div formArrayName="experiences">
             <div
               #experienceContainer
-              class="experiences-row"
+              class="form-group d-f-5"
               *ngFor="
                 let experience of experiencesArray.controls;
                 let i = index
@@ -173,11 +172,11 @@
               [formGroupName]="i"
             >
               <mat-icon class="icon" svgIcon="bars"></mat-icon>
-              <mat-form-field style="width: 310px" appearance="outline">
+              <mat-form-field appearance="outline">
                 <input
                   matInput
                   type="text"
-                  formControlName="work"
+                  formControlName="description"
                   placeholder="Add your own work experience"
                 />
                 <mat-error>
@@ -186,18 +185,38 @@
                   ></app-error-viewer>
                 </mat-error>
               </mat-form-field>
+
+              <mat-form-field
+                style="width: 250px; cursor: pointer"
+                appearance="outline"
+                (click)="getTypes(experience)"
+              >
+                <mat-spinner
+                  *ngIf="experience['isLoading']"
+                  matSuffix
+                  style="margin: 0 8px"
+                  diameter="20"
+                ></mat-spinner>
+                <mat-select formControlName="type">
+                  <mat-option
+                    *ngFor="let type of grantTypes"
+                    [value]="type.id"
+                    >{{ type.name }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+
               <div class="actions">
                 <button
-                  style="margin-right: 4px"
-                  type="button"
+                  class="add-topic-btn no-decor"
                   (click)="addExperience()"
                 >
                   <mat-icon svgIcon="add-topic"></mat-icon>
                 </button>
                 <button
-                  type="button"
-                  (click)="removeExperience(i)"
+                  class="no-decor"
                   *ngIf="i > 0"
+                  (click)="removeExperience(i)"
                 >
                   <mat-icon svgIcon="delete-topic"></mat-icon>
                 </button>

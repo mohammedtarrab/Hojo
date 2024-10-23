@@ -2,10 +2,12 @@
   <mat-icon class="icon-dialog" svgIcon="delete_dialog"></mat-icon>
 </div>
 <div class="message">
-  <h1>Delete Article</h1>
-  <p>Are you sure you want to delete this Article?</p>
+  <h1>Delete {{ data ? 'Comment' : "Article" }}</h1>
+  <p>
+    Are you sure you want to delete this {{ data ? data.title : "Article" }}?
+  </p>
 </div>
 <div class="actions">
   <button class="delete" mat-stroked-button (click)="onDelete()">Delete</button>
-  <button class="cancel"mat-button (click)="onCancel()">Cancel</button>
+  <button class="cancel" mat-button (click)="onCancel()">Cancel</button>
 </div>

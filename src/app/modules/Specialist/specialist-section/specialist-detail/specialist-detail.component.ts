@@ -33,6 +33,7 @@ export interface follower {
   image: string;
   is_follow?: boolean;
   is_specialist?: boolean;
+  is_me: boolean;
 }
 @Component({
   selector: 'app-specialist-detail',
@@ -76,17 +77,34 @@ export class SpecialistDetailComponent
       this.router.navigate(['specialist/all-specialists']);
     }
   }
-  follow(specialist) {
+  follow(specialist, follower?: boolean) {
+    if (follower) specialist['tarrab'] = true;
     this.followSubject.next(specialist);
   }
   nextFollow() {
     this.followSubject
       .pipe(
         switchMap((specialist: any) => {
+          console.log(specialist);
           const previousState = this.specialistDetail.is_follow;
           specialist.is_follow = !specialist.is_follow;
+          if (specialist.tarrab) {
+            if (specialist.is_follow) this.specialistDetail.followers_count++;
+            else this.specialistDetail.followers_count--;
+          }
+          // if (specialist.followingI) {
+          //   if (specialist.is_follow) this.specialistDetail.following_count++;
+          //   else this.specialistDetail.following_count--;
+          // }
           return this.service.follow(specialist.id).pipe(
-            tap(() => {}),
+            tap((res) => {
+              if (specialist.tarrab) {
+                this.specialistDetail.followers = res.followers;
+              }
+              // if (specialist.followingI) {
+              //   this.specialistDetail.following = res.followings;
+              // }
+            }),
             catchError((error) => {
               this.specialistDetail.is_follow = previousState;
               return EMPTY;

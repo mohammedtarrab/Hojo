@@ -91,4 +91,7 @@
     ></app-articles-list>
   </div>
 </div>
-<app-pagination [paginationConfig]="paginationConfig"></app-pagination>
+<app-pagination
+  [paginationConfig]="paginationConfig"
+  (newData)="applyChanges($event)"
+></app-pagination>

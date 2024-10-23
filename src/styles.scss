@@ -120,6 +120,11 @@ label {
     align-items: center;
     gap: 1rem;
   }
+  .d-f-5 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
   .s-b {
     display: flex;
     align-items: center;
@@ -154,7 +159,7 @@ label {
   .no-decor {
     background: transparent;
     border: 0;
-    padding: 0;
+    padding: 0 !important;
     cursor: pointer;
   }
   .mr-12 {

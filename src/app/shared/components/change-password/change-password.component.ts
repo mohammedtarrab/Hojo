@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -14,37 +15,52 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
   styleUrls: ['./change-password.component.scss'],
 })
 export class ChangePasswordComponent implements OnInit, OnDestroy {
-  hide = true;
+  hide1: boolean = true;
+  hide2: boolean = true;
+  hide3: boolean = true;
   passwordForm: UntypedFormGroup;
   sub: Subscription;
   user_type: string;
-  constructor(private auth: AuthService, private fb: FormBuilder) {
+  constructor(
+    private auth: AuthService,
+    private fb: FormBuilder,
+    private location: Location
+  ) {
     this.buildForm();
   }
   ngOnInit(): void {
     this.user_type = this.auth.userType;
+    console.log(this.user_type);
   }
   save() {
     if (this.passwordForm.valid) {
-      this.auth.changePassword(this.passwordForm.value).subscribe((res) => {
-        this.auth.router.navigate([`${this.auth.userType}/`]);
+      this.auth.changePassword(this.passwordForm.value).subscribe({
+        next: (res) => {
+          this.location.back();
+        },
+        error: () => {
+          this.location.back();
+        },
       });
     }
   }
   cancel() {
-    this.auth.router.navigate(['../']);
+    this.location.back();
   }
   private buildForm(): void {
     this.passwordForm = this.fb.group({
-      old_password: ['', [Validators.required]],
-      new_password: ['', [Validators.required]],
-      confirm_password: ['', [Validators.required]],
+      old_password: ['', [Validators.required, Validators.minLength(8)]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
+      password_confirmation: [
+        '',
+        [Validators.required, Validators.minLength(8)],
+      ],
     });
   }
   getControl(control) {
     return this.passwordForm.get(control) as FormControl;
   }
   ngOnDestroy(): void {
-    this.sub.unsubscribe();
+    // this.sub.unsubscribe();
   }
 }

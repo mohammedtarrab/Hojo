@@ -73,7 +73,7 @@
           <div class="form-group">
             <label>Area</label>
             <mat-form-field
-              [ngStyle]="{ width: role === 'specialist' ? '260px' : 'none' }"
+              [ngStyle]="{ width: auth.userType === 'specialist' ? '260px' : 'none' }"
               appearance="outline"
             >
               <mat-select formControlName="area">
@@ -88,7 +88,7 @@
           <div class="form-group">
             <label>City</label>
             <mat-form-field
-              [ngStyle]="{ width: role === 'specialist' ? '260px' : 'none' }"
+              [ngStyle]="{ width: auth.userType === 'specialist' ? '260px' : 'none' }"
               appearance="outline"
             >
               <mat-select formControlName="city">
@@ -110,7 +110,7 @@
               style="max-width: 100% !important ; width: 100%"
               appearance="outline"
             >
-              <mat-select formControlName="employee_number">
+              <mat-select formControlName="number_of_employee">
                 <mat-option value="">-Any-</mat-option>
                 <mat-option
                   *ngFor="let employeeCount of employeeCounts"

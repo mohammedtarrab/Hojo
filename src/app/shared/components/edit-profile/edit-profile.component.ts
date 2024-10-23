@@ -7,6 +7,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import {
+  AbstractControl,
+  FormArray,
   FormBuilder,
   FormControl,
   UntypedFormArray,
@@ -22,6 +24,7 @@ import {
 } from '../../constant/filter.constant';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-edit-profile',
@@ -38,53 +41,124 @@ export class EditProfileComponent implements OnInit {
   areas = area;
   cities = city;
   numbers = number_employee;
+  public id: any;
   sub: Subscription;
   user_type: any;
-  constructor(private fb: FormBuilder, private auth: AuthService) {
-    this.buildForm();
+  grantTypes: { id: any; name: any }[];
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private route: ActivatedRoute
+  ) {
+    this.user_type = this.auth.userType;
     this.buildExperienceForm();
+    this.buildForm();
   }
   ngOnInit(): void {
-    this.user_type = this.auth.userType;
     console.log(this.user_type);
     this.auth.getUserDetails(false).subscribe((res) => {
       const { following, ...userDetails } = res.data;
       console.log(userDetails);
-      this.profileForm.patchValue({
-        first_name: userDetails.first_name,
-        last_name: userDetails.last_name,
-        image: userDetails.image,
-        bio: userDetails.bio,
-        industry: userDetails.industry,
-        area: userDetails.area,
-        city: userDetails.city,
-        number_of_employee: userDetails.number_of_employee,
-      });
+      if (this.user_type === 'company') {
+        this.profileForm.patchValue({
+          first_name: userDetails.first_name,
+          last_name: userDetails.last_name,
+          image: userDetails.image,
+          bio: userDetails.bio,
+          industry: userDetails.industry,
+          area: userDetails.area,
+          city: userDetails.city,
+          number_of_employee: userDetails.number_of_employee,
+        });
+      } else {
+        this.getTypes();
+        this.profileForm.patchValue({
+          first_name: userDetails.first_name,
+          last_name: userDetails.last_name,
+          image: userDetails.image,
+          bio: userDetails.bio,
+          area: userDetails.area,
+          city: userDetails.city,
+        });
+        res.data.experience.forEach((element, i) => {
+          if (i == 0) this.addExperience(true, element);
+          else {
+            this.addExperience(false, element);
+          }
+        });
+      }
+    });
+    this.route.paramMap.subscribe((params) => {
+      this.id = params.get('id');
     });
   }
   save() {
     console.log(this.profileForm.valid);
+    console.log(this.profileForm.value);
     if (this.profileForm.valid) {
-      this.auth.savedUserDetails(this.profileForm.value).subscribe();
-    } else this.profileForm.markAllAsTouched();
+      const formData = new FormData();
+      for (const key in this.profileForm.value) {
+        if (this.profileForm.value.hasOwnProperty(key) && key !== 'image') {
+          formData.append(key, this.profileForm.value[key]);
+        }
+      }
+
+      // Append experiences
+      if (this.user_type === 'specialist') {
+        const experiences = (
+          this.workExperienceForm.get('experiences') as FormArray
+        ).value;
+        formData.append('experiences', JSON.stringify(experiences));
+      }
+
+      const imageFile = this.getControl('image').value;
+      if (imageFile) {
+        formData.append('image', imageFile);
+      }
+
+      this.auth.savedUserDetails(formData, this.id).subscribe((res) => {
+        console.log(res);
+      });
+    } else {
+      this.profileForm.markAllAsTouched();
+    }
   }
   cancel() {
     this.auth.router.navigate(['../']);
   }
-  private buildForm(): void {
-    this.profileForm = this.fb.group({
-      first_name: ['', [Validators.required]],
-      last_name: ['', [Validators.required]],
-      image: [''],
-      bio: ['', [Validators.maxLength(60)]],
-      industry: [''],
-      area: [''],
-      city: [''],
-      number_of_employee: [''],
+  getTypes(object?) {
+    if (this.grantTypes) return;
+    // object.isLoading = true;
+    this.auth.getGrantType().subscribe((res) => {
+      // object.isLoading = false;
+      this.grantTypes = res.data;
     });
   }
-  getControl(control): FormControl {
-    return this.profileForm.get(control) as FormControl;
+  private buildForm(): void {
+    if (this.user_type === 'company') {
+      this.profileForm = this.fb.group({
+        first_name: ['', [Validators.required]],
+        last_name: ['', [Validators.required]],
+        image: [''],
+        bio: ['', [Validators.maxLength(60)]],
+        industry: [''],
+        area: [''],
+        city: [''],
+        number_of_employee: [''],
+      });
+    } else {
+      this.profileForm = this.fb.group({
+        first_name: ['', [Validators.required]],
+        last_name: ['', [Validators.required]],
+        image: [''],
+        bio: ['', [Validators.maxLength(60)]],
+        area: [''],
+        city: [''],
+      });
+    }
+  }
+  getControl(control): AbstractControl {
+    return this.profileForm.get(control) as AbstractControl;
   }
   buildExperienceForm() {
     this.workExperienceForm = this.fb.group({
@@ -103,10 +177,14 @@ export class EditProfileComponent implements OnInit {
       control
     ) as UntypedFormControl;
   }
-  addExperience(isFirst: boolean = false): void {
+  addExperience(isFirst: boolean = false, experience: any = null): void {
     const experienceGroup = this.fb.group({
-      work: ['', isFirst ? Validators.required : null],
-      type: [isFirst ? 1 : ''],
+      description: [
+        experience ? experience.description : '',
+        isFirst ? Validators.required : null,
+      ],
+      type: [experience ? experience.grant_type_id : 1],
+      // type: [1],
     });
 
     this.experiencesArray.push(experienceGroup);

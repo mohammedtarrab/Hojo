@@ -13,7 +13,7 @@
       </p>
     </div>
     <!-- is_author -->
-    <div *ngIf="is_author" class="action-group">
+    <div *ngIf="is_author && article.status !== 3" class="action-group">
       <button
         matTooltip="Edit"
         matTooltipPosition="left"
@@ -25,7 +25,7 @@
       <button
         matTooltip="Delete"
         matTooltipPosition="left"
-        (click)="delete(article.id)"
+        (click)="deleteArtilce(article.id)"
         class="delete-btn no-decor"
       >
         <mat-icon svgIcon="delete-white"></mat-icon>
@@ -159,7 +159,7 @@
           let comment of showMoreComments
             ? comments
             : (comments | slice : 0 : 1);
-          let index = index
+          let i = index
         "
         class="comment-parent"
       >
@@ -193,7 +193,7 @@
                     </button>
                     <button
                       matTooltip="Delete"
-                      (click)="deleteComment(comment.id, index)"
+                      (click)="deleteComment(comment, i)"
                       class="comment-btn no-decor"
                     >
                       <mat-icon svgIcon="delete-white"></mat-icon>
@@ -202,7 +202,7 @@
                   <button
                     *ngIf="comment['editMode']"
                     matTooltip="close Edit"
-                    (click)="comment['editMode'] = false"
+                    (click)="closeEdit(comment)"
                     class="comment-btn no-decor"
                   >
                     <mat-icon
@@ -271,7 +271,7 @@
           <div
             [ngClass]="{ 'allow-border': comment.reply.length > 0 }"
             class="reply"
-            *ngFor="let reply of comment.reply"
+            *ngFor="let reply of comment.reply; let j = index"
           >
             <div class="reply-header">
               <div class="replay-author-detail d-f">
@@ -279,27 +279,47 @@
                   <img [src]="reply.commenter_image" />
                 </div>
                 <div class="reply-details">
-                  <div style="width: 585px" class="s-b">
+                  <div style="width: 585px" class="reply-details-flex s-b">
                     <h4 class="reply-author mb-8">
                       {{ reply.commenter }}
-                      <span *ngIf="true" class="author-tag">Author</span>
+                      <span *ngIf="reply.is_author" class="author-tag"
+                        >Author</span
+                      >
                     </h4>
-                    <div *ngIf="true" class="events">
-                      <button
-                        matTooltip="Edit"
-                        class="comment-btn no-decor"
-                        (click)="editReplay(reply)"
+                    <!-- start events -->
+                    <div class="events">
+                      <ng-container
+                        *ngIf="reply.is_owner && !reply['editMode']"
                       >
-                        <mat-icon svgIcon="edit-white"></mat-icon>
-                      </button>
+                        <button
+                          (click)="editComment(reply)"
+                          matTooltip="Edit"
+                          class="comment-btn no-decor"
+                        >
+                          <mat-icon svgIcon="edit-white"></mat-icon>
+                        </button>
+                        <button
+                          matTooltip="Delete"
+                          (click)="deleteComment(reply, j)"
+                          class="comment-btn no-decor"
+                        >
+                          <mat-icon svgIcon="delete-white"></mat-icon>
+                        </button>
+                      </ng-container>
                       <button
-                        matTooltip="Delete"
+                        *ngIf="reply['editMode']"
+                        matTooltip="close Edit"
+                        (click)="closeEdit(reply)"
                         class="comment-btn no-decor"
-                        (click)="deleteComment(reply.id, 'replay')"
                       >
-                        <mat-icon svgIcon="delete-white"></mat-icon>
+                        <mat-icon
+                          style="scale: 1.5 !important"
+                          svgIcon="close"
+                        ></mat-icon>
                       </button>
                     </div>
+
+                    <!-- end events -->
                   </div>
 
                   <h5 class="reply-time">
@@ -309,9 +329,36 @@
               </div>
             </div>
             <div class="reply-body">
-              <p style="font-size: 14px !important; font-weight: 500">
+              <!-- TARRAB Trr -->
+              <p
+                *ngIf="!reply['editMode']"
+                style="font-size: 14px !important; font-weight: 500"
+              >
                 {{ reply.content }}
               </p>
+
+              <div
+                [ngClass]="{ 'disabled-comment': reply['pendingComment'] }"
+                *ngIf="reply['editMode']"
+                class="edit-cotnent"
+              >
+                <mat-form-field appearance="outline">
+                  <input
+                    matInput
+                    [formControl]="commentControl"
+                    [disabled]="reply['pendingComment']"
+                  />
+                </mat-form-field>
+                <button
+                  (click)="updateComment(reply)"
+                  class="edit-comment no-decor"
+                >
+                  <mat-icon
+                    class="edit-comment-icon"
+                    svgIcon="save-profile"
+                  ></mat-icon>
+                </button>
+              </div>
             </div>
             <div class="reply-actions">
               <button
@@ -333,7 +380,7 @@
 
       <div class="show-more">
         <button (click)="showMoreComments = !showMoreComments">
-          Show more comments ({{ commentCount }})
+          Show more comments ({{ moreCommentCount }})
         </button>
         <mat-icon
           [ngStyle]="{
@@ -396,7 +443,7 @@
             class="article-card"
           >
             <div class="image-container">
-              <img src="../../../../../assets/image/footer.png" />
+              <img [src]="article.image" />
             </div>
 
             <div class="article-info">

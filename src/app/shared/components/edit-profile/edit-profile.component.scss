@@ -45,7 +45,7 @@
   .form-row {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
   }
   .link {
     display: flex;
@@ -108,7 +108,7 @@
     display: flex;
     justify-content: end;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
 
     button {
       font-size: 14px;
@@ -123,6 +123,25 @@
     .save-btn {
       color: var(--white-title);
       background-color: var(--primary-green);
+    }
+  }
+  .workExperienceForm {
+    .icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-bottom: 22px !important;
+    }
+    .actions {
+      margin-bottom: 22px !important;
+      button {
+        width: 46px;
+        height: 46px;
+        mat-icon {
+          width: 100%;
+          height: 100%;
+          scale: 1;
+        }
+      }
     }
   }
 }

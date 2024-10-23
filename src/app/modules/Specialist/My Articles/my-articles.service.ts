@@ -14,7 +14,7 @@ export class MyArticleService {
   constructor(
     private endpoint: ApiEndpointsService,
     private http: ApiHttpService,
-    private router: Router,
+    public router: Router,
     private route: ActivatedRoute
   ) {}
   getGrantType() {
@@ -34,10 +34,10 @@ export class MyArticleService {
     return this.http.post(this.url, articleContent);
   }
   goToMyArticle() {
-    this.router.navigate(['specialist/my-articles']);
+    this.router.navigate([`specialist/my-articles`]);
   }
   goToArticleDetail(id) {
-    this.router.navigate(['specialist/edit-article', id]);
+    this.router.navigate([`specialist/edit-article`, id]);
   }
   getArticleDetail(id) {
     this.url = this.endpoint.createUrlWithPathVariables('blog/show', [id]);
@@ -76,11 +76,11 @@ export class MyArticleService {
     return this.http.post(this.url, body, this.skip);
   }
   deleteComment(commentId) {
+    console.log(commentId);
     console.log('Delete Come here');
-    this.url = this.endpoint.createUrlWithPathVariables(
-      'blog/comment/delete',
-      [commentId]
-    );
+    this.url = this.endpoint.createUrlWithPathVariables('blog/comment/delete', [
+      commentId,
+    ]);
     return this.http.delete(this.url);
   }
   updateComment(data) {

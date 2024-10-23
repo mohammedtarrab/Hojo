@@ -3,7 +3,7 @@ import { QueryStringParameters } from 'src/app/core/api/query-string-parameters'
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { Articles, GrantsApiResponse } from '../interfaces/auth.interface';
-import { BehaviorSubject, map, Observable, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -18,6 +18,7 @@ export class AuthService {
   filter: any;
   skip = { headers: { skip: 'true' } };
   user = new BehaviorSubject<any | null>(null);
+  user$ = new Subject<void>().asObservable()
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
@@ -27,12 +28,16 @@ export class AuthService {
     const user = JSON.parse(
       (localStorage.getItem('user') || sessionStorage.getItem('user')) as any
     );
-    console.log(user);
-    this.intialUserDetail(user);
+    if (user) {
+      console.log('asdasdasd');
+      this.intialUserDetail(user);
+    }
   }
 
   intialUserDetail(data: any) {
+    console.log(data);
     if (data) {
+      console.log(data);
       this.email = data.email;
       this.userType = data.user_type.toLowerCase();
       this.userID = data.id;
@@ -53,6 +58,7 @@ export class AuthService {
       },
     });
   }
+
   getGrants(params: any): any {
     let url = this.endPoint.createUrl(`grants/list`);
     const queryParams: any = {};
@@ -116,20 +122,20 @@ export class AuthService {
   }
 
   logout() {
-    this.logoutApi().subscribe({
-      next: () => {
-        this.user.next(null);
-        localStorage.clear();
-        sessionStorage.clear();
-        this.dialog.closeAll();
-        // this.router.navigate(['auth/sign-in']);
-        this.router.navigate(['guest/home']);
-      },
-    });
+    this.user.next(null);
+    localStorage.clear();
+    sessionStorage.clear();
+    this.dialog.closeAll();
+    this.router.navigate(['guest/home']);
+    // this.logoutApi().subscribe({
+    //   next: () => {
+    //     console.log('TARRAB');
+    //   },
+    // });
   }
   logoutApi() {
     const url = this.endPoint.createUrl('logout');
-    return this.http.post(url);
+    return this.http.post(url, { headers: { skip: 'true' } });
   }
   signup(userData) {
     const url = this.endPoint.createUrl('register');
@@ -165,9 +171,12 @@ export class AuthService {
       ? this.http.get(url, { headers: { skip: 'true' } })
       : this.http.get(url);
   }
-  savedUserDetails(userDetails) {
+  savedUserDetails(userDetails, id) {
     console.log(userDetails);
-    const url = this.endPoint.createUrl('company/update/profile');
+    const url = this.endPoint.createUrlWithPathVariables(
+      `${this.userType}/update/profile`,
+      [id]
+    );
     return this.http.post(url, userDetails);
   }
   deleteSavedArticle(info) {

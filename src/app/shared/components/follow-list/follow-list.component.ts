@@ -14,7 +14,10 @@ export class FollowListComponent implements OnInit {
   @Input('following') following: follower[];
   emitEvent(follower) {
     // follower.is_follow = !follower.is_follow;
-    this.triggerFollow.emit(follower);
+    if (this.activeList === 'following') {
+      follower['followingI'] = true;
+      this.triggerFollow.emit(follower);
+    } else this.triggerFollow.emit(follower);
   }
   ngOnInit(): void {
     console.log(this.following);

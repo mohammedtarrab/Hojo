@@ -37,16 +37,12 @@ export class BlogComponent implements OnInit {
     private auth: AuthService,
     private route: ActivatedRoute,
     private specialistSer: SpecialistService
-  ) {
-    this.buildFormGroup();
-  }
+  ) {}
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       this.user_type = data['user_type'] || 'guest';
       this.path = data['path'] || '';
-
-      console.log('User Type:', this.user_type);
-      console.log('Path:', this.path);
+      this.buildFormGroup();
 
       this.getArticles();
     });
@@ -54,6 +50,7 @@ export class BlogComponent implements OnInit {
   // Dummy topics for dropdown, you can fetch these dynamically
   buildFormGroup() {
     if (this.user_type && this.user_type !== 'guest') {
+      console.log('hhhhhh');
       this.blogFliterGroup = this.fb.group({
         topic: [''],
         specialist: [''],
@@ -102,5 +99,9 @@ export class BlogComponent implements OnInit {
   onSearch() {
     console.log(this.blogFliterGroup.value);
     this.getArticles();
+  }
+  applyChanges(page: any) {
+    this.paginationConfig.current_page = page; // Update the current page
+    this.getArticles(); // Fetch the gran
   }
 }

@@ -22,7 +22,7 @@
       </div>
     </div>
     <button
-      *ngIf="follower?.is_specialist"
+      *ngIf="follower?.is_specialist && !follower?.is_me"
       (click)="emitEvent(follower)"
       mat-stroked-button
       class="btn"

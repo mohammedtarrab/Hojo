@@ -3,6 +3,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { SpecialistService } from '../../Services/specialist.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MyArticleService } from '../my-articles.service';
+import { order } from 'src/app/shared/constant/filter.constant';
 export interface MyArticles {
   pending_count: number;
   published_count: number;
@@ -43,10 +44,7 @@ export class MyArticlesComponent implements OnInit {
     sort: {
       label: 'Order',
       type: 'select',
-      options: [
-        { id: 1, name: 'Ascending' },
-        { id: 2, name: 'Descending' },
-      ],
+      options:order,
       width: 's',
       control: 'order',
     },

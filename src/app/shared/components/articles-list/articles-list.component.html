@@ -30,11 +30,14 @@
               <span class="deleted" *ngSwitchCase="3">Deleted</span>
             </div>
 
-            <button *ngIf="role !== 'guest'" class="bookmark-button no-decor">
+            <button
+              *ngIf="role !== 'guest' && article.status !== 3"
+              class="bookmark-button no-decor"
+            >
               <mat-icon
                 (click)="saveArticle($event, article)"
                 svgIcon="bookmark-my-article"
-                  [ngClass]="{ 'icon-bookmark-save': article.is_saved }"
+                [ngClass]="{ 'icon-bookmark-save': article.is_saved }"
                 class="icon-bookmark"
               ></mat-icon>
             </button>
