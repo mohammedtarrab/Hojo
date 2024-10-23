@@ -38,11 +38,7 @@
     <div class="header">
       <div class="content-title">
         <div class="title d-f mb-1">
-          <button
-            (click)="service.goToMyArticle()"
-            class="f-b no-decor"
-            *ngIf="article.title"
-          >
+          <button (click)="leave()" class="f-b no-decor" *ngIf="article.title">
             <mat-icon svgIcon="left-arrow"></mat-icon>
           </button>
           <h1>
@@ -187,14 +183,14 @@
                     <button
                       (click)="editComment(comment)"
                       matTooltip="Edit"
-                      class="comment-btn no-decor"
+                      class="e-btn no-decor"
                     >
                       <mat-icon svgIcon="edit-white"></mat-icon>
                     </button>
                     <button
                       matTooltip="Delete"
                       (click)="deleteComment(comment, i)"
-                      class="comment-btn no-decor"
+                      class="e-btn no-decor"
                     >
                       <mat-icon svgIcon="delete-white"></mat-icon>
                     </button>
@@ -240,7 +236,7 @@
             >
               <mat-icon
                 class="edit-comment-icon"
-                svgIcon="save-profile"
+                svgIcon="add-comment"
               ></mat-icon>
             </button>
           </div>
@@ -294,14 +290,14 @@
                         <button
                           (click)="editComment(reply)"
                           matTooltip="Edit"
-                          class="comment-btn no-decor"
+                          class="event-btn no-decor"
                         >
                           <mat-icon svgIcon="edit-white"></mat-icon>
                         </button>
                         <button
                           matTooltip="Delete"
                           (click)="deleteComment(reply, j)"
-                          class="comment-btn no-decor"
+                          class="event-btn no-decor"
                         >
                           <mat-icon svgIcon="delete-white"></mat-icon>
                         </button>
@@ -355,7 +351,7 @@
                 >
                   <mat-icon
                     class="edit-comment-icon"
-                    svgIcon="save-profile"
+                    svgIcon="add-comment"
                   ></mat-icon>
                 </button>
               </div>
@@ -404,7 +400,7 @@
           />
         </mat-form-field>
         <button (click)="sendComment(article.id)" class="comment-btn no-decor">
-          <mat-icon svgIcon="save-profile"></mat-icon>
+          <mat-icon svgIcon="add-comment"></mat-icon>
         </button>
       </div>
     </div>

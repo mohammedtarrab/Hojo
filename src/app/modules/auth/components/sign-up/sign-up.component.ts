@@ -58,6 +58,7 @@ export class SignUpComponent implements OnInit {
             id: res.data.id,
           };
           this.auth.intialUserDetail(data);
+          sessionStorage.setItem('user', JSON.stringify(res.data));
           this.router.navigate(['auth/verification-code']);
         }
       },

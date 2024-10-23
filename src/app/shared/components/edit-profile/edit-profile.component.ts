@@ -179,6 +179,7 @@ export class EditProfileComponent implements OnInit {
   }
   addExperience(isFirst: boolean = false, experience: any = null): void {
     const experienceGroup = this.fb.group({
+      id: experience?.id ? experience?.id : null,
       description: [
         experience ? experience.description : '',
         isFirst ? Validators.required : null,

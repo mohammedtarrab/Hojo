@@ -13,7 +13,8 @@ export class NewPasswordComponent {
   accessTranslation = availableRoutes.auth;
   passwordForm: UntypedFormGroup | any;
   code: string = '';
-  hide=true
+  hide1=true
+  hide2=true
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,

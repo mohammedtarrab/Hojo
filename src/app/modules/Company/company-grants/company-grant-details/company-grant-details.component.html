@@ -42,7 +42,7 @@
               </div>
             </div>
             <div class="deadline-container">
-              <h5 class="deadline">2 days left to close</h5>
+              <h5 class="deadline">{{grantDetail.time_to_close}} days left to close</h5>
             </div>
           </li>
           <!-- hours -->
@@ -91,7 +91,7 @@
           <!-- grant rate -->
           <li>
             <div class="details">
-              <mat-icon class="icon" svgIcon="bars"></mat-icon>
+              <mat-icon class="icon" svgIcon="grant-rate"></mat-icon>
               <div class="details-info">
                 <p class="from">Grant Rate</p>
                 <span class="date"> {{ grantDetail.rate }}%</span>
@@ -101,7 +101,7 @@
           <!-- max limit -->
           <li>
             <div class="details">
-              <mat-icon class="icon" svgIcon="calendar"></mat-icon>
+              <mat-icon class="icon" svgIcon="max-limit"></mat-icon>
               <div class="details-info">
                 <p class="from">Max Limit</p>
                 <span class="date">¥ {{ grantDetail.max_limit }}</span>

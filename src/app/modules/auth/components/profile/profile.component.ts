@@ -90,8 +90,9 @@ export class ProfileComponent implements OnInit {
   }
   addExperience(isFirst: boolean = false): void {
     const experienceGroup = this.fb.group({
+      id: null,
       description: ['', isFirst ? Validators.required : null],
-      type: [isFirst ? 1 : ''],
+      type: [1],
     });
 
     this.experiencesArray.push(experienceGroup);

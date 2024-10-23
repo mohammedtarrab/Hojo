@@ -36,6 +36,7 @@ export class GuestGuard implements CanActivate {
           if (user.status === 1 && user.access_token) {
             return this.handleValidUser(userType, state.url);
           } else {
+            if (state.url.includes('guest')) return true;
             return this.handleInvalidUser(state.url);
           }
         }

@@ -16,6 +16,7 @@ import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
@@ -44,7 +45,8 @@ export class ArticleDetailComponent implements OnInit {
     public service: MyArticleService,
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
-    private dialog: DialogService
+    private dialog: DialogService,
+    private location: Location
   ) {
     this.newCommentControl = new FormControl('');
     this.commentControl = new FormControl('', [Validators.required]);
@@ -276,7 +278,7 @@ export class ArticleDetailComponent implements OnInit {
     });
   }
   leave() {
-    this.service.router.navigate([`../`]);
+    this.location.back();
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
