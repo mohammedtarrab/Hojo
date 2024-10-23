@@ -156,7 +156,7 @@
       .is_author_comment {
         display: flex;
         align-items: center;
-        .comment-btn {
+        .e-btn {
           width: 2rem;
           height: 2rem;
           mat-icon {
@@ -265,7 +265,7 @@
         .events {
           display: flex;
           align-items: center;
-          .comment-btn {
+          .event-btn {
             width: 2rem;
             height: 2rem;
             mat-icon {
@@ -283,11 +283,12 @@
           display: flex;
           align-items: center;
           .edit-comment {
-            width: 46px;
-            height: 46px;
-            margin-bottom: 22px;
+            width: 76px;
+            height: 45px;
+            margin-bottom: 1.35rem;
+            background-color: var(--primary-green);
             .edit-comment-icon {
-              scale: 1;
+              scale: 0.4;
               width: 100%;
               height: 100%;
             }
@@ -306,11 +307,12 @@
           display: flex;
           align-items: center;
           .edit-comment {
-            width: 46px;
-            height: 46px;
-            margin-bottom: 22px;
+            width: 76px;
+            height: 45px;
+            margin-bottom: 1.35rem;
+            background-color: var(--primary-green);
             .edit-comment-icon {
-              scale: 1;
+              scale: 0.4;
               width: 100%;
               height: 100%;
             }
@@ -427,13 +429,14 @@
         display: flex;
         align-items: center;
         .comment-btn {
-          width: 46px;
-          height: 46px;
-          margin-bottom: 1.2rem;
+          width: 76px;
+          height: 45px;
+          margin-bottom: 1.35rem;
+          background-color: var(--primary-green);
           mat-icon {
             width: 100%;
             height: 100%;
-            scale: 1;
+            scale: 0.4;
           }
         }
       }

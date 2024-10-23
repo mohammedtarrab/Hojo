@@ -1,4 +1,22 @@
 export const icons = [
+  { name: 'add-comment', url: '../assets/icons/add-comment.svg' },
+  { name: 'send-comment', url: '../assets/icons/send-comment.svg' },
+  { name: 'grant-rate', url: '../assets/icons/grant-rate.svg' },
+  { name: 'logout-dialog', url: '../assets/icons/logout-dialog.svg' },
+  { name: 'max-limit', url: '../assets/icons/max-limit.svg' },
+  { name: 'phone', url: '../assets/icons/phone.svg' },
+  // admin icons
+  { name: 'articles-admin', url: '../assets/icons/articles-admin.svg' },
+  { name: 'bar-admin', url: '../assets/icons/bar-admin.svg' },
+  { name: 'company-admin', url: '../assets/icons/company-admin.svg' },
+  { name: 'dashboard-admin', url: '../assets/icons/dashboard-admin.svg' },
+  { name: 'grants-admin', url: '../assets/icons/grants-admin.svg' },
+  { name: 'gran-type-admin', url: '../assets/icons/gran-type-admin.svg' },
+  { name: 'industy-admin', url: '../assets/icons/industy-admin.svg' },
+  { name: 'person-admin', url: '../assets/icons/person-admin.svg' },
+  { name: 'specialist-admin', url: '../assets/icons/specialist-admin.svg' },
+  //
+
   { name: 'work_experience', url: '../assets/icons/work_experience.svg' },
   { name: 'email', url: '../assets/icons/email.svg' },
   { name: 'book-open', url: '../assets/icons/book-open.svg' },

@@ -23,6 +23,7 @@ export interface grantDetails {
   application_form: any;
   outline_of_grant: any;
   file_data: any;
+  time_to_close: any;
 }
 @Component({
   selector: 'app-company-grant-details',

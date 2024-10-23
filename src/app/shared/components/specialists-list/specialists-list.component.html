@@ -12,14 +12,17 @@
         class="card-img"
       />
       <h3>{{ specialist.name }}</h3>
-      <p style="height: 20px;" class="bio">{{ specialist.bio }}</p>
+      <p style="height: 20px" class="bio">{{ specialist.bio }}</p>
       <p class="location">
         <mat-icon svgIcon="location"></mat-icon>
 
         {{ specialist.address }}
       </p>
-      <button class="btn btn-primary">
-        {{ role === "guest" ? "Request Specialist" : "Read More" }}
+      <button
+        class="btn btn-primary"
+        [style.cursor]="role !== 'guest' ? 'pointer' : 'auto'"
+      >
+        {{ "Read More" }}
       </button>
     </div>
   </div>
