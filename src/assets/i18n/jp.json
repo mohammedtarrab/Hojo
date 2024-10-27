@@ -1,10 +1,71 @@
 {
+  "previous": "Previous",
+  "next": "Next",
+  "filter": {
+    "name": "Name",
+    "enter_title": "Enter Title",
+    "enter_amount": "Enter Amount",
+    "enter_name": "Enter Name",
+    "sort": "Sort",
+    "status": "Status",
+    "topic": "Topic",
+    "industry": "Industry",
+    "area": "Area",
+    "city": "City",
+    "amount": "Amount",
+    "more_filter": "More Filter",
+    "search": "Search"
+  },
   "validations": {
     "invalid-email": "Invalid Email!",
-    "invalid-password": "Invalid Password!"
+    "invalid-password": "Invalid Password!",
+    "min-number": "enter equal or greater than {{minLength}} characters.",
+    "max-number": "enter equal or less than {{maxLength}} characters."
   },
-"auth": {
-    "tarrab": "Tarrab is Fucking",
+  "layout": {
+    "signin": "Sign In",
+    "my-article":"My Article",
+    "end-required": "End Required",
+    "hojo": "Hojokikensaku",
+    "grants": "Grants",
+    "specialists": "Specialists",
+    "specialist": "Specialist",
+    "about_us": "About Us",
+    "how_it_works": "How it works",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "grant_search": "grant search",
+    "Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria": "Effortlessly find relevant grants tailored to your specific needs and criteria",
+    "discover": "discover",
+    "lists-grants": "Lists Grants",
+    "latest-grants": "Latest Grants",
+    "latest-articles": "Latest Articals",
+    "Grow_your_business_with_special_Grants": "Grow your business with special Grants",
+    "we_provide_a_range_of_service": "we provide a range of services to help you navigate the complex world of government grants and funding grants and subsidies.",
+    "from": "From",
+    "to": "To",
+    "location": "Location",
+    "all-grants": "View All Grants",
+    "all-articles": "View All Articles",
+    "links": "Links",
+    "contact_us": "Contact Us",
+    "create-account": "Create Account",
+    "keyword": "Keyword",
+    "sort": "Sort",
+    "order": "Order",
+    "acceptance": "Acceptance",
+    "deadline": "Deadline",
+    "industry": "Industry",
+    "area": "Area",
+    "city": "City",
+    "amount": "Amount",
+    "more_filter": "More Filter",
+    "all_grants": "All Grants",
+    "search": "Search",
+    "search_result": "Search results "
+  },
+  "auth": {
+    "tarrab": "Tarrab",
     "save": "Save",
     "rememberMe": "Remember Me",
     "confirm_password": "Confirm Password",
@@ -54,23 +115,26 @@
     "specialist": "Specialist",
     "user_type": "User Type"
   },
-
-  "layout": {
-    "rememberMe": "",
-    "signIn": "",
-    "Welcome_to_our_community": "",
-    "Please_enter_your_number_information": "",
-    "Email_Address": "",
-    "password": "",
-    "forget_password": " ?",
-    "grants": "Grants",
-    "specialists": "Specialists",
-    "about-us": "About Us",
-    "how-it-works": "How it works",
-    "blog": "Blog",
-    "faq": "FAQ",
-    "grant_search": "grant search",
-    "Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria": "Effortlessly find relevant grants tailored to your specific needs and criteria",
-    "discover": "discover"
+  "guest": {
+    "request_specialist": "Request Specialist",
+    "all_specialist": "All Specialist",
+    "more_filter": "More Filter",
+    "search": "Search",
+    "read_more": "Read More"
+  },
+  "specialists": {
+    "my_articles": "My Articles",
+    "published": "Published",
+    "deleted": "Deleted",
+    "pending": "Pending",
+    "add_article": "Add article"
+  },
+  "admin":{
+    "name":"Name",
+    "email":"Email",
+    "city":"City",
+    "area":"Area",
+    "status":"Status"
   }
 }
+

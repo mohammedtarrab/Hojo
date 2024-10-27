@@ -56,6 +56,8 @@ export class SignInComponent implements OnInit {
             this.router.navigate(['specialist/my-articles']);
           } else if (userData.user_type === 'Company')
             this.router.navigate(['company/grants']);
+            else if(userData.user_type === 'SystemAdmin')
+              this.router.navigate(['admin'])
         },
       });
     }

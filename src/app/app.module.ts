@@ -17,7 +17,6 @@ import {
   MAT_DIALOG_DEFAULT_OPTIONS,
 } from '@angular/material/dialog';
 import { MatIconRegistry } from '@angular/material/icon';
-import { LayoutModule } from './modules/layout/layout.module';
 import { AuthInterceptorService } from './core/http-interceptor/interceptor.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { LoaderComponent } from './core/components/loader/loader.component';
@@ -40,7 +39,6 @@ import { LoaderComponent } from './core/components/loader/loader.component';
         deps: [HttpClient],
       },
     }),
-    LayoutModule,
   ],
   providers: [
     MatIconRegistry,

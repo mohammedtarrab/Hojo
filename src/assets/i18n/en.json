@@ -128,5 +128,12 @@
     "deleted": "Deleted",
     "pending": "Pending",
     "add_article": "Add article"
+  },
+  "admin":{
+    "name":"Name",
+    "email":"Email",
+    "city":"City",
+    "area":"Area",
+    "status":"Status"
   }
 }

@@ -1,13 +1,14 @@
 <div class="grants">
   <div class="grants-container">
-    <div class="total-grants">
+    <app-title [title]="'Grants'" [total]="allGrants"></app-title>
+    <!-- <div class="total-grants">
       <h1 class="all-grants">
         {{ accessTranslation + ".all_grants" | translate }} ({{ allGrants }})
       </h1>
       <span class="icon-container">
         <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
       </span>
-    </div>
+    </div> -->
 
     <app-filter
       class="filter"
@@ -15,6 +16,7 @@
       [fieldsRow2]="filterGroup2"
       [endPoint]="'grants/list'"
       [metaData]="metaData"
+      [padding]="'22px 65px'"
       [guest]="true"
       (paginationConfig)="catchFilter($event)"
     ></app-filter>

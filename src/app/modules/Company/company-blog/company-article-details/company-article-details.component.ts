@@ -89,6 +89,9 @@ export class CompanyArticleDetailsComponent implements OnInit {
   follow(id) {
     const isFollow = this.article.specialist_details.is_follow;
     this.article.specialist_details.is_follow = !isFollow;
+    if (this.article.specialist_details.is_follow)
+      this.article.specialist_details.follower_count++;
+    else this.article.specialist_details.follower_count--;
     this.service.follow(id).subscribe((res) => {});
   }
   like(object, type: string) {

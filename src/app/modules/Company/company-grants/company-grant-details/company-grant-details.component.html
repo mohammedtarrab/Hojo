@@ -42,7 +42,9 @@
               </div>
             </div>
             <div class="deadline-container">
-              <h5 class="deadline">{{grantDetail.time_to_close}} days left to close</h5>
+              <h5 class="deadline">
+                {{ grantDetail.time_to_close }} days left to close
+              </h5>
             </div>
           </li>
           <!-- hours -->
@@ -123,6 +125,55 @@
           <p class="description">
             {{ grantDetail.use_purpose }}
           </p>
+        </li>
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>Files</h4>
+          </div>
+          <mat-accordion>
+            <mat-expansion-panel *ngIf="grantDetail.application_guidelines">
+              <mat-expansion-panel-header>
+                <mat-panel-title> Application Guidelines </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let guidelines of grantDetail.application_guidelines"
+                [href]="guidelines.url"
+                [matTooltip]="guidelines.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel *ngIf="grantDetail.application_form">
+              <mat-expansion-panel-header>
+                <mat-panel-title> Application Form </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let form of grantDetail.application_form"
+                [href]="form.url"
+                [matTooltip]="form.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel *ngIf="grantDetail.outline_of_grant">
+              <mat-expansion-panel-header>
+                <mat-panel-title> Outline Grants </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let outline of grantDetail.outline_of_grant"
+                [href]="outline.url"
+                [matTooltip]="outline.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+          </mat-accordion>
         </li>
         <li>
           <div class="title-container">

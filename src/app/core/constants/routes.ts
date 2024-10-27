@@ -13,5 +13,6 @@ export enum availableRoutes {
   blog = 'blog',
   grants = 'grants',
   guest = 'guest',
+  adminManagment = 'admin'
 }
 export const routes = [];

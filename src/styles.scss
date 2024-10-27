@@ -1,7 +1,7 @@
 @use "assets/styles/_variables";
 @use "assets/styles/__mixins" as mixins;
-// @import "ag-grid-commun  ity/styles/ag-grid.css";
-// @import "ag-grid-community/styles/ag-theme-alpine.css";
+@import "ag-grid-community/styles/ag-grid.css";
+@import "ag-grid-community/styles/ag-theme-quartz.css";
 
 * {
   box-sizing: border-box;
@@ -120,6 +120,10 @@ label {
     align-items: center;
     gap: 1rem;
   }
+  .f-c {
+    display: flex;
+    align-items: center;
+  }
   .d-f-5 {
     display: flex;
     align-items: center;
@@ -204,5 +208,10 @@ label {
   }
   .p-r {
     position: relative;
+  }
+  .list-grid {
+    width: 100%;
+    height: 400px;
+    margin-top: 15px;
   }
 }

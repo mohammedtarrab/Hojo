@@ -38,6 +38,15 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'admin',
+    // canActivate: [GuestGuard], 
+
+    loadChildren: () =>
+      import('./modules/System-Admin/admin-layoute.module').then(
+        (m) => m.AdminLayouteModule
+      ),
+  },
+  {
     path: ':user_type/edit-profile/:id',
     component: EditProfileComponent,
   },
