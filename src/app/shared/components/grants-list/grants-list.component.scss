@@ -15,7 +15,7 @@
     margin: 0;
     .grants-title {
       position: relative;
-      margin: 3rem 0 1rem 0 !important;
+      margin-top: 1rem !important;
       &::before {
         @include title-section;
       }
@@ -25,7 +25,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 10px 1rem;
-      padding: 1.5rem 0 4rem;
+      padding: 1rem 0 4rem;
       // border-bottom: 1px solid #f0f0f0;
     }
 
@@ -175,7 +175,7 @@
               text-overflow: ellipsis;
               word-break: break-word;
               height: 160px;
-              width: 308px !important;
+              // width: 308px !important;
               margin-bottom: 10px !important;
             }
           }

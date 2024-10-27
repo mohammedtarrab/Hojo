@@ -24,6 +24,7 @@ export class FilterComponent implements OnInit {
   @Input('metaData') metaData: any;
   moreFilter: boolean = false;
   @Input('guest') guest = false;
+  @Input('padding') padding:string;
   close = this.moreFilter ? true : false;
   @Output('paginationConfig') paginationConfig: EventEmitter<any> =
     new EventEmitter();

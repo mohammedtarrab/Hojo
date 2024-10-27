@@ -1,0 +1,183 @@
+import {
+  Component,
+  Injectable,
+  OnDestroy,
+  OnInit,
+  inject,
+} from '@angular/core';
+import { AdminService } from './admin-service.service';
+import { Subscription } from 'rxjs';
+import {
+  ColDef,
+  GetRowIdParams,
+  GridApi,
+  GridOptions,
+} from 'ag-grid-community';
+import { QueryParams } from './shared/interfaces/query.interface';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { isArray } from 'lodash';
+import { OverlayComponent } from './shared/components/filter-list/overlay/overlay.component';
+
+// @Component({})
+@Injectable({
+  providedIn: 'root',
+})
+export class AgGridParent implements OnInit, OnDestroy {
+  private languageSub: Subscription;
+  public gridOptions: GridOptions;
+  public defaultOption: ColDef;
+  public defaultGridOptions: GridOptions;
+  public paginationConfig: QueryParams = { current_page: 1, last_page: 1 };
+  public gridApi!: GridApi;
+
+  private rtr = inject(Router);
+  private rt = inject(ActivatedRoute);
+  public showPaginate = true;
+  constructor(
+    private translateService: TranslateService
+  ) {
+    this.defaultGridOptions = {
+      pagination: true,
+      paginationPageSize: 15,
+    };
+    this.defaultOption = {
+      resizable: true,
+      wrapText: false,
+      suppressMovable: true,
+      sortable: false,
+      unSortIcon: true,
+      wrapHeaderText: true,
+      autoHeaderHeight: true,
+      cellStyle: {
+        overflow: 'hidden',
+        'white-space': 'no-wrap',
+        'text-overflow': 'ellipsis',
+        'justify-content': 'start',
+        'text-align': 'left',
+        'padding-left': '15px',
+      },
+      headerClass: 'headerCell',
+    };
+  }
+  ngOnInit(): void {
+    // Subscribe to language change events
+    this.languageSub = this.translateService.onLangChange.subscribe((event) => {
+      this.gridApi.refreshHeader();
+    });
+
+    // Set initial configuration
+    this.setConfiguration();
+
+    // Handle initial navigation based on query parameters
+    if (!this.rt.snapshot.queryParams['page'] && this.showPaginate) {
+      this.rtr.navigate([], {
+        relativeTo: this.rt,
+        queryParams: { page: this.paginationConfig.current_page },
+        queryParamsHandling: 'merge',
+      });
+    }
+
+    // Check for existing query parameters and update pagination configuration
+    if (Object.keys(this.rt.snapshot.queryParams).length >= 1) {
+      this.paginationConfig = {
+        filter: { ...this.rt.snapshot.queryParams },
+        current_page: this.rt.snapshot.queryParams['page'],
+      };
+
+      // Parse 'datePickerRange' if present in query parameters
+      if (this.rt.snapshot.queryParams['datePickerRange']) {
+        this.paginationConfig.filter = {
+          ...this.paginationConfig.filter,
+          datePickerRange: JSON.parse(
+            this.rt.snapshot.queryParams['datePickerRange']
+          ),
+        };
+      }
+
+      // Remove 'page' from filter and set to null if filter is empty
+      delete this.paginationConfig['filter']['page'];
+      if (Object.keys(this.paginationConfig['filter']).length === 0) {
+        this.paginationConfig['filter'] = null;
+      }
+    }
+  }
+  handlePage(page: any) {
+    if (this.paginationConfig && this.showPaginate) {
+      this.paginationConfig = page;
+    }
+  }
+  catchPagination(page: number) {
+    if (this.showPaginate) {
+      this.rtr.navigate([], {
+        relativeTo: this.rt,
+        queryParams: { page },
+        queryParamsHandling: 'merge',
+      });
+      this.paginationConfig = {
+        ...this.paginationConfig,
+        current_page: page,
+      };
+    }
+  }
+
+  filterEmptyObjectValues(obj: any): any {
+    for (let key in obj) {
+      if (obj[key] === '') obj[key] = null;
+      if (typeof obj[key] === 'object' && obj[key]?.start && obj[key]?.end)
+        obj[key] = JSON.stringify(obj[key]);
+      if (
+        typeof obj[key] === 'object' &&
+        obj[key] !== null &&
+        !isArray(obj[key]) &&
+        (!obj[key]?.start || !obj[key]?.end)
+      )
+        obj[key] = null;
+    }
+    return obj;
+  }
+  setConfiguration() {
+    this.gridOptions.getRowId = (params: GetRowIdParams) => {
+      return params.data.id;
+    };
+    // this.gridOptions.onColumnResized = this.onColumnResized.bind(this);
+    this.gridOptions.noRowsOverlayComponent = OverlayComponent;
+    this.gridOptions.headerHeight = 60;
+    this.gridOptions.animateRows = true;
+    // this.gridOptions.suppressLoadingOverlay = true;
+    this.gridOptions.tooltipShowDelay = 0;
+    this.gridOptions.enableBrowserTooltips = true;
+    this.gridOptions.tooltipMouseTrack = true;
+    if (this.gridOptions) {
+      this.gridOptions.getRowStyle = (params: any) => {
+        if (params.node.rowIndex % 2 === 0) {
+          return { background: 'rgba(238, 88, 71, 0.15)' };
+        } else {
+          return { background: '#EBEBEB' };
+        }
+      };
+    }
+  }
+
+  localizeHeader(parameters: any): string {
+    const headerIdentifier = parameters?.colDef?.headerName;
+    const accessTranslation = parameters?.context.translate;
+
+    if (parameters.context?.componentParent?.skipTrans) {
+      if (!parameters?.colDef?.headerComponentParams?.withTrans)
+        return headerIdentifier;
+      return this.translateService.instant(
+        `${accessTranslation}.${headerIdentifier || ''}`
+      );
+    } else {
+      if (parameters?.colDef?.headerComponentParams?.skipTrans)
+        return headerIdentifier;
+      if (headerIdentifier)
+        return this.translateService.instant(
+          `${accessTranslation}.${headerIdentifier || ''}`
+        );
+      return '';
+    }
+  }
+  ngOnDestroy(): void {}
+}
