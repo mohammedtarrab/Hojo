@@ -3,7 +3,7 @@
   .header {
     // margin-bottom: 40px;
     margin-top: 55px;
-    border-bottom: 2px solid var(--white-light);
+    border-bottom: 1px solid var(--white-light);
     .heading {
       font-size: 1.5rem;
       font-weight: 900;
@@ -52,7 +52,7 @@
     }
   }
   .left-section {
-    border-right: 2px solid var(--white-light);
+    border-right: 1px solid var(--white-light);
     padding-right: 56px;
     padding-top: 40px;
   }
@@ -116,6 +116,40 @@
   .other-details {
     li {
       margin-bottom: 3rem;
+      max-width: 562px;
+      ::ng-deep {
+        mat-accordion {
+          .mat-expansion-panel-header {
+            font-family: "Mulish", sans-serif !important ;
+          }
+          .mat-expansion-panel-content {
+            .mat-expansion-panel-body {
+              display: flex;
+              align-items: center;
+              gap: 1.1rem;
+              flex-wrap: wrap;
+              font-family: "Mulish", sans-serif !important ;
+            }
+          }
+        }
+        a {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: #eee;
+          border-radius: .5rem;
+          padding: 6px 8px;
+          font-size: 14px !important;
+          .icon-file {
+            scale: 1;
+            svg {
+              fill: white;
+              stroke-width: 1.1px;
+            }
+          }
+        }
+      }
+
       .description {
         letter-spacing: 0.08px;
         color: var(--title-heading);

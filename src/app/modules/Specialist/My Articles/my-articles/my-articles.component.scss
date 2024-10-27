@@ -2,12 +2,21 @@
 .my-articles-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding-top: 56px;
+  padding-top: 30px;
   .header {
-    border-bottom: 1px solid var(--white-light);
+    position: relative;
+    // border-bottom: 1px solid var(--white-light);
     justify-content: space-between;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
     padding-bottom: 15px;
+    &::before {
+      content: "";
+      position: absolute;
+      width: 99.4%;
+      height: 1px;
+      background-color: var(--white-light);
+      bottom: 0;
+    }
     .title {
       .total-articles {
         @include mixins.total-heading;
@@ -22,6 +31,7 @@
       display: flex;
       align-items: center;
       gap: 3rem;
+      margin-right: 2.3rem;
       .add-article-btn {
         @include mixins.btn-style(23px 46px, 3px);
       }
