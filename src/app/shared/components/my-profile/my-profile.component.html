@@ -1,7 +1,7 @@
 <div class="spinner" *ngIf="profileDetails === null">
   <mat-spinner diameter="50"></mat-spinner>
 </div>
-<ng-container *ngIf="profileDetails !== null">
+<div class="profile-container" *ngIf="profileDetails !== null">
   <div class="profile-header">
     <div class="profile-def">
       <img class="profile-image" [src]="profileDetails.image" />
@@ -102,4 +102,4 @@
       <i class="material-icons">edit</i> Edit Profile
     </button>
   </div>
-</ng-container>
+</div>
