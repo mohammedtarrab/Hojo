@@ -1,1 +1,43 @@
-<p>sidebar works!</p>
+<!-- Side Nav -->
+<mat-drawer-container autosize class="sidebar-drawer-container">
+  <!-- Sidebar Drawer -->
+  <mat-drawer #drawer mode="over" position="start" class="sidebar-wrapper">
+    <div class="container">
+      <!-- Header with Logo -->
+      <div class="header">
+        <span class="logo-name" (click)="drawer.toggle()">
+          {{ accessTranslation + ".hojo" | translate }}
+        </span>
+      </div>
+
+      <!-- Sidebar Body with Routes -->
+      <div class="body">
+        <ng-container *ngFor="let route of routes; let i = index">
+          <div #f>
+            <mat-list role="list" class="side-nav-item">
+              <mat-list-item
+                [routerLink]="[route.url]"
+                class="sideLink"
+                routerLinkActive="active-module"
+              >
+                <mat-icon
+                  class="module-icon"
+                  mat-list-icon
+                  [svgIcon]="route.icon"
+                ></mat-icon>
+                <span style="color: white" class="route-name" matLine>{{
+                  route.name | translate
+                }}</span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </mat-drawer>
+
+  <!-- Main Content -->
+  <mat-drawer-content>
+    <ng-content></ng-content>
+  </mat-drawer-content>
+</mat-drawer-container>

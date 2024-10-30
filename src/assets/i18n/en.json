@@ -14,7 +14,10 @@
     "city": "City",
     "amount": "Amount",
     "more_filter": "More Filter",
-    "search": "Search"
+    "search": "Search",
+    "filter-panel": "Filter",
+    "search-panel": "Filter"
+    
   },
   "validations": {
     "invalid-email": "Invalid Email!",
@@ -134,6 +137,8 @@
     "email":"Email",
     "city":"City",
     "area":"Area",
-    "status":"Status"
+    "status":"Status",
+    "hojo":"Hojokinkensaku",
+    "industry":"Iindustries"
   }
 }

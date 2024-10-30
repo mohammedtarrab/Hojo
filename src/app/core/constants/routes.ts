@@ -9,10 +9,23 @@ export enum availableRoutes {
   auth = 'auth',
   forget_password = 'forget-password',
   home = 'home',
-  specialists = 'specialists',
   blog = 'blog',
-  grants = 'grants',
   guest = 'guest',
-  adminManagment = 'admin'
+  adminManagment = 'admin',
+  dashboard='dashboard',
+  companies = 'companies',
+  specialists = 'specialists',
+  artilces = 'artilces',
+  grants = 'grants',
+  'grants-types' = 'grants-types',
+  industries = 'industries',
 }
-export const routes = [];
+export const routes = [
+  { name: 'dashboard', url: 'dashboard',icon:'dashboard-admin' },
+  { name: 'companies', url: 'companies',icon:'company-admin' },
+  { name: 'specialists', url: 'specialists',icon:'specialist-admin' },
+  { name: 'artilces', url: 'artilces',icon:'articles-admin' },
+  { name: 'grants', url: 'grants',icon:'grants-admin' },
+  { name: 'grants-types', url: 'grants-types' ,icon:'gran-type-admin'},
+  { name: 'industries', url: 'industries',icon:'industry-admin' },
+];

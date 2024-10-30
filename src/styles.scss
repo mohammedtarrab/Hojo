@@ -1,7 +1,7 @@
 @use "assets/styles/_variables";
 @use "assets/styles/__mixins" as mixins;
+@import "assets/styles/ag-grid";
 @import "ag-grid-community/styles/ag-grid.css";
-@import "ag-grid-community/styles/ag-theme-quartz.css";
 
 * {
   box-sizing: border-box;
@@ -90,7 +90,6 @@ label {
   // font-weight: bold;
   padding-bottom: 0.5rem;
 }
-
 ::ng-deep {
   .check {
     color: var(--title-heading);
@@ -211,7 +210,7 @@ label {
   }
   .list-grid {
     width: 100%;
-    height: 400px;
+    height: 100%;
     margin-top: 15px;
   }
 }

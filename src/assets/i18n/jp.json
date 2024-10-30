@@ -24,7 +24,7 @@
   },
   "layout": {
     "signin": "Sign In",
-    "my-article":"My Article",
+    "my-article": "My Article",
     "end-required": "End Required",
     "hojo": "Hojokikensaku",
     "grants": "Grants",
@@ -129,12 +129,12 @@
     "pending": "Pending",
     "add_article": "Add article"
   },
-  "admin":{
-    "name":"Name",
-    "email":"Email",
-    "city":"City",
-    "area":"Area",
-    "status":"Status"
+  "admin": {
+    "name": "Name",
+    "email": "Email",
+    "city": "City",
+    "area": "Area",
+    "status": "Status",
+    "hojo": "Hojokinkensaku"
   }
 }
-

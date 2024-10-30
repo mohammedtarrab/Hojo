@@ -28,7 +28,6 @@ export class GuestGuard implements CanActivate {
       map((user) => {
         console.log(user);
         console.log(state.url.includes('guest'));
-
         if (user === null) {
           return this.handleNoUser(state.url);
         } else {
@@ -40,6 +39,7 @@ export class GuestGuard implements CanActivate {
             return this.handleInvalidUser(state.url);
           }
         }
+        return true;
       })
     );
   }
