@@ -19,7 +19,7 @@
             alt="Article Image"
             class="article-image"
           />
-          <div class="article-info">
+          <div class="article-info" (click)="goToDetails(article.id, 0)">
             <p class="article-title">{{ article.title }}</p>
             <p class="article-author">by {{ article.specialist }}</p>
           </div>
@@ -38,6 +38,8 @@
         <div
           class="article-item"
           *ngFor="let grant of savedGrants; let i = index"
+          (click)="goToDetails(grant.id,1)"
+
         >
           <!-- <img [src]="grant.image" alt="Article Image" class="article-image" /> -->
           <div class="article-info">
@@ -64,7 +66,7 @@
     >
       <img [src]="article.image" alt="Article Image" class="article-image" />
 
-      <div class="article-info">
+      <div class="article-info" (click)="goToDetails(article.id, 0)">
         <p class="article-title">{{ article.title }}</p>
 
         <p class="article-author">by {{ article.specialist }}</p>
