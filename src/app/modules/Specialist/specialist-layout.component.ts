@@ -2,38 +2,51 @@ import {
   Component,
   ViewChild,
   ElementRef,
-  HostListener,
   OnInit,
   AfterViewInit,
+  OnDestroy,
 } from '@angular/core';
 import { GuestService } from '../guest/services/guest-service.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AuthService } from '../auth/services/auth.service';
 import { SpecialistService } from './Services/specialist.service';
-// import { ColDef } from 'ag-grid-community';
+import { filter, fromEvent, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-specialist-layout',
   templateUrl: './specialist-layout.component.html',
   styleUrls: ['./specialist-layout.component.scss'],
 })
-export class SpecialistLayoutComponent implements OnInit, AfterViewInit {
+export class SpecialistLayoutComponent implements OnInit, AfterViewInit,OnDestroy {
   @ViewChild('footer', { static: false }) footer!: ElementRef;
+  scrollSubscription: Subscription | null = null;
   usreType: string;
   footerInitialized: boolean;
-  constructor(private scrollService: SpecialistService) {}
+
+  constructor(
+    private scrollService: SpecialistService,
+    private router: Router
+  ) {}
   ngOnInit(): void {
     // this.auth.user.subscribe((user) => {
     //   this.usreType = user.user_type.lo;
     // });
+
+    this.router.events
+    .pipe(filter((event) => event instanceof NavigationEnd))
+    .subscribe(() => {
+      const isArticleDetailsRoute = this.router.url.includes('article-details');
+      if (isArticleDetailsRoute) {
+        this.addScrollListener();
+      } else {
+        this.removeScrollListener();
+      }
+    });
   }
   ngAfterViewInit() {
     setTimeout(() => {
-      if (this.footer) {
-        this.footerInitialized = true;
-      } else {
-      }
-    }, 0); // Immediate timeout to defer by one event cycle
+      this.footerInitialized = !!this.footer;
+    }, 0); 
   }
   ngAfterContentInit() {
     if (this.footer) {
@@ -41,31 +54,28 @@ export class SpecialistLayoutComponent implements OnInit, AfterViewInit {
     } else {
     }
   }
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (this.footerInitialized && this.footer?.nativeElement) {
-      // Ensure footer.nativeElement exists
-      const footerPosition =
-        this.footer.nativeElement.getBoundingClientRect().top;
-      const windowHeight = window.innerHeight;
+  private addScrollListener() {
+    if (!this.scrollSubscription) {
+      this.scrollSubscription = fromEvent(window, 'scroll').subscribe(() => this.onWindowScroll());
+    }
+  }
 
+  private removeScrollListener() {
+    if (this.scrollSubscription) {
+      this.scrollSubscription.unsubscribe();
+      this.scrollSubscription = null;
+    }
+  }
+
+  private onWindowScroll() {
+    if (this.footerInitialized && this.footer?.nativeElement) {
+      const footerPosition = this.footer.nativeElement.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
       this.scrollService.setFooterReached(footerPosition < windowHeight);
     }
   }
+
+  ngOnDestroy() {
+    this.removeScrollListener();
+  }
 }
-// columnDefs:ColDef[] = [
-//   { field: 'make' },
-//   { field: 'model' },
-//   { field: 'price' }
-// ];
-
-// rowData = [
-//   { make: 'Toyota', model: 'Celica', price: 35000 },
-//   { make: 'Ford', model: 'Mondeo', price: 32000 },
-//   { make: 'Porsche', model: 'Boxster', price: 72000 }
-// ];
-
-// defaultColDef = {
-//   sortable: true,
-//   filter: true
-// };

@@ -25,7 +25,6 @@ export class SpecialistsListComponent implements OnInit {
     event.target.src = '../../../../assets/image/back.png';
   }
   specialistsDetail(id) {
-    console.log(this.role);
     if (this.role === 'guest') return;
     else if (this.role === 'company') {
       this.router.navigate(['company/specialist-details', id]);

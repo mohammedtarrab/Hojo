@@ -93,7 +93,6 @@ export class SpecialistService {
   footerReached$ = new BehaviorSubject<boolean>(false);
 
   setFooterReached(value: boolean) {
-    console.log(value);
     this.footerReached$.next(value);
   }
 }

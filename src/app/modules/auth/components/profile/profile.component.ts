@@ -60,7 +60,6 @@ export class ProfileComponent implements OnInit {
   }
   ngOnInit(): void {
     this.getTypes();
-    console.log(this.auth.userType);
   }
   buildExperienceForm() {
     this.workExperienceForm = this.fb.group({
@@ -74,7 +73,6 @@ export class ProfileComponent implements OnInit {
     if (this.types) return;
     // experience['isLoading'] = true;
     this.auth.getGrantType().subscribe((res) => {
-      console.log(res.data);
       // experience['isLoading'] = false;
       this.types = res.data;
     });

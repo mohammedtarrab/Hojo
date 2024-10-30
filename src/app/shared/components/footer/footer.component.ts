@@ -40,8 +40,6 @@ export class FooterComponent implements OnInit {
     });
   }
   navigateTo(childRoute) {
-    console.log(this.parentRoute);
-    console.log(childRoute);
     this.scrollToTop();
     if (this.usreType === 'guest' && childRoute === 'home') {
       this.router.navigate([`${this.parentRoute}/${childRoute}`]);

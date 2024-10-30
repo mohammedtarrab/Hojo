@@ -129,7 +129,6 @@ export class AuthInterceptorService
               // }
 
               if (error.status === 401) {
-                console.log('hhhhhhhhhhhhhhhhhhhhhhhhhhh');
                 this.authenticationService.logout();
               }
 

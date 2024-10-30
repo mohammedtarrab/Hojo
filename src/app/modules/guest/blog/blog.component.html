@@ -5,7 +5,11 @@
       <h1>Resources and insights</h1>
       <p>The latest industry news, interviews, technologies, and resources.</p>
     </div>
-    <div [formGroup]="blogFliterGroup" class="search-group">
+    <form
+      [formGroup]="blogFliterGroup"
+      (ngSubmit)="onSearch()"
+      class="search-group"
+    >
       <mat-form-field
         (click)="getData($event)"
         class="topics"
@@ -18,7 +22,14 @@
           matSuffix
         >
         </mat-spinner>
-        <mat-select formControlName="topic" class="topic-dropdown">
+        <mat-select
+          #selectDropdown
+          formControlName="topic"
+          (keydown.enter)="
+            closeDropdown($event, selectDropdown)
+          "
+          class="topic-dropdown"
+        >
           <mat-option value="">-Any Topics-</mat-option>
           <mat-option *ngFor="let topic of topics" [value]="topic.id">
             {{ topic.name }}
@@ -39,7 +50,14 @@
           matSuffix
         >
         </mat-spinner>
-        <mat-select formControlName="specialist" class="topic-dropdown">
+        <mat-select
+          formControlName="specialist"
+          #selectDropdown
+          (keydown.enter)="
+            closeDropdown($event, selectDropdown)
+          "
+          class="topic-dropdown"
+        >
           <mat-option value="">-Any Specialist- </mat-option>
           <mat-option
             *ngFor="let specialist of specialists"
@@ -55,7 +73,14 @@
         class="topics"
         appearance="outline"
       >
-        <mat-select formControlName="order" class="topic-dropdown">
+        <mat-select
+          formControlName="order"
+          #selectDropdown
+          (keydown.enter)="
+            closeDropdown($event, selectDropdown)
+          "
+          class="topic-dropdown"
+        >
           <mat-option value="">-Any Order- </mat-option>
           <mat-option *ngFor="let order of orders" [value]="order">
             {{ order }}
@@ -75,10 +100,8 @@
           matInput
         />
       </mat-form-field>
-      <button mat-raised-button (click)="onSearch()" class="search-btn">
-        Search
-      </button>
-    </div>
+      <button mat-raised-button type="submit" class="search-btn">Search</button>
+    </form>
   </div>
   <div class="c">
     <app-articles-list

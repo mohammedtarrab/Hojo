@@ -60,7 +60,6 @@ export class MyArticleService {
     return this.http.post(this.url, '', this.skip);
   }
   delete(id) {
-    console.log(id);
     this.url = this.endpoint.createUrlWithPathVariables('article/delete', [id]);
     return this.http.delete(this.url);
   }
@@ -76,8 +75,6 @@ export class MyArticleService {
     return this.http.post(this.url, body, this.skip);
   }
   deleteComment(commentId) {
-    console.log(commentId);
-    console.log('Delete Come here');
     this.url = this.endpoint.createUrlWithPathVariables('blog/comment/delete', [
       commentId,
     ]);

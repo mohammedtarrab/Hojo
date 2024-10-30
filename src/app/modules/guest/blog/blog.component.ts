@@ -1,16 +1,16 @@
-import { Component, OnInit, ViewEncapsulation, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
+  FormControl,
   UntypedFormControl,
   UntypedFormGroup,
 } from '@angular/forms';
 import { Articles } from '../../auth/interfaces/auth.interface';
 import { AuthService } from '../../auth/services/auth.service';
-import { InjectionToken } from '@angular/core';
 import { SpecialistService } from '../../Specialist/Services/specialist.service';
 import { order } from 'src/app/shared/constant/filter.constant';
-import { MyArticleService } from '../../Specialist/My Articles/my-articles.service';
 import { ActivatedRoute } from '@angular/router';
+import { MatSelect } from '@angular/material/select';
 
 // export const BLOG_DATA = new InjectionToken<any>('blogData');
 @Component({
@@ -47,10 +47,8 @@ export class BlogComponent implements OnInit {
       this.getArticles();
     });
   }
-  // Dummy topics for dropdown, you can fetch these dynamically
   buildFormGroup() {
     if (this.user_type && this.user_type !== 'guest') {
-      console.log('hhhhhh');
       this.blogFliterGroup = this.fb.group({
         topic: [''],
         specialist: [''],
@@ -91,17 +89,35 @@ export class BlogComponent implements OnInit {
       page: this.paginationConfig.current_page,
     };
     this.auth.getArticles(params).subscribe((res: any) => {
-      console.log(res);
       this.articles = res.data;
       this.paginationConfig = res.meta;
     });
   }
   onSearch() {
-    console.log(this.blogFliterGroup.value);
     this.getArticles();
   }
   applyChanges(page: any) {
-    this.paginationConfig.current_page = page; // Update the current page
-    this.getArticles(); // Fetch the gran
+    this.paginationConfig.current_page = page;
+    this.getArticles();
+  }
+  closeDropdown(event, selectDropdown: MatSelect) {
+    event.preventDefault();
+    selectDropdown.close();
+    this.onSearch();
+    // if (
+    //   control.value === null ||
+    //   control.value === undefined ||
+    //   control.value.toString() === 0 ||
+    //   !control.value
+    // ) {
+    //   return;
+    // }
+
+    // if (selectDropdown.panelOpen) {
+    // } else {
+    // }
+  }
+  getControl(control): UntypedFormControl {
+    return this.blogFliterGroup.get(control) as UntypedFormControl;
   }
 }

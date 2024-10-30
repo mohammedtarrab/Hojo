@@ -20,6 +20,5 @@ export class FollowListComponent implements OnInit {
     } else this.triggerFollow.emit(follower);
   }
   ngOnInit(): void {
-    console.log(this.following);
   }
 }

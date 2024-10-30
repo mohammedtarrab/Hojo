@@ -4,6 +4,7 @@ import { AuthService } from '../../auth/services/auth.service';
 import { FormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Articles } from '../../auth/interfaces/auth.interface';
 import { order } from 'src/app/shared/constant/filter.constant';
+import { MatSelect } from '@angular/material/select';
 
 @Component({
   selector: 'app-company-blog',
@@ -79,5 +80,10 @@ export class CompanyBlogComponent implements OnInit {
   applyChanges(page: any) {
     this.paginationConfig.current_page = page; // Update the current page
     this.getArticles(); // Fetch the gran
+  }
+  closeDropdown(event, selectDropdown: MatSelect) {
+    event.preventDefault();
+    selectDropdown.close();
+    this.onSearch();
   }
 }

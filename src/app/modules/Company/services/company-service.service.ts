@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
-import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Injectable({
@@ -69,7 +69,6 @@ export class CompanyService {
   footerReached$ = new BehaviorSubject<boolean>(false);
 
   setFooterReached(value: boolean) {
-    console.log(value);
     this.footerReached$.next(value);
   }
 }

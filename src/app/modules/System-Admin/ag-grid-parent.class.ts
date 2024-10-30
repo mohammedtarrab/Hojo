@@ -144,7 +144,6 @@ export class AgGridParent implements OnInit, OnDestroy {
   }
   setConfiguration() {
     // this.gridOptions.getRowId = (params: GetRowIdParams) => {
-    //   console.log(params.data.id);
     //   return params.data.id.toString();
     // };
     // this.gridOptions.onColumnResized = this.onColumnResized.bind(this);
