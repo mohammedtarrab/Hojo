@@ -12,7 +12,6 @@ import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 // import { BLOG_DATA } from '../guest/blog/blog.component'; // Adjust the path as necessary
 import { BlogComponent } from '../guest/blog/blog.component';
 import { EditProfileComponent } from 'src/app/shared/components/edit-profile/edit-profile.component';
-import { GuestGuard } from 'src/app/core/guards/guest-guard.guard';
 // specialist
 const routes: Routes = [
   {
@@ -32,11 +31,12 @@ const routes: Routes = [
       {
         path: 'add-article',
         component: AddArticleComponent,
+        canDeactivate: [CanDeactivateGuard],
       },
       {
         path: 'edit-article/:id',
         component: AddArticleComponent,
-        // component: EditArticleComponent,
+        canDeactivate: [CanDeactivateGuard],
       },
       {
         path: 'article-details/:id',

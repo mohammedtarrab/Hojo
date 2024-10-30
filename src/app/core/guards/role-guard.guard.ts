@@ -4,6 +4,7 @@ import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
   Router,
+  UrlTree,
 } from '@angular/router';
 import { Observable, Subscription } from 'rxjs';
 import { map, take } from 'rxjs/operators';
@@ -19,33 +20,24 @@ export class RoleGuard implements CanActivate, OnDestroy {
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
-  ): Observable<boolean> {
+  ):
+    | Observable<boolean | UrlTree>
+    | Promise<boolean | UrlTree>
+    | boolean
+    | UrlTree {
     return this.auth.user.pipe(
       take(1),
       map((user) => {
-        console.log(user);
-        if (!user) this.router.navigate(['guest/home']);
-        const id = route.params['id'];
-        // Check if the route is for specialists and the user's role matches
-        if (user?.user_type && user?.user_type === 'Specialist') {
+        if (user?.user_type && user?.email && user?.access_token) {
           return true;
         } else {
-          // this.auth.user.next(null);
-          // localStorage.clear();
-          this.router.navigate(['guest/home']);
-          return true;
+          return this.router.createUrlTree(['guest/home']);
         }
       })
     );
+    return true;
   }
   ngOnDestroy(): void {
     this.auth.user.unsubscribe();
   }
 }
-// Check if the role is either 'specialist' or 'company'
-// if (role === 'specialist' || role === 'company') {
-//   return true; // Allow navigation
-// } else {
-//   this.router.navigate(['auth/sign-up']); // Redirect to a default route if the role is invalid
-//   return false; // Prevent navigation
-// }
