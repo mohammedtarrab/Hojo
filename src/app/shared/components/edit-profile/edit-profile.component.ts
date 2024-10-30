@@ -79,11 +79,13 @@ export class EditProfileComponent implements OnInit {
           bio: userDetails.bio,
           area: userDetails.area,
           city: userDetails.city,
+          phone_number: userDetails.phone_number,
+          mobile_number: userDetails.mobile_number,
         });
         res.data.experience.forEach((element, i) => {
-          if (i == 0) this.addExperience(true, element);
+          if (i == 0) this.addExperience(element);
           else {
-            this.addExperience(false, element);
+            this.addExperience(element);
           }
         });
       }
@@ -93,9 +95,7 @@ export class EditProfileComponent implements OnInit {
     });
   }
   save() {
-    console.log(this.profileForm.valid);
-    console.log(this.profileForm.value);
-    if (this.profileForm.valid) {
+    if (this.profileForm.valid && this.workExperienceForm.valid) {
       const formData = new FormData();
       for (const key in this.profileForm.value) {
         if (this.profileForm.value.hasOwnProperty(key) && key !== 'image') {
@@ -121,6 +121,8 @@ export class EditProfileComponent implements OnInit {
       });
     } else {
       this.profileForm.markAllAsTouched();
+      this.workExperienceForm.markAllAsTouched();
+      return;
     }
   }
   cancel() {
@@ -139,21 +141,25 @@ export class EditProfileComponent implements OnInit {
       this.profileForm = this.fb.group({
         first_name: ['', [Validators.required]],
         last_name: ['', [Validators.required]],
-        image: [''],
-        bio: ['', [Validators.maxLength(60)]],
-        industry: [''],
-        area: [''],
-        city: [''],
-        number_of_employee: [''],
+        image: ['', [Validators.required]],
+        bio: ['', [Validators.maxLength(60), Validators.required]],
+        industry: ['', [Validators.required]],
+        area: ['', [Validators.required]],
+        city: ['', [Validators.required]],
+        number_of_employee: ['', [Validators.required]],
+        phone_number: ['', [Validators.required]],
+        mobile_number: ['', [Validators.required]],
       });
     } else {
       this.profileForm = this.fb.group({
         first_name: ['', [Validators.required]],
         last_name: ['', [Validators.required]],
-        image: [''],
+        image: ['', [Validators.required]],
         bio: ['', [Validators.maxLength(60)]],
-        area: [''],
-        city: [''],
+        area: ['', [Validators.required]],
+        city: ['', [Validators.required]],
+        phone_number: ['', [Validators.required]],
+        mobile_number: ['', [Validators.required]],
       });
     }
   }
@@ -177,12 +183,12 @@ export class EditProfileComponent implements OnInit {
       control
     ) as UntypedFormControl;
   }
-  addExperience(isFirst: boolean = false, experience: any = null): void {
+  addExperience(experience: any = null): void {
     const experienceGroup = this.fb.group({
       id: experience?.id ? experience?.id : null,
       description: [
         experience ? experience.description : '',
-        isFirst ? Validators.required : null,
+        [Validators.required],
       ],
       type: [experience ? experience.grant_type_id : 1],
       // type: [1],
