@@ -1,5 +1,35 @@
-<ag-grid-angular
-  class="ag-theme-balham list-grid"
-  [rowData]="rowDataa"
-  [columnDefs]="colDefs"
-></ag-grid-angular>
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [gridOptions]="gridApis"
+      (paginationConfig)="updateFilter($event)"
+    ></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <button
+      mat-stroked-button
+      color="primary"
+      class="btn-icon"
+      (click)="openFilter()"
+    >
+      <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
+      {{ "filter.title" | translate }}
+    </button>
+
+    <ag-grid-angular
+      class="ag-theme-balham list-grid"
+      [gridOptions]="gridOptions"
+      (gridReady)="gridReady($event)"
+      (rowClicked)="rowClicked($event)"
+      [headerHeight]="60"
+      [suppressPaginationPanel]="true"
+      [rowHeight]="50"
+      [columnDefs]="colDef"
+      [context]="gridOptions.context"
+    >
+    </ag-grid-angular>
+  </mat-drawer-content>
+</mat-drawer-container>

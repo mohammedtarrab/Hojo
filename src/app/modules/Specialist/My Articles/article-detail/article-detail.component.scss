@@ -31,10 +31,17 @@
         @include mixins.hover-fill(white, var(--red));
       }
     }
+    .go-top-btn.above-footer {
+      bottom: 260px; /* Adjust this value based on footer height */
+    }
     .go-top-btn {
-      position: absolute;
-      top: 0;
-      right: -130px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      transition: bottom 0.3s;
+      .fixed-bottom button:hover {
+        opacity: 0.8;
+      }
       button {
         width: 55px;
         height: 55px;

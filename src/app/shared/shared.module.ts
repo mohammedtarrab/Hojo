@@ -22,6 +22,7 @@ import { SanitizerUrlPipe } from './pipes/sanitizerUrl.pipe';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { FilterComponent } from './components/filter/filter.component';
+import { FilterTableComponent } from '../modules/System-Admin/shared/components/filter-list/filter-table.component';
 import { TitleComponent } from './components/title/title.component';
 import { MyFollowingComponent } from './components/my-following/my-following.component';
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
@@ -33,6 +34,8 @@ import player from 'lottie-web';
 import { GuestService } from '../modules/guest/services/guest-service.service';
 import { MyProfileComponent } from './components/my-profile/my-profile.component';
 import { WorkExperienceDialogComponent } from './dialog/work-experience-dialog/work-experience-dialog.component';
+import { RouterModule } from '@angular/router';
+
 export function playerFactory() {
   return player;
 }
@@ -63,7 +66,8 @@ const declarations = [
   MyFollowingComponent,
   ChangePasswordComponent,
   WorkExperienceComponent,
-  WorkExperienceDialogComponent
+  WorkExperienceDialogComponent,
+  FilterTableComponent,
 ];
 
 @NgModule({
@@ -74,6 +78,7 @@ const declarations = [
     TranslateModule,
     ReactiveFormsModule,
     FormsModule,
+    RouterModule,
     LottieModule.forRoot({ player: playerFactory }),
   ], // Import CommonModule here, but don't include it in exports
   exports: [

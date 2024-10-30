@@ -1,0 +1,70 @@
+/* Set HTML and body to fill the full height */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Full height for the drawer container */
+.sidebar-drawer-container {
+  height: 100vh; /* Full viewport height */
+}
+
+.sidebar-wrapper {
+  width: 250px;
+  background-color: var(--main-color); /* Adjust color as needed */
+  height: 100vh; /* Full height for the sidebar */
+  display: flex;
+  flex-direction: column;
+  overflow: auto; /* Scroll if content overflows */
+}
+
+.header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+.logo-name {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.logo mat-icon {
+  margin-right: 10px;
+}
+
+.body {
+  padding: 10px;
+  flex: 1; /* Allow body to fill remaining space */
+}
+
+/* Style for active and hover states */
+.sideLink {
+  color: white; /* Default link color */
+  // background-color: var(--main-color); /* Default background */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+  cursor: pointer !important;
+}
+
+.sideLink:hover {
+  background-color: #4260b14f;
+  // background-color: #0000ff21;
+}
+.sideLink.active-module {
+  ::ng-deep mat-icon {
+    svg {
+      path {
+        stroke: var(--main-color) !important;
+      }
+    }
+  }
+  .route-name {
+    color: var(
+      --main-color
+    ) !important; /* Blue text color on hover and active */
+  }
+  background-color: #fff !important; /* White background on hover and active */
+}

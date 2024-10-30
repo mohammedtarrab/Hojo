@@ -108,10 +108,10 @@ export class CompanySpecialistDetailsComponent
             if (specialist.is_follow) this.specialistDetail.followers_count++;
             else this.specialistDetail.followers_count--;
           }
-          // if (specialist.followingI) {
-          //   if (specialist.is_follow) this.specialistDetail.following_count++;
-          //   else this.specialistDetail.following_count--;
-          // }
+          if (this.my_profile) {
+            if (specialist.is_follow) this.specialistDetail.following_count++;
+            else this.specialistDetail.following_count--;
+          }
           return this.service.follow(specialist.id).pipe(
             tap((res) => {
               if (specialist.tarrab) {

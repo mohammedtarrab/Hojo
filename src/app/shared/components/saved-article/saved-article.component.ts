@@ -8,6 +8,7 @@ import {
 import { MatDialogRef } from '@angular/material/dialog';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { DeleteDialogComponent } from '../delete-dialog/delete-dialog.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-saved-article',
@@ -27,7 +28,8 @@ export class SavedArticleComponent implements OnInit {
   savedGrants: any[] = [];
   constructor(
     public service: AuthService,
-    public dialogRef: MatDialogRef<DeleteDialogComponent>
+    public dialogRef: MatDialogRef<DeleteDialogComponent>,
+    private router: Router
   ) {
     this.currentTemplate = this.articlesTemplate;
   }
@@ -36,11 +38,8 @@ export class SavedArticleComponent implements OnInit {
     this.service.savedPost().subscribe({
       next: (res) => {
         this.noData = false;
-        console.log(res);
         this.savedArticles = res.data.articles;
         if (res.data.grants) this.savedGrants = res.data.grants;
-        console.log(this.savedArticles);
-        console.log(this.savedGrants);
       },
       error: () => {
         this.savedArticles = [];
@@ -65,5 +64,13 @@ export class SavedArticleComponent implements OnInit {
     } else if (event.index === 1) {
       this.isArticlesTab = false; // Show grants
     }
+  }
+  goToDetails(id, type) {
+    if (type === 0) {
+      this.router.navigate([`${this.service.userType}/article-details/${id}`]);
+    } else {
+      this.router.navigate([`${this.service.userType}/grant/details/${id}`]);
+    }
+    this.dialogRef.close();
   }
 }

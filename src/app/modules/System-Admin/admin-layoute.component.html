@@ -1,1 +1,11 @@
-<p>admin-layoute works!</p>
+<div class="inside-padding">
+    <app-sidebar (getSidebarDrawer)="change($event)">
+      <div class="fixedBlock">
+        <app-navbar-admin (toggleLanguage)="toggleLanguage()" [drawer]="drawer"></app-navbar-admin>
+      </div>
+      <div class="main" id="main">
+        <router-outlet></router-outlet>
+      </div>
+    </app-sidebar>
+  </div>
+  

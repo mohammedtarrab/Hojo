@@ -29,14 +29,12 @@ export class AgGridParent implements OnInit, OnDestroy {
   public defaultOption: ColDef;
   public defaultGridOptions: GridOptions;
   public paginationConfig: QueryParams = { current_page: 1, last_page: 1 };
-  public gridApi!: GridApi;
+  public gridApi: any;
 
   private rtr = inject(Router);
   private rt = inject(ActivatedRoute);
-  public showPaginate = true;
-  constructor(
-    private translateService: TranslateService
-  ) {
+  public showPaginate = false;
+  constructor(private translateService: TranslateService) {
     this.defaultGridOptions = {
       pagination: true,
       paginationPageSize: 15,
@@ -49,14 +47,14 @@ export class AgGridParent implements OnInit, OnDestroy {
       unSortIcon: true,
       wrapHeaderText: true,
       autoHeaderHeight: true,
-      cellStyle: {
-        overflow: 'hidden',
-        'white-space': 'no-wrap',
-        'text-overflow': 'ellipsis',
-        'justify-content': 'start',
-        'text-align': 'left',
-        'padding-left': '15px',
-      },
+      //   cellStyle: {
+      //     overflow: 'hidden',
+      //     'white-space': 'no-wrap',
+      //     'text-overflow': 'ellipsis',
+      //     'justify-content': 'start',
+      //     'text-align': 'left',
+      //     'padding-left': '15px',
+      //   },
       headerClass: 'headerCell',
     };
   }
@@ -120,7 +118,15 @@ export class AgGridParent implements OnInit, OnDestroy {
       };
     }
   }
-
+  catchFilterData(formValue: any): void {
+    this.paginationConfig.filter = formValue;
+    this.paginationConfig = { ...this.paginationConfig, current_page: 1 };
+    this.rtr.navigate([], {
+      relativeTo: this.rt,
+      queryParams: this.filterEmptyObjectValues({ ...formValue }),
+      queryParamsHandling: 'merge',
+    });
+  }
   filterEmptyObjectValues(obj: any): any {
     for (let key in obj) {
       if (obj[key] === '') obj[key] = null;
@@ -137,26 +143,23 @@ export class AgGridParent implements OnInit, OnDestroy {
     return obj;
   }
   setConfiguration() {
-    this.gridOptions.getRowId = (params: GetRowIdParams) => {
-      return params.data.id;
-    };
+    // this.gridOptions.getRowId = (params: GetRowIdParams) => {
+    //   console.log(params.data.id);
+    //   return params.data.id.toString();
+    // };
     // this.gridOptions.onColumnResized = this.onColumnResized.bind(this);
     this.gridOptions.noRowsOverlayComponent = OverlayComponent;
-    this.gridOptions.headerHeight = 60;
-    this.gridOptions.animateRows = true;
-    // this.gridOptions.suppressLoadingOverlay = true;
+    this.gridOptions.headerHeight = 40;
+    this.gridOptions.animateRows = false;
+    // this.gridOptions.suppressLoadingOverlay = false;
     this.gridOptions.tooltipShowDelay = 0;
-    this.gridOptions.enableBrowserTooltips = true;
-    this.gridOptions.tooltipMouseTrack = true;
-    if (this.gridOptions) {
-      this.gridOptions.getRowStyle = (params: any) => {
-        if (params.node.rowIndex % 2 === 0) {
-          return { background: 'rgba(238, 88, 71, 0.15)' };
-        } else {
-          return { background: '#EBEBEB' };
-        }
-      };
-    }
+    this.gridOptions.enableBrowserTooltips = false;
+    this.gridOptions.tooltipMouseTrack = false;
+    // if (this.gridOptions) {
+    //   this.gridOptions.getRowStyle = (params: any) => {
+    //     return { 'border-bottom': '1px solid var(--white-light)' };
+    //   };
+    // }
   }
 
   localizeHeader(parameters: any): string {

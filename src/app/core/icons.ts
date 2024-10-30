@@ -13,7 +13,7 @@ export const icons = [
   { name: 'dashboard-admin', url: '../assets/icons/dashboard-admin.svg' },
   { name: 'grants-admin', url: '../assets/icons/grants-admin.svg' },
   { name: 'gran-type-admin', url: '../assets/icons/gran-type-admin.svg' },
-  { name: 'industy-admin', url: '../assets/icons/industy-admin.svg' },
+  { name: 'industry-admin', url: '../assets/icons/industy-admin.svg' },
   { name: 'person-admin', url: '../assets/icons/person-admin.svg' },
   { name: 'specialist-admin', url: '../assets/icons/specialist-admin.svg' },
   //

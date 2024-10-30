@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
@@ -16,6 +16,7 @@ export class SpecialistService {
     private endpoint: ApiEndpointsService,
     private http: ApiHttpService
   ) {}
+  
   getMyArticles(page: any, filterData?: any) {
     const url = this.endpoint.createUrlWithQueryParameters(
       'my/articles',
@@ -88,5 +89,11 @@ export class SpecialistService {
   follow(id) {
     this.url = this.endpoint.createUrlWithPathVariables('follow-toggle', [id]);
     return this.http.post(this.url, '', this.skip);
+  }
+  footerReached$ = new BehaviorSubject<boolean>(false);
+
+  setFooterReached(value: boolean) {
+    console.log(value);
+    this.footerReached$.next(value);
   }
 }

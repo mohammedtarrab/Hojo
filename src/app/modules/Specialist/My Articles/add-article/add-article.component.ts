@@ -137,9 +137,9 @@ export class AddArticleComponent implements OnInit {
     private router: Router
   ) {
     this.articleForm = this.fb.group({
-      title: ['', [Validators.required]],
-      description: ['', [Validators.required]],
-      content: ['', [Validators.required]],
+      title: ['', [Validators.required,Validators.minLength(10),Validators.maxLength(40)]],
+      description: ['', [Validators.required,Validators.minLength(10),Validators.maxLength(100)]],
+      content: ['', [Validators.required,Validators.minLength(10)]],
       grant_type: ['', [Validators.required]],
       topics: this.fb.array([]), // Initialize as an empty array
       tags: this.fb.array([]), // Initialize as an empty array
@@ -289,12 +289,13 @@ export class AddArticleComponent implements OnInit {
         this.service
           .updateArticleDetail(this.articleId, updateArticle)
           .subscribe((res) => {
-            this.router.navigate(['specialist/']);
+            this.router.navigate(['specialist/my-articles']);
           });
       } else {
         const articleContent = this.articleForm.value;
         this.service.publishArticle(articleContent).subscribe((res) => {
-          this.service.goToArticleDetail(res.id);
+          this.router.navigate(['specialist/my-articles']);
+          // this.service.goToArticleDetail(res.id);
         });
       }
     }
