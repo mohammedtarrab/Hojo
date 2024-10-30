@@ -21,13 +21,17 @@
   </div>
   <form [formGroup]="articleForm" class="form-container">
     <div class="form-group">
-      <label>Title</label>
+      <div class="s-b">
+        <label>Title</label>
+        <span>{{ getControl("title").value.length }}/40</span>
+      </div>
       <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="title"
           placeholder="Add a title"
           matInput
           type="text"
+          maxlength="40"
         />
         <mat-error>
           <app-error-viewer [control]="getControl('title')"></app-error-viewer>
@@ -35,13 +39,17 @@
       </mat-form-field>
     </div>
     <div class="form-group">
-      <label>Description</label>
+      <div class="s-b">
+        <label>Description</label>
+        <span> {{ getControl("description").value.length }}/100 </span>
+      </div>
       <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="description"
           placeholder="Add a Description"
           matInput
           type="text"
+          maxlength="100"
         />
         <mat-error>
           <app-error-viewer
