@@ -116,7 +116,7 @@
       style="padding-bottom: 3rem; margin-bottom: 2rem"
       class="article-content b-b"
     >
-      <div class="go-top-btn">
+      <div class="go-top-btn" [ngClass]="{ 'above-footer': isNearFooter }">
         <button (click)="scrollToTop()" class="no-decor">
           <mat-icon svgIcon="top-arrow"></mat-icon>
         </button>
@@ -228,6 +228,7 @@
                 matInput
                 [formControl]="commentControl"
                 [disabled]="comment['pendingComment']"
+                (keyup.enter)="updateComment(comment)"
               />
             </mat-form-field>
             <button
@@ -343,6 +344,7 @@
                     matInput
                     [formControl]="commentControl"
                     [disabled]="reply['pendingComment']"
+                    (keyup.enter)="updateComment(reply)"
                   />
                 </mat-form-field>
                 <button
@@ -397,6 +399,7 @@
             [disabled]="pendingComment"
             placeholder="-Add your Comment-"
             [formControl]="newCommentControl"
+            (keyup.enter)="sendComment(article.id)"
           />
         </mat-form-field>
         <button (click)="sendComment(article.id)" class="comment-btn no-decor">

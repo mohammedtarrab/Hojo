@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  OnDestroy,
   OnInit,
   TemplateRef,
   ViewChild,
@@ -12,18 +13,28 @@ import { articleDetail } from '../../interface/articleDetail.interface';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
 import { comments, replay } from '../../interface/comments.interface';
-import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
+import {
+  catchError,
+  EMPTY,
+  of,
+  Subject,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
+import { SpecialistService } from '../../Services/specialist.service';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
   styleUrls: ['./article-detail.component.scss'],
 })
-export class ArticleDetailComponent implements OnInit {
+export class ArticleDetailComponent implements OnInit, OnDestroy {
   @ViewChild('comment') comment: ElementRef;
+  isNearFooter = false;
   newCommentControl: FormControl;
   commentControl: FormControl;
   replayControl: FormControl;
@@ -36,6 +47,7 @@ export class ArticleDetailComponent implements OnInit {
   public articleStatus: { title: string; des: string };
   showMoreComments = false;
   // Create a Subject to hold the API calls
+  sub1: Subscription;
   private likeSubject = new Subject<any>();
 
   content: SafeHtml;
@@ -46,7 +58,8 @@ export class ArticleDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
     private dialog: DialogService,
-    private location: Location
+    private location: Location,
+    private scrollService: SpecialistService
   ) {
     this.newCommentControl = new FormControl('');
     this.commentControl = new FormControl('', [Validators.required]);
@@ -83,7 +96,11 @@ export class ArticleDetailComponent implements OnInit {
       )
       .subscribe();
     this.replayControl = new UntypedFormControl('');
+    this.sub1 = this.scrollService.footerReached$.subscribe((reached) => {
+      this.isNearFooter = reached;
+    });
   }
+
   follow(id) {
     const isFollow = this.article.specialist_details.is_follow;
     this.article.specialist_details.is_follow = !isFollow;
@@ -297,5 +314,8 @@ export class ArticleDetailComponent implements OnInit {
 
   get suggestedArticles(): any[] {
     return this.article?.specialist_details?.suggested_articles ?? [];
+  }
+  ngOnDestroy(): void {
+    this.sub1.unsubscribe();
   }
 }

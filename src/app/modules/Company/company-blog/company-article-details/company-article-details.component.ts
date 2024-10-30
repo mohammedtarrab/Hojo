@@ -15,10 +15,11 @@ import {
   comments,
   replay,
 } from 'src/app/modules/Specialist/interface/comments.interface';
-import { catchError, EMPTY, of, Subject, switchMap, tap } from 'rxjs';
+import { catchError, EMPTY, of, Subject, Subscription, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
+import { CompanyService } from '../../services/company-service.service';
 @Component({
   selector: 'app-company-article-details',
   templateUrl: './company-article-details.component.html',
@@ -26,6 +27,7 @@ import { Location } from '@angular/common';
 })
 export class CompanyArticleDetailsComponent implements OnInit {
   @ViewChild('comment') comment: ElementRef;
+  isNearFooter = false;
   newCommentControl: FormControl;
   commentControl: FormControl;
   replayControl: FormControl;
@@ -38,6 +40,7 @@ export class CompanyArticleDetailsComponent implements OnInit {
   public articleStatus: { title: string; des: string };
   showMoreComments = false;
   // Create a Subject to hold the API calls
+  sub1: Subscription;
   private likeSubject = new Subject<any>();
 
   content: SafeHtml;
@@ -48,7 +51,8 @@ export class CompanyArticleDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
     private dialog: DialogService,
-    private location: Location
+    private location: Location,
+    private scrollService: CompanyService
   ) {
     this.newCommentControl = new FormControl('');
     this.commentControl = new FormControl('', [Validators.required]);
@@ -85,7 +89,11 @@ export class CompanyArticleDetailsComponent implements OnInit {
       )
       .subscribe();
     this.replayControl = new UntypedFormControl('');
+    this.sub1 = this.scrollService.footerReached$.subscribe((reached) => {
+      this.isNearFooter = reached;
+    });
   }
+
   follow(id) {
     const isFollow = this.article.specialist_details.is_follow;
     this.article.specialist_details.is_follow = !isFollow;
@@ -299,5 +307,8 @@ export class CompanyArticleDetailsComponent implements OnInit {
 
   get suggestedArticles(): any[] {
     return this.article?.specialist_details?.suggested_articles ?? [];
+  }
+  ngOnDestroy(): void {
+    this.sub1.unsubscribe();
   }
 }
