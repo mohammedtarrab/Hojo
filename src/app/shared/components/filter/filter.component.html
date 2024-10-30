@@ -1,5 +1,11 @@
 <div class="form-group">
-  <div class="filter-container" [formGroup]="filterGroup1">
+  <form
+    class="filter-container"
+    [formGroup]="filterGroup1"
+    (ngSubmit)="filter()"
+  >
+    <!-- (keydown.enter)="checkDropdownAndSubmit($event)" -->
+
     <div class="filter-grid-row-1">
       <div class="filter-body" *ngFor="let field of getKeys1; let i = index">
         <label>{{ fields1[field]?.label }}</label>
@@ -11,8 +17,16 @@
           appearance="outline"
         >
           <mat-select
+            #selectDropdown
             [formControlName]="fields1[field]?.control"
             *ngIf="fields1[field]?.type === 'select'"
+            (keydown.enter)="
+              closeDropdown(
+                $event,
+                selectDropdown,
+                filterGroup1.get(fields1[field]?.control)
+              )
+            "
           >
             <mat-option value="">-Any-</mat-option>
             <mat-option
@@ -38,10 +52,18 @@
           [style.width]="getWidth(fields1[field])"
         >
           <mat-select
+            #selectDropdown
             *ngIf="fields1[field]?.type === 'selector'"
             [formControlName]="fields1[field]?.control"
             md-container-class="mySelect"
             panelClass="dropDown-overlay"
+            (keydown.enter)="
+              closeDropdown(
+                $event,
+                selectDropdown,
+                filterGroup1.get(fields1[field]?.control)
+              )
+            "
           >
             <mat-option value="">-Any-</mat-option>
             <mat-option
@@ -63,7 +85,7 @@
       <div class="fixed-button">
         <button
           [style.padding]="padding ? padding : '22px 62px'"
-          (click)="filter()"
+          type="submit"
           mat-raised-button
         >
           {{ accessTranslation + ".search" | translate }}
@@ -87,8 +109,16 @@
             appearance="outline"
           >
             <mat-select
+              #selectDropdown
               [formControlName]="fields2[field]?.control"
               *ngIf="fields2[field]?.type === 'select'"
+              (keydown.enter)="
+                closeDropdown(
+                  $event,
+                  selectDropdown,
+                  filterGroup2.get(fields2[field]?.control)
+                )
+              "
             >
               <mat-option value="">-Any-</mat-option>
               <mat-option
@@ -134,5 +164,5 @@
         ></mat-icon>
       </p>
     </div>
-  </div>
+  </form>
 </div>

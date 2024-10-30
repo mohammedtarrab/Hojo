@@ -5,6 +5,7 @@ import {
   UntypedFormControl,
   UntypedFormGroup,
 } from '@angular/forms';
+import { MatSelect } from '@angular/material/select';
 import { finalize, Observable, pipe } from 'rxjs';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
@@ -24,7 +25,7 @@ export class FilterComponent implements OnInit {
   @Input('metaData') metaData: any;
   moreFilter: boolean = false;
   @Input('guest') guest = false;
-  @Input('padding') padding:string;
+  @Input('padding') padding: string;
   close = this.moreFilter ? true : false;
   @Output('paginationConfig') paginationConfig: EventEmitter<any> =
     new EventEmitter();
@@ -89,6 +90,40 @@ export class FilterComponent implements OnInit {
       //   });
     }
   }
+  preventEnter(event: any) {
+    const keyboardEvent = event as KeyboardEvent;
+    console.log(keyboardEvent.key);
+    if (keyboardEvent.key === 'Enter') {
+      event.preventDefault();
+      keyboardEvent.preventDefault();
+    }
+  }
+  closeDropdown(event, selectDropdown: MatSelect, control) {
+    if (
+      control.value === null ||
+      control.value === undefined ||
+      control.value.toString() === 0 ||
+      !control.value
+    ) {
+      return;
+    } else {
+      event.preventDefault();
+      selectDropdown.close(); 
+      this.filter(); // Submit the form if the dropdown is not open
+    }
+    // if (selectDropdown.panelOpen) {
+    // } else {
+    // }
+  }
+  checkDropdownAndSubmit(event) {
+    const activeDropdown = document.activeElement?.closest('.mat-select-panel');
+    if (activeDropdown) {
+      event.preventDefault(); // Prevent Enter from toggling dropdown
+    } else {
+      this.filter(); // Call the filter method to submit the form
+    }
+  }
+
   getData(field) {
     if (field?.callApiFunction && (!field?.data || field.data.length == 0)) {
       field.isLoading = true;
