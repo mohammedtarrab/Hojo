@@ -53,11 +53,9 @@ export class CompanyGrantDetailsComponent implements OnInit {
     this.location.back();
   }
   articleDetails(id) {
-    console.log(id);
     this.router.navigate(['company/article-details', id]);
   }
   specialistDetails(id) {
-    console.log(id);
     this.router.navigate(['company/specialist-details', id]);
   }
   grantDetails() {

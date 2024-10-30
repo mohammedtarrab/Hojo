@@ -37,18 +37,15 @@ export class GrantsComponent {
     this.getGrants();
   }
   catchFilter(filterGroup: any) {
-    console.log(filterGroup);
     this.filterValue = { ...filterGroup };
     this.getGrants();
   }
   getGrants() {
     const params = { ...this.filterValue, page: this.metaData.current_page };
-    console.log('params = ', params);
     this.auth.getGrants(params).subscribe((res: GrantsApiResponse) => {
       this.allGrants = res.all_grants;
       this.metaData = res.meta;
       this.searchResults = res.search_result;
-      console.log(this.metaData);
       this.grants = res.data;
       // this.grants = res.data.slice(0, 3);
       // this.grants = this.grants.map((grant) => {

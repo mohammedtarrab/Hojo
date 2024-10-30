@@ -30,7 +30,6 @@ export class ChangePasswordComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.user_type = this.auth.userType;
-    console.log(this.user_type);
   }
   save() {
     if (this.passwordForm.valid) {

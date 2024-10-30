@@ -29,15 +29,12 @@ export class AuthService {
       (localStorage.getItem('user') || sessionStorage.getItem('user')) as any
     );
     if (user) {
-      console.log('asdasdasd');
       this.intialUserDetail(user);
     }
   }
 
   intialUserDetail(data: any) {
-    console.log(data);
     if (data) {
-      console.log(data);
       this.email = data.email;
       this.userType = data.user_type.toLowerCase();
       this.userID = data.id;
@@ -92,7 +89,7 @@ export class AuthService {
       (qs: QueryStringParameters) => {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
-            if (key === 'order') qs.push(key, params[key]);
+            if (key === 'order'&&params[key]) qs.push(key, params[key]);
             if (params[key] && key !== 'page' && key !== 'order') {
               qs.push(`filter[${key}]`, params[key]);
             }
@@ -129,7 +126,6 @@ export class AuthService {
     this.router.navigate(['guest/home']);
     // this.logoutApi().subscribe({
     //   next: () => {
-    //     console.log('TARRAB');
     //   },
     // });
   }
@@ -164,7 +160,6 @@ export class AuthService {
     const url = this.endPoint.createUrl;
   }
   getUserDetails(skip) {
-    console.log(this.userType);
     const url = this.endPoint.createUrl(`${this.userType}/profile`);
 
     return skip
@@ -172,7 +167,6 @@ export class AuthService {
       : this.http.get(url);
   }
   savedUserDetails(userDetails, id) {
-    console.log(userDetails);
     const url = this.endPoint.createUrlWithPathVariables(
       `${this.userType}/update/profile`,
       [id]

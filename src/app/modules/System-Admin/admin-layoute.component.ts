@@ -12,11 +12,9 @@ export class AdminLayouteComponent {
   constructor(private translate: TranslateService) {}
 
   change(e) {
-    console.log(e);
 
     setTimeout(() => {
       this.drawer = e;
-      console.log(this.drawer);
     }, 0);
   }
 

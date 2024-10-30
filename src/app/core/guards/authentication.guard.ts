@@ -47,21 +47,17 @@ export class AuthGuard {
 //     take(1), // Only take the first value emitted
 //     map((user) => {
 //       const isAuth = !!user; // Check if the user is authenticated
-//       console.log(isAuth);
-//       console.log(state);
 //       const isPublicRoute =
 //         state.url.includes('/login') ||
 //         state.url.includes('/reset-password') ||
 //         state.url.includes('/forgot-password');
 
 //       if (isAuth && isPublicRoute) {
-//         console.log('2');
 //         // Redirect authenticated users trying to access public routes
 //         return this.router.createUrlTree([`/${availableRoutes.layout}`]);
 //       }
 
 //       if (!isAuth && !isPublicRoute) {
-//         console.log('Not Found User');
 //         // Redirect unauthenticated users trying to access protected routes
 //         // this.logout();
 //         return true;

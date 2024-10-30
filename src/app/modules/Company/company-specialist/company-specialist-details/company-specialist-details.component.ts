@@ -45,7 +45,6 @@ export class CompanySpecialistDetailsComponent
   data: any;
   specialistId: string | null;
   canDeactivate(): boolean {
-    console.log('canDeactivate called, setting showFooterForce to true');
     this.guestService.showFooterForce = true;
     return true;
   }
@@ -66,7 +65,6 @@ export class CompanySpecialistDetailsComponent
         this.service.getCompanyProfile().subscribe((res) => {
           const { following, ...otherData } = res.data;
           this.companyDtails = res.data;
-          console.log(following);
           this.followingData = following;
           this.otherDetails = otherData;
           this.guestService.activeList = 'following';
@@ -79,7 +77,6 @@ export class CompanySpecialistDetailsComponent
         });
       }
     });
-    console.log(this.data);
   }
 
   leave() {
@@ -101,7 +98,6 @@ export class CompanySpecialistDetailsComponent
     this.followSubject
       .pipe(
         switchMap((specialist: any) => {
-          console.log(specialist);
           const previousState = specialist.is_follow;
           specialist.is_follow = !specialist.is_follow;
           if (specialist.tarrab) {

@@ -111,7 +111,6 @@ export class MyArticlesComponent implements OnInit {
     this.getMyarticles();
   }
   updateFilter(event) {
-    console.log(event);
     this.filterData = event;
     this.getMyarticles(this.filterData);
   }

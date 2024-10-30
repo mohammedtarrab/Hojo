@@ -71,7 +71,6 @@ export class AllSpecialistComponent implements OnInit {
       });
   }
   updateFilter(event) {
-    console.log(event);
     this.allSpecialist(event);
   }
   updatePage(event) {

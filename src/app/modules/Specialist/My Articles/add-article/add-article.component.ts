@@ -25,6 +25,7 @@ import 'tinymce/models/dom';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MyArticleService } from '../my-articles.service';
 import { EditorComponent } from '@tinymce/tinymce-angular';
+import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { MatChipInputEvent } from '@angular/material/chips';
 @Component({
@@ -33,7 +34,7 @@ import { MatChipInputEvent } from '@angular/material/chips';
   templateUrl: './add-article.component.html',
   styleUrls: ['./add-article.component.scss'],
 })
-export class AddArticleComponent implements OnInit {
+export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   editor: Editor;
   init: EditorComponent['init'] = {
     selector: '#mytextarea',
@@ -137,12 +138,26 @@ export class AddArticleComponent implements OnInit {
     private router: Router
   ) {
     this.articleForm = this.fb.group({
-      title: ['', [Validators.required,Validators.minLength(10),Validators.maxLength(40)]],
-      description: ['', [Validators.required,Validators.minLength(10),Validators.maxLength(100)]],
-      content: ['', [Validators.required,Validators.minLength(10)]],
+      title: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(40),
+        ],
+      ],
+      description: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(100),
+        ],
+      ],
+      content: ['', [Validators.required, Validators.minLength(10)]],
       grant_type: ['', [Validators.required]],
-      topics: this.fb.array([]), // Initialize as an empty array
-      tags: this.fb.array([]), // Initialize as an empty array
+      topics: this.fb.array([]),
+      tags: this.fb.array([]),
     });
   }
   ngOnInit(): void {
@@ -210,7 +225,7 @@ export class AddArticleComponent implements OnInit {
     return this.articleForm.get('tags') as UntypedFormArray;
   }
   getControl(control) {
-    return this.articleForm.get(control);
+    return this.articleForm.get(control) as UntypedFormControl;
   }
   getArray(array): UntypedFormArray {
     return this.articleForm.get(array) as UntypedFormArray;
@@ -253,6 +268,11 @@ export class AddArticleComponent implements OnInit {
         },
       });
     }
+  }
+  canDeactivate(): boolean {
+    let confirmLeave = confirm('Changes you made may not be saved.');
+    if (!confirmLeave) return false;
+    else return true;
   }
   getTags() {
     console.log(this.tagsOption);

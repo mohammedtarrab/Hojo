@@ -30,8 +30,6 @@ export class NavbarComponent implements OnInit {
     // this.auth.user.pipe(
     //   take(1),
     //   tap((res) => {
-    //     console.log(res.access_token);
-    //     console.log(!!res.access_token);
     //     if (res && !!res.access_token) {
     //       this.usreType = res.user_type.toLowerCase();
     //       this.parentRoute = res.user_type.toLowerCase();
@@ -52,15 +50,11 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['auth/sign-up']); // Use relative path from current route
   }
   navigateTo(childRoute) {
-    console.log(this.parentRoute);
-    console.log(childRoute);
     this.router
       .navigate([`${this.parentRoute}/${childRoute}`])
       .then((success) => {
         if (success) {
-          console.log('Navigation to ' + childRoute + ' successful');
         } else {
-          console.log('Navigation failed');
         }
       });
   }
@@ -79,8 +73,8 @@ export class NavbarComponent implements OnInit {
   }
   myProfile() {
     const dialogRef = this.dialog.open(MyProfileComponent, {
-      width: '332px', // Set dialog width
-      height: '560px', // Set dialog height
+      width: '332px', 
+      height:'90vh',
       position: { top: '75px', right: '125px' }, // Control dialog position
     });
     dialogRef.afterClosed().subscribe((result) => {});

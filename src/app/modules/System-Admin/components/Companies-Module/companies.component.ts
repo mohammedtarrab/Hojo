@@ -107,7 +107,6 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
         this.paginationConfig.filter
       )
       .subscribe((res: any) => {
-        console.log('Response from API:', res); // Log the response
         this.rowData = res.data ? res.data : [];
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);

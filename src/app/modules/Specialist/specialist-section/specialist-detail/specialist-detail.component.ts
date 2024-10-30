@@ -57,7 +57,6 @@ export class SpecialistDetailComponent
   ) {
     // this.specialistId = this.route.snapshot.paramMap.get('id');
     this.route.params.subscribe((params) => {
-      console.log(params);
       this.service.getSpecialistDetail(params['id']).subscribe((res) => {
         this.specialistDetail = res.data;
         this.my_profile = res.data.my_profile;
@@ -85,7 +84,6 @@ export class SpecialistDetailComponent
     this.followSubject
       .pipe(
         switchMap((specialist: any) => {
-          console.log(specialist);
           const previousState = this.specialistDetail.is_follow;
           specialist.is_follow = !specialist.is_follow;
           if (specialist.tarrab) {

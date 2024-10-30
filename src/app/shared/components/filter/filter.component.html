@@ -20,13 +20,7 @@
             #selectDropdown
             [formControlName]="fields1[field]?.control"
             *ngIf="fields1[field]?.type === 'select'"
-            (keydown.enter)="
-              closeDropdown(
-                $event,
-                selectDropdown,
-                filterGroup1.get(fields1[field]?.control)
-              )
-            "
+            (keydown.enter)="closeDropdown($event, selectDropdown)"
           >
             <mat-option value="">-Any-</mat-option>
             <mat-option
@@ -57,13 +51,7 @@
             [formControlName]="fields1[field]?.control"
             md-container-class="mySelect"
             panelClass="dropDown-overlay"
-            (keydown.enter)="
-              closeDropdown(
-                $event,
-                selectDropdown,
-                filterGroup1.get(fields1[field]?.control)
-              )
-            "
+            (keydown.enter)="closeDropdown($event, selectDropdown)"
           >
             <mat-option value="">-Any-</mat-option>
             <mat-option
@@ -112,13 +100,7 @@
               #selectDropdown
               [formControlName]="fields2[field]?.control"
               *ngIf="fields2[field]?.type === 'select'"
-              (keydown.enter)="
-                closeDropdown(
-                  $event,
-                  selectDropdown,
-                  filterGroup2.get(fields2[field]?.control)
-                )
-              "
+              (keydown.enter)="closeDropdown($event, selectDropdown)"
             >
               <mat-option value="">-Any-</mat-option>
               <mat-option

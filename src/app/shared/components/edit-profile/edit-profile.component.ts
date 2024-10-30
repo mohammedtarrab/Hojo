@@ -55,10 +55,8 @@ export class EditProfileComponent implements OnInit {
     this.buildForm();
   }
   ngOnInit(): void {
-    console.log(this.user_type);
     this.auth.getUserDetails(false).subscribe((res) => {
       const { following, ...userDetails } = res.data;
-      console.log(userDetails);
       if (this.user_type === 'company') {
         this.profileForm.patchValue({
           first_name: userDetails.first_name,
@@ -117,7 +115,6 @@ export class EditProfileComponent implements OnInit {
       }
 
       this.auth.savedUserDetails(formData, this.id).subscribe((res) => {
-        console.log(res);
       });
     } else {
       this.profileForm.markAllAsTouched();

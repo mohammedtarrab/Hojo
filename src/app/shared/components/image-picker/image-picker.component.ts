@@ -38,6 +38,5 @@ export class ImagePickerComponent implements OnInit {
         );
       }
     }
-    console.log(this.imageControl.value);
   }
 }

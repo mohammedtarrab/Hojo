@@ -40,7 +40,6 @@ export class HomePageComponent implements OnInit {
           };
         });
         this.auth.getArticles(this.queryParamGroup).subscribe((res) => {
-          console.log(res);
           this.articles = res?.data;
           this.articles = res.data.slice(0, 3);
         });

@@ -1,3 +1,9 @@
+.profile-container {
+  max-height: 100vh !important; 
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
 .profile-header {
   background-color: var(--main-color);
   height: 50px;
@@ -27,7 +33,7 @@
   text-align: center;
   max-width: 196px;
   margin: 0 auto 20px;
-  .space{
+  .space {
     display: flex;
     justify-content: space-between;
     align-items: center;

@@ -31,7 +31,7 @@ const routes: Routes = [
   },
   {
     path: 'change-password',
-    component:ChangePasswordComponent ,
+    component: ChangePasswordComponent,
   },
   {
     path: availableRoutes.forget_password,
@@ -40,7 +40,7 @@ const routes: Routes = [
   {
     path: 'profile/:id',
     component: ProfileComponent,
-    // canActivate: [AuthGuard],
+    canActivate: [RoleGuard],
   },
   // { path: '**', redirectTo: availableRoutes.home, pathMatch: 'full' },
   // { path: '', redirectTo: availableRoutes.home, pathMatch: 'full' },

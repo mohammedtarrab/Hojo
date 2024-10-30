@@ -74,7 +74,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       this.moreCommentCount = article.comments_count - 1;
       if (this.moreCommentCount < 0) this.moreCommentCount = 0;
       this.is_author = article.specialist_details.is_author;
-      console.log(this.is_author);
       this.comments = article.comments;
       this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
     });
@@ -189,7 +188,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       next: (res) => {
         currentComment['pendingComment'] = false;
         this.editMode = false;
-        console.log(res);
         currentComment.content = this.commentControl.value;
         currentComment['editMode'] = false;
         this.commentControl.setValue('');
@@ -214,7 +212,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       })
       .subscribe((res) => {
         if (res) {
-          console.log(res);
           this.service.deleteComment(comment.id).subscribe((res) => {
             // this.comments.slice(index, 1);
             this.comments = res.data;
@@ -225,7 +222,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       });
   }
   sendComment(articleId) {
-    console.log(this.newCommentControl.value.length);
     if (this.newCommentControl.value.length === 0) return;
     this.pendingComment = true;
     const body = {
@@ -233,10 +229,8 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       content: this.newCommentControl.value,
     };
     this.newCommentControl.disable();
-    console.log('asaas');
     this.service.sendCommit(body).subscribe({
       next: (res) => {
-        console.log('hiiiii');
         this.newCommentControl.enable();
         this.pendingComment = false;
         this.newCommentControl.reset();

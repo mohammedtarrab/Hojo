@@ -79,8 +79,6 @@ export class MyProfileComponent implements OnInit {
         this.guestService.following = following;
         this.profileDetails = dataWithoutFollowing;
         this.experience = dataWithoutFollowing.experience;
-        console.log(this.profileDetails);
-        console.log(res.data);
       },
       error: () => {
         this.profileDetails = null;
@@ -95,7 +93,6 @@ export class MyProfileComponent implements OnInit {
     });
   }
   navigate(person) {
-    console.log(this.auth.userType);
     if (this.auth.userType !== 'company') {
       this.auth.dialog.closeAll();
       this.guestService.activeList = person;
@@ -104,7 +101,6 @@ export class MyProfileComponent implements OnInit {
         this.auth.userID,
       ]);
     } else {
-      console.log('abu hussain');
       this.guestService.activeList = 'following';
       this.guestService.sourceComponent = 'profile';
       this.auth.dialog.closeAll();

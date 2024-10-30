@@ -92,25 +92,23 @@ export class FilterComponent implements OnInit {
   }
   preventEnter(event: any) {
     const keyboardEvent = event as KeyboardEvent;
-    console.log(keyboardEvent.key);
     if (keyboardEvent.key === 'Enter') {
       event.preventDefault();
       keyboardEvent.preventDefault();
     }
   }
-  closeDropdown(event, selectDropdown: MatSelect, control) {
-    if (
-      control.value === null ||
-      control.value === undefined ||
-      control.value.toString() === 0 ||
-      !control.value
-    ) {
-      return;
-    } else {
-      event.preventDefault();
-      selectDropdown.close(); 
-      this.filter(); // Submit the form if the dropdown is not open
-    }
+  closeDropdown(event, selectDropdown: MatSelect) {
+    event.preventDefault();
+    selectDropdown.close(); 
+    this.filter();
+    // if (
+    //   control.value === null ||
+    //   control.value === undefined ||
+    //   control.value.toString() === 0 ||
+    //   !control.value
+    // ) {
+    //   return;
+    // } 
     // if (selectDropdown.panelOpen) {
     // } else {
     // }
@@ -127,7 +125,6 @@ export class FilterComponent implements OnInit {
   getData(field) {
     if (field?.callApiFunction && (!field?.data || field.data.length == 0)) {
       field.isLoading = true;
-      console.log(field.isLoading);
       (field?.callApiFunction() as any)
         .pipe(
           finalize(() => {
