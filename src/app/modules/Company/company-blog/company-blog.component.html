@@ -5,7 +5,11 @@
       <h1>Resources and insights</h1>
       <p>The latest industry news, interviews, technologies, and resources.</p>
     </div>
-    <div [formGroup]="blogFliterGroup" class="search-group">
+    <form
+      [formGroup]="blogFliterGroup"
+      (ngSubmit)="onSearch()"
+      class="search-group"
+    >
       <mat-form-field
         (click)="getData($event)"
         class="topics"
@@ -19,8 +23,8 @@
         >
         </mat-spinner>
         <mat-select
-          #selectDropdown
-          (keydown.enter)="closeDropdown($event, selectDropdown)"
+          #selectDropdown1
+          (keydown.enter)="closeDropdown($event, selectDropdown1)"
           formControlName="topic"
           class="topic-dropdown"
         >
@@ -44,8 +48,8 @@
         >
         </mat-spinner>
         <mat-select
-          #selectDropdown
-          (keydown.enter)="closeDropdown($event, selectDropdown)"
+          #selectDropdown2
+          (keydown.enter)="closeDropdown($event, selectDropdown2)"
           formControlName="specialist"
           class="topic-dropdown"
         >
@@ -61,8 +65,8 @@
 
       <mat-form-field class="topics" appearance="outline">
         <mat-select
-          #selectDropdown
-          (keydown.enter)="closeDropdown($event, selectDropdown)"
+          #selectDropdown3
+          (keydown.enter)="closeDropdown($event, selectDropdown3)"
           formControlName="order"
           class="topic-dropdown"
         >
@@ -85,10 +89,8 @@
           matInput
         />
       </mat-form-field>
-      <button mat-raised-button (click)="onSearch()" class="search-btn">
-        Search
-      </button>
-    </div>
+      <button mat-raised-button type="submit" class="search-btn">Search</button>
+    </form>
   </div>
   <div class="c">
     <app-articles-list

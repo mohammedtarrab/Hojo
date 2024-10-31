@@ -173,6 +173,7 @@
           </mat-form-field>
           <div class="actions">
             <button
+              *ngIf="i === 0"
               style="margin-right: 4px"
               type="button"
               (click)="addExperience()"

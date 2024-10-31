@@ -11,6 +11,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-companies',
@@ -19,6 +20,8 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 })
 export class CompaniesComponent extends AgGridParent implements OnInit {
   @ViewChild('drawer') drawer;
+  breadcrumbs$: Observable  <any[]>;
+
   public columnDefs: ColDef[];
   public accessTranslation = availableRoutes.adminManagment;
   rowData: any[];

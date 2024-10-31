@@ -2,11 +2,33 @@
   <!-- Hamburger Menu Icon -->
   <div class="menu-icon">
     <mat-icon (click)="drawer.toggle()" svgIcon="bar-admin"></mat-icon>
+    <div *ngIf="breadcrumbs$ | async as breadcrumbs">
+      <div
+        *ngFor="let breadcrumb of breadcrumbs; let i = index"
+        class="path-part"
+      >
+        <a
+          mat-button
+          [ngClass]="{ active: breadcrumbs.length - 1 === i }"
+          [routerLink]="breadcrumb.url"
+          style="padding: 0 8px"
+        >
+          {{ accessTranslation + breadcrumb.label | translate }}
+        </a>
+        <mat-icon *ngIf="breadcrumbs.length - 1 !== i"
+          >keyboard_arrow_right</mat-icon
+        >
+      </div>
+    </div>  
   </div>
+</div>
 
-  <!-- Right Icons -->
-  <div class="right-icons">
-    <mat-icon svgIcon="notify"></mat-icon>
-    <mat-icon svgIcon="profile"></mat-icon>
-  </div>
+<!-- Right Icons -->
+<div class="right-icons">
+  <mat-icon svgIcon="notify"></mat-icon>
+  <mat-icon svgIcon="profile"></mat-icon>
+</div>
+<div class="bread-crumbs">
+  <h1>Companies</h1>
+  <p>Dashboard/Companies</p>
 </div>

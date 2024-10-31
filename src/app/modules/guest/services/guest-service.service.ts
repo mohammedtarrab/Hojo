@@ -4,7 +4,7 @@ import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
 import { Router } from '@angular/router';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, UntypedFormControl } from '@angular/forms';
 import { follower } from '../../Specialist/specialist-section/specialist-detail/specialist-detail.component';
 
 @Injectable({
@@ -17,7 +17,7 @@ export class GuestService {
   activeList = '';
   sourceComponent = '';
   following: follower[];
-
+  g_type = new UntypedFormControl('');
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,

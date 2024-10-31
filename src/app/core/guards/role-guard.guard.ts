@@ -28,8 +28,15 @@ export class RoleGuard implements CanActivate, OnDestroy {
     return this.auth.user.pipe(
       take(1),
       map((user) => {
-        if (user?.user_type && user?.email && user?.access_token) {
-          return true;
+        const idRoute = route.paramMap.get('id');
+        if (user?.user_type && user?.email && idRoute) {
+          if (user.id !== +idRoute) {
+            console.log(user.id !== +idRoute);
+            this.router.navigate([`auth/profile/${user.id}`]);
+            return true;
+          } else {
+            return true;
+          }
         } else {
           return this.router.createUrlTree(['guest/home']);
         }

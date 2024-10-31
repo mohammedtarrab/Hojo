@@ -18,7 +18,7 @@ export class AdminService {
       for (let obj in filterObject) {
         if (filterObject[obj]) qs.push(`filter[${obj}]`, filterObject[obj]);
       }
-      qs.push('page', page);
+      qs.push('page', 1);
       qs.push('limit', 9);
     });
     return this.http.get(this.url);

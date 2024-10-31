@@ -57,6 +57,7 @@ export class CompanySpecialistDetailsComponent
     this.specialistId = this.route?.snapshot?.paramMap.get('id');
   }
   ngOnInit(): void {
+    this.guestService.activeList = '';
     this.nextFollow();
     this.route.data.subscribe((data) => {
       this.data = data['source'];
@@ -65,6 +66,7 @@ export class CompanySpecialistDetailsComponent
         this.service.getCompanyProfile().subscribe((res) => {
           const { following, ...otherData } = res.data;
           this.companyDtails = res.data;
+          this.specialistDetail = res.data
           this.followingData = following;
           this.otherDetails = otherData;
           this.guestService.activeList = 'following';
@@ -104,9 +106,13 @@ export class CompanySpecialistDetailsComponent
             if (specialist.is_follow) this.specialistDetail.followers_count++;
             else this.specialistDetail.followers_count--;
           }
-          if (this.my_profile) {
-            if (specialist.is_follow) this.specialistDetail.following_count++;
-            else this.specialistDetail.following_count--;
+          if (this.my_profile || this.data) {
+            // if (specialist.is_follow) this.specialistDetail.following_count++;
+            this.specialistDetail.following_count--;
+            this.specialistDetail.following =
+              this.specialistDetail.following.filter(
+                (user) => user.id !== specialist.id
+              );
           }
           return this.service.follow(specialist.id).pipe(
             tap((res) => {

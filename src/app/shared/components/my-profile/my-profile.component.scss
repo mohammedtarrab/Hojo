@@ -1,8 +1,6 @@
 .profile-container {
-  max-height: 100vh !important; 
+  max-height: 100vh !important;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
 }
 .profile-header {
   background-color: var(--main-color);

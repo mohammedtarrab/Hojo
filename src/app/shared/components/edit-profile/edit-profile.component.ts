@@ -66,6 +66,8 @@ export class EditProfileComponent implements OnInit {
           industry: userDetails.industry,
           area: userDetails.area,
           city: userDetails.city,
+          phone_number: userDetails.phone_number,
+          mobile_number: userDetails.mobile_number,
           number_of_employee: userDetails.number_of_employee,
         });
       } else {
@@ -114,8 +116,7 @@ export class EditProfileComponent implements OnInit {
         formData.append('image', imageFile);
       }
 
-      this.auth.savedUserDetails(formData, this.id).subscribe((res) => {
-      });
+      this.auth.savedUserDetails(formData, this.id).subscribe((res) => {});
     } else {
       this.profileForm.markAllAsTouched();
       this.workExperienceForm.markAllAsTouched();

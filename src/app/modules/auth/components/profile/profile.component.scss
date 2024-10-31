@@ -88,11 +88,8 @@
   margin-bottom: 2rem;
   height: 170px;
   overflow-y: auto;
-  // ::-webkit-scrollbar {
-  //   width: 0; /* Remove the scrollbar */
-  // }
+  scrollbar-width: none;
 
-  // scrollbar-width: none;
   .titel {
     font-size: 1em;
     font-weight: bold;
