@@ -48,6 +48,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   showMoreComments = false;
   // Create a Subject to hold the API calls
   sub1: Subscription;
+  sub2: Subscription;
   private likeSubject = new Subject<any>();
 
   content: SafeHtml;
@@ -56,6 +57,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   constructor(
     public service: MyArticleService,
     private route: ActivatedRoute,
+    private router: Router,
     private sanitizer: DomSanitizer,
     private dialog: DialogService,
     private location: Location,
@@ -66,16 +68,11 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     this.replayControl = new FormControl('');
   }
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    this.service.getArticleDetail(id).subscribe((res) => {
-      const article: articleDetail = res.data;
-      this.handleStatus(article.status);
-      this.article = article;
-      this.moreCommentCount = article.comments_count - 1;
-      if (this.moreCommentCount < 0) this.moreCommentCount = 0;
-      this.is_author = article.specialist_details.is_author;
-      this.comments = article.comments;
-      this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
+    this.sub2 = this.route.paramMap.subscribe((paramMap) => {
+      const id = paramMap.get('id');
+      if (id) {1
+        this.loadArticleDetail(id);
+      }
     });
     this.likeSubject
       .pipe(
@@ -272,7 +269,18 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
         };
     }
   }
-
+  loadArticleDetail(id: any) {
+    this.service.getArticleDetail(id).subscribe((res) => {
+      const article: articleDetail = res.data;
+      this.handleStatus(article.status);
+      this.article = article;
+      this.moreCommentCount = article.comments_count - 1;
+      if (this.moreCommentCount < 0) this.moreCommentCount = 0;
+      this.is_author = article.specialist_details.is_author;
+      this.comments = article.comments;
+      this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
+    });
+  }
   statusClass(status: number): string {
     switch (status) {
       case 1:
@@ -292,7 +300,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     });
   }
   leave() {
-    this.location.back();
+    this.router.navigate(['specialist/blogs']);
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
@@ -311,5 +319,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     this.sub1.unsubscribe();
+    this.sub2.unsubscribe();
   }
 }

@@ -15,7 +15,15 @@ import {
   comments,
   replay,
 } from 'src/app/modules/Specialist/interface/comments.interface';
-import { catchError, EMPTY, of, Subject, Subscription, switchMap, tap } from 'rxjs';
+import {
+  catchError,
+  EMPTY,
+  of,
+  Subject,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
@@ -41,6 +49,7 @@ export class CompanyArticleDetailsComponent implements OnInit {
   showMoreComments = false;
   // Create a Subject to hold the API calls
   sub1: Subscription;
+  sub2: Subscription;
   private likeSubject = new Subject<any>();
 
   content: SafeHtml;
@@ -49,6 +58,7 @@ export class CompanyArticleDetailsComponent implements OnInit {
   constructor(
     public service: MyArticleService,
     private route: ActivatedRoute,
+    private router: Router,
     private sanitizer: DomSanitizer,
     private dialog: DialogService,
     private location: Location,
@@ -59,16 +69,12 @@ export class CompanyArticleDetailsComponent implements OnInit {
     this.replayControl = new FormControl('');
   }
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    this.service.getArticleDetail(id).subscribe((res) => {
-      const article: articleDetail = res.data;
-      this.handleStatus(article.status);
-      this.article = article;
-      this.moreCommentCount = article.comments_count - 1;
-      if (this.moreCommentCount < 0) this.moreCommentCount = 0;
-      this.is_author = article.specialist_details.is_author;
-      this.comments = article.comments;
-      this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
+    this.sub2 = this.route.paramMap.subscribe((paramMap) => {
+      const id = paramMap.get('id');
+      if (id) {
+        1;
+        this.loadArticleDetail(id);
+      }
     });
     this.likeSubject
       .pipe(
@@ -265,7 +271,18 @@ export class CompanyArticleDetailsComponent implements OnInit {
         };
     }
   }
-
+  loadArticleDetail(id: any) {
+    this.service.getArticleDetail(id).subscribe((res) => {
+      const article: articleDetail = res.data;
+      this.handleStatus(article.status);
+      this.article = article;
+      this.moreCommentCount = article.comments_count - 1;
+      if (this.moreCommentCount < 0) this.moreCommentCount = 0;
+      this.is_author = article.specialist_details.is_author;
+      this.comments = article.comments;
+      this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
+    });
+  }
   statusClass(status: number): string {
     switch (status) {
       case 1:
@@ -285,7 +302,7 @@ export class CompanyArticleDetailsComponent implements OnInit {
     });
   }
   leave() {
-    this.location.back();
+    this.router.navigate(['company/blogs']);
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);
@@ -304,5 +321,6 @@ export class CompanyArticleDetailsComponent implements OnInit {
   }
   ngOnDestroy(): void {
     this.sub1.unsubscribe();
+    this.sub2.unsubscribe();
   }
 }

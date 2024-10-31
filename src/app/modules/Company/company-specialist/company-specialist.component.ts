@@ -61,9 +61,24 @@ export class CompanySpecialistComponent implements OnInit {
     },
   };
   ngOnInit(): void {
-    this.route.queryParams.subscribe((params) => {
-      if (params) this.allSpecialist(params);
-      else this.allSpecialist();
+    this.service.first = 0;
+    const isEmpty = (obj: object): boolean => {
+      return Object.keys(obj).length === 0;
+    };
+    this.route?.queryParams?.subscribe((params) => {
+      if (params && !isEmpty(params)) {
+        this.allSpecialist(params);
+        this.service.grantType().subscribe((res) => {
+          this.filterObject.grantType.data = res.data;
+          this.guest.g_type.setValue(+params['grant_type']);
+          this.service.grant_typeControl = this.guest.g_type;
+        });
+      } else {
+        this.service.query = 0;
+        this.guest.g_type.setValue('');
+        this.service.grant_typeControl.setValue('');
+        this.allSpecialist();
+      }
     });
     // this.clearQueryParams();
   }
@@ -75,9 +90,9 @@ export class CompanySpecialistComponent implements OnInit {
   //     queryParamsHandling: 'merge', // Optionally merge with existing query params
   //   });
   // }
-  allSpecialist(filter?) {
+  allSpecialist(e?) {
     this.service
-      .getSpecialist(this.paginationConfig.current_page, filter)
+      .getSpecialist(this.paginationConfig.current_page, e)
       .subscribe((res) => {
         this.specialist = res.data;
         this.paginationConfig = res.meta;

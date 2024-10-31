@@ -56,6 +56,8 @@ export class FilterComponent implements OnInit {
         const controlName = this.fields1[key].control;
         if (controlName) {
           form1[controlName] = new UntypedFormControl('');
+          if (controlName === 'grant_type')
+            this.service.g_type = form1[controlName];
         }
       }
       this.filterGroup1 = new UntypedFormGroup(form1);
@@ -99,7 +101,7 @@ export class FilterComponent implements OnInit {
   }
   closeDropdown(event, selectDropdown: MatSelect) {
     event.preventDefault();
-    selectDropdown.close(); 
+    selectDropdown.close();
     this.filter();
     // if (
     //   control.value === null ||
@@ -108,7 +110,7 @@ export class FilterComponent implements OnInit {
     //   !control.value
     // ) {
     //   return;
-    // } 
+    // }
     // if (selectDropdown.panelOpen) {
     // } else {
     // }

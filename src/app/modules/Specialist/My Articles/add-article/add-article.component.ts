@@ -36,6 +36,7 @@ import { MatChipInputEvent } from '@angular/material/chips';
 })
 export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   editor: Editor;
+  logout = false;
   init: EditorComponent['init'] = {
     selector: '#mytextarea',
     plugins: 'lists link image code',
@@ -167,7 +168,6 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
       this.editMode = true;
       this.service.getArticleDetail(this.articleId).subscribe({
         next: (res) => {
-          console.log(res.data);
           this.articleForm.patchValue({
             title: res.data.title,
             description: res.data.description,
@@ -212,7 +212,6 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
     this.tagsArray.push(newTags);
   }
   deleteTopics(index) {
-    console.log(index);
     this.topicsArray.removeAt(index);
   }
   deleteTags(index) {
@@ -270,12 +269,12 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
     }
   }
   canDeactivate(): boolean {
+    if (this.logout) return true;
     let confirmLeave = confirm('Changes you made may not be saved.');
     if (!confirmLeave) return false;
     else return true;
   }
   getTags() {
-    console.log(this.tagsOption);
     if (this.tagsOption) return;
     else {
       this.load = true;
@@ -309,11 +308,14 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
         this.service
           .updateArticleDetail(this.articleId, updateArticle)
           .subscribe((res) => {
+            this.logout = true;
             this.router.navigate(['specialist/my-articles']);
           });
       } else {
         const articleContent = this.articleForm.value;
         this.service.publishArticle(articleContent).subscribe((res) => {
+          this.logout = true;
+
           this.router.navigate(['specialist/my-articles']);
           // this.service.goToArticleDetail(res.id);
         });

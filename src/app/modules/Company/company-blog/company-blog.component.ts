@@ -81,7 +81,7 @@ export class CompanyBlogComponent implements OnInit {
     this.paginationConfig.current_page = page; // Update the current page
     this.getArticles(); // Fetch the gran
   }
-  closeDropdown(event, selectDropdown: MatSelect) {
+  closeDropdown(event: Event, selectDropdown: MatSelect) {
     event.preventDefault();
     selectDropdown.close();
     this.onSearch();

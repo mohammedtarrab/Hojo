@@ -64,6 +64,7 @@ export class SpecialistDetailComponent
     });
   }
   ngOnInit(): void {
+    this.guestService.activeList = '';
     this.guestService.showFooter.next(false);
     this.guestService.showFooterForce = false;
     this.nextFollow();
@@ -76,7 +77,7 @@ export class SpecialistDetailComponent
       this.router.navigate(['specialist/all-specialists']);
     }
   }
-  follow(specialist, follower?: boolean) {
+  follow(specialist, follower?: boolean, i?) {
     if (follower) specialist['tarrab'] = true;
     this.followSubject.next(specialist);
   }
@@ -91,16 +92,20 @@ export class SpecialistDetailComponent
             else this.specialistDetail.followers_count--;
           }
           if (this.my_profile) {
-            if (specialist.is_follow) this.specialistDetail.following_count++;
-            else this.specialistDetail.following_count--;
+            // if (specialist.is_follow) this.specialistDetail.following_count++;
+            this.specialistDetail.following_count--;
+            this.specialistDetail.following =
+              this.specialistDetail.following.filter(
+                (user) => user.id !== specialist.id
+              );
           }
           return this.service.follow(specialist.id).pipe(
             tap((res) => {
               if (specialist.tarrab) {
                 this.specialistDetail.followers = res.followers;
               }
-              // if (specialist.followingI) {
-              //   this.specialistDetail.following = res.followings;
+              // if (this.my_profile) {
+              // this.specialistDetail.following = res.followings;
               // }
             }),
             catchError((error) => {
