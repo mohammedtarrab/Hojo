@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, EMPTY, Subject, switchMap, tap } from 'rxjs';
@@ -52,7 +53,8 @@ export class CompanySpecialistDetailsComponent
     private service: SpecialistService,
     public guestService: GuestService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location
   ) {
     this.specialistId = this.route?.snapshot?.paramMap.get('id');
   }
@@ -66,7 +68,7 @@ export class CompanySpecialistDetailsComponent
         this.service.getCompanyProfile().subscribe((res) => {
           const { following, ...otherData } = res.data;
           this.companyDtails = res.data;
-          this.specialistDetail = res.data
+          this.specialistDetail = res.data;
           this.followingData = following;
           this.otherDetails = otherData;
           this.guestService.activeList = 'following';
@@ -83,7 +85,7 @@ export class CompanySpecialistDetailsComponent
 
   leave() {
     if (this.data) {
-      this.router.navigate(['../']);
+      this.location.back();
       return;
     }
     if (this.guestService.activeList.length !== 0)

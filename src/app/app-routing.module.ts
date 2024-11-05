@@ -30,7 +30,7 @@ const routes: Routes = [
   },
   {
     path: 'company',
-    canActivate: [GuestGuard], 
+    canActivate: [GuestGuard],
 
     loadChildren: () =>
       import('./modules/Company/company-module.module').then(
@@ -38,13 +38,11 @@ const routes: Routes = [
       ),
   },
   {
-    path: 'admin',
-    // canActivate: [GuestGuard], 
+    path: '',
+    // canActivate: [GuestGuard],
 
     loadChildren: () =>
-      import('./modules/System-Admin/admin-layoute.module').then(
-        (m) => m.AdminLayouteModule
-      ),
+      import('./modules/layout/layout.module').then((m) => m.LayoutModule),
   },
   {
     path: ':user_type/edit-profile/:id',

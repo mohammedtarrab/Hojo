@@ -11,9 +11,10 @@ export enum availableRoutes {
   home = 'home',
   blog = 'blog',
   guest = 'guest',
-  adminManagment = 'admin',
-  dashboard='dashboard',
+  admin = 'admin',
+  dashboard = 'dashboard',
   companies = 'companies',
+  companyDetails = 'company-details',
   specialists = 'specialists',
   artilces = 'artilces',
   grants = 'grants',
@@ -21,11 +22,15 @@ export enum availableRoutes {
   industries = 'industries',
 }
 export const routes = [
-  { name: 'dashboard', url: 'dashboard',icon:'dashboard-admin' },
-  { name: 'companies', url: 'companies',icon:'company-admin' },
-  { name: 'specialists', url: 'specialists',icon:'specialist-admin' },
-  { name: 'artilces', url: 'artilces',icon:'articles-admin' },
-  { name: 'grants', url: 'grants',icon:'grants-admin' },
-  { name: 'grants-types', url: 'grants-types' ,icon:'gran-type-admin'},
-  { name: 'industries', url: 'industries',icon:'industry-admin' },
+  { name: 'dashboard', url: 'dashboard', icon: 'dashboard-admin' },
+  { name: 'companies', url: 'dashboard/companies', icon: 'company-admin' },
+  { name: 'specialists', url: 'dashboard/specialists', icon: 'specialist-admin' },
+  { name: 'artilces', url: 'dashboard/artilces', icon: 'articles-admin' },
+  { name: 'grants', url: 'dashboard/grants', icon: 'grants-admin' },
+  { name: 'grants-types', url: 'dashboard/grants-types', icon: 'gran-type-admin' },
+  { name: 'industries', url: 'dashboard/industries', icon: 'industry-admin' },
 ];
+
+export const breadcrumb = {
+  companies: { label: 'companies', url: 'dashboard/companies' },
+};

@@ -17,7 +17,6 @@
     "search": "Search",
     "filter-panel": "Filter",
     "search-panel": "Filter"
-    
   },
   "validations": {
     "invalid-email": "Invalid Email!",
@@ -27,7 +26,7 @@
   },
   "layout": {
     "signin": "Sign In",
-    "my-article":"My Article",
+    "my-article": "My Article",
     "end-required": "End Required",
     "hojo": "Hojokikensaku",
     "grants": "Grants",
@@ -132,13 +131,44 @@
     "pending": "Pending",
     "add_article": "Add article"
   },
-  "admin":{
-    "name":"Name",
-    "email":"Email",
-    "city":"City",
-    "area":"Area",
-    "status":"Status",
-    "hojo":"Hojokinkensaku",
-    "industry":"Iindustries"
+  "admin": {
+    "email": "Email",
+    "status": "Status",
+    "hojo": "Hojokinkensaku",
+    "dashboard": "Dashboard",
+    "companies": "Companies",
+    "specialists": "Specialists",
+    "filter": "Filter",
+    "s.no": "S.No",
+    "choose": "Choose",
+    "select": "Select",
+    "name": "Name",
+    "city": "City",
+    "area": "Area",
+    "industry": "Industry",
+    "apply": "Apply",
+    "reset": "Reset",
+    "artilces": "Artilces",
+    "grants": "Grants",
+    "grants-types": "Grants Types",
+    "industries": "Industries",
+    "active": "Active",
+    "accept": "Accept",
+    "reject": "Reject",
+    "cancle": "Cancle",
+    "pending": "Pending",
+    "action": "Action",
+    "company": "Company",
+    "company-details": "Company Details",
+    "specilaist": "Specilaist",
+    "click-to-stop-applying-the-filter": "Click to stop applying the filter",
+    "apply-filter": "View specific data that meet filter criteria",
+    "as-a-company-user": "as a company user",
+    "as-a-specialist-user": "as a specialist user",
+    "are-you-sure-you-want-to-accept": "Are you sure you want to accept",
+    "are-you-sure-you-want-to-reject": "Are you sure you want to reject"
+  },
+  "overlay": {
+    "message": "No Data To Show"
   }
 }

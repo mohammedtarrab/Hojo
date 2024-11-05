@@ -1,0 +1,11 @@
+<div  class="actions j-c">
+  <ng-container *ngIf="params.data.status === 0">
+    <button (click)="accept()" class="accept no-decor">
+      <mat-icon svgIcon="articles-admin"></mat-icon>
+    </button>
+    <button (click)="reject()" class="reject no-decor">
+      <mat-icon svgIcon="articles-admin"></mat-icon>
+    </button>
+  </ng-container>
+  <span *ngIf="params.data.status !== 0">-</span>
+</div>

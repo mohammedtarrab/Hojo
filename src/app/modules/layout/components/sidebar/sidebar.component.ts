@@ -11,7 +11,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { availableRoutes, routes } from 'src/app/core/constants/routes';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
-import { IRoute } from '../../shared/interfaces/routes.interface';
+import { IRoute } from 'src/app/modules/System-Admin/shared/interfaces/routes.interface';
+import { MatDrawer } from '@angular/material/sidenav';
 
 @Component({
   selector: 'app-sidebar',
@@ -21,9 +22,9 @@ import { IRoute } from '../../shared/interfaces/routes.interface';
 export class SidebarComponent implements OnInit {
   @Output() getSidebarDrawer = new EventEmitter<any>();
   @ViewChild('searchInput') searchInput: ElementRef;
-  @ViewChild('drawer') drawer;
+  @ViewChild('drawer') drawer: MatDrawer;
 
-  accessTranslation = availableRoutes.adminManagment;
+  accessTranslation = availableRoutes.admin;
   isShowing: boolean = false;
   active: string = 'allModules';
   routes: IRoute[] = routes;
@@ -40,7 +41,12 @@ export class SidebarComponent implements OnInit {
   ngOnInit(): void {
     /** Subscribes to the user observable to get user permissions. */
   }
-
+  // isActive(route: string): boolean {
+  //   // console.log(this.router.isActive(route,true));
+  //   console.log(route);
+  //   console.log(this.router);
+  //   return this.router.isActive(route, true) || this.router.isActive(route + '/company-details', true);
+  // }
   /**
    * Lifecycle hook that is called after the view has been initialized.
    * Emits the drawer reference to the parent component using the event emitter.
@@ -63,6 +69,9 @@ export class SidebarComponent implements OnInit {
   flipShow(): void {
     this.sidenavInit = true;
     this.isShowing = !this.isShowing;
+  }
+  closeAll() {
+    this.drawer.close();
   }
 
   /**

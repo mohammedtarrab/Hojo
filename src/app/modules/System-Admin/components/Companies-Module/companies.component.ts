@@ -12,6 +12,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
+import { area, city, industry } from 'src/app/shared/constant/filter.constant';
+import { StatusComponent } from '../../shared/cell-renderer/status/status.component';
+import { ActionComponent } from '../../shared/cell-renderer/action/action.component';
 
 @Component({
   selector: 'app-companies',
@@ -20,10 +23,10 @@ import { Observable } from 'rxjs';
 })
 export class CompaniesComponent extends AgGridParent implements OnInit {
   @ViewChild('drawer') drawer;
-  breadcrumbs$: Observable  <any[]>;
+  breadcrumbs$: Observable<any[]>;
 
   public columnDefs: ColDef[];
-  public accessTranslation = availableRoutes.adminManagment;
+  public accessTranslation = availableRoutes.admin;
   rowData: any[];
   colDef: ColDef[];
   gridApis: GridApi; // Ensure this is of type GridApi
@@ -31,20 +34,28 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   gridWidth: number;
   gridColumnApi: any;
   listOfInputs = {
-    employee_number: {
+    name: {
       name: 'name',
-      type: 'number',
-      control: 'employee_number',
+      type: 'input',
+      control: 'name',
     },
-    employee_email: {
-      name: 'name',
-      type: 'number',
-      control: 'employee_number',
+    city: {
+      name: 'city',
+      type: 'selector',
+      control: 'city',
+      data: city,
     },
-    employee_phone: {
-      name: 'name',
-      type: 'number',
-      control: 'employee_number',
+    area: {
+      name: 'area',
+      type: 'selector',
+      control: 'area',
+      data: area,
+    },
+    industry: {
+      name: 'industry',
+      type: 'selector',
+      control: 'industry',
+      data: industry,
     },
   };
   constructor(
@@ -56,18 +67,42 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   ) {
     super(translateChild);
     this.colDef = [
-      { headerName: 'S.No', field: 'number', flex: 1 },
-      { headerName: 'name', field: 'name', flex: 1 },
-      { headerName: 'city', field: 'city', flex: 1 },
-      { headerName: 'area', field: 'area' },
-      { headerName: 'industry', field: 'industry' },
-      { headerName: 'status', field: 'status' },
+      { headerName: 's.no', field: 'number' },
+      { headerName: 'name', field: 'name', autoHeight: true, resizable: true },
+      { headerName: 'city', field: 'city', autoHeight: true, resizable: true },
+      { headerName: 'area', field: 'area', autoHeight: true, resizable: true },
+      {
+        headerName: 'industry',
+        field: 'industry',
+        autoHeight: true,
+        resizable: true,
+      },
+      {
+        headerName: 'status',
+        field: 'status',
+        width: 100,
+        cellRenderer: StatusComponent,
+      },
+      {
+        headerName: 'action',
+        field: 'action',
+        width: 100,
+        cellRenderer: ActionComponent,
+      },
     ];
     this.gridOptions = {
       rowSelection: 'single',
-      onGridReady: (e) => {
-        this.api = e.api;
 
+      onGridReady: (e) => {
+        console.log(e.columnApi);
+        this.api = e.api;
+        e.api.sizeColumnsToFit();
+
+        // Refresh header in case there are styling updates
+        e.api.refreshHeader();
+        window.addEventListener('resize', () => {
+          e.api.sizeColumnsToFit();
+        });
         // if (!this.api.isDestroyed()) {
         //   this.api?.refreshHeader();
         // }
@@ -91,15 +126,13 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   }
 
   rowClicked(e: RowClickedEvent) {
-    // const columns = ['employee_number', 'name', 'email', 'registration_date'];
-    // const showImpersonate = localStorage.getItem('impersonatedUser');
-    // if (columns.includes(e.api.getFocusedCell()?.column.getColId())) {
-    //   this.dialog.openDialog(UserInfoDialogComponent, {
-    //     size: 'l',
-    //     data: { show: showImpersonate ? false : true, user: e.data },
-    //   });
-    //   return;
-    // }
+    console.log(e.api.getFocusedCell()?.column.getColId());
+    const columnClick =
+      e?.api?.getFocusedCell()?.column.getColId().toString() ?? '';
+    const columns = ['number', 'name', 'city', 'area', 'industry'];
+    if (columns.includes(columnClick)) {
+      this.router.navigate(['dashboard/company-details']);
+    }
     return;
   }
 

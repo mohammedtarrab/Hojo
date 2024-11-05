@@ -1,0 +1,22 @@
+<div class="header">
+    <mat-icon class="icon-dialog" svgIcon="close_dialog"></mat-icon>
+  </div>
+  <div class="message">
+    <h1>
+      {{ "admin." + "reject" | translate }}
+      {{ "admin." + data?.email | translate }}
+    </h1>
+    <p>
+      {{ "admin." + text | translate }} <span>{{ data?.name }} </span>
+      <span>{{ "admin.as-a-" + data?.email + "-user" | translate }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <button class="reject" mat-stroked-button (click)="accept()">
+      {{ "admin.accept" | translate }}
+    </button>
+    <button class="cancel" mat-button (click)="onCancel()">
+      {{ "admin.cancle" | translate }}
+    </button>
+  </div>
+  

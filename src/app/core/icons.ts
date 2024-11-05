@@ -1,4 +1,5 @@
 export const icons = [
+  { name: 'back', url: '../assets/icons/back_icon.svg' },
   { name: 'download-file', url: '../assets/icons/file-download.svg' },
   { name: 'add-comment', url: '../assets/icons/add-comment.svg' },
   { name: 'send-comment', url: '../assets/icons/send-comment.svg' },

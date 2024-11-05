@@ -7,7 +7,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Subscription, Observable } from 'rxjs';
-import { BreadcrumbsService } from '../services/breadcrumbs.service';
+import { BreadcrumbsService } from '../../services/breadcrumbs.service';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 
@@ -21,7 +21,7 @@ export class NavbarAdminComponent implements OnInit {
   @Input('drawer') drawer;
   @ViewChild('editArrival') editArrival;
   breadcrumbs$!: Observable<any[]>;
-  accessTranslation = availableRoutes.adminManagment
+  accessTranslation = availableRoutes.admin
   private LanguageSub: Subscription;
   constructor(
     private breadcrumbService: BreadcrumbsService,

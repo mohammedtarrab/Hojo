@@ -1,6 +1,12 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Data, NavigationEnd, Router } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  Data,
+  NavigationEnd,
+  Router,
+} from '@angular/router';
 import { BehaviorSubject, filter } from 'rxjs';
+import { availableRoutes, breadcrumb } from 'src/app/core/constants/routes';
 /**
  * Service to manage and provide breadcrumb information based on the Angular router events.
  */
@@ -17,7 +23,7 @@ export class BreadcrumbsService {
     this.router.events
       .pipe(
         // Filter the NavigationEnd events as the breadcrumb is updated only when the route reaches its end
-        filter(event => event instanceof NavigationEnd)
+        filter((event) => event instanceof NavigationEnd)
       )
       .subscribe(() => {
         // Construct the breadcrumb hierarchy
@@ -37,12 +43,16 @@ export class BreadcrumbsService {
    * @param {string[]} parentUrl - The URL of the parent route.
    * @param {any[]} breadcrumbs - The array to store breadcrumb elements.
    */
-  private addBreadcrumb(route: ActivatedRouteSnapshot, parentUrl: string[], breadcrumbs: any[]) {
+  private addBreadcrumb(
+    route: ActivatedRouteSnapshot,
+    parentUrl: string[],
+    breadcrumbs: any[]
+  ) {
     if (route) {
       // Construct the route URL
-      const routeUrl = parentUrl.concat(route.url.map(url => url.path));
+      const routeUrl = parentUrl.concat(route.url.map((url) => url.path));
 
-      // Add an element for the current route part
+      // Check if the route has a breadcrumb
       if (route.data['breadcrumb']) {
         const breadcrumb = {
           label: this.getLabel(route.data),
@@ -50,8 +60,31 @@ export class BreadcrumbsService {
         };
         breadcrumbs.push(breadcrumb);
       }
-      if(route.firstChild)
-      this.addBreadcrumb(route.firstChild, routeUrl, breadcrumbs);
+
+      // Special handling for company-details to ensure both breadcrumbs are included
+      if (route.routeConfig?.path === 'company-details') {
+        // Add the "Companies" breadcrumb before "Company Details"
+        const lastBreadcrumb = breadcrumbs[breadcrumbs.length - 1];
+        // Check if the last breadcrumb is not "Companies"
+        if (lastBreadcrumb.label !== availableRoutes.companies) {
+          // Add "Companies" breadcrumb if not already the last entry
+          const companiesBreadcrumb = {
+            label: this.getLabel({ breadcrumb: breadcrumb.companies.label }),
+            url: breadcrumb.companies.url, // Adjust the URL accordingly
+          };
+          console.log(companiesBreadcrumb);
+          // Add the "Companies" breadcrumb at index 1 if it's not already present
+          console.log(breadcrumbs);
+          if (!breadcrumbs.some((b) => b.label === companiesBreadcrumb.label)) {
+            breadcrumbs.splice(1, 0, companiesBreadcrumb);
+          }
+        }
+      }
+
+      // Recursively add breadcrumbs for child routes
+      if (route.firstChild) {
+        this.addBreadcrumb(route.firstChild, routeUrl, breadcrumbs);
+      }
     }
   }
 
@@ -62,6 +95,8 @@ export class BreadcrumbsService {
    */
   private getLabel(data: Data) {
     // The breadcrumb can be defined as a static string or as a function to construct the breadcrumb element out of the route data
-    return typeof data['breadcrumb'] === 'function' ? data['breadcrumb'](data) : data['breadcrumb'];
+    return typeof data['breadcrumb'] === 'function'
+      ? data['breadcrumb'](data)
+      : data['breadcrumb'];
   }
 }
