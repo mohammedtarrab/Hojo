@@ -65,7 +65,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Translation key for accessing translations.
    */
-  accessTranslation: availableRoutes.filter;
+  accessTranslation= availableRoutes.admin;
 
   /**
    * Event emitted with pagination configuration.
@@ -76,7 +76,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Reference to the MatSelect component for multiple selection.
    */
-  @ViewChild('multipleSelect') multipleSelect: MatSelect;
+  // @ViewChild('multipleSelect') multipleSelect: MatSelect;
 
   /**
    * Indicates whether data is being loaded.
@@ -157,10 +157,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
               obj[this.fields[key].control] = [obj[this.fields[key].control]];
             this.getData(this.fields[key]);
           }
-        } else if (this.fields[key].multiple) {
-          if (!isArray(obj[this.fields[key].control]))
-            obj[this.fields[key].control] = [obj[this.fields[key].control]];
-        }
+        } 
       }
       this.formGroup.patchValue({ ...obj });
     }

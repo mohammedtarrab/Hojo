@@ -21,6 +21,8 @@
   --accentColor: #35423f;
   --errorColor: #dc3545;
   --successColor: #6bcb77;
+  --cardBoxShadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  --borderRadius: 8px;
 }
 mat-form-field ::ng-deep {
   .mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
@@ -202,7 +204,6 @@ mat-form-field ::ng-deep {
     width: 300px;
     height: 90%;
     padding: 20px;
-    border-radius: var(--borderRadius);
     box-shadow: var(--cardBoxShadow) !important;
   }
 

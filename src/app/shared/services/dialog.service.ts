@@ -54,4 +54,7 @@ export class DialogService {
       .afterClosed()
       .pipe(take(1));
   }
+  closeAll(){
+    this.dialog.closeAll()
+  }
 }

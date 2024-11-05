@@ -1,0 +1,14 @@
+.pending {
+  padding: 4px 10px;
+  background-color: var(--orange);
+  color: white;
+}
+.active {
+  background-color: var(--primary-green) !important;
+}
+.status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

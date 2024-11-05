@@ -18,7 +18,9 @@
               <mat-list-item
                 [routerLink]="[route.url]"
                 class="sideLink"
+                (click)="closeAll()"
                 routerLinkActive="active-module"
+                [routerLinkActiveOptions]="{ exact: true }" 
               >
                 <mat-icon
                   class="module-icon"
@@ -26,7 +28,7 @@
                   [svgIcon]="route.icon"
                 ></mat-icon>
                 <span style="color: white" class="route-name" matLine>{{
-                  route.name | translate
+                  accessTranslation + "." + route.name | translate
                 }}</span>
               </mat-list-item>
             </mat-list>

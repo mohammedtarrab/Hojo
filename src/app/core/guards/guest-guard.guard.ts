@@ -26,6 +26,7 @@ export class GuestGuard implements CanActivate {
     return this.auth.user.pipe(
       take(1),
       map((user) => {
+        return true
         if (user === null) {
           return this.handleNoUser(state.url);
         } else {

@@ -1,8 +1,9 @@
 <div class="navbar">
   <!-- Hamburger Menu Icon -->
-  <div class="menu-icon">
+  <div class="menu-icon d-f">
     <mat-icon (click)="drawer.toggle()" svgIcon="bar-admin"></mat-icon>
-    <div *ngIf="breadcrumbs$ | async as breadcrumbs">
+    <span style="width: 50px"></span>
+    <div class="f-c" *ngIf="breadcrumbs$ | async as breadcrumbs">
       <div
         *ngFor="let breadcrumb of breadcrumbs; let i = index"
         class="path-part"
@@ -13,22 +14,16 @@
           [routerLink]="breadcrumb.url"
           style="padding: 0 8px"
         >
-          {{ accessTranslation + breadcrumb.label | translate }}
+          {{ accessTranslation + "." + breadcrumb.label | translate }}
         </a>
-        <mat-icon *ngIf="breadcrumbs.length - 1 !== i"
-          >keyboard_arrow_right</mat-icon
-        >
+        <span *ngIf="breadcrumbs.length - 1 !== i">/</span>
       </div>
-    </div>  
+    </div>
+  </div>
+  <div class="right-icons">
+    <mat-icon svgIcon="notify"></mat-icon>
+    <mat-icon svgIcon="profile"></mat-icon>
   </div>
 </div>
 
 <!-- Right Icons -->
-<div class="right-icons">
-  <mat-icon svgIcon="notify"></mat-icon>
-  <mat-icon svgIcon="profile"></mat-icon>
-</div>
-<div class="bread-crumbs">
-  <h1>Companies</h1>
-  <p>Dashboard/Companies</p>
-</div>

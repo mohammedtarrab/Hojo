@@ -43,7 +43,6 @@ export class AuthInterceptorService
     let combineParams = new HttpParams();
     const storedUser =
       localStorage.getItem('user') || sessionStorage.getItem('user');
-
     if (storedUser) {
       this.authenticationService.user.next(JSON.parse(storedUser));
     } else {

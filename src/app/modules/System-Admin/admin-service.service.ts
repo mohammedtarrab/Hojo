@@ -42,5 +42,12 @@ export class AdminService {
     if (num === 0) return this.http.get(url);
     else return this.http.get(url.split('[').join('filter['));
   }
-
+acceptUser(id){
+  this.url = this.endpoint.createUrlWithPathVariables('accept/user/request',[id])
+  return this.http.post(this.url)
+}
+rejectUser(id){
+  this.url = this.endpoint.createUrlWithPathVariables('reject/user/request',[id])
+  return this.http.post(this.url)
+}
 }

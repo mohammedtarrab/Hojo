@@ -38,6 +38,8 @@ export class AgGridParent implements OnInit, OnDestroy {
     this.defaultGridOptions = {
       pagination: true,
       paginationPageSize: 15,
+      suppressHorizontalScroll: true, // Prevents unnecessary horizontal scrolling
+      domLayout: 'autoHeight', // Adjusts the grid's height automatically based on content
     };
     this.defaultOption = {
       resizable: true,
@@ -47,6 +49,7 @@ export class AgGridParent implements OnInit, OnDestroy {
       unSortIcon: true,
       wrapHeaderText: true,
       autoHeaderHeight: true,
+
       //   cellStyle: {
       //     overflow: 'hidden',
       //     'white-space': 'no-wrap',
@@ -143,14 +146,14 @@ export class AgGridParent implements OnInit, OnDestroy {
     return obj;
   }
   setConfiguration() {
-    // this.gridOptions.getRowId = (params: GetRowIdParams) => {
-    //   return params.data.id.toString();
-    // };
+    this.gridOptions.getRowId = (params: GetRowIdParams) => {
+      return params.data.id.toString();
+    };
     // this.gridOptions.onColumnResized = this.onColumnResized.bind(this);
     this.gridOptions.noRowsOverlayComponent = OverlayComponent;
     this.gridOptions.headerHeight = 40;
     this.gridOptions.animateRows = false;
-    // this.gridOptions.suppressLoadingOverlay = false;
+    this.gridOptions.suppressLoadingOverlay = true;
     this.gridOptions.tooltipShowDelay = 0;
     this.gridOptions.enableBrowserTooltips = false;
     this.gridOptions.tooltipMouseTrack = false;
