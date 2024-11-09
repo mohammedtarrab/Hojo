@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Subscription } from 'rxjs';
 import { availableRoutes, routes } from 'src/app/core/constants/routes';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { IRoute } from 'src/app/modules/System-Admin/shared/interfaces/routes.interface';
@@ -38,19 +37,15 @@ export class SidebarComponent implements OnInit {
     public translate: TranslateService
   ) {}
 
-  ngOnInit(): void {
-    /** Subscribes to the user observable to get user permissions. */
-  }
-  // isActive(route: string): boolean {
-  //   // console.log(this.router.isActive(route,true));
-  //   console.log(route);
-  //   console.log(this.router);
-  //   return this.router.isActive(route, true) || this.router.isActive(route + '/company-details', true);
+  ngOnInit(): void {}
+  // isActiveRoute(routePath: string): boolean {
+  //   return this.router.isActive(routePath, {
+  //     paths: 'subset',
+  //     matrixParams: 'ignored',
+  //     queryParams: 'ignored',
+  //     fragment: 'ignored'
+  //   });
   // }
-  /**
-   * Lifecycle hook that is called after the view has been initialized.
-   * Emits the drawer reference to the parent component using the event emitter.
-   */
   ngAfterViewInit(): void {
     this.getSidebarDrawer.emit(this.drawer);
   }
@@ -61,11 +56,6 @@ export class SidebarComponent implements OnInit {
     return false;
   }
 
-  /**
-   * Toggles the visibility of the sidebar.
-   * Sets the sidenavInit flag to true when toggling.
-   * @returns {void}
-   */
   flipShow(): void {
     this.sidenavInit = true;
     this.isShowing = !this.isShowing;
@@ -73,9 +63,4 @@ export class SidebarComponent implements OnInit {
   closeAll() {
     this.drawer.close();
   }
-
-  /**
-   * Resets the search input value in the sidebar.
-   * @returns {void}
-   */
 }

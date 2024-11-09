@@ -17,7 +17,9 @@ import { filter, fromEvent, Subscription } from 'rxjs';
   templateUrl: './specialist-layout.component.html',
   styleUrls: ['./specialist-layout.component.scss'],
 })
-export class SpecialistLayoutComponent implements OnInit, AfterViewInit,OnDestroy {
+export class SpecialistLayoutComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   @ViewChild('footer', { static: false }) footer!: ElementRef;
   scrollSubscription: Subscription | null = null;
   usreType: string;
@@ -31,22 +33,22 @@ export class SpecialistLayoutComponent implements OnInit, AfterViewInit,OnDestro
     // this.auth.user.subscribe((user) => {
     //   this.usreType = user.user_type.lo;
     // });
-
     this.router.events
-    .pipe(filter((event) => event instanceof NavigationEnd))
-    .subscribe(() => {
-      const isArticleDetailsRoute = this.router.url.includes('article-details');
-      if (isArticleDetailsRoute) {
-        this.addScrollListener();
-      } else {
-        this.removeScrollListener();
-      }
-    });
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => {
+        const isArticleDetailsRoute =
+          this.router.url.includes('article-details');
+        if (isArticleDetailsRoute) {
+          this.addScrollListener();
+        } else {
+          this.removeScrollListener();
+        }
+      });
   }
   ngAfterViewInit() {
     setTimeout(() => {
       this.footerInitialized = !!this.footer;
-    }, 0); 
+    }, 0);
   }
   ngAfterContentInit() {
     if (this.footer) {
@@ -56,7 +58,9 @@ export class SpecialistLayoutComponent implements OnInit, AfterViewInit,OnDestro
   }
   private addScrollListener() {
     if (!this.scrollSubscription) {
-      this.scrollSubscription = fromEvent(window, 'scroll').subscribe(() => this.onWindowScroll());
+      this.scrollSubscription = fromEvent(window, 'scroll').subscribe(() =>
+        this.onWindowScroll()
+      );
     }
   }
 
@@ -69,7 +73,8 @@ export class SpecialistLayoutComponent implements OnInit, AfterViewInit,OnDestro
 
   private onWindowScroll() {
     if (this.footerInitialized && this.footer?.nativeElement) {
-      const footerPosition = this.footer.nativeElement.getBoundingClientRect().top;
+      const footerPosition =
+        this.footer.nativeElement.getBoundingClientRect().top;
       const windowHeight = window.innerHeight;
       this.scrollService.setFooterReached(footerPosition < windowHeight);
     }

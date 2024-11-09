@@ -19,18 +19,19 @@
         {{ accessTranslation + ".filter" | translate }}
       </button>
     </div>
-
-    <ag-grid-angular
-      class="ag-theme-balham list-grid"
-      [gridOptions]="gridOptions"
-      (gridReady)="gridReady($event)"
-      (rowClicked)="rowClicked($event)"
-      [headerHeight]="50"
-      [suppressPaginationPanel]="true"
-      [rowHeight]="30"
-      [columnDefs]="colDef"
-      [context]="gridOptions.context"
-    >
-    </ag-grid-angular>
+    <div class="container-grid">
+      <ag-grid-angular
+        class="ag-theme-balham list-grid"
+        [gridOptions]="gridOptions"
+        (gridReady)="gridReady($event)"
+        (rowClicked)="rowClicked($event)"
+        [headerHeight]="50"
+        [suppressPaginationPanel]="true"
+        [rowHeight]="30"
+        [columnDefs]="colDef"
+        [context]="gridOptions.context"
+      >
+      </ag-grid-angular>
+    </div>
   </mat-drawer-content>
 </mat-drawer-container>

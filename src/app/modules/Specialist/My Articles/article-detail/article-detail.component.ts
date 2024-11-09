@@ -16,7 +16,6 @@ import { comments, replay } from '../../interface/comments.interface';
 import {
   catchError,
   EMPTY,
-  of,
   Subject,
   Subscription,
   switchMap,
@@ -70,7 +69,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.sub2 = this.route.paramMap.subscribe((paramMap) => {
       const id = paramMap.get('id');
-      if (id) {1
+      if (id) {
         this.loadArticleDetail(id);
       }
     });
@@ -300,7 +299,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     });
   }
   leave() {
-    this.router.navigate(['specialist/blogs']);
+    this.location.back();
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);

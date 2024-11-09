@@ -9,8 +9,10 @@ import { ICellRendererParams } from 'ag-grid-community';
 })
 export class StatusComponent implements ICellRendererAngularComp {
   public params: ICellRendererParams;
-  agInit(params: ICellRendererParams<any, any, any>): void {
+  public myParam: any;
+  agInit(params: any): void {
     this.params = params;
+    this.myParam = params.myParam;
   }
   refresh(params: ICellRendererParams<any, any, any>): boolean {
     return false;
@@ -18,6 +20,7 @@ export class StatusComponent implements ICellRendererAngularComp {
   get determineStatus(): string {
     const status = this.params.data.status;
     if (status === 0) return 'pending';
-    else return 'active'
+    else if(this.myParam===2) return 'published';
+    else return 'active';
   }
 }

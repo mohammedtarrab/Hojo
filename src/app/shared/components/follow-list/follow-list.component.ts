@@ -8,6 +8,7 @@ import { follower } from 'src/app/modules/Specialist/specialist-section/speciali
 })
 export class FollowListComponent implements OnInit {
   @Input('activeList') activeList = '';
+  @Input('hide') hide: boolean = false;
   @Output('triggerFollow') triggerFollow: EventEmitter<any> =
     new EventEmitter<any>();
   @Input('followers') followers?: follower[];
@@ -19,6 +20,5 @@ export class FollowListComponent implements OnInit {
       this.triggerFollow.emit(follower);
     } else this.triggerFollow.emit(follower);
   }
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 }

@@ -1,0 +1,45 @@
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 3rem;
+    background-color: transparent !important;
+    .mat-drawer {
+      border-radius: 0.5rem;
+    }
+    mat-drawer-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .header-content {
+      width: calc(100% - 30px);
+      margin: 1rem auto 0.3rem;
+      .title {
+        font-weight: 900;
+        font-size: 20px;
+        color: var(--title-heading);
+        margin-left: 2rem;
+      }
+      .btn {
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 0.21px;
+        color: var(--white-title);
+        padding: 22px 60px;
+        background-color: var(--primary-green);
+        border-radius: 0;
+        width: 100px;
+        height: 36px;
+      }
+    }
+  }
+  
+  .ag-theme-balham {
+    flex-grow: 1;
+    overflow: auto; // Enables scroll within grid content only
+    height: auto;
+    width: 100%;
+  }
+  /* Custom Scrollbar for ag-Grid */
+  

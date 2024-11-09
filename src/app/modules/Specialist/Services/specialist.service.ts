@@ -108,6 +108,12 @@ export class SpecialistService {
     ]);
     return this.http.get(this.url);
   }
+  getUserDetail(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('user/details', [
+      id,
+    ]);
+    return this.http.get(this.url);
+  }
   getCompanyProfile() {
     const url = this.endpoint.createUrl(`company/profile`);
     return this.http.get(url);
@@ -123,6 +129,7 @@ export class SpecialistService {
   footerReached$ = new BehaviorSubject<boolean>(false);
 
   setFooterReached(value: boolean) {
+    console.log(value);
     this.footerReached$.next(value);
   }
 }

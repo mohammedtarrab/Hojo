@@ -33,7 +33,7 @@ export class AgGridParent implements OnInit, OnDestroy {
 
   private rtr = inject(Router);
   private rt = inject(ActivatedRoute);
-  public showPaginate = false;
+  public showPaginate = true;
   constructor(private translateService: TranslateService) {
     this.defaultGridOptions = {
       pagination: true,
@@ -50,14 +50,11 @@ export class AgGridParent implements OnInit, OnDestroy {
       wrapHeaderText: true,
       autoHeaderHeight: true,
 
-      //   cellStyle: {
-      //     overflow: 'hidden',
-      //     'white-space': 'no-wrap',
-      //     'text-overflow': 'ellipsis',
-      //     'justify-content': 'start',
-      //     'text-align': 'left',
-      //     'padding-left': '15px',
-      //   },
+      // cellStyle: {
+      //   overflow: 'hidden',
+      //   'white-space': 'no-wrap',
+      //   'text-overflow': 'ellipsis',
+      // },
       headerClass: 'headerCell',
     };
   }

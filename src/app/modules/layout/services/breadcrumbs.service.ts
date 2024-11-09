@@ -1,100 +1,116 @@
 import { Injectable } from '@angular/core';
 import {
+  Router,
+  NavigationEnd,
   ActivatedRouteSnapshot,
   Data,
-  NavigationEnd,
-  Router,
 } from '@angular/router';
-import { BehaviorSubject, filter } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
+import { filter, last, switchMap, tap } from 'rxjs/operators';
 import { availableRoutes, breadcrumb } from 'src/app/core/constants/routes';
-/**
- * Service to manage and provide breadcrumb information based on the Angular router events.
- */
+
 @Injectable({
   providedIn: 'root',
 })
 export class BreadcrumbsService {
   private readonly _breadcrumbs$ = new BehaviorSubject<any[]>([]);
 
-  // Observable exposing the breadcrumb hierarchy
   readonly breadcrumbs$ = this._breadcrumbs$.asObservable();
-
+  parentRoute: any;
   constructor(private router: Router) {
     this.router.events
       .pipe(
-        // Filter the NavigationEnd events as the breadcrumb is updated only when the route reaches its end
-        filter((event) => event instanceof NavigationEnd)
+        filter((event) => event instanceof NavigationEnd),
+        switchMap(() => {
+          const root = this.router.routerState.snapshot.root;
+          const breadcrumbs: any[] = [];
+          this.addBreadcrumb(root, [], breadcrumbs);
+          return of(breadcrumbs);
+        }),
+        tap((breadcrumbs) => this._breadcrumbs$.next(breadcrumbs))
       )
-      .subscribe(() => {
-        // Construct the breadcrumb hierarchy
-        const root = this.router.routerState.snapshot.root;
-
-        const breadcrumbs: any[] = [];
-        this.addBreadcrumb(root, [], breadcrumbs);
-
-        // Emit the new hierarchy
-        this._breadcrumbs$.next(breadcrumbs);
-      });
+      .subscribe();
   }
-
-  /**
-   * Recursively adds breadcrumb elements to the given array based on the provided route.
-   * @param {ActivatedRouteSnapshot} route - The current route snapshot.
-   * @param {string[]} parentUrl - The URL of the parent route.
-   * @param {any[]} breadcrumbs - The array to store breadcrumb elements.
-   */
   private addBreadcrumb(
     route: ActivatedRouteSnapshot,
     parentUrl: string[],
     breadcrumbs: any[]
   ) {
-    if (route) {
-      // Construct the route URL
-      const routeUrl = parentUrl.concat(route.url.map((url) => url.path));
+    if (!route) return;
 
-      // Check if the route has a breadcrumb
-      if (route.data['breadcrumb']) {
-        const breadcrumb = {
-          label: this.getLabel(route.data),
-          url: '/' + routeUrl.join('/'),
-        };
-        breadcrumbs.push(breadcrumb);
-      }
+    // Construct the current route URL
+    const routeUrl = parentUrl.concat(route.url.map((url) => url.path));
 
-      // Special handling for company-details to ensure both breadcrumbs are included
-      if (route.routeConfig?.path === 'company-details') {
-        // Add the "Companies" breadcrumb before "Company Details"
-        const lastBreadcrumb = breadcrumbs[breadcrumbs.length - 1];
-        // Check if the last breadcrumb is not "Companies"
-        if (lastBreadcrumb.label !== availableRoutes.companies) {
-          // Add "Companies" breadcrumb if not already the last entry
-          const companiesBreadcrumb = {
-            label: this.getLabel({ breadcrumb: breadcrumb.companies.label }),
-            url: breadcrumb.companies.url, // Adjust the URL accordingly
-          };
-          console.log(companiesBreadcrumb);
-          // Add the "Companies" breadcrumb at index 1 if it's not already present
-          console.log(breadcrumbs);
-          if (!breadcrumbs.some((b) => b.label === companiesBreadcrumb.label)) {
-            breadcrumbs.splice(1, 0, companiesBreadcrumb);
-          }
-        }
-      }
+    // Add breadcrumb for this route if the breadcrumb is defined
+    if (route.data['breadcrumb']) {
+      const breadcrumbItem = {
+        label: this.getLabel(route.data),
+        url: '/' + routeUrl.join('/'),
+      };
 
-      // Recursively add breadcrumbs for child routes
-      if (route.firstChild) {
-        this.addBreadcrumb(route.firstChild, routeUrl, breadcrumbs);
+      // Check if the breadcrumb already exists to avoid duplicates
+      if (!breadcrumbs.some((b) => b.url === breadcrumbItem.url)) {
+        breadcrumbs.push(breadcrumbItem);
       }
+    }
+
+    // Check if we're navigating to a dynamic route (e.g., "companies/:id")
+    if (route.paramMap.has('id')) {
+      // Manually insert the parent breadcrumb (e.g., "companies")
+      console.log(breadcrumbs);
+      const label = breadcrumbs[breadcrumbs.length - 1].label;
+      console.log(label);
+      const parentBreadcrumb: any = this.getLabelForParentRoute(label);
+      console.log(parentBreadcrumb);
+      // Add the parent breadcrumb at the start if it's not already in the list
+      if (!breadcrumbs.some((b) => b.url === parentBreadcrumb.url)) {
+        breadcrumbs.splice(1,0,parentBreadcrumb); // Insert at the beginning of the breadcrumb list
+      }
+    }
+
+    // Recursively add breadcrumbs for child routes if they exist
+    if (route.firstChild) {
+      this.addBreadcrumb(route.firstChild, routeUrl, breadcrumbs);
     }
   }
 
-  /**
-   * Retrieves the label for the breadcrumb based on the provided route data.
-   * @param {Data} data - The route data.
-   * @return {string} The label for the breadcrumb.
-   */
+  private getLabelForParentRoute(route: string): any {
+    let parentRoute: { label: string; url: string } | string;
+
+    switch (route) {
+      case availableRoutes.companyDetails:
+        parentRoute = {
+          label: breadcrumb[availableRoutes.companies].label,
+          url: breadcrumb[availableRoutes.companies].url,
+        };
+        return parentRoute;
+      case availableRoutes.specialistDetails:
+        parentRoute = {
+          label: breadcrumb[availableRoutes.specialists].label,
+          url: breadcrumb[availableRoutes.specialists].url,
+        };
+        return parentRoute;
+      case availableRoutes.artilceDetails:
+        parentRoute = {
+          label: breadcrumb[availableRoutes.articles].label,
+          url: breadcrumb[availableRoutes.articles].url,
+        };
+        return parentRoute;
+      case availableRoutes.grantDetails:
+        parentRoute = {
+          label: breadcrumb[availableRoutes.grants].label,
+          url: breadcrumb[availableRoutes.grants].url,
+        };
+        return parentRoute;
+      default:
+        parentRoute = route; // Default fallback
+        break;
+    }
+
+    return parentRoute;
+  }
+
   private getLabel(data: Data) {
-    // The breadcrumb can be defined as a static string or as a function to construct the breadcrumb element out of the route data
     return typeof data['breadcrumb'] === 'function'
       ? data['breadcrumb'](data)
       : data['breadcrumb'];

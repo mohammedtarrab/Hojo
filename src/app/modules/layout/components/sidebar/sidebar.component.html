@@ -19,8 +19,8 @@
                 [routerLink]="[route.url]"
                 class="sideLink"
                 (click)="closeAll()"
-                routerLinkActive="active-module"
-                [routerLinkActiveOptions]="{ exact: true }" 
+                [routerLinkActive]="['active-module']" 
+                [routerLinkActiveOptions]="{ exact: route.url === 'dashboard' }"
               >
                 <mat-icon
                   class="module-icon"

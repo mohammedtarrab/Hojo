@@ -13,7 +13,7 @@
       </p>
     </div>
     <!-- is_author -->
-    <div *ngIf="is_author" class="action-group">
+    <div *ngIf="is_author && article.status !== 3" class="action-group">
       <button
         matTooltip="Edit"
         matTooltipPosition="left"

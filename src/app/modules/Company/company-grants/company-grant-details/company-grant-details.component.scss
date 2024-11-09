@@ -4,6 +4,39 @@
     // margin-bottom: 40px;
     margin-top: 55px;
     border-bottom: 1px solid var(--white-light);
+    .article-status-container {
+      padding: 12px 0 12px 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        height: 100%;
+        width: 8px;
+        background-color: var(--orange);
+        left: 0;
+        top: 0;
+      }
+
+      &.pending {
+        background-color: rgba(218, 100, 39, 0.1);
+        &::before {
+          background-color: #da6427;
+        }
+      }
+
+      &.active {
+        background-color: rgba(73, 131, 83, 0.1);
+        &::before {
+          background-color: #498353;
+        }
+      }
+
+      .article-status-label {
+        font-weight: bold;
+      }
+    }
+
     .heading {
       font-size: 1.5rem;
       font-weight: 900;
