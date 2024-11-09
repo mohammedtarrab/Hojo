@@ -1,10 +1,12 @@
 <div class="filter-panel">
   <div class="filter-header">
-    <button class="filter-btn" mat-stroked-button color="gray" (click)="close()">
-      <mat-icon
-        svgIcon="back"
-        style="scale: 1;"
-      ></mat-icon>
+    <button
+      class="filter-btn"
+      mat-stroked-button
+      color="gray"
+      (click)="close()"
+    >
+      <mat-icon svgIcon="back" style="scale: 1"></mat-icon>
     </button>
     <h4 class="mat-typography filter-title">
       {{ filterTranslation + determine() | translate }}
@@ -67,7 +69,7 @@
                   : ("admin.select" | translate)
               }}
             </mat-option>
-              <!-- [value]="
+            <!-- [value]="
                 fields[field]?.withId
                   ? selectorData.id
                   : selectorData.title
@@ -75,10 +77,10 @@
                   : selectorData?.name?.toLowerCase()
               " -->
             <mat-option
-            *ngFor="let selectorData of fields[field]?.data"
-            [value]="selectorData"
+              *ngFor="let selectorData of fields[field]?.data"
+              [value]="selectorData.id ? selectorData.id : selectorData"
             >
-            {{selectorData}}
+              {{ selectorData.name ? selectorData.name : selectorData }}
               <!-- {{ selectorData.title ? selectorData.title : selectorData.name }} -->
             </mat-option>
           </mat-select>

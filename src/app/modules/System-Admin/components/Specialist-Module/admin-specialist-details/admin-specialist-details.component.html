@@ -1,0 +1,115 @@
+<div *ngIf="userDetail" class="specialist-detail">
+  <div class="container">
+    <div class="header">
+      <div class="title-contnent d-f mb-8 pb-8">
+        <mat-icon
+          (click)="leave()"
+          class="left-arrow"
+          svgIcon="left-arrow"
+        ></mat-icon>
+        <h1 class="title">
+          {{ admin + ".company-details" | translate }}
+        </h1>
+      </div>
+      <!-- <p class="deadline">Project deadline at 2020-07-31 T15:00:00.000Z.</p> -->
+    </div>
+    <div class="profile-container">
+      <div class="profile-image">
+        <div class="image-container">
+          <img class="image" [src]="userDetail.image" />
+        </div>
+        <div *ngIf="userDetail.status === 0" class="request-user">
+          <p class="description">
+            {{ admin + ".request-specialist" | translate }}
+          </p>
+        </div>
+        <div *ngIf="userDetail.status === 0" class="actions d-f-5">
+          <button class="accept btn" (click)="accept()" mat-stroked-button>
+            {{ admin + ".accept" | translate }}
+          </button>
+          <button class="reject btn" (click)="reject()" mat-stroked-button>
+            {{ admin + ".reject" | translate }}
+          </button>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div *ngIf="!showFollowing" class="profile-info">
+          <div *ngIf="guestService.activeList.length === 0" class="profile-name">
+            <mat-icon svgIcon="phone"></mat-icon>
+            <h1 class="name">
+              {{ userDetail.name }}
+            </h1>
+            <button
+              [ngClass]="{ active: userDetail.status === 1 }"
+              class="status"
+              mat-stroked-button
+            >
+              {{
+                userDetail.status === 1
+                  ? (admin + ".active" | translate)
+                  : (admin + ".pending" | translate)
+              }}
+            </button>
+          </div>
+
+          <ng-container *ngIf="guestService.activeList.length === 0">
+            <p class="description pb-1">
+              {{ userDetail.bio }}
+            </p>
+            <div class="follow d-f">
+              <span class="Followers following">
+                {{ userDetail.followers_count }}
+                <button
+                  (click)="guestService.activeList = 'followers'"
+                  class="no-decor"
+                >
+                  Followers
+                </button></span
+              >
+              <span class="Following following"
+                >{{ userDetail.following_count }}
+                <button
+                  (click)="guestService.activeList = 'following'"
+                  class="no-decor"
+                >
+                  Following
+                </button></span
+              >
+            </div>
+            <div class="d-f">
+              <p class="location shared mr-20">
+                <mat-icon svgIcon="location"></mat-icon>
+                {{ userDetail.address }}
+              </p>
+              <p class="email shared">
+                <mat-icon svgIcon="email"></mat-icon>
+                {{ userDetail.email }}
+              </p>
+            </div>
+
+            <div class="d-f b-b mb-12 pb-12">
+              <p class="phone shared">
+                <mat-icon svgIcon="phone"></mat-icon>
+                {{ userDetail.mobile_number }}
+              </p>
+              <p class="phone shared">
+                <mat-icon svgIcon="phone"></mat-icon>
+                {{ userDetail.phone_number }}
+              </p>
+            </div>
+            <app-work-experience
+              [workExperience]="userDetail.experience"
+            ></app-work-experience>
+          </ng-container>
+        </div>
+        <app-follow-list
+          *ngIf="guestService.activeList.length !== 0"
+          [activeList]="guestService.activeList"
+          [followers]="userDetail.followers"
+          [following]="userDetail.following"
+          [hide]="true"
+        ></app-follow-list>
+      </div>
+    </div>
+  </div>
+</div>

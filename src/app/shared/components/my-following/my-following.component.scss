@@ -1,0 +1,31 @@
+.person-detail {
+    width: 690px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    img {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+    }
+    .person-definition {
+      .name {
+        color: #101828;
+        font-weight: 600;
+      }
+      .des {
+        color: #959a96;
+      }
+    }
+  }
+  .person-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border-bottom: 1px solid var(--white-light);
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  

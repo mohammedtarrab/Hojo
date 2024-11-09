@@ -17,7 +17,7 @@
   }
   .header {
     margin-bottom: 40px;
-    border-bottom: 2px solid var(--white-light);
+    border-bottom: 1px solid var(--white-light);
     // padding-top: 10px;
 
     .title {
@@ -36,7 +36,6 @@
     display: grid;
     gap: 1rem;
     grid-template-columns: auto 1fr;
-    padding-top: 1rem;
   }
   .profile-image {
     .image {

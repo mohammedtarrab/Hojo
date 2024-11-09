@@ -7,9 +7,9 @@ import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard'
 export interface specialistDetail {
   address: string;
   articles: any[];
-  articles_count: any;
   bio: string;
   email: string;
+  articles_count: any;
   experience: experience[];
   followers?: follower[];
   followers_count: any;

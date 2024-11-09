@@ -29,7 +29,6 @@ export class NavbarAdminComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.breadcrumbs$ = this.breadcrumbService.breadcrumbs$;
-    console.log(this.breadcrumbs$);
     this.LanguageSub = this.translateService.onLangChange.subscribe((event) => {
       this.breadcrumbs$ = this.breadcrumbService.breadcrumbs$;
     });

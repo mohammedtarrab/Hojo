@@ -1,5 +1,12 @@
 .actions {
+  .accept:hover {
+    background-color: red;
+  }
+  .reject:hover {
+    background-color: red;
+  }
   .no-decor {
+    transition: 0.3s;
     mat-icon {
       stroke: black !important;
     }

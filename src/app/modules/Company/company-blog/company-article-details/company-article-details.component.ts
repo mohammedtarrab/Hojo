@@ -2,7 +2,6 @@ import {
   Component,
   ElementRef,
   OnInit,
-  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { MyArticleService } from 'src/app/modules/Specialist/My Articles/my-articles.service';
@@ -13,12 +12,10 @@ import { DialogService } from 'src/app/shared/services/dialog.service';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
 import {
   comments,
-  replay,
 } from 'src/app/modules/Specialist/interface/comments.interface';
 import {
   catchError,
   EMPTY,
-  of,
   Subject,
   Subscription,
   switchMap,

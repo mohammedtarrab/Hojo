@@ -142,6 +142,14 @@ export const status = [
   { id: 2, name: 'Published' },
   { id: 3, name: 'Deleted' },
 ];
+export const statusAdmin = [
+  { id: 1, name: 'Active' },
+  { id: 0, name: 'Pending' },
+];
+export const statusArticle = [
+  { id: 2, name: 'Publish' },
+  { id: 1, name: 'Pending' },
+];
 export const acceptance = [
   { id: 0, name: ' all grants' },
   { id: 1, name: 'Active grants' },

@@ -11,6 +11,7 @@ body {
   height: 100%;
   // font-family: "muli", sans-serif !important;
   font-family: "Mulish", sans-serif !important ;
+  scrollbar-width: thin;
   font-optical-sizing: auto;
   margin: 0;
 }
@@ -119,6 +120,11 @@ label {
     align-items: center;
     gap: 1rem;
   }
+  .d-f-12 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
   .f-c {
     display: flex;
     align-items: center;
@@ -168,6 +174,9 @@ label {
   .mr-12 {
     margin-right: 12px;
   }
+  .mr-20 {
+    margin-right: 20px !important;
+  }
   .mb-1 {
     margin-bottom: 1rem !important;
   }
@@ -180,6 +189,9 @@ label {
   .mb-8 {
     margin-bottom: 0.5rem !important;
   }
+  .mb-12 {
+    margin-bottom: 12px !important;
+  }
   .mr-1 {
     margin-right: 1rem !important;
   }
@@ -188,6 +200,9 @@ label {
   }
   .pb-1 {
     padding-bottom: 1rem;
+  }
+  .pb-12 {
+    padding-bottom: 12px !important;
   }
   .pb-2 {
     padding-bottom: 2rem;

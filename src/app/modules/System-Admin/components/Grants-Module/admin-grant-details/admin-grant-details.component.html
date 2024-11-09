@@ -1,0 +1,262 @@
+<div *ngIf="grantDetail" class="grant-details-container">
+  <div class="header">
+    <div class="header-container-contnent d-f mb-8">
+      <h1 class="heading">{{ grantDetail.title }}</h1>
+    </div>
+    <p class="deadline">
+      {{ "admin.project-deadline" | translate }}
+      <span style="color: #498353; font-size: 1rem; font-weight: 600">
+        {{ grantDetail.dead_line }}</span
+      >
+    </p>
+  </div>
+  <div class="container">
+    <div class="left-section">
+      <!-- start Grant details -->
+      <div class="grant-details">
+        <div class="title-container">
+          <span class="circle"></span>
+          <h4>{{ "admin.grant-details" | translate }}</h4>
+        </div>
+        <ul>
+          <!-- date -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="calendar"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.from" | translate }}</p>
+                <span class="date">{{
+                  grantDetail.acceptance_start_date
+                }}</span>
+              </div>
+              <div class="to-date">
+                <p class="to">{{ "admin.to" | translate }}</p>
+                <span class="date">{{ grantDetail.acceptance_end_date }}</span>
+              </div>
+            </div>
+            <div class="deadline-container">
+              <h5 class="deadline">
+                {{ grantDetail.time_to_close }}
+              </h5>
+            </div>
+          </li>
+          <!-- hours -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="clock"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.from" | translate }}</p>
+                <span class="date">{{
+                  grantDetail.acceptance_start_time
+                }}</span>
+              </div>
+              <div class="to-date">
+                <p class="to">{{ "admin.to" | translate }}</p>
+                <span class="date">{{ grantDetail.acceptance_end_time }}</span>
+              </div>
+            </div>
+          </li>
+          <!-- location -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="location"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.location" | translate }}</p>
+                <span class="date">{{ grantDetail.location }}</span>
+              </div>
+            </div>
+          </li>
+          <!-- employees -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="user"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.Employees" | translate }}</p>
+                <span class="date"
+                  >{{ "admin.less-than" | translate }}
+                  {{ grantDetail.employee_number }}
+                  {{ "admin.employees" | translate }}</span
+                >
+              </div>
+            </div>
+            <div class="deadline-container">
+              <h5 class="deadline">
+                {{ "admin.more-than" | translate }}
+                {{ grantDetail.employee_number }}
+                {{ "admin.employees" | translate }}
+              </h5>
+            </div>
+          </li>
+          <!-- grant rate -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="grant-rate"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.grant-rate" | translate }}</p>
+                <span class="date"> {{ grantDetail.rate }}%</span>
+              </div>
+            </div>
+          </li>
+          <!-- max limit -->
+          <li>
+            <div class="details">
+              <mat-icon class="icon" svgIcon="max-limit"></mat-icon>
+              <div class="details-info">
+                <p class="from">{{ "admin.max-limit" | translate }}</p>
+                <span class="date">¥ {{ grantDetail.max_limit }}</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- end Grant details -->
+
+      <!-- start other Details -->
+      <ul class="other-details">
+        <!-- Use Purpose -->
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>{{ "admin.use-purpose" | translate }}</h4>
+          </div>
+          <p class="description">
+            {{ grantDetail.use_purpose }}
+          </p>
+        </li>
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>{{ "admin.files" | translate }}</h4>
+          </div>
+          <mat-accordion>
+            <mat-expansion-panel *ngIf="grantDetail.application_guidelines">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  {{ "admin.application-guidelines" | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let guidelines of grantDetail.application_guidelines"
+                [href]="guidelines.url"
+                [matTooltip]="guidelines.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel *ngIf="grantDetail.application_form">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  {{ "admin.application-Form" | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let form of grantDetail.application_form"
+                [href]="form.url"
+                [matTooltip]="form.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel *ngIf="grantDetail.outline_of_grant">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  {{ "admin.outline-grants" | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <a
+                *ngFor="let outline of grantDetail.outline_of_grant"
+                [href]="outline.url"
+                [matTooltip]="outline.name"
+                class="description"
+              >
+                <mat-icon class="icon-file" svgIcon="download-file"></mat-icon>
+              </a>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </li>
+        <li>
+          <div class="title-container">
+            <span class="circle"></span>
+            <h4>{{ "admin.details" | translate }}</h4>
+          </div>
+          <p [innerHTML]="sanitizedHtml" class="description"></p>
+        </li>
+      </ul>
+      <!-- end other Details -->
+    </div>
+    <div class="right-section">
+      <div class="right-section-container">
+        <div class="right-section-header">
+          <h4>{{ "admin.recommended-specialists" | translate }}</h4>
+          <p class="total">
+            {{ suggested_specialists_count }}
+            {{ "admin.specialists" | translate }}
+          </p>
+        </div>
+        <!-- start specialist section -->
+        <div class="all-recommended">
+          <!-- *ngFor="let specilaist of specialists" -->
+          <div
+            *ngFor="let specilaist of suggestedSpecialists"
+            (click)="specialistDetails(specilaist.id)"
+            class="recommended"
+          >
+            <img class="image" [src]="specilaist.image" />
+            <div class="recommended-details">
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <p class="title">{{ specilaist.name }}</p>
+              <p class="des">
+                {{ specilaist.bio }}
+              </p>
+            </div>
+          </div>
+          <a
+            class="link"
+            [routerLink]="['/company/all-specialists']"
+            [queryParams]="{ grant_type: grant_type }"
+          >
+            {{ "admin.see-more-specialists" | translate }}
+          </a>
+        </div>
+        <!-- end specialist section -->
+
+        <!-- start grants section -->
+        <div class="right-section-header">
+          <h4>{{ "admin.recommended-articles" | translate }}</h4>
+          <p class="total">
+            {{ suggested_articles_count }} {{ "admin.articles" | translate }}
+          </p>
+        </div>
+        <div class="all-recommended">
+          <!-- *ngFor="let specilaist of specialists" -->
+          <div
+            *ngFor="let article of suggestedArticles"
+            (click)="articleDetails(article.id)"
+            class="recommended"
+          >
+            <img class="image" [src]="article.image" />
+            <div class="recommended-details">
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <!-- <p class="titel">{{specilaist.name}}</p> -->
+              <p style="font-weight: bold" class="title-bold">
+                {{ article.title }}
+              </p>
+              <p class="des">
+                {{ article.description }}
+              </p>
+            </div>
+          </div>
+          <a class="link" href="company/blogs">
+            {{ "admin.see-more-articles" | translate }}
+          </a>
+        </div>
+        <!-- end grants section -->
+      </div>
+    </div>
+  </div>
+</div>

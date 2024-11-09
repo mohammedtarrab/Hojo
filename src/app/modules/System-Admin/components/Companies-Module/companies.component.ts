@@ -12,7 +12,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
-import { area, city, industry } from 'src/app/shared/constant/filter.constant';
+import {
+  area,
+  city,
+  industry,
+  statusAdmin,
+} from 'src/app/shared/constant/filter.constant';
 import { StatusComponent } from '../../shared/cell-renderer/status/status.component';
 import { ActionComponent } from '../../shared/cell-renderer/action/action.component';
 
@@ -57,6 +62,12 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
       control: 'industry',
       data: industry,
     },
+    status: {
+      name: 'status',
+      type: 'selector',
+      control: 'status',
+      data: statusAdmin,
+    },
   };
   constructor(
     public translateChild: TranslateService,
@@ -68,14 +79,18 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
     super(translateChild);
     this.colDef = [
       { headerName: 's.no', field: 'number' },
-      { headerName: 'name', field: 'name', autoHeight: true, resizable: true },
-      { headerName: 'city', field: 'city', autoHeight: true, resizable: true },
-      { headerName: 'area', field: 'area', autoHeight: true, resizable: true },
+      { headerName: 'name', field: 'name' },
+      {
+        headerName: 'city',
+        field: 'city',
+      },
+      {
+        headerName: 'area',
+        field: 'area',
+      },
       {
         headerName: 'industry',
         field: 'industry',
-        autoHeight: true,
-        resizable: true,
       },
       {
         headerName: 'status',
@@ -92,13 +107,10 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
     ];
     this.gridOptions = {
       rowSelection: 'single',
-
+      
       onGridReady: (e) => {
-        console.log(e.columnApi);
         this.api = e.api;
         e.api.sizeColumnsToFit();
-
-        // Refresh header in case there are styling updates
         e.api.refreshHeader();
         window.addEventListener('resize', () => {
           e.api.sizeColumnsToFit();
@@ -110,6 +122,7 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
       ...this.defaultGridOptions,
       defaultColDef: {
         ...this.defaultOption,
+        autoHeight: true,
         headerValueGetter: this.localizeHeader.bind(this),
       },
       columnDefs: this.columnDefs,
@@ -120,18 +133,17 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   gridReady(params: GridReadyEvent) {
     this.gridApis = params.api;
     this.gridColumnApi = params.columnApi;
-    this.gridColumnApi.autoSizeAllColumns(); // Fits columns based on cell content
+    // this.gridColumnApi.autoSizeAllColumns(); // Fits columns based on cell content
     params.api.refreshHeader();
     this.getCompaniesList();
   }
 
   rowClicked(e: RowClickedEvent) {
-    console.log(e.api.getFocusedCell()?.column.getColId());
     const columnClick =
       e?.api?.getFocusedCell()?.column.getColId().toString() ?? '';
     const columns = ['number', 'name', 'city', 'area', 'industry'];
     if (columns.includes(columnClick)) {
-      this.router.navigate(['dashboard/company-details']);
+      this.router.navigate(['dashboard/companies', e.data.id]);
     }
     return;
   }

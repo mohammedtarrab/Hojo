@@ -1,0 +1,478 @@
+<div *ngIf="article; else noArticle" class="article-detail">
+    <!-- Article Status -->
+    <div class="container">
+      <!-- is_author -->
+      <div
+        *ngIf="is_author"
+        class="article-status-container"
+        [ngClass]="statusClass(article.status)"
+      >
+        <label class="article-status-label">{{ articleStatus.title }}</label>
+        <p class="description">
+          {{ articleStatus.des }}
+        </p>
+      </div>
+      <!-- is_author -->
+      <div *ngIf="is_author" class="action-group">
+        <button
+          matTooltip="Edit"
+          matTooltipPosition="left"
+          (click)="service.goToArticleDetail(article.id)"
+          class="edit-btn no-decor"
+        >
+          <mat-icon svgIcon="edit-white"></mat-icon>
+        </button>
+        <button
+          matTooltip="Delete"
+          matTooltipPosition="left"
+          (click)="deleteArtilce(article.id)"
+          class="delete-btn no-decor"
+        >
+          <mat-icon svgIcon="delete-white"></mat-icon>
+        </button>
+      </div>
+  
+      <!-- Action buttons -->
+  
+      <!-- Article Header -->
+      <div class="header">
+        <div class="content-title">
+          <div class="title d-f mb-1">
+            <button (click)="leave()" class="f-b no-decor" *ngIf="article.title">
+              <mat-icon svgIcon="left-arrow"></mat-icon>
+            </button>
+            <h1>
+              {{ article.title ?? "Untitled Article" }}
+            </h1>
+          </div>
+          <p class="description">
+            {{ article.description ?? "No description available." }}
+          </p>
+        </div>
+  
+        <!-- Author Details -->
+        <div class="auther b-b d-f">
+          <div class="auth-detail">
+            <img [src]="article.specialist_details.image" alt="Author's photo" />
+            <!-- <div class="author-details"> -->
+            <span class="author-name">{{ article.specialist_details.name }}</span>
+            <!-- <span class="circle"></span> -->
+            <button
+              *ngIf="!article.specialist_details.is_author"
+              class="follow-btn no-decor"
+              (click)="follow(article.specialist_details.id)"
+            >
+              {{ article.specialist_details.is_follow ? "UnFollow" : "Follow" }}
+            </button>
+            <span class="separator">|</span>
+            <span style="margin: 0 8px !important" class="published-date">
+              <mat-icon class="mr-5" svgIcon="calendar"></mat-icon>
+              {{ article.published_date }}
+            </span>
+            <span class="separator">|</span>
+            <span class="time-to-read">
+              <mat-icon class="mr-5" svgIcon="book-open"></mat-icon>
+              {{ article.time_to_read }}
+            </span>
+          </div>
+        </div>
+  
+        <!-- Interactions -->
+        <div class="interactions b-b d-f">
+          <div class="interactions-container">
+            <ng-container class="like">
+              <button
+                class="like-btn"
+                (click)="like(article, 'article')"
+                mat-icon-button
+              >
+                <mat-icon
+                  class="like-icon"
+                  [ngClass]="{ is_liked: !!article.is_liked }"
+                  svgIcon="like"
+                ></mat-icon>
+              </button>
+              <span style="margin-right: 12px !important"
+                >{{ article.likes ?? 0 }} <span>Likes</span></span
+              >
+            </ng-container>
+            <ng-container class="comment">
+              <mat-icon svgIcon="comment"></mat-icon>
+              <span class="mr-5">{{ article.comments_count ?? 0 }}</span>
+              <span>Comments</span>
+            </ng-container>
+          </div>
+          <button (click)="save(article.id, 'article')" mat-icon-button>
+            <mat-icon
+              class="save-icon"
+              [ngClass]="{ is_saved: !!article.is_saved }"
+              [svgIcon]="!!article.is_saved ? 'bookmark-fill' : 'bookmark-black'"
+            ></mat-icon>
+          </button>
+        </div>
+      </div>
+      <!-- Article Content -->
+      <div
+        style="padding-bottom: 3rem; margin-bottom: 2rem"
+        class="article-content b-b"
+      >
+        <div class="go-top-btn" [ngClass]="{ 'above-footer': isNearFooter }">
+          <button (click)="scrollToTop()" class="no-decor">
+            <mat-icon svgIcon="top-arrow"></mat-icon>
+          </button>
+        </div>
+        <div *ngIf="content; else noContent" [innerHTML]="content"></div>
+      </div>
+  
+      <!-- Tags -->
+      <div *ngIf="hasTags; else noTags" class="tags-content shared-container b-b">
+        <h1>Tags ({{ article.tags.length }})</h1>
+        <div class="tags">
+          <span *ngFor="let tag of article.tags">#{{ tag.name }}</span>
+        </div>
+      </div>
+  
+      <!-- Topics -->
+      <div
+        style="margin: 2rem 0 4rem"
+        *ngIf="hasTopics; else noTopics"
+        class="topics-content shared-container b-b"
+      >
+        <h1>Topics ({{ article.topics.length }})</h1>
+        <div class="topics">
+          <span *ngFor="let topic of article.topics">#{{ topic.name }}</span>
+        </div>
+      </div>
+  
+      <!-- start comment -->
+      <div #comment class="comment-section">
+        <h1 class="comment-count mb-2">
+          Comments ({{ article.comments_count ?? 0 }})
+        </h1>
+  
+        <div
+          *ngFor="
+            let comment of showMoreComments
+              ? comments
+              : (comments | slice : 0 : 1);
+            let i = index
+          "
+          class="comment-parent"
+        >
+          <div class="comment-header">
+            <div class="comment-explain">
+              <div class="comment-author-avatar">
+                <span class="avatar-initial">
+                  <img [src]="comment.commenter_image" />
+                </span>
+              </div>
+              <div style="width: 670px" class="comment-details">
+                <div class="s-b">
+                  <div>
+                    <h4 style="display: inline" class="comment-author mb-8 mr-1">
+                      {{ comment.commenter }}
+                    </h4>
+                    <span class="author-comment" *ngIf="comment.is_author"
+                      >Author</span
+                    >
+                  </div>
+                  <div class="is_author_comment">
+                    <ng-container
+                      *ngIf="comment.is_owner && !comment['editMode']"
+                    >
+                      <button
+                        (click)="editComment(comment)"
+                        matTooltip="Edit"
+                        class="e-btn no-decor"
+                      >
+                        <mat-icon svgIcon="edit-white"></mat-icon>
+                      </button>
+                      <button
+                        matTooltip="Delete"
+                        (click)="deleteComment(comment, i)"
+                        class="e-btn no-decor"
+                      >
+                        <mat-icon svgIcon="delete-white"></mat-icon>
+                      </button>
+                    </ng-container>
+                    <button
+                      *ngIf="comment['editMode']"
+                      matTooltip="close Edit"
+                      (click)="closeEdit(comment)"
+                      class="comment-btn no-decor"
+                    >
+                      <mat-icon
+                        style="scale: 1.5 !important"
+                        svgIcon="close"
+                      ></mat-icon>
+                    </button>
+                  </div>
+                </div>
+                <!-- is_author_comment -->
+                <h5 class="comment-time">{{ comment.created_date }}</h5>
+              </div>
+            </div>
+          </div>
+          <div class="comment-body">
+            <p *ngIf="!comment['editMode']">
+              {{ comment.content }}
+              <!-- Adjusted to use dynamic content -->
+            </p>
+            <div
+              [ngClass]="{ 'disabled-comment': comment['pendingComment'] }"
+              *ngIf="comment['editMode']"
+              class="edit-cotnent"
+            >
+              <mat-form-field appearance="outline">
+                <input
+                  matInput
+                  [formControl]="commentControl"
+                  [disabled]="comment['pendingComment']"
+                  (keyup.enter)="updateComment(comment)"
+                />
+              </mat-form-field>
+              <button
+                (click)="updateComment(comment)"
+                class="edit-comment no-decor"
+              >
+                <mat-icon
+                  class="edit-comment-icon"
+                  svgIcon="add-comment"
+                ></mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="comment-actions">
+            <div class="first-section">
+              <button
+                (click)="like(comment, 'comment')"
+                mat-icon-button
+                class="like-btn"
+              >
+                <mat-icon
+                  class="like-icon"
+                  [ngClass]="{ is_liked: !!comment.is_liked }"
+                  svgIcon="like"
+                ></mat-icon>
+              </button>
+              <span class="comment-likes mr-1">{{ comment.likes }} Likes</span>
+              <span class="comment-replies"
+                >{{ comment.reply_count }} Replies</span
+              >
+            </div>
+  
+            <button (click)="replay(comment)" class="reply-btn">Reply</button>
+          </div>
+          <!-- Start Replies Nested -->
+          <div *ngIf="comment.reply.length !== 0" class="comment-child">
+            <div
+              [ngClass]="{ 'allow-border': comment.reply.length > 0 }"
+              class="reply"
+              *ngFor="let reply of comment.reply; let j = index"
+            >
+              <div class="reply-header">
+                <div class="replay-author-detail d-f">
+                  <div class="reply-author-avatar">
+                    <img [src]="reply.commenter_image" />
+                  </div>
+                  <div class="reply-details">
+                    <div style="width: 585px" class="reply-details-flex s-b">
+                      <h4 class="reply-author mb-8">
+                        {{ reply.commenter }}
+                        <span *ngIf="reply.is_author" class="author-tag"
+                          >Author</span
+                        >
+                      </h4>
+                      <!-- start events -->
+                      <div class="events">
+                        <ng-container
+                          *ngIf="reply.is_owner && !reply['editMode']"
+                        >
+                          <button
+                            (click)="editComment(reply)"
+                            matTooltip="Edit"
+                            class="event-btn no-decor"
+                          >
+                            <mat-icon svgIcon="edit-white"></mat-icon>
+                          </button>
+                          <button
+                            matTooltip="Delete"
+                            (click)="deleteComment(reply, j)"
+                            class="event-btn no-decor"
+                          >
+                            <mat-icon svgIcon="delete-white"></mat-icon>
+                          </button>
+                        </ng-container>
+                        <button
+                          *ngIf="reply['editMode']"
+                          matTooltip="close Edit"
+                          (click)="closeEdit(reply)"
+                          class="comment-btn no-decor"
+                        >
+                          <mat-icon
+                            style="scale: 1.5 !important"
+                            svgIcon="close"
+                          ></mat-icon>
+                        </button>
+                      </div>
+  
+                      <!-- end events -->
+                    </div>
+  
+                    <h5 class="reply-time">
+                      about {{ reply.created_date }} months ago
+                    </h5>
+                  </div>
+                </div>
+              </div>
+              <div class="reply-body">
+                <!-- TARRAB Trr -->
+                <p
+                  *ngIf="!reply['editMode']"
+                  style="font-size: 14px !important; font-weight: 500"
+                >
+                  {{ reply.content }}
+                </p>
+  
+                <div
+                  [ngClass]="{ 'disabled-comment': reply['pendingComment'] }"
+                  *ngIf="reply['editMode']"
+                  class="edit-cotnent"
+                >
+                  <mat-form-field appearance="outline">
+                    <input
+                      matInput
+                      [formControl]="commentControl"
+                      [disabled]="reply['pendingComment']"
+                      (keyup.enter)="updateComment(reply)"
+                    />
+                  </mat-form-field>
+                  <button
+                    (click)="updateComment(reply)"
+                    class="edit-comment no-decor"
+                  >
+                    <mat-icon
+                      class="edit-comment-icon"
+                      svgIcon="add-comment"
+                    ></mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="reply-actions">
+                <button
+                  (click)="like(reply, 'comment')"
+                  mat-icon-button
+                  class="like-btn"
+                >
+                  <mat-icon
+                    class="like-icon"
+                    [ngClass]="{ is_liked: !!reply.is_liked }"
+                    svgIcon="like"
+                  ></mat-icon>
+                </button>
+                <span class="reply-likes">{{ reply.likes }} Likes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="show-more">
+          <button (click)="showMoreComments = !showMoreComments">
+            Show more comments ({{ moreCommentCount }})
+          </button>
+          <mat-icon
+            [ngStyle]="{
+              transform: showMoreComments ? 'rotate(180deg)' : 'none'
+            }"
+            svgIcon="down-arrow"
+          ></mat-icon>
+        </div>
+        <div
+          class="replay-comment"
+          [ngClass]="{ 'disabled-comment': pendingComment }"
+        >
+          <mat-form-field aria-disabled="true" appearance="outline">
+            <mat-icon svgIcon="comment" matPrefix></mat-icon>
+            <input
+              matInput
+              type="text"
+              [disabled]="pendingComment"
+              placeholder="-Add your Comment-"
+              [formControl]="newCommentControl"
+              (keyup.enter)="sendComment(article.id)"
+            />
+          </mat-form-field>
+          <button (click)="sendComment(article.id)" class="comment-btn no-decor">
+            <mat-icon svgIcon="add-comment"></mat-icon>
+          </button>
+        </div>
+      </div>
+  
+      <!-- end comment -->
+  
+      <!-- start author section  -->
+      <div class="author-section">
+        <div class="author-info">
+          <div class="author-avatar mb-1">
+            <img [src]="article.specialist_details.image" />
+          </div>
+          <div class="author-details">
+            <div class="author-details-style">
+              <h2>Written by {{ article.specialist_details.name }}</h2>
+              <p>{{ article.specialist_details.follower_count }} Followers</p>
+            </div>
+            <button
+              *ngIf="!article.specialist_details.is_author"
+              mat-stroked-button
+              (click)="follow(article.specialist_details.id)"
+              class="follow-btn"
+            >
+              {{ article.specialist_details.is_follow ? "UnFollow" : "Follow" }}
+            </button>
+          </div>
+        </div>
+  
+        <div class="more-articles">
+          <h3>More from {{ article.specialist_details.name }}</h3>
+          <div class="article-cards">
+            <div
+              *ngFor="
+                let article of article.specialist_details.suggested_articles
+              "
+              class="article-card"
+            >
+              <div class="image-container">
+                <img [src]="article.image" />
+              </div>
+  
+              <div class="article-info">
+                <h4>{{ article.title }}</h4>
+                <p>
+                  {{ article.description }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end author section  -->
+    </div>
+  </div>
+  <!-- End Template -->
+  <!-- Fallback Template -->
+  <ng-template #noArticle>
+    <p>No article data available.</p>
+  </ng-template>
+  
+  <ng-template #noTags>
+    <p>No tags available</p>
+  </ng-template>
+  
+  <ng-template #noTopics>
+    <p>No topics available</p>
+  </ng-template>
+  
+  <ng-template #noContent>
+    <p>No content available</p>
+  </ng-template>
+  

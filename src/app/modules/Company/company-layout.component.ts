@@ -33,7 +33,7 @@ export class CompanyLayoutComponent
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
         const isArticleDetailsRoute =
-          this.router.url.includes('article-details');
+          this.router.url.includes('article-details') || this.router.url.includes('articles/');
         if (isArticleDetailsRoute) {
           this.addScrollListener();
         } else {
