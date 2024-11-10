@@ -11,7 +11,7 @@
     <mat-drawer-content>
       <div class="header-content s-b">
         <h1 class="title">
-          {{ accessTranslation + ".companies" | translate }}
+          {{ accessTranslation + ".grants" | translate }}
         </h1>
   
         <button color="primary" class="btn no-decor" (click)="openFilter()">
@@ -33,6 +33,12 @@
         >
         </ag-grid-angular>
       </div>
+      <app-pagination-dashboard
+      (newData)="updatePage($event)"
+      [paginationConfig]="paginationConfig"
+      [count]="grants_count"
+      [module]="'grants'"
+    ></app-pagination-dashboard>
     </mat-drawer-content>
   </mat-drawer-container>
   

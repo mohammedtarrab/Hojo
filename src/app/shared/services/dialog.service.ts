@@ -12,6 +12,7 @@ export class DialogService {
     s: { width: '376px', height: '557px' },
     m: { width: '352px', height: '386px' },
     l: { width: '536px  ', height: '469px' },
+    sl: { width: '536px  ', height: '305px' },
     xl: { width: '720px', height: '438px' },
   };
 
@@ -22,7 +23,7 @@ export class DialogService {
     options: {
       width?: string;
       height?: string;
-      size?: 's' | 'm' | 'l' | 'xl';
+      size?: 's' | 'm' | 'l' | 'sl' | 'xl';
       panelClass?: string;
       backdropClass?: string;
       data?: any;
@@ -54,7 +55,7 @@ export class DialogService {
       .afterClosed()
       .pipe(take(1));
   }
-  closeAll(){
-    this.dialog.closeAll()
+  closeAll() {
+    this.dialog.closeAll();
   }
 }

@@ -32,6 +32,7 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
   gridApis: GridApi;
   api: GridApi;
   gridWidth: number;
+  articles_count: number;
   gridColumnApi: any;
   listOfInputs = {
     topics: {
@@ -146,6 +147,7 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
+        this.articles_count = res.articles_count
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

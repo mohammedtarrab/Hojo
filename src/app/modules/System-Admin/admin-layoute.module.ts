@@ -20,6 +20,15 @@ import { AdminArticleDetailsComponent } from './components/Articles-Module/admin
 import { AdminGrantsComponent } from './components/Grants-Module/admin-grants/admin-grants.component';
 import { AdminGrantDetailsComponent } from './components/Grants-Module/admin-grant-details/admin-grant-details.component';
 import { NameCellComponent } from './shared/cell-renderer/name-cell/name-cell.component';
+import { GrantTypesComponent } from './components/Grants_Types-Module/grant-types/grant-types.component';
+import { IndustriesComponent } from './components/Industries-Module/industries/industries.component';
+import { TypeActionComponent } from './shared/cell-renderer/type-action/type-action.component';
+import { DeleteGrantTypeDialogComponent } from './shared/dialogs/delete-grant-type-dialog/delete-grant-type-dialog.component';
+import { TypeDialogComponent } from './shared/dialogs/type-dialog/type-dialog.component';
+import { AdminProfileComponent } from './core/admin-profile/admin-profile.component';
+import { AdminEditProfileComponent } from './shared/components/admin-edit-profile/admin-edit-profile.component';
+import { PaginationDashboardComponent } from './shared/components/pagination-dashboard/pagination-dashboard.component';
+import { PublishDialogComponent } from './shared/dialogs/publish-dialog/publish-dialog.component';
 @NgModule({
   declarations: [
     CompaniesComponent,
@@ -39,6 +48,15 @@ import { NameCellComponent } from './shared/cell-renderer/name-cell/name-cell.co
     AdminGrantsComponent,
     AdminGrantDetailsComponent,
     AdminSpecialistDetailsComponent,
+    GrantTypesComponent,
+    IndustriesComponent,
+    TypeActionComponent,
+    DeleteGrantTypeDialogComponent,
+    TypeDialogComponent,
+    AdminProfileComponent,
+    AdminEditProfileComponent,
+    PaginationDashboardComponent,
+    PublishDialogComponent
   ],
   imports: [
     CommonModule,

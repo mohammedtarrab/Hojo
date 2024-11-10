@@ -1,0 +1,14 @@
+<div class="header">
+    <mat-icon class="icon-dialog" svgIcon="delete_dialog"></mat-icon>
+  </div>
+  <div class="message">
+    <h1>{{  'admin.delete-grant-type' | translate }}</h1>
+    <p>
+       {{   "admin.delete-type-message" | translate }}
+    </p>
+  </div>
+  <div class="actions">
+    <button class="delete" mat-stroked-button (click)="onDelete()">{{'admin.delete' | translate }}</button>
+    <button class="cancel" mat-button (click)="onCancel()">{{'admin.cancle' | translate }}</button>
+  </div>
+  

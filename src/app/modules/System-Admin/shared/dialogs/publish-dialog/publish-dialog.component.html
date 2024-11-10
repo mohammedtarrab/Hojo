@@ -1,0 +1,19 @@
+<div class="header">
+  <mat-icon class="icon-dialog" svgIcon="share_dialog"></mat-icon>
+</div>
+<div class="message">
+  <h1>
+    {{ "admin." + "publish-article" | translate }}
+  </h1>
+  <p style="line-height: 1.5">
+    {{ "admin.publish-article-mesg" | translate }}
+  </p>
+</div>
+<div class="actions">
+  <button class="accept" mat-stroked-button (click)="accept()">
+    {{ "admin.publish" | translate }}
+  </button>
+  <button class="cancel" mat-button (click)="onCancel()">
+    {{ "admin.cancle" | translate }}
+  </button>
+</div>

@@ -1,0 +1,20 @@
+<div class="actions">
+  <ng-container>
+    <button
+      class="no-decor"
+      [matTooltip]="'admin.edit' | translate"
+      (click)="edit()"
+      class="edit no-decor"
+    >
+      <mat-icon svgIcon="edit-white"></mat-icon>
+    </button>
+    <button
+      class="no-decor"
+      [matTooltip]="'admin.delete' | translate"
+      (click)="deleted()"
+      class="delete no-decor"
+    >
+      <mat-icon svgIcon="delete-white"></mat-icon>
+    </button>
+  </ng-container>
+</div>

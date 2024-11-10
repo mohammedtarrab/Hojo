@@ -3,6 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from 'src/app/modules/Company/services/company-service.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Location } from '@angular/common';
+import { FormControl, UntypedFormControl } from '@angular/forms';
+import { AdminService } from '../../../admin-service.service';
 export interface grantDetails {
   id: any;
   sub_id: any;
@@ -24,7 +26,7 @@ export interface grantDetails {
   outline_of_grant: any;
   file_data: any;
   time_to_close: any;
-  status:any
+  status: any;
 }
 @Component({
   selector: 'app-admin-grant-details',
@@ -32,27 +34,56 @@ export interface grantDetails {
   styleUrls: ['./admin-grant-details.component.scss'],
 })
 export class AdminGrantDetailsComponent implements OnInit {
-  
   grantDetail: grantDetails;
   suggestedSpecialists: any[];
   suggestedArticles: any[];
+  grantTypes: any[];
+  grantTypeControl = new UntypedFormControl('');
+  public grantStatus: { title: string; des: string };
   suggested_specialists_count: number;
   suggested_articles_count: number;
+  grantId: any;
   htmlContent: string = '';
   sanitizedHtml: SafeHtml;
   grant_type: any = 0;
+  isLoading: boolean = false;
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private service: CompanyService,
+    private adminService: AdminService,
     private sanitizer: DomSanitizer,
     private location: Location
   ) {}
   ngOnInit(): void {
+    this.grantId = this.route.snapshot.paramMap.get('id');
     this.grantDetails();
   }
   leave() {
     this.location.back();
+  }
+  getGrantType() {
+    if (this.grantTypes) return;
+    this.isLoading = true;
+    this.service.getGrantType().subscribe((res) => {
+      this.grantTypes = res.data;
+      this.isLoading = false;
+    });
+  }
+  selectType() {
+    const previousType = this.grantDetail.grant_type || '';
+    this.isLoading = true;
+    this.adminService
+      .assignTypeToGrant(this.grantTypeControl.value, this.grantId)
+      .subscribe({
+        next: (res) => {
+          this.isLoading = false;
+        },
+        error: () => {
+          this.isLoading = false;
+          this.grantTypeControl.setValue(previousType);
+        },
+      });
   }
   articleDetails(id) {
     this.router.navigate(['company/article-details', id]);
@@ -62,10 +93,12 @@ export class AdminGrantDetailsComponent implements OnInit {
   }
   grantDetails() {
     const id = this.route.snapshot.paramMap.get('id');
-    this.service.getGrantDetails(id).subscribe((res) => {
+    this.service.getGrantDetailsAdmin(id).subscribe((res) => {
       this.grantDetail = res.data;
       this.htmlContent = this.grantDetail.details;
       this.sanitizeHtml();
+      console.log(res.data.status);
+      this.handleStatus(res.data.status);
       if (res.data.grant_type === '-') this.grant_type = 0;
       else this.grant_type = res.data.grant_type;
       this.suggestedSpecialists = res.suggested_specialists;
@@ -87,6 +120,27 @@ export class AdminGrantDetailsComponent implements OnInit {
         return 'active';
       default:
         return '';
+    }
+  }
+  handleStatus(status: number): void {
+    switch (status) {
+      case 0:
+        this.grantStatus = {
+          title: 'pending-grant',
+          des: 'grant-pending',
+        };
+        break;
+      case 1:
+        this.grantStatus = {
+          title: 'active-grant',
+          des: 'grant-activated',
+        };
+        break;
+      default:
+        this.grantStatus = {
+          title: '',
+          des: '',
+        };
     }
   }
 }

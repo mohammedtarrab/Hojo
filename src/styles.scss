@@ -210,6 +210,9 @@ label {
   .pb-8 {
     padding-bottom: 0.5rem !important;
   }
+  .pr-1 {
+    padding-right: 1rem !important;
+  }
   .mr-5 {
     margin-right: 5px !important;
   }
@@ -228,6 +231,12 @@ label {
   }
   .p-r {
     position: relative;
+  }
+  .p-1 {
+    padding: 1.5rem;
+  }
+  .p {
+    padding: 1rem;
   }
   .list-grid {
     width: 100%;

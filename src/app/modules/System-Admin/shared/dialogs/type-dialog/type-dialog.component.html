@@ -1,0 +1,47 @@
+<div class="replay">
+  <div class="header s-b">
+    <h1 class="heading">
+      {{
+        data.type === "edit"
+          ? ("admin.edit-type" | translate)
+          : ("admin.add-type" | translate)
+      }}
+    </h1>
+    <button (click)="cancel()" class="no-decor">
+      <mat-icon svgIcon="close_white"></mat-icon>
+    </button>
+  </div>
+  <div class="container">
+    <div class="replay-comment">
+      <label style="font-weight: bold">{{
+        "admin.type-name" | translate
+      }}</label>
+      <mat-form-field appearance="outline">
+        <input
+          matInput
+          type="text"
+          (keydown.enter)="TypeEvent()"
+          [placeholder]="
+            data.type === 'add' ? ('admin.add-type-name' | translate) : ''
+          "
+          [formControl]="data.controlname"
+        />
+        <mat-error>
+          <app-error-viewer [control]="data.controlname"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="actions d-f">
+      <button class="cancel no-decor" (click)="cancel()" mat-button>
+        {{ "admin.cancle" | translate }}
+      </button>
+      <button class="replay-btn" (click)="TypeEvent()" mat-stroked-button>
+        {{
+          data.type === "edit"
+            ? ("admin.edit" | translate)
+            : ("admin.add" | translate)
+        }}
+      </button>
+    </div>
+  </div>
+</div>

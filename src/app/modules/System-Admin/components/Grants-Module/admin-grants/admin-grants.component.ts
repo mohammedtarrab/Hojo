@@ -12,14 +12,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
-import {
-  area,
-  city,
-  industry,
-  statusAdmin,
-} from 'src/app/shared/constant/filter.constant';
+import { statusAdmin } from 'src/app/shared/constant/filter.constant';
 import { StatusComponent } from '../../../shared/cell-renderer/status/status.component';
-import { ActionComponent } from '../../../shared/cell-renderer/action/action.component';
 
 @Component({
   selector: 'app-admin-grants',
@@ -37,6 +31,7 @@ export class AdminGrantsComponent extends AgGridParent implements OnInit {
   gridApis: GridApi; // Ensure this is of type GridApi
   api: GridApi; // Ensure this is of type GridApi
   gridWidth: number;
+  grants_count: any;
   gridColumnApi: any;
   listOfInputs = {
     name: {
@@ -131,6 +126,7 @@ export class AdminGrantsComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
+        this.grants_count = res.grants_count;
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

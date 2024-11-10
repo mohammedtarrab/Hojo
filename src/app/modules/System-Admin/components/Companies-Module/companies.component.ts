@@ -37,6 +37,7 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   gridApis: GridApi; // Ensure this is of type GridApi
   api: GridApi; // Ensure this is of type GridApi
   gridWidth: number;
+  companiesCount: any;
   gridColumnApi: any;
   listOfInputs = {
     name: {
@@ -107,7 +108,7 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
     ];
     this.gridOptions = {
       rowSelection: 'single',
-      
+
       onGridReady: (e) => {
         this.api = e.api;
         e.api.sizeColumnsToFit();
@@ -156,6 +157,7 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
+        this.companiesCount = res.companies_count;
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

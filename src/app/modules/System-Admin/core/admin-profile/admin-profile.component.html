@@ -1,0 +1,57 @@
+<div class="spinner" *ngIf="profileDetails === null">
+  <mat-spinner diameter="50"></mat-spinner>
+</div>
+<div class="profile-container" *ngIf="profileDetails !== null">
+  <div class="profile-header">
+    <div class="profile-def">
+      <img class="profile-image" [src]="profileDetails.image" />
+      <h4 class="name">
+        {{ profileDetails.name }}
+      </h4>
+      <h5 class="email">
+        {{ profileDetails.email }}
+      </h5>
+    </div>
+  </div>
+
+  <div class="language-toggle">
+    <button
+      class="language-btn"
+      (click)="changeLang('en')"
+      style="border-right: 0"
+      [ngClass]="{ active: activeLanguage === 'en' }"
+      mat-stroked-button
+    >
+      {{'admin.english' | translate}}
+    </button>
+    <button
+      class="language-btn"
+      [ngClass]="{ active: activeLanguage === 'jp' }"
+      (click)="changeLang('jp')"
+      mat-stroked-button
+    >
+    {{'admin.japan' | translate}}
+    </button>
+  </div>
+  <!-- <div class="employee-info">
+    <ul class="concat-info shared">
+      <li>
+        <mat-icon class="email" svgIcon="email"></mat-icon>
+        <span>{{ profileDetails.email }}</span>
+      </li>
+    </ul>
+  </div> -->
+
+  <div class="profile-actions">
+    <button (click)="logout()" mat-button class="logout-btn no-decor">
+      <i class="material-icons">exit_to_app</i> {{'admin.logout' | translate}}
+    </button>
+    <button
+      (click)="navigateToEditProfile('edit-profile')"
+      mat-button
+      class="edit-btn no-decor"
+    >
+      <i class="material-icons">edit</i> {{ "admin.edit-profile" | translate }}
+    </button>
+  </div>
+</div>
