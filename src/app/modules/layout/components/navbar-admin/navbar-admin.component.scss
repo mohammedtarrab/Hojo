@@ -1,6 +1,7 @@
 .navbar {
   display: flex;
   justify-content: space-between;
+  padding: 0 4rem;
   align-items: center;
   background-color: var(--main-color);
   color: white;
@@ -8,21 +9,15 @@
 }
 
 /* Hamburger Menu Icon */
-.navbar .menu-icon {
-  font-size: 24px;
-  padding-left: 2rem;
-  cursor: pointer;
-}
 
 /* Right Icons (Notification and Profile) */
 .navbar .right-icons {
   display: flex;
-  gap: 20px;
-  padding-right: 2rem;
+  gap: 1.5rem;
 }
 
-.navbar .right-icons i {
-  font-size: 24px;
+mat-icon {
+  scale: 1;
   cursor: pointer;
 }
 .active {

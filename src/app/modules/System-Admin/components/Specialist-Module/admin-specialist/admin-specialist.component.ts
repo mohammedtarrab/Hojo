@@ -38,6 +38,7 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
   api: GridApi;
   gridWidth: number;
   gridColumnApi: any;
+  specialist_count: any;
   listOfInputs = {
     name: {
       name: 'name',
@@ -137,6 +138,7 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
+        this.specialist_count = res.specialist_count
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

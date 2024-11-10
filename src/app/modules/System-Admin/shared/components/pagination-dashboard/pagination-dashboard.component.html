@@ -1,0 +1,61 @@
+<div class="container-pagination s-b p">
+  <div class="total">
+    <span class="count share"
+      >{{ count ? count : 0 + " " }} {{ "admin." + module | translate }}</span
+    >
+    <span class="platform share">{{
+      " " + ("admin.on-platform" | translate)
+    }}</span>
+  </div>
+  <div class="pagination-controllers">
+    <div class="pages">
+      <div class="arrow">
+        <button (click)="goToPrevPage()" class="arrow-btn">
+          <mat-icon
+            svgIcon="previous"
+            class="arrow-icons"
+            color="accent"
+          ></mat-icon>
+          <!-- <span>{{ "previous" | translate }}</span> -->
+        </button>
+      </div>
+      <div class="pages-button">
+        <button
+          *ngFor="let page of arr; let i = index"
+          (click)="goToPage(page)"
+          [ngClass]="{
+            active: page === paginationConfig?.current_page,
+            page: true
+          }"
+        >
+          {{ page }}
+        </button>
+
+        <!-- Render ellipses as plain text if there is a gap -->
+        <ng-container>
+          <span *ngIf="arr.length !== 0">...</span>
+          <button
+            *ngFor="let page of latestPages"
+            (click)="goToPage(page)"
+            [ngClass]="{
+              active: page === paginationConfig?.current_page,
+              page: true
+            }"
+          >
+            {{ page }}
+          </button>
+        </ng-container>
+      </div>
+      <div class="arrow">
+        <button (click)="goToNextPage()" class="arrow-btn">
+          <!-- <span>{{ "next" | translate }}</span> -->
+          <mat-icon
+            svgIcon="next"
+            class="arrow-icons"
+            color="accent"
+          ></mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

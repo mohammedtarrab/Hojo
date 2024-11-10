@@ -16,7 +16,7 @@ import { AdminService } from '../../../admin-service.service';
 @Component({
   selector: 'app-reject',
   templateUrl: './reject.component.html',
-  styleUrls: ['./reject.component.scss']
+  styleUrls: ['./reject.component.scss'],
 })
 export class RejectComponent {
   text = 'are-you-sure-you-want-to-reject';
@@ -38,12 +38,16 @@ export class RejectComponent {
 
   ngOnInit(): void {}
   accept() {
-    this.service.rejectUser(this.data.id).subscribe(() => {
-      this.dialogRef.close(true);
-    });
+    if (this.data.email !== 'article')
+      this.service.rejectUser(this.data.id).subscribe(() => {
+        this.dialogRef.close(true);
+      });
+    else
+      this.service.rejectArticle(this.data.id).subscribe(() => {
+        this.dialogRef.close(true);
+      });
   }
   onCancel() {
     this.dialogRef.close(false);
   }
-
 }

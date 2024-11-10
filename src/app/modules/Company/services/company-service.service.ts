@@ -66,6 +66,15 @@ export class CompanyService {
     const url = this.endPoint.createUrlWithPathVariables('grants/detail', [id]);
     return this.http.get(url);
   }
+  
+  getGrantDetailsAdmin(id) {
+    const url = this.endPoint.createUrlWithPathVariables('show/grant', [id]);
+    return this.http.get(url);
+  }
+  getGrantType() {
+    const url = this.endPoint.createUrl('grant/types/list');
+    return this.http.get(url, { headers: { skip: 'true' } });
+  }
   footerReached$ = new BehaviorSubject<boolean>(false);
 
   setFooterReached(value: boolean) {

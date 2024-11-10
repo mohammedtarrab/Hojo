@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AdminLayouteComponent } from './admin-layoute.component';
 import { CompaniesComponent } from './components/Companies-Module/companies.component';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { CompanyDetailsComponent } from './components/Companies-Module/company-details/company-details.component';
@@ -11,6 +10,10 @@ import { AdminSpecialistDetailsComponent } from './components/Specialist-Module/
 import { AdminArticleDetailsComponent } from './components/Articles-Module/admin-article-details/admin-article-details.component';
 import { AdminGrantsComponent } from './components/Grants-Module/admin-grants/admin-grants.component';
 import { AdminGrantDetailsComponent } from './components/Grants-Module/admin-grant-details/admin-grant-details.component';
+import { IndustriesComponent } from './components/Industries-Module/industries/industries.component';
+import { GrantTypesComponent } from './components/Grants_Types-Module/grant-types/grant-types.component';
+import { EditProfileComponent } from 'src/app/shared/components/edit-profile/edit-profile.component';
+import { AdminEditProfileComponent } from './shared/components/admin-edit-profile/admin-edit-profile.component';
 //dashboard
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.dashboard, pathMatch: 'full' },
@@ -33,7 +36,7 @@ const routes: Routes = [
         },
       },
       {
-        path:`${availableRoutes.companies}/:id`,
+        path: `${availableRoutes.companies}/:id`,
         component: CompanyDetailsComponent,
         data: {
           breadcrumb: availableRoutes.companyDetails,
@@ -52,7 +55,7 @@ const routes: Routes = [
         data: { breadcrumb: availableRoutes.specialistDetails },
       },
       {
-        path:availableRoutes.articles, // Dynamic route for company detail
+        path: availableRoutes.articles, // Dynamic route for company detail
         component: AdminArticlesComponent,
         data: { breadcrumb: availableRoutes.articles },
       },
@@ -62,14 +65,29 @@ const routes: Routes = [
         data: { breadcrumb: availableRoutes.artilceDetails },
       },
       {
-        path:availableRoutes.grants, // Dynamic route for company detail
-        component: AdminGrantsComponent,  
+        path: availableRoutes.grants, // Dynamic route for company detail
+        component: AdminGrantsComponent,
         data: { breadcrumb: availableRoutes.grants },
       },
       {
         path: `${availableRoutes.grants}/:id`, // Dynamic route for company detail
         component: AdminGrantDetailsComponent,
         data: { breadcrumb: availableRoutes.grantDetails },
+      },
+      {
+        path: availableRoutes['grants-types'], // Dynamic route for company detail
+        component: GrantTypesComponent,
+        data: { breadcrumb: availableRoutes['grants-types'] },
+      },
+      {
+        path: availableRoutes.industries, // Dynamic route for company detail
+        component: IndustriesComponent,
+        data: { breadcrumb: availableRoutes.industries },
+      },
+      {
+        path: 'edit-profile-admin', // Dynamic route for company detail
+        component: AdminEditProfileComponent,
+        data: { breadcrumb: 'edit-profile' },
       },
     ],
   },

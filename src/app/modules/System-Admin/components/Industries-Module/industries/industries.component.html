@@ -1,1 +1,19 @@
-<p>industries works!</p>
+<div *ngIf="hasTags; else noTags" class="industries p-1">
+  <h1 class="title pb-1">{{ "admin.industries" | translate }}</h1>
+  <div class="tags-content">
+    <div class="tags">
+      <span class="tag-name" *ngFor="let tag of tags">{{ tag.name }}</span>
+    </div>
+  </div>
+  <div class="industry-count-container">
+    <span class="count share"
+      >{{ industry_count + " " }} {{ "admin.industry" | translate }}</span
+    >
+    <span class="platform share">{{
+      " " + ("admin.on-platform" | translate)
+    }}</span>
+  </div>
+</div>
+<ng-template #noTags>
+  <p class="no-tag p-1">#{{ "admin.no-tags-available" | translate }}</p>
+</ng-template>

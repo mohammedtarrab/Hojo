@@ -33,5 +33,11 @@
       >
       </ag-grid-angular>
     </div>
+    <app-pagination-dashboard
+      (newData)="updatePage($event)"
+      [paginationConfig]="paginationConfig"
+      [count]="companiesCount"
+      [module]="'companies'"
+    ></app-pagination-dashboard>
   </mat-drawer-content>
 </mat-drawer-container>

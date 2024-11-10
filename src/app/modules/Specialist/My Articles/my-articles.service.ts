@@ -43,6 +43,10 @@ export class MyArticleService {
     this.url = this.endpoint.createUrlWithPathVariables('blog/show', [id]);
     return this.http.get(this.url);
   }
+  getArticleDetailAdmin(id) {
+    this.url = this.endpoint.createUrlWithPathVariables('article/details', [id]);
+    return this.http.get(this.url);
+  }
   updateArticleDetail(id, updateArticle) {
     this.url = this.endpoint.createUrlWithPathVariables('article/update', [id]);
     return this.http.put(this.url, updateArticle);

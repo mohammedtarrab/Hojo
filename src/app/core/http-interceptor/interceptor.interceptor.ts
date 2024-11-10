@@ -128,7 +128,7 @@ export class AuthInterceptorService
               // }
 
               if (error.status === 401) {
-                this.authenticationService.logout();
+                this.authenticationService.clear();
               }
 
               if (error.status === 500) {

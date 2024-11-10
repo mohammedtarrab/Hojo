@@ -18,7 +18,7 @@ export class AuthService {
   filter: any;
   skip = { headers: { skip: 'true' } };
   user = new BehaviorSubject<any | null>(null);
-  user$ = new Subject<void>().asObservable()
+  user$ = new Subject<void>().asObservable();
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
@@ -89,7 +89,7 @@ export class AuthService {
       (qs: QueryStringParameters) => {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
-            if (key === 'order'&&params[key]) qs.push(key, params[key]);
+            if (key === 'order' && params[key]) qs.push(key, params[key]);
             if (params[key] && key !== 'page' && key !== 'order') {
               qs.push(`filter[${key}]`, params[key]);
             }
@@ -117,21 +117,36 @@ export class AuthService {
     const url = this.endPoint.createUrl('login');
     return this.http.post(url, loginData);
   }
-
-  logout() {
+  clear() {
     this.user.next(null);
     localStorage.clear();
     sessionStorage.clear();
     this.dialog.closeAll();
     this.router.navigate(['guest/home']);
-    // this.logoutApi().subscribe({
-    //   next: () => {
-    //   },
-    // });
+  }
+  logout() {
+    // this.user.next(null);
+    // localStorage.clear();
+    // sessionStorage.clear();
+    // this.dialog.closeAll();
+    // this.router.navigate(['guest/home']);
+    this.logoutApi().subscribe({
+      next: () => {
+        this.user.next(null);
+        localStorage.clear();
+        sessionStorage.clear();
+        this.dialog.closeAll();
+        this.router.navigate(['guest/home']);
+        return;
+      },
+      error: () => {
+        return;
+      },
+    });
   }
   logoutApi() {
     const url = this.endPoint.createUrl('logout');
-    return this.http.post(url, { headers: { skip: 'true' } });
+    return this.http.post(url, '', { headers: { skip: 'true' } });
   }
   signup(userData) {
     const url = this.endPoint.createUrl('register');
@@ -166,11 +181,19 @@ export class AuthService {
       ? this.http.get(url, { headers: { skip: 'true' } })
       : this.http.get(url);
   }
+  getUserAdminDetails() {
+    const url = this.endPoint.createUrl(`system/admin/profile`);
+    return this.http.get(url);
+  }
   savedUserDetails(userDetails, id) {
     const url = this.endPoint.createUrlWithPathVariables(
       `${this.userType}/update/profile`,
       [id]
     );
+    return this.http.post(url, userDetails);
+  }
+  savedUserAdminDetails(userDetails, id) {
+    const url = this.endPoint.createUrl(`systemadmin/update/profile`);
     return this.http.post(url, userDetails);
   }
   deleteSavedArticle(info) {

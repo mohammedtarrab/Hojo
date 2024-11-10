@@ -1,5 +1,41 @@
 <div *ngIf="grantDetail" class="grant-details-container">
   <div class="header">
+    <div
+      class="article-status-container"
+      [ngClass]="statusClass(grantDetail.status)"
+    >
+      <div class="status-grant">
+        <label class="article-status-label">{{
+          "admin." + grantStatus.title | translate
+        }}</label>
+        <p class="description">
+          {{ "admin." + grantStatus.des | translate }}
+        </p>
+      </div>
+      <div *ngIf="grantDetail.status === 0" class="select-type">
+        <p>{{ "admin.grant-type" | translate }}:</p>
+        <mat-form-field appearance="outline" (click)="getGrantType()">
+          <mat-select
+            #selectDropdown
+            [formControl]="grantTypeControl"
+            (selectionChange)="selectType()"
+            md-container-class="dropDown-overlay"
+            panelClass="dropDown-overlay"
+          >
+            <mat-option value="">-Any-</mat-option>
+            <mat-option *ngFor="let grant of grantTypes" [value]="grant.id">
+              {{ grant?.name }}
+            </mat-option>
+          </mat-select>
+          <mat-spinner
+            [diameter]="20"
+            class="input-spinner"
+            *ngIf="isLoading"
+            matSuffix
+          ></mat-spinner>
+        </mat-form-field>
+      </div>
+    </div>
     <div class="header-container-contnent d-f mb-8">
       <h1 class="heading">{{ grantDetail.title }}</h1>
     </div>
@@ -217,7 +253,7 @@
           </div>
           <a
             class="link"
-            [routerLink]="['/company/all-specialists']"
+            [routerLink]="['/dashboard/specialists']"
             [queryParams]="{ grant_type: grant_type }"
           >
             {{ "admin.see-more-specialists" | translate }}
@@ -251,7 +287,7 @@
               </p>
             </div>
           </div>
-          <a class="link" href="company/blogs">
+          <a class="link" href="dashboard/articles">
             {{ "admin.see-more-articles" | translate }}
           </a>
         </div>

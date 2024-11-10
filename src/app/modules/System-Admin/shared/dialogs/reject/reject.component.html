@@ -6,9 +6,12 @@
       {{ "admin." + "reject" | translate }}
       {{ "admin." + data?.email | translate }}
     </h1>
-    <p>
+    <p *ngIf="data.email!=='article'">
       {{ "admin." + text | translate }} <span>{{ data?.name }} </span>
-      <span>{{ "admin.as-a-" + data?.email + "-user" | translate }}</span>
+      <span >{{ "admin.as-a-" + data?.email + "-user" | translate }}</span>
+    </p>
+    <p *ngIf="data.email==='article'">
+      {{ "admin.reject-article-msg"  | translate }} 
     </p>
   </div>
   <div class="actions">
