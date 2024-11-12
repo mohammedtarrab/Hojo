@@ -233,7 +233,27 @@
     "active-message": "The grant has been activated.",
     "type_name": "Type Name",
     "number_of_grants": "Number of grants",
-    "on-platform": "on the Platform"
+    "active-user": "Active User",
+    "pending-user": "Pending User",
+    "all-user": "All User",
+    "on-platform": "on the Platform",
+    "overall-statistics": "Overall Statistics",
+    "company-user": "Company Users",
+    "specialis-user": "Specialist User",
+    "grants-user": "Active Grants",
+    "published-user": "Published Articles",
+    "1⽉": "Jan",
+    "2⽉": "Feb",
+    "3⽉": "Mar",
+    "4⽉": "Apr",
+    "5⽉": "May",
+    "6⽉": "Jun",
+    "7⽉": "Jul",
+    "8⽉": "Aug",
+    "9⽉": "Sep",
+    "10⽉": "Oct",
+    "11⽉": "Nov",
+    "12⽉": "Dec"
   },
   "overlay": {
     "message": "No Data To Show"

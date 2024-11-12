@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { CompaniesComponent } from './components/Companies-Module/companies.component';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { CompanyDetailsComponent } from './components/Companies-Module/company-details/company-details.component';
-import { DashboardComponent } from './components/Dashboard/dashboard/dashboard.component';
+import { DashboardComponent } from './components/Dashboard/dashboard.component';
 import { AdminSpecialistComponent } from './components/Specialist-Module/admin-specialist/admin-specialist.component';
 import { AdminArticlesComponent } from './components/Articles-Module/admin-articles/admin-articles.component';
 import { AdminSpecialistDetailsComponent } from './components/Specialist-Module/admin-specialist-details/admin-specialist-details.component';

@@ -1,0 +1,19 @@
+<!-- <div *ngIf="dashboardStatistcs" class="dashboard-container">
+  <div *ngIf="overall" class="overall">
+    <overall-statistics [overall]="overall"></overall-statistics>
+  </div>
+  <div class="chart">
+    <div class="doughnut-chart">
+      <doughnut-char
+        *ngIf="users_management"
+        [users_management]="users_management"
+      ></doughnut-char>
+    </div>
+    <div *ngIf="userMonths.length !== 0" class="bar-char">
+      <bar-char [userMonths]="userMonths"></bar-char>
+    </div>
+  </div>
+</div> -->
+<div *ngIf="articles_management" class="line-char">
+  <line-char [articlesManagement]="articles_management"></line-char>
+</div>

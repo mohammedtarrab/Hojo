@@ -168,4 +168,8 @@ export class AdminService {
     this.url = this.endpoint.createUrlWithPathVariables('reject/article', [id]);
     return this.http.post(this.url);
   }
+  dashboard(){
+    this.url = this.endpoint.createUrl('statistcs')
+    return this.http.get(this.url)
+  }
 }

@@ -1,0 +1,63 @@
+<div class="user-management-statistics">
+  <div class="user_managment-char">
+    <canvas
+      baseChart
+      [data]="donutChartData"
+      [type]="'doughnut'"
+      [options]="donutChartOptions"
+    >
+    </canvas>
+  </div>
+  <div class="details">
+    <div class="count-user">
+      <div class="value">
+        <h1>{{users_management.active_users.active_company}}</h1>
+        <p>{{'admin.active-user' | translate}}</p>
+      </div>
+    </div>
+    <div class="count-user">
+      <div class="value">
+        <h1>{{users_management.pending_users}}</h1>
+        <p>{{'admin.pending-user' | translate}}</p>
+      </div>
+    </div>
+    <div style="border-bottom: 0" class="count-user">
+      <div class="value">
+        <h1>{{users_management.all_users}}</h1>
+        <p>{{'admin.all-user' | translate}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="user-management-statistics">
+  <div class="user_managment-char">
+    <canvas
+      baseChart
+      [data]="donutChartData"
+      [type]="'doughnut'"
+      [options]="donutChartOptions"
+    >
+    </canvas>
+  </div>
+  <div class="details">
+    <div class="count-user">
+      <div class="value">
+        <h1>23</h1>
+        <p>active user</p>
+      </div>
+    </div>
+    <div class="count-user">
+      <div class="value">
+        <h1>23</h1>
+        <p>active user</p>
+      </div>
+    </div>
+    <div style="border-bottom: 0" class="count-user">
+      <div class="value">
+        <h1>23</h1>
+        <p>active user</p>
+      </div>
+    </div>
+  </div>
+</div>

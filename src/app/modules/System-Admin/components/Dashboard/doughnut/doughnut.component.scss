@@ -1,0 +1,40 @@
+:host {
+  color: var(--title-heading);
+}
+.user-management-statistics {
+  display: flex;
+  border: 1px solid var(--white-light);
+  margin: 2rem;
+  max-width: 530px;
+  .user_managment-char {
+    display: block;
+    width: 300px;
+    padding: 1rem;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-left: 1px solid var(--white-light);
+    .count-user {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 1px solid var(--white-light);
+      height: 100%;
+      .value {
+        h1 {
+          letter-spacing: 0.11px;
+          font-size: 22px;
+          font-weight: 900;
+          padding-bottom: 12px;
+        }
+        p {
+          letter-spacing: 0.07px;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
