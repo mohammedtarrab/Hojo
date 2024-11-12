@@ -29,15 +29,14 @@ export class AdminProfileComponent implements OnInit {
     this.activeLanguage = this.translate.currentLang;
   }
   ngOnInit(): void {
-    console.log('hello');
     this.userDetails();
   }
   changeLang(language: string): void {
+    this.translate.use(language);
+    localStorage.setItem('lang', language);
     this.activeLanguage = language;
-    let lang = this.translate.currentLang;
-    lang === 'jp' ? (lang = 'en') : (lang = 'jp');
-    this.translate.use(lang);
-    localStorage.setItem('lang', lang);
+    // let lang = this.translate.currentLang;
+    // lang === 'jp' ? (lang = 'en') : (lang = 'jp');
   }
   logout() {
     this.dialog

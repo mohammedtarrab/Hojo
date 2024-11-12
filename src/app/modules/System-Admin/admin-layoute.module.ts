@@ -28,7 +28,14 @@ import { TypeDialogComponent } from './shared/dialogs/type-dialog/type-dialog.co
 import { AdminProfileComponent } from './core/admin-profile/admin-profile.component';
 import { AdminEditProfileComponent } from './shared/components/admin-edit-profile/admin-edit-profile.component';
 import { PaginationDashboardComponent } from './shared/components/pagination-dashboard/pagination-dashboard.component';
+import { DashboardComponent } from './components/Dashboard/dashboard.component';
 import { PublishDialogComponent } from './shared/dialogs/publish-dialog/publish-dialog.component';
+import { DoughnutComponent } from './components/Dashboard/doughnut/doughnut.component';
+import { LineCharComponent } from './components/Dashboard/line-char/line-char.component';
+import { BarCharComponent } from './components/Dashboard/bar-char/bar-char.component';
+import { OverallStatisticsComponent } from './components/Dashboard/overall-statistics/overall-statistics.component';
+import { NgChartsModule } from 'ng2-charts'; // for ng2-charts version 2.x or 3.x
+
 @NgModule({
   declarations: [
     CompaniesComponent,
@@ -56,13 +63,19 @@ import { PublishDialogComponent } from './shared/dialogs/publish-dialog/publish-
     AdminProfileComponent,
     AdminEditProfileComponent,
     PaginationDashboardComponent,
-    PublishDialogComponent
+    PublishDialogComponent,
+    DashboardComponent,
+    DoughnutComponent,
+    LineCharComponent,
+    BarCharComponent,
+    OverallStatisticsComponent,
   ],
   imports: [
     CommonModule,
     AdminLayouteRoutingModule,
     SharedModule,
     AgGridModule,
+    NgChartsModule,
   ],
   exports: [SharedModule, AgGridModule],
 })
