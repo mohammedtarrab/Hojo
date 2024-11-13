@@ -30,7 +30,6 @@ export class LineCharComponent implements AfterViewInit, OnInit {
   }
   ngAfterViewInit() {
     setTimeout(() => {
-      console.log(this.articleCtx); // Should now be defined
       if (this.articleCtx) {
         this.drawCharts();
       } else {
@@ -66,11 +65,12 @@ export class LineCharComponent implements AfterViewInit, OnInit {
             suggestedMin: 0,
             suggestedMax: 100,
             ticks: {
-              stepSize: 25, 
+              stepSize: 25,
             },
           },
           x: {
             display: true,
+
             grid: {
               display: true,
               drawTicks: true,
@@ -80,20 +80,21 @@ export class LineCharComponent implements AfterViewInit, OnInit {
       },
       data: {
         labels: months,
+
         datasets: [
           {
             type: 'line',
             label: this.translate.instant('admin.article'),
             data: this.articlesMonthes,
-            backgroundColor: '#1c2d5b',
+            backgroundColor: 'rgba(28, 45, 91, 0.2)', 
             borderColor: '#1c2d5d',
-            pointBackgroundColor:'#FFFFFF',
-            pointBorderColor:'#1c2d5d',
-            pointHoverBorderColor:'#1c2d5b',
-            pointBorderWidth:2,
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#1c2d5d',
+            pointHoverBorderColor: '#1c2d5b',
+            pointBorderWidth: 2,
             borderWidth: 2,
             fill: true,
-            tension: 0.3,
+            // tension: 0.3,
           },
         ],
       },

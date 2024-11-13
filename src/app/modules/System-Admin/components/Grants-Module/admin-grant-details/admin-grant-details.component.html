@@ -2,7 +2,7 @@
   <div class="header">
     <div
       class="article-status-container"
-      [ngClass]="statusClass(grantDetail.status)"
+      [ngClass]="grantStatus.status"
     >
       <div class="status-grant">
         <label class="article-status-label">{{
@@ -12,13 +12,15 @@
           {{ "admin." + grantStatus.des | translate }}
         </p>
       </div>
-      <div *ngIf="grantDetail.status === 0" class="select-type">
+      <!-- *ngIf="grantDetail.status === 0" -->
+      <div  class="select-type">
         <p>{{ "admin.grant-type" | translate }}:</p>
-        <mat-form-field appearance="outline" (click)="getGrantType()">
+        <!-- (click)="getGrantType()" -->
+        <mat-form-field appearance="outline" >
           <mat-select
             #selectDropdown
             [formControl]="grantTypeControl"
-            (selectionChange)="selectType()"
+            (selectionChange)="selectType($event)"
             md-container-class="dropDown-overlay"
             panelClass="dropDown-overlay"
           >
@@ -251,11 +253,7 @@
               </p>
             </div>
           </div>
-          <a
-            class="link"
-            [routerLink]="['/dashboard/specialists']"
-            [queryParams]="{ grant_type: grant_type }"
-          >
+          <a class="link" [routerLink]="['/dashboard/specialists']">
             {{ "admin.see-more-specialists" | translate }}
           </a>
         </div>

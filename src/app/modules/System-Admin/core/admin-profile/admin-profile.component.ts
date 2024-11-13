@@ -53,9 +53,6 @@ export class AdminProfileComponent implements OnInit {
     const user_type = this.UserType.user_type;
     const user_id = this.UserType.id;
     this.auth.dialog.closeAll();
-    console.log(
-      this.auth.router.navigate([`dashbaord/${component}/${user_id}`])
-    );
     this.auth.router.navigate(['dashboard/edit-profile-admin']);
   }
   get UserType() {

@@ -1,11 +1,21 @@
-<div  class="actions j-c">
-  <ng-container *ngIf="params.data.status === 0">
-    <button [matTooltip]="'admin.reject' | translate" (click)="accept()" class="accept no-decor">
-      <mat-icon svgIcon="articles-admin"></mat-icon>
+<div class="actions j-c">
+  <ng-container *ngIf="showCell">
+    <button
+      class="no-decor"
+      [matTooltip]="'admin.accept' | translate"
+      (click)="accept()"
+      class="edit no-decor"
+    >
+      <mat-icon svgIcon="true"></mat-icon>
     </button>
-    <button [matTooltip]="'admin.accept' | translate" (click)="reject()" class="reject no-decor">
-      <mat-icon svgIcon="articles-admin"></mat-icon>
+    <button
+      class="no-decor"
+      [matTooltip]="'admin.reject' | translate"
+      (click)="reject()"
+      class="delete no-decor"
+    >
+      <mat-icon svgIcon="close"></mat-icon>
     </button>
   </ng-container>
-  <span *ngIf="params.data.status !== 0">-</span>
+  <span *ngIf="!showCell">-</span>
 </div>

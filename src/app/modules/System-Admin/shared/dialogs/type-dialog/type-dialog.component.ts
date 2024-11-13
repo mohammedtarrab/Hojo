@@ -21,7 +21,6 @@ export class TypeDialogComponent {
       return;
     }
     const name = this.data.controlname.value;
-    console.log(name);
     if (this.data.type === 'add') {
       this.dialogRef.close(true)
       // this.service.addGrantType(name).subscribe((res) => {});

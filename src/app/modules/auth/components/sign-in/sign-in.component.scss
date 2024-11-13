@@ -1,4 +1,5 @@
-@use '../../../../../assets/styles/_mixins' as mixins;
+@use "../../../../../assets/styles/_mixins" as mixins;
+
 .container {
   display: grid;
   grid-template-columns: 0.6fr 1fr;
@@ -93,8 +94,8 @@
             .check {
               color: #242a25;
               transform: translateX(-11px);
-              .mdc-form-field{
-                label{
+              .mdc-form-field {
+                label {
                   padding: 0 !important;
                 }
               }
@@ -132,6 +133,26 @@
           font-weight: bold;
           padding: 1.4rem 2rem;
           font-size: 1rem;
+          ::ng-deep mat-spinner {
+            .mdc-circular-progress__indeterminate-container {
+              background-color: #eee !important;
+              .mdc-circular-progress__spinner-layer {
+                .mdc-circular-progress__circle-left {
+                  svg circle {
+                    stroke: #1c2d5b !important;
+                    stroke-width: 15% !important;
+                  }
+                }
+                .mdc-circular-progress__circle-right {
+                  svg circle {
+                    stroke: #498353 !important;
+                    stroke-width: 15% !important;
+                  }
+                }
+              }
+            }
+            // .mdc-circular-progress--indeterminate
+          }
         }
       }
     }

@@ -16,8 +16,8 @@ export class DeleteGrantTypeDialogComponent {
 
   onDelete(): void {
     this.service.deleteGrantType(this.data.id).subscribe({
-      next: () => {
-        this.dialogRef.close(true);
+      next: (res) => {
+        this.dialogRef.close(res.grant_type_count);
       },
       error: () => {
         this.dialogRef.close(false);

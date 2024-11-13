@@ -1,3 +1,4 @@
+<h1 class="title">{{ "admin.user-static" | translate }}</h1>
 <div class="user-management-statistics">
   <div class="user_managment-char">
     <canvas
@@ -11,52 +12,53 @@
   <div class="details">
     <div class="count-user">
       <div class="value">
-        <h1>{{users_management.active_users.active_company}}</h1>
-        <p>{{'admin.active-user' | translate}}</p>
+        <h1>{{ users_management.active_users.active_all }}</h1>
+        <p>{{ "admin.active-user" | translate }}</p>
       </div>
     </div>
     <div class="count-user">
       <div class="value">
-        <h1>{{users_management.pending_users}}</h1>
-        <p>{{'admin.pending-user' | translate}}</p>
+        <h1>{{ users_management.pending_users }}</h1>
+        <p>{{ "admin.pending-user" | translate }}</p>
       </div>
     </div>
     <div style="border-bottom: 0" class="count-user">
       <div class="value">
-        <h1>{{users_management.all_users}}</h1>
-        <p>{{'admin.all-user' | translate}}</p>
+        <h1>{{ users_management.all_users }}</h1>
+        <p>{{ "admin.all-user" | translate }}</p>
       </div>
     </div>
   </div>
 </div>
 
+<h1 class="title">{{ "admin.article-static" | translate }}</h1>
 <div class="user-management-statistics">
   <div class="user_managment-char">
     <canvas
       baseChart
-      [data]="donutChartData"
+      [data]="donutChartDataArticle"
       [type]="'doughnut'"
-      [options]="donutChartOptions"
+      [options]="donutChartOptionsArticle"
     >
     </canvas>
   </div>
   <div class="details">
     <div class="count-user">
       <div class="value">
-        <h1>23</h1>
-        <p>active user</p>
+        <h1>{{ articles_management.published_articles }}</h1>
+        <p>{{ "admin.published-articles" | translate }}</p>
       </div>
     </div>
     <div class="count-user">
       <div class="value">
-        <h1>23</h1>
-        <p>active user</p>
+        <h1>{{ articles_management.pending_articles }}</h1>
+        <p>{{ "admin.pending-article" | translate }}</p>
       </div>
     </div>
     <div style="border-bottom: 0" class="count-user">
       <div class="value">
-        <h1>23</h1>
-        <p>active user</p>
+        <h1>{{ articles_management.all_articles }}</h1>
+        <p>{{ "admin.all-articles" | translate }}</p>
       </div>
     </div>
   </div>

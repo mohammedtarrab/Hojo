@@ -11,9 +11,17 @@
     (gridReady)="gridReady($event)"
     [headerHeight]="50"
     [suppressPaginationPanel]="true"
-    [rowHeight]="25"
+    [rowHeight]="48"
     [columnDefs]="colDef"
     [context]="gridOptions.context"
   >
   </ag-grid-angular>
+  <div class="pagination">
+    <app-pagination-dashboard
+      (newData)="updatePage($event)"
+      [paginationConfig]="paginationConfig"
+      [count]="grant_type_count"
+      [module]="'grant-type'"
+    ></app-pagination-dashboard>
+  </div>
 </div>

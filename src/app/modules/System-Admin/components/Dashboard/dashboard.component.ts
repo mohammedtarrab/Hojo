@@ -24,7 +24,6 @@ export class DashboardComponent implements OnInit {
     this.userMonths = [];
     this.service.dashboard().subscribe((res) => {
       this.dashboardStatistcs = res.data;
-      console.log(this.dashboardStatistcs);
       this.users_management = res.data.users_management;
       const months = this.users_management.users_monthes;
       this.getMonths(months);
@@ -37,7 +36,6 @@ export class DashboardComponent implements OnInit {
       if (typeof months[month] === 'number') { // Check if the value is a number
         this.userMonths.push(months[month]);
       } else {
-        console.error(`Invalid value for month ${month}:`, months[month]);
       }
     }
 }

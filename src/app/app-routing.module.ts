@@ -40,7 +40,6 @@ const routes: Routes = [
   {
     path: '',
     // canActivate: [GuestGuard],
-
     loadChildren: () =>
       import('./modules/layout/layout.module').then((m) => m.LayoutModule),
   },

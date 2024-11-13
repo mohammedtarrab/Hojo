@@ -19,8 +19,11 @@ export class StatusComponent implements ICellRendererAngularComp {
   }
   get determineStatus(): string {
     const status = this.params.data.status;
-    if (status === 0) return 'pending';
-    else if(this.myParam===2) return 'published';
-    else return 'active';
+    if (this.myParam === 1) {
+      return status === 0 ? 'pending' : 'active';
+    } else {
+      if (status === 1) return 'pending';
+      else return this.myParam === 2 ? 'published' : 'active';
+    }
   }
 }

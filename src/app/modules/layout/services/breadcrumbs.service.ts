@@ -55,14 +55,16 @@ export class BreadcrumbsService {
     }
 
     // Check if we're navigating to a dynamic route (e.g., "companies/:id")
-    if (route.paramMap.has('id')) {
+    if (route.paramMap.has('id') && breadcrumbs.length !== 1) {
       // Manually insert the parent breadcrumb (e.g., "companies")
+
       const label = breadcrumbs[breadcrumbs.length - 1].label;
+
       const parentBreadcrumb: any = this.getLabelForParentRoute(label);
       console.log(parentBreadcrumb);
       // Add the parent breadcrumb at the start if it's not already in the list
       if (!breadcrumbs.some((b) => b.url === parentBreadcrumb.url)) {
-        breadcrumbs.splice(1,0,parentBreadcrumb); // Insert at the beginning of the breadcrumb list
+        breadcrumbs.splice(1, 0, parentBreadcrumb); // Insert at the beginning of the breadcrumb list
       }
     }
 

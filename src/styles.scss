@@ -238,6 +238,9 @@ label {
   .p {
     padding: 1rem;
   }
+  .p-y-1 {
+    padding: 1rem 0;
+  }
   .list-grid {
     width: 100%;
     height: 100%;
@@ -257,7 +260,11 @@ label {
     opacity: 0 !important;
     background-attachment: unset !important;
   }
-  .mat-drawer-container {
+  ::ng-deep .mat-drawer-container {
     background-color: unset !important;
+    .mat-drawer-content::-webkit-scrollbar {
+      display: none;
+      width: 0;
+    }
   }
 }

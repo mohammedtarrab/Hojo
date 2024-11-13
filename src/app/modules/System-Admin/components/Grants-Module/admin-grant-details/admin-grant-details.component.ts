@@ -39,7 +39,7 @@ export class AdminGrantDetailsComponent implements OnInit {
   suggestedArticles: any[];
   grantTypes: any[];
   grantTypeControl = new UntypedFormControl('');
-  public grantStatus: { title: string; des: string };
+  public grantStatus: { title: string; des: string; status: string };
   suggested_specialists_count: number;
   suggested_articles_count: number;
   grantId: any;
@@ -70,34 +70,41 @@ export class AdminGrantDetailsComponent implements OnInit {
       this.isLoading = false;
     });
   }
-  selectType() {
-    const previousType = this.grantDetail.grant_type || '';
+  selectType(e) {
+    if (!e.value) return;
     this.isLoading = true;
     this.adminService
       .assignTypeToGrant(this.grantTypeControl.value, this.grantId)
       .subscribe({
         next: (res) => {
+          if (this.grantStatus.status === 'pending' && res.data.status === 1) {
+            this.handleStatus(1);
+          }
           this.isLoading = false;
         },
         error: () => {
           this.isLoading = false;
-          this.grantTypeControl.setValue(previousType);
+          this.grantTypeControl.setValue('');
         },
       });
   }
   articleDetails(id) {
-    this.router.navigate(['company/article-details', id]);
+    this.router.navigate(['dashboard/articles', id]);
   }
   specialistDetails(id) {
-    this.router.navigate(['company/specialist-details', id]);
+    this.router.navigate(['dashboard/specialists', id]);
   }
   grantDetails() {
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getGrantDetailsAdmin(id).subscribe((res) => {
+      const grant_type = res.data.grant_type;
       this.grantDetail = res.data;
       this.htmlContent = this.grantDetail.details;
       this.sanitizeHtml();
-      console.log(res.data.status);
+      this.service.getGrantType().subscribe((res) => {
+        this.grantTypes = res.data;
+        this.grantTypeControl.setValue(grant_type === '-' ? '' : grant_type);
+      });
       this.handleStatus(res.data.status);
       if (res.data.grant_type === '-') this.grant_type = 0;
       else this.grant_type = res.data.grant_type;
@@ -112,34 +119,27 @@ export class AdminGrantDetailsComponent implements OnInit {
       this.htmlContent
     );
   }
-  statusClass(status: number): string {
-    switch (status) {
-      case 0:
-        return 'pending';
-      case 1:
-        return 'active';
-      default:
-        return '';
-    }
-  }
   handleStatus(status: number): void {
     switch (status) {
       case 0:
         this.grantStatus = {
           title: 'pending-grant',
           des: 'grant-pending',
+          status: 'pending',
         };
         break;
       case 1:
         this.grantStatus = {
           title: 'active-grant',
           des: 'grant-activated',
+          status: 'active',
         };
         break;
       default:
         this.grantStatus = {
           title: '',
           des: '',
+          status: '',
         };
     }
   }
