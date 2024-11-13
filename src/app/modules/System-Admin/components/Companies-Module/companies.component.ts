@@ -79,8 +79,8 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   ) {
     super(translateChild);
     this.colDef = [
-      { headerName: 's.no', field: 'number' },
-      { headerName: 'name', field: 'name' },
+      { headerName: 's.no', field: 'number', width: 100 },
+      { headerName: 'name', field: 'name', width: 220 },
       {
         headerName: 'city',
         field: 'city',
@@ -88,21 +88,26 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
       {
         headerName: 'area',
         field: 'area',
+        width: 220,
       },
       {
         headerName: 'industry',
         field: 'industry',
+        width: 250,
       },
       {
         headerName: 'status',
         field: 'status',
-        width: 100,
+        width: 130,
+        cellRendererParams: {
+          myParam: 1,
+        },
         cellRenderer: StatusComponent,
       },
       {
         headerName: 'action',
         field: 'action',
-        width: 100,
+        width: 120,
         cellRenderer: ActionComponent,
       },
     ];

@@ -19,7 +19,7 @@ export class SignInComponent implements OnInit {
   accessTranslation = availableRoutes.auth;
   hide: boolean = true;
   loginForm: UntypedFormGroup;
-
+  load = false;
   constructor(
     private translate: TranslateService,
     private fb: FormBuilder,
@@ -38,6 +38,7 @@ export class SignInComponent implements OnInit {
   }
   signin() {
     if (this.loginForm.valid) {
+      this.load = true;
       const remember: boolean = this.loginForm.value.remember;
       const data = {
         email: this.loginForm.value.email,
@@ -52,12 +53,16 @@ export class SignInComponent implements OnInit {
             localStorage.setItem('user', JSON.stringify(userData));
           } else sessionStorage.setItem('user', JSON.stringify(userData));
           this.auth.user.next(userData);
+          this.load = false;
           if (userData.user_type === 'Specialist') {
             this.router.navigate(['specialist/my-articles']);
           } else if (userData.user_type === 'Company')
             this.router.navigate(['company/grants']);
-            else if(userData.user_type === 'SystemAdmin')
-              this.router.navigate(['admin'])
+          else if (userData.user_type === 'SystemAdmin')
+            this.router.navigate(['admin']);
+        },
+        error: () => {
+          this.load = false;
         },
       });
     }

@@ -73,13 +73,16 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
   ) {
     super(translateChild);
     this.colDef = [
-      { headerName: 's.no', field: 'number', width: 80 },
-      { headerName: 'name', field: 'name', cellRenderer: NameCellComponent },
-      { headerName: 'city', field: 'city' },
-      { headerName: 'area', field: 'area' },
+      { headerName: 's.no', field: 'number', width: 100 },
+      { headerName: 'city', field: 'city' , width: 225},
+      { headerName: 'name', field: 'name', cellRenderer: NameCellComponent ,width:275 },
+      { headerName: 'area', field: 'area',width:275 },
       {
         headerName: 'status',
         field: 'status',
+        cellRendererParams: {
+          myParam:1,
+        },
         cellRenderer: StatusComponent,
         // width: 100,
       },
@@ -87,13 +90,12 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
         headerName: 'action',
         field: 'action',
         cellRenderer: ActionComponent,
-        // width: 100,
+        width: 150,
       },
     ];
     this.gridOptions = {
       rowSelection: 'single',
       onGridReady: (e) => {
-        console.log(e.columnApi);
         this.api = e.api;
         e.api.sizeColumnsToFit(); 
         e.api.refreshHeader();

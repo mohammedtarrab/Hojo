@@ -106,7 +106,6 @@ export class AgGridParent implements OnInit, OnDestroy {
     }
   }
   catchPagination(page: number) {
-    console.log(page);
     if (this.showPaginate) {
       this.rtr.navigate([], {
         relativeTo: this.rt,

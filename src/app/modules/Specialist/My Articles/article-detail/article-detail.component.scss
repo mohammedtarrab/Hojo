@@ -68,9 +68,9 @@
       }
 
       &.pending {
-        background-color: rgba(218, 100, 39, 0.1);
+        background-color: #000;
         &::before {
-          background-color: #da6427;
+          background-color: #DA6427;
         }
       }
 

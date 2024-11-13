@@ -66,7 +66,9 @@ export class PaginationDashboardComponent implements OnChanges, OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.arr);
+    if (changes['count']) {
+      this.count = changes['count'].currentValue;
+    }
     const change = changes['paginationConfig'] || {};
     if (change) {
       this.paginationConfig.current_page;
@@ -122,7 +124,6 @@ export class PaginationDashboardComponent implements OnChanges, OnInit {
     this.rowData = res.data ? res.data : [];
   }
   goToPage(page: number) {
-    console.log(page);
     window.scroll({
       top: 0,
       behavior: 'smooth',

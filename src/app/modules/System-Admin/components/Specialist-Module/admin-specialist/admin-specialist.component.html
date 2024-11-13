@@ -33,11 +33,11 @@
       >
       </ag-grid-angular>
     </div>
-    <app-pagination-dashboard
-    (newData)="updatePage($event)"
-    [paginationConfig]="paginationConfig"
-    [count]="specialist_count"
-    [module]="'specialists'"
-  ></app-pagination-dashboard>
+      <app-pagination-dashboard
+        (newData)="updatePage($event)"
+        [paginationConfig]="paginationConfig"
+        [count]="specialist_count"
+        [module]="'specialists'"
+      ></app-pagination-dashboard>
   </mat-drawer-content>
 </mat-drawer-container>

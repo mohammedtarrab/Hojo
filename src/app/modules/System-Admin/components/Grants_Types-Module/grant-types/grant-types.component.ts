@@ -1,20 +1,12 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AgGridParent } from '../../../ag-grid-parent.class';
 import { AdminService } from '../../../admin-service.service';
 import { TranslateService } from '@ngx-translate/core';
-import {
-  ColDef,
-  GridApi,
-  GridReadyEvent,
-  RowClickedEvent,
-} from 'ag-grid-community';
+import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
-import { statusAdmin } from 'src/app/shared/constant/filter.constant';
-import { StatusComponent } from '../../../shared/cell-renderer/status/status.component';
-import { ActionComponent } from '../../../shared/cell-renderer/action/action.component';
 import { TypeActionComponent } from '../../../shared/cell-renderer/type-action/type-action.component';
 import { TypeDialogComponent } from '../../../shared/dialogs/type-dialog/type-dialog.component';
 import { FormControl, Validators } from '@angular/forms';
@@ -25,14 +17,15 @@ import { FormControl, Validators } from '@angular/forms';
   styleUrls: ['./grant-types.component.scss'],
 })
 export class GrantTypesComponent extends AgGridParent implements OnInit {
+  public grant_type_count: number;
   breadcrumbs$: Observable<any[]>;
   public columnDefs: ColDef[];
   public accessTranslation = availableRoutes.admin;
   grantTypeName = new FormControl('', Validators.required);
   rowData: any[];
   colDef: ColDef[];
-  gridApis: GridApi; // Ensure this is of type GridApi
-  api: GridApi; // Ensure this is of type GridApi
+  gridApis: GridApi;
+  api: GridApi;
   gridWidth: number;
   gridColumnApi: any;
   constructor(
@@ -75,7 +68,7 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
       ...this.defaultGridOptions,
       defaultColDef: {
         ...this.defaultOption,
-        autoHeight: true,
+        // autoHeight: true,
         headerValueGetter: this.localizeHeader.bind(this),
       },
       columnDefs: this.columnDefs,
@@ -91,6 +84,7 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
   }
 
   addGrantType() {
+    this.grantTypeName.reset();
     this.dialog
       .openDialog(TypeDialogComponent, {
         size: 'sl',
@@ -104,18 +98,32 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
           this.adminService
             .addGrantType(this.grantTypeName.value || '')
             .subscribe((res) => {
-              const newGrantType = { ...res.data };
-              this.api.applyTransaction({ add: [newGrantType] });
-              const itemsOnCurrentPage = this.api.getDisplayedRowCount();
-              const currentPageSize = 9;
-
-              if (itemsOnCurrentPage > currentPageSize) {
-                this.paginationConfig.current_page += 1;
-                this.getGrantTypeList();
+              this.grant_type_count = res.grant_type_count;
+              if (res.grant_type_count > 9) {
+                this.adminService
+                  .getGrantTypeList(
+                    res.meta.last_page,
+                    this.paginationConfig.filter
+                  )
+                  .subscribe((res: any) => {
+                    this.rowData = res.data ? res.data : [];
+                    this.grant_type_count = res.grant_type_count;
+                    if (this.gridApis) {
+                      this.api?.setRowData(this.rowData);
+                      this.gridApis.refreshCells({ force: true });
+                    }
+                    if (res.meta) {
+                      this.paginationConfig.last_page = res.meta.last_page;
+                      this.paginationConfig.current_page = res.meta.last_page;
+                    }
+                  });
+              } else {
+                const data = res.data;
+                const newRow = data[data.length - 1];
+                this.api.applyTransaction({ add: [newRow] });
+                this.api.refreshCells();
+                this.grantTypeName.reset();
               }
-
-              // Optionally clear the form control
-              this.grantTypeName.reset();
             });
         } else {
           this.grantTypeName.reset();
@@ -130,6 +138,7 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
+        this.grant_type_count = res.grant_type_count;
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

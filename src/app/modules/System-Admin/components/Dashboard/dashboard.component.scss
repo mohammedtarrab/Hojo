@@ -1,12 +1,40 @@
-.donut {
-  width: 300px;
-  height: 300px;
-  display: block;
-  border: 1px solid var(--white-light);
-  padding: 1rem;
-  margin: 1rem;
-}
+// .donut {
+//   width: 300px;
+//   height: 300px;
+//   display: block;
+//   border: 1px solid var(--white-light);
+//   padding: 1rem;
+//   margin: 1rem;
+// }
+// .chart {
+//   display: grid;
+//   grid-template-columns: 1fr 1fr;
+// }
 .chart {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  padding: 2rem 0;
+  gap: 20px;
+}
+.test {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 62px;
+  transform: translateY(35px);
+}
+
+.doughnut-chart {
+  width: 45%;
+  height: 100%;
+}
+.char {
+  width: 100%;
+}
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--title-heading);
+  
 }

@@ -88,7 +88,7 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
         cellRenderer: StatusComponent,
 
         cellRendererParams: {
-          myParam: 2,
+          myParam:2,
         },
         width: 120,
       },
@@ -102,7 +102,6 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
     this.gridOptions = {
       rowSelection: 'single',
       onGridReady: (e) => {
-        console.log(e.columnApi);
         this.api = e.api;
         e.api.sizeColumnsToFit();
         e.api.refreshHeader();
@@ -133,7 +132,7 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
     const columnClick =
       e?.api?.getFocusedCell()?.column.getColId().toString() ?? '';
     const columns = ['number', 'title', 'city', 'area', 'industry'];
-    if (columnClick !== 'active') {
+    if (columnClick !== 'action') {
       this.router.navigate(['dashboard/articles', e.data.id]);
     }
     return;

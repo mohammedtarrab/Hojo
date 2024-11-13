@@ -56,23 +56,27 @@ export class AdminGrantsComponent extends AgGridParent implements OnInit {
     super(translateChild);
     this.colDef = [
       { headerName: 's.no', field: 'number', width: 100 },
-      { headerName: 'name', field: 'title', width: 300 },
+      { headerName: 'name', field: 'title', width: 440 },
       {
         headerName: 'deadline',
         field: 'project_end_deadline',
+        width: 250,
       },
       {
         headerName: 'type',
         field: 'grant_type',
         width: 300,
         valueGetter: (params) =>
-          params.data.grant_type ? params.data.grant_type : '-',
+          params.data.grant_type ? params.data.grant_type : 'Click To Add Type',
       },
       {
         headerName: 'status',
         field: 'status',
-        width: 130,
+        width: 150,
         cellRenderer: StatusComponent,
+        cellRendererParams: {
+          myParam: 3,
+        },
       },
     ];
     this.gridOptions = {

@@ -4,8 +4,11 @@
   height: auto;
   width: 100%;
 }
-::ng-deep .ag-theme-balham .ag-row .ag-cell .ag-cell-wrapper {
-  padding-top: 8px;
+::ng-deep .ag-theme-balham .ag-row .ag-cell {
+  // padding: 4px !important;
+  .ag-cell-wrapper {
+    padding-top: 8px;
+  }
 }
 .header {
   padding: 1rem 4.5rem 0;
@@ -21,4 +24,7 @@
     border-radius: 0;
     height: 46px;
   }
+}
+.pagination {
+  padding: 0 3.7rem;
 }

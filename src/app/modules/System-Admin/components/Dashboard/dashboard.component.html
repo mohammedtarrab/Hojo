@@ -1,4 +1,11 @@
-<!-- <div *ngIf="dashboardStatistcs" class="dashboard-container">
+<div
+  style="padding: 1.5rem 3rem 0"
+  *ngIf="dashboardStatistcs"
+  class="dashboard-container"
+>
+  <h3 class="dashboard-title pb-1 mb-1 b-b">
+    {{ "admin.dashboard" | translate }}
+  </h3>
   <div *ngIf="overall" class="overall">
     <overall-statistics [overall]="overall"></overall-statistics>
   </div>
@@ -7,13 +14,17 @@
       <doughnut-char
         *ngIf="users_management"
         [users_management]="users_management"
+        [articles_management]="articles_management"
       ></doughnut-char>
     </div>
-    <div *ngIf="userMonths.length !== 0" class="bar-char">
-      <bar-char [userMonths]="userMonths"></bar-char>
+    <div class="test">
+      <div *ngIf="userMonths.length !== 0" class="bar char">
+        <bar-char [userMonths]="userMonths"></bar-char>
+      </div>
+
+      <div *ngIf="articles_management" class="line char">
+        <line-char [articlesManagement]="articles_management"></line-char>
+      </div>
     </div>
   </div>
-</div> -->
-<div *ngIf="articles_management" class="line-char">
-  <line-char [articlesManagement]="articles_management"></line-char>
 </div>

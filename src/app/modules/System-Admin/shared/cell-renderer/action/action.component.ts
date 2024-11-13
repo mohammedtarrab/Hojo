@@ -5,6 +5,7 @@ import { DialogService } from 'src/app/shared/services/dialog.service';
 import { AccepteComponent } from '../../dialogs/accepte/accepte.component';
 import { FormControl, UntypedFormControl } from '@angular/forms';
 import { RejectComponent } from '../../dialogs/reject/reject.component';
+import { PublishDialogComponent } from '../../dialogs/publish-dialog/publish-dialog.component';
 
 @Component({
   selector: 'app-action',
@@ -13,17 +14,23 @@ import { RejectComponent } from '../../dialogs/reject/reject.component';
 })
 export class ActionComponent implements ICellRendererAngularComp {
   public params: ICellRendererParams;
+  public myParam: any;
+
   row: FormControl = new FormControl('');
   constructor(private dialog: DialogService) {}
   agInit(params: ICellRendererParams<any, any, any>): void {
     this.params = params;
+    // this.myParam = params.myParam;
   }
   refresh(params: ICellRendererParams<any, any, any>): boolean {
     return false;
   }
   accept() {
+    var check: boolean =
+      this.params.data.published_date !== null ||
+      this.params.data.published_date !== undefined;
     this.dialog
-      .openDialog(AccepteComponent, {
+      .openDialog(!check ? AccepteComponent : PublishDialogComponent, {
         size: 'm',
         data: {
           name: this.params?.data?.name,
@@ -33,13 +40,15 @@ export class ActionComponent implements ICellRendererAngularComp {
       })
       .subscribe((res) => {
         if (res) {
-          this.params.data.status = 1;
+          this.params.data.status = !check ? 1 : 2;
           this.dialog.closeAll();
         }
       });
   }
   reject() {
-    console.log(this.row.value);
+    var check: boolean =
+    this.params.data.published_date !== null ||
+    this.params.data.published_date !== undefined;
     this.dialog
       .openDialog(RejectComponent, {
         size: 'm',
@@ -59,5 +68,11 @@ export class ActionComponent implements ICellRendererAngularComp {
           this.dialog.closeAll();
         }
       });
+  }
+  get showCell(): boolean {
+    const data = this.params?.data;
+    const source = data.published_date || data.project_end_deadline;
+    if (!!source) return data.status === 1 ? true : false;
+    else return data.status === 0 ? true : false;
   }
 }

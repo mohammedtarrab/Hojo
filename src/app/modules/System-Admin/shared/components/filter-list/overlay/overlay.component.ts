@@ -18,7 +18,6 @@ export class OverlayComponent implements INoRowsOverlayAngularComp {
   agInit(
     params: INoRowsOverlayParams & { noRowsMessageFunc: () => string }
   ): void {
-    console.log(this.params);
     this.params = params;
   }
 }
