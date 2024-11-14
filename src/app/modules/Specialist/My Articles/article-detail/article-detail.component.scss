@@ -1,7 +1,10 @@
 @use "../../../../../assets/styles/_mixins" as mixins;
 .article-detail {
   padding-top: 80px;
-
+  .article-detail-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
   .container {
     position: relative;
     max-width: 740px;
@@ -68,9 +71,9 @@
       }
 
       &.pending {
-        background-color: #000;
+        background-color: rgba(218, 100, 39, 0.1);
         &::before {
-          background-color: #DA6427;
+          background-color: #da6427;
         }
       }
 
@@ -88,13 +91,49 @@
         }
       }
       .events {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        height: 100% !important;
         .no-decor {
-          width: 40px;
-          height: 40px;
-          .white-icon {
+          width: 35px;
+          height: 35px;
+          transition: 0.3s;
+          ::ng-deep mat-icon {
             width: 100%;
             height: 100%;
             scale: 1;
+            svg {
+              scale: 1.5;
+            }
+            // border: 1px solid rgb(0 0 0 / 20%);
+            //   transform: scale(1);
+          }
+      
+          &.accept:hover {
+            // ::ng-deep mat-icon {
+            //   border: 0; // Set border color to white on hover
+            // }
+            ::ng-deep mat-icon svg g {
+              fill: var(--primary-green);
+            }
+            ::ng-deep mat-icon svg g path {
+              stroke: white;
+            }
+          }
+      
+          &.reject:hover {
+            // ::ng-deep mat-icon {
+            //   border: 0; // Set border color to white on hover
+            // }
+            ::ng-deep mat-icon svg g {
+              fill: #ad2a49;
+            }
+            ::ng-deep mat-icon svg g path {
+              stroke: white;
+              fill: white;
+            }
           }
         }
       }

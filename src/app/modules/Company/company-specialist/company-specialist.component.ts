@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { area, city } from 'src/app/shared/constant/filter.constant';
 import { SpecialistService } from '../../Specialist/Services/specialist.service';
 import { Specialist } from 'src/app/shared/components/specialists-list/specialists-list.component';
-import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
-import { AuthService } from '../../auth/services/auth.service';
 import { GuestService } from '../../guest/services/guest-service.service';
 import { ActivatedRoute, Router } from '@angular/router';
 

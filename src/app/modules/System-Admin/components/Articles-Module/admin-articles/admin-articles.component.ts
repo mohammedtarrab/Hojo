@@ -80,15 +80,16 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
         headerName: 'topics',
         field: 'topics',
         valueGetter: (params) =>
-          params.data.topics.map((topic) => topic.name).join(', '),
+          params.data.topics.length !== 0
+            ? params.data.topics.map((topic) => topic.name).join(', ')
+            : '-',
       },
       {
         headerName: 'status',
         field: 'status',
         cellRenderer: StatusComponent,
-
         cellRendererParams: {
-          myParam:2,
+          myParam: 2,
         },
         width: 120,
       },
@@ -96,6 +97,9 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
         headerName: 'action',
         field: 'action',
         cellRenderer: ActionComponent,
+        cellRendererParams: {
+          myParam: 3,
+        },
         width: 100,
       },
     ];
@@ -146,7 +150,7 @@ export class AdminArticlesComponent extends AgGridParent implements OnInit {
       )
       .subscribe((res: any) => {
         this.rowData = res.data ? res.data : [];
-        this.articles_count = res.articles_count
+        this.articles_count = res.articles_count;
         if (this.gridApis) {
           this.api?.setRowData(this.rowData);
           this.gridApis.refreshCells({ force: true });

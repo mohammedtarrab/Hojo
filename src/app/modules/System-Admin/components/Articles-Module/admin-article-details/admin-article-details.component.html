@@ -1,11 +1,12 @@
 <div #contentRef *ngIf="article; else noArticle" class="article-detail">
+  <!-- <h1 class="article-detail-title pb-1 mb-1 b-b">{{'admin.article-status' | translate}}</h1> -->
   <!-- Article Status -->
   <div class="container">
     <!-- is_author -->
     <div
-      class="article-status-container s-b pr-1"
-      [ngClass]="statusClass(article.status)"
-    >
+      class="article-status-container .actions s-b pr-1"
+      [ngClass]="article.status === 1 ? 'pending' : 'published'"
+      >
       <div class="status">
         <label class="article-status-label">{{ articleStatus.title }}</label>
         <p class="description">
@@ -13,18 +14,18 @@
         </p>
       </div>
 
-      <div *ngIf="article.status === 0" class="events">
+      <div *ngIf="article.status === 1" class="events">
         <button
           [matTooltip]="'admin.reject' | translate"
           (click)="reject()"
-          class="accept no-decor"
+          class="reject no-decor"
         >
           <mat-icon class="white-icon" svgIcon="close"></mat-icon>
         </button>
         <button
           [matTooltip]="'admin.accept' | translate"
           (click)="publish()"
-          class="reject no-decor"
+          class="accept no-decor"
         >
           <mat-icon class="white-icon" svgIcon="true"></mat-icon>
         </button>

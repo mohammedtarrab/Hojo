@@ -3,7 +3,7 @@ import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { AccepteComponent } from '../../dialogs/accepte/accepte.component';
-import { FormControl, UntypedFormControl } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { RejectComponent } from '../../dialogs/reject/reject.component';
 import { PublishDialogComponent } from '../../dialogs/publish-dialog/publish-dialog.component';
 
@@ -18,52 +18,66 @@ export class ActionComponent implements ICellRendererAngularComp {
 
   row: FormControl = new FormControl('');
   constructor(private dialog: DialogService) {}
-  agInit(params: ICellRendererParams<any, any, any>): void {
+  agInit(params: any): void {
     this.params = params;
-    // this.myParam = params.myParam;
+    console.log(this.params);
+    this.myParam = params.myParam;
   }
   refresh(params: ICellRendererParams<any, any, any>): boolean {
     return false;
   }
   accept() {
-    var check: boolean =
-      this.params.data.published_date !== null ||
-      this.params.data.published_date !== undefined;
     this.dialog
-      .openDialog(!check ? AccepteComponent : PublishDialogComponent, {
-        size: 'm',
-        data: {
-          name: this.params?.data?.name,
-          email: 'company',
-          id: this.params.data.id,
-        },
-      })
+      .openDialog(
+        this.myParam !== 3 ? AccepteComponent : PublishDialogComponent,
+        {
+          size: 'm',
+          data: {
+            name: this.params?.data?.name,
+            email: this.getType,
+            myParam: this.myParam,
+            id: this.params.data.id,
+          },
+        }
+      )
       .subscribe((res) => {
         if (res) {
-          this.params.data.status = !check ? 1 : 2;
+          this.params.data.status = this.myParam !== 3 ? 1 : 2;
           this.dialog.closeAll();
         }
       });
   }
+  get getType(): string {
+    switch (this.myParam) {
+      case 1:
+        return 'company';
+      case 2:
+        return 'specialist';
+      case 3:
+        return 'article';
+      default:
+        return '';
+    }
+  }
   reject() {
-    var check: boolean =
-    this.params.data.published_date !== null ||
-    this.params.data.published_date !== undefined;
+    // reject/user/request
+    // reject/article
+    console.log(this.params?.data?.name);
     this.dialog
       .openDialog(RejectComponent, {
         size: 'm',
         data: {
           name: this.params?.data?.name,
-          email: 'company',
+          email: this.getType,
           id: this.params.data.id,
           row: this.row,
         },
       })
       .subscribe((res) => {
         if (res) {
-          // this.params.api.applyTransaction({
-          //   remove: [{ id: this.params.data.id }],
-          // });
+          this.params.api.applyTransaction({
+            remove: [{ id: this.params.data.id }],
+          });
           // this.params.api.redrawRows({ rowNodes: [this.row.value] });
           this.dialog.closeAll();
         }
@@ -72,7 +86,7 @@ export class ActionComponent implements ICellRendererAngularComp {
   get showCell(): boolean {
     const data = this.params?.data;
     const source = data.published_date || data.project_end_deadline;
-    if (!!source) return data.status === 1 ? true : false;
-    else return data.status === 0 ? true : false;
+    if (!!source) return +data.status === 1 ? true : false;
+    else return +data.status === 0 ? true : false;
   }
 }

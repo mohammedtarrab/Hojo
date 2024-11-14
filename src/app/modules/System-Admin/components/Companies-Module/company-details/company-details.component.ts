@@ -21,6 +21,7 @@ export interface userDetail {
   mobile_number: any;
   phone_number: any;
   number_of_employee: any;
+  articles_count?:any;
   status: any;
   name: string;
   id: any;

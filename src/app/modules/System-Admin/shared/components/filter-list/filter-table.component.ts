@@ -65,7 +65,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Translation key for accessing translations.
    */
-  accessTranslation= availableRoutes.admin;
+  accessTranslation = availableRoutes.admin;
 
   /**
    * Event emitted with pagination configuration.
@@ -138,8 +138,6 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
 
     if (Object.keys(this.route.snapshot.queryParams).length > 1) {
       const filterObj = { ...this.route.snapshot.queryParams };
-      for (let key in this.fields) {
-      }
       const obj = { ...this.route.snapshot.queryParams, ...filterObj };
       for (const key in obj) {
         if (!isNaN(obj[key])) obj[key] = Number(obj[key]);
@@ -157,8 +155,9 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
               obj[this.fields[key].control] = [obj[this.fields[key].control]];
             this.getData(this.fields[key]);
           }
-        } 
+        }
       }
+      console.log(obj);
       this.formGroup.patchValue({ ...obj });
     }
   }
@@ -168,6 +167,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
    */
   ngOnChanges(changes: SimpleChanges) {
     if (changes['formValue']?.currentValue) {
+      console.log(changes['formValue']?.currentValue);
       this.formGroup.patchValue(changes['formValue']?.currentValue, {
         emitEvent: false,
       });

@@ -12,7 +12,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
-import { statusAdmin } from 'src/app/shared/constant/filter.constant';
+import {
+  statusAdmin,
+  statusGrant,
+} from 'src/app/shared/constant/filter.constant';
 import { StatusComponent } from '../../../shared/cell-renderer/status/status.component';
 
 @Component({
@@ -43,7 +46,7 @@ export class AdminGrantsComponent extends AgGridParent implements OnInit {
       name: 'status',
       type: 'selector',
       control: 'status',
-      data: statusAdmin,
+      data: statusGrant,
     },
   };
   constructor(
@@ -67,7 +70,19 @@ export class AdminGrantsComponent extends AgGridParent implements OnInit {
         field: 'grant_type',
         width: 300,
         valueGetter: (params) =>
-          params.data.grant_type ? params.data.grant_type : 'Click To Add Type',
+          params.data.grant_type ? params.data.grant_type : '-',
+        // cellRenderer: (params) => {
+        //   if (params.value !== '-') {
+        //     return params.value;
+        //   }
+        //   // Render fallback text with custom styling
+        //   const span = document.createElement('span');
+        //   span.innerText = this.translateChild.instant('admin.click-add-type');
+        //   span.style.fontSize = '12px';
+        //   span.style.fontStyle = 'italic';
+        //   span.style.color = '#888';
+        //   return span;
+        // },
       },
       {
         headerName: 'status',
