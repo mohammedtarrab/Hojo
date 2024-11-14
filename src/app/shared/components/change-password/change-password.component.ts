@@ -38,7 +38,7 @@ export class ChangePasswordComponent implements OnInit, OnDestroy {
           this.location.back();
         },
         error: () => {
-          this.location.back();
+          // this.location.back();
         },
       });
     }

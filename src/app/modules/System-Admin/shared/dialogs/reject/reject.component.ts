@@ -37,7 +37,7 @@ export class RejectComponent {
   }
 
   ngOnInit(): void {}
-  accept() {
+  reject() {
     if (this.data.email !== 'article')
       this.service.rejectUser(this.data.id).subscribe(() => {
         this.dialogRef.close(true);

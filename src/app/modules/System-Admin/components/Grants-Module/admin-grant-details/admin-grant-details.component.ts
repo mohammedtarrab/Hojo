@@ -77,8 +77,9 @@ export class AdminGrantDetailsComponent implements OnInit {
       .assignTypeToGrant(this.grantTypeControl.value, this.grantId)
       .subscribe({
         next: (res) => {
-          if (this.grantStatus.status === 'pending' && res.data.status === 1) {
-            this.handleStatus(1);
+          if (this.grantStatus.status === 'pending') {
+            const status = 1;
+            this.handleStatus(status);
           }
           this.isLoading = false;
         },

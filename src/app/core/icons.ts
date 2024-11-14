@@ -1,4 +1,9 @@
 export const icons = [
+  { name: 'Icon-material-close', url: '../assets/icons/Icon-material-close.svg' },
+  { name: 'true-only', url: '../assets/icons/true-only.svg' },
+  { name: 'user-company', url: '../assets/icons/user-company.svg' },
+  { name: 'work_outline', url: '../assets/icons/work_outline.svg' },
+
   { name: 'back', url: '../assets/icons/back_icon.svg' },
   { name: 'download-file', url: '../assets/icons/file-download.svg' },
   { name: 'add-comment', url: '../assets/icons/add-comment.svg' },

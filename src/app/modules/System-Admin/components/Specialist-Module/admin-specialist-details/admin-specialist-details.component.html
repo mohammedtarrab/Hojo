@@ -18,9 +18,24 @@
         <div class="image-container">
           <img class="image" [src]="userDetail.image" />
         </div>
-        <div *ngIf="userDetail.status === 0" class="request-user">
-          <p class="description">
-            {{ admin + ".request-specialist" | translate }}
+        <div
+          [ngClass]="userDetail.status === 0 ? 'pending-user' : 'active-user'"
+        >
+          <p
+            class="description"
+            [innerHTML]="
+              userDetail.status === 0
+                ? ('admin.pending-specialist' | translate)
+                : ('admin.active-specialist'
+                  | translate : { count: userDetail.articles_count })
+            "
+          >
+            <!-- {{
+              userDetail.status === 0
+                ? ("admin.request-specialist" | translate)
+                : ("admin.active-specialist"
+                  | translate : { count: userDetail.articles_count })
+            }} -->
           </p>
         </div>
         <div *ngIf="userDetail.status === 0" class="actions d-f-5">
@@ -34,8 +49,11 @@
       </div>
       <div class="profile-card">
         <div *ngIf="!showFollowing" class="profile-info">
-          <div *ngIf="guestService.activeList.length === 0" class="profile-name">
-            <mat-icon svgIcon="phone"></mat-icon>
+          <div
+            *ngIf="guestService.activeList.length === 0"
+            class="profile-name"
+          >
+            <mat-icon svgIcon="user-company"></mat-icon>
             <h1 class="name">
               {{ userDetail.name }}
             </h1>

@@ -91,7 +91,7 @@ export class SpecialistDetailComponent
             if (specialist.is_follow) this.specialistDetail.followers_count++;
             else this.specialistDetail.followers_count--;
           }
-          if (this.my_profile) {
+          if (this.my_profile && specialist['followingI']) {
             // if (specialist.is_follow) this.specialistDetail.following_count++;
             this.specialistDetail.following_count--;
             this.specialistDetail.following =

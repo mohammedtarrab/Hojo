@@ -89,6 +89,9 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
       {
         headerName: 'action',
         field: 'action',
+        cellRendererParams: {
+          myParam: 2,
+        },
         cellRenderer: ActionComponent,
         width: 150,
       },

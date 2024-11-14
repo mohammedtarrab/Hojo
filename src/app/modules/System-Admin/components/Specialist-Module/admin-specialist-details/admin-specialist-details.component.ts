@@ -34,6 +34,7 @@ export class AdminSpecialistDetailsComponent {
     this.route.params.subscribe((params) => {
       this.service.getUserDetail(params['id']).subscribe((res) => {
         this.userDetail = res.data;
+        console.log(this.userDetail.articles_count);
         this.my_profile = res.data.my_profile;
       });
     });

@@ -71,6 +71,25 @@
     margin-bottom: 1rem;
     .follow {
       margin-bottom: 1rem;
+      height: 37px;
+      .Followers:hover {
+        border-bottom: 1px solid;
+        color: black;
+        font-weight: 500;
+        button {
+          font-weight: 500;
+          color: black;
+        }
+      }
+      .Following:hover {
+        border-bottom: 1px solid;
+        color: black;
+        font-weight: 500;
+        button {
+          font-weight: 500;
+          color: black;
+        }
+      }
     }
     .shared {
       display: flex;

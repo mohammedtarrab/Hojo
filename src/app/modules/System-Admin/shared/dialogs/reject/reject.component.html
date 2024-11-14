@@ -7,7 +7,7 @@
       {{ "admin." + data?.email | translate }}
     </h1>
     <p *ngIf="data.email!=='article'">
-      {{ "admin." + text | translate }} <span>{{ data?.name }} </span>
+      {{ "admin." + text | translate }} <span style="font-weight: bold;">{{ data?.name }} </span>
       <span >{{ "admin.as-a-" + data?.email + "-user" | translate }}</span>
     </p>
     <p *ngIf="data.email==='article'">
@@ -15,8 +15,8 @@
     </p>
   </div>
   <div class="actions">
-    <button class="reject" mat-stroked-button (click)="accept()">
-      {{ "admin.accept" | translate }}
+    <button class="reject" mat-stroked-button (click)="reject()">
+      {{ "admin.reject" | translate }}
     </button>
     <button class="cancel" mat-button (click)="onCancel()">
       {{ "admin.cancle" | translate }}

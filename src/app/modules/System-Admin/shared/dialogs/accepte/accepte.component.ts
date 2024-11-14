@@ -38,9 +38,15 @@ export class AccepteComponent {
 
   ngOnInit(): void {}
   accept() {
-    this.service.acceptUser(this.data.id).subscribe(() => {
-      this.dialogRef.close(true);
-    });
+    if (this.data.myParam !== 3) {
+      this.service.acceptUser(this.data.id).subscribe(() => {
+        this.dialogRef.close(true);
+      });
+    } else {
+      this.service.publishArticle(this.data.id).subscribe((res) => {
+        this.dialogRef.close(true);
+      });
+    }
   }
   onCancel() {
     this.dialogRef.close(false);

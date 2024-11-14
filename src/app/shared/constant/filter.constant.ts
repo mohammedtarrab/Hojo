@@ -146,6 +146,10 @@ export const statusAdmin = [
   { id: 1, name: 'Active' },
   { id: 0, name: 'Pending' },
 ];
+export const statusGrant = [
+  { id: 2, name: 'Active' },
+  { id: 1, name: 'Pending' },
+];
 export const statusArticle = [
   { id: 2, name: 'Publish' },
   { id: 1, name: 'Pending' },

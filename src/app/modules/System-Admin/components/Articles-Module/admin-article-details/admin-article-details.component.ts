@@ -56,13 +56,13 @@ export class AdminArticleDetailsComponent implements OnInit {
       case 1:
         this.articleStatus = {
           title: 'Pending article',
-          des: 'This article is pending. Please wait for confirmation from the admin.',
+          des: `This article has been requested by "${this.article.specialist_details.name}" to be shared on the platform.`,
         };
         break;
       case 2:
         this.articleStatus = {
           title: 'Published article',
-          des: 'This article has been published. You can choose to delete it or archive it.',
+          des: 'This article has been published.',
         };
         break;
       case 3:
@@ -81,8 +81,10 @@ export class AdminArticleDetailsComponent implements OnInit {
   loadArticleDetail(id: any) {
     this.service.getArticleDetailAdmin(id).subscribe((res) => {
       const article: articleDetail = res.data;
-      this.handleStatus(article.status);
+      const x = this.statusClass(+article.status);
+      console.log(x);
       this.article = article;
+      this.handleStatus(+article.status);
       this.comments = article.comments;
       this.commentCount = this.comments.length;
       this.moreCommentCount = this.commentCount - 1;
@@ -100,7 +102,9 @@ export class AdminArticleDetailsComponent implements OnInit {
       })
       .subscribe((res) => {
         if (res) {
-          this.article.status = 1;
+          const status = 2;
+          this.article.status = 2;
+          this.handleStatus(status);
         }
       });
   }
@@ -120,6 +124,8 @@ export class AdminArticleDetailsComponent implements OnInit {
       });
   }
   statusClass(status: number): string {
+    console.log(status);
+    console.log(typeof status);
     switch (status) {
       case 0:
         return 'pending';

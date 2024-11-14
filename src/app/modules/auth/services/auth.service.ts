@@ -115,7 +115,7 @@ export class AuthService {
   }
   signin(loginData: any): Observable<any> {
     const url = this.endPoint.createUrl('login');
-    return this.http.post(url, loginData,{ headers: { skip: 'true' } });
+    return this.http.post(url, loginData);
   }
   clear() {
     this.user.next(null);

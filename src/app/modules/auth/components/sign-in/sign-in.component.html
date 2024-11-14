@@ -70,8 +70,9 @@
           class="w-100"
           type="submit"
         >
-          <span *ngIf="!load"> {{ accessTranslation + ".signIn" | translate }} </span>
-          <mat-spinner *ngIf="load" diameter="30"></mat-spinner>
+          {{ accessTranslation + ".signIn" | translate }}
+          <!-- <span *ngIf="!load"> {{ accessTranslation + ".signIn" | translate }} </span>
+          <mat-spinner *ngIf="load" diameter="30"></mat-spinner> -->
         </button>
       </div>
     </div>

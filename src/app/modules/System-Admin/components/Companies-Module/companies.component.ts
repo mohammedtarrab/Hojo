@@ -108,6 +108,9 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
         headerName: 'action',
         field: 'action',
         width: 120,
+        cellRendererParams: {
+          myParam: 1,
+        },
         cellRenderer: ActionComponent,
       },
     ];

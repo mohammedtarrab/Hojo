@@ -24,7 +24,7 @@
             md-container-class="dropDown-overlay"
             panelClass="dropDown-overlay"
           >
-            <mat-option value="">-Any-</mat-option>
+            <mat-option *ngIf="grantTypeControl.value===''" value="">-Any-</mat-option>
             <mat-option *ngFor="let grant of grantTypes" [value]="grant.id">
               {{ grant?.name }}
             </mat-option>

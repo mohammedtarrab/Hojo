@@ -73,7 +73,7 @@ export class BarCharComponent implements OnInit {
       labels: this.months,
       datasets: [
         {
-          label: 'Monthly Data',
+          label: this.translate.instant('admin.users'),
           data: this.userMonths,
           backgroundColor: '#1C2D5B',
           hoverBackgroundColor:'#24386ec2'
