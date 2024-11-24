@@ -99,13 +99,11 @@ export class FilterComponent implements OnInit {
     if (this.filterGroup1 && this.filterGroup1['controls']) {
       for (let key in this.filterGroup1['controls']) {
         this.filterGroup1['controls'][key].setValue('');
-        console.log(this.filterGroup1['controls'][key]);
       }
     }
     if (this.filterGroup2 && this.filterGroup2['controls']) {
       for (let key in this.filterGroup2['controls']) {
         this.filterGroup2['controls'][key].setValue('');
-        console.log(this.filterGroup2['controls'][key]);
       }
     }
     this.paginationConfig.emit(null);

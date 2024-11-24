@@ -23,9 +23,10 @@ export class SavedArticleComponent implements OnInit {
   currentTemplate: TemplateRef<any>;
 
   isArticlesTab: boolean = true; // Initialize to true, since Articles tab is selected first
-  noData = false;
+  noData: boolean;
   savedArticles: any[];
   savedGrants: any[] = [];
+  savedGrantsLoad: boolean = false;
   constructor(
     public service: AuthService,
     public dialogRef: MatDialogRef<DeleteDialogComponent>,
@@ -35,11 +36,14 @@ export class SavedArticleComponent implements OnInit {
   }
   ngOnInit(): void {
     this.noData = true;
+    this.savedGrantsLoad = this.service.userType === 'company' ? true : false;
     this.service.savedPost().subscribe({
       next: (res) => {
         this.noData = false;
         this.savedArticles = res.data.articles;
-        if (res.data.grants) this.savedGrants = res.data.grants;
+        if (res.data.grants) {
+          this.savedGrants = res.data.grants;
+        }
       },
       error: () => {
         this.savedArticles = [];
