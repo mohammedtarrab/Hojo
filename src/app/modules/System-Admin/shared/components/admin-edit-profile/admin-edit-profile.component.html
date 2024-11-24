@@ -1,21 +1,10 @@
 <div class="parent-conainer">
   <div class="container">
-    <div class="header">
-      <div class="title">
-        <button (click)="cancel()" class="navigate no-decor">
-          <mat-icon class="left-icon" svgIcon="left-arrow"></mat-icon>
-        </button>
-        <h1 class="title">Edit Profile</h1>
-      </div>
-      <div class="actions">
-        <button class="edit-btn" mat-stroked-button (click)="cancel()">
-          Cancel
-        </button>
-        <button class="save-btn" mat-stroked-button (click)="save()">
-          Save
-        </button>
-      </div>
-    </div>
+    <app-header-edit-profile
+      [profileForm]="profileForm"
+      [id]="id"
+      [editMode]="true"
+    ></app-header-edit-profile>
     <div class="edit-profile">
       <form [formGroup]="profileForm">
         <div class="profile-info b-b pb-2 mb-2">
@@ -54,7 +43,9 @@
 
           <div class="form-row">
             <div class="form-group link">
-              <a href="auth/change-password">Change Password</a>
+              <button  class="btn-navigate" (click)="navigateChangePassword()">
+                {{ "admin.change-password" | translate }}
+              </button>
             </div>
           </div>
         </div>

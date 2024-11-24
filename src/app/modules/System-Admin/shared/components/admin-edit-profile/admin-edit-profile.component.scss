@@ -1,51 +1,18 @@
-.parent-conainer {
-  padding-bottom: 68px;
-}
+// .parent-conainer {
+//   padding-bottom: 68px;
+// }
 .container {
   padding: 0 139px;
 
-  .header {
-    margin-top: 40px;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--white-light);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    mat-icon {
-      width: 100%;
-      height: 100%;
-      scale: 1;
-    }
-    .title {
-      display: flex;
-      align-items: center;
-    }
-    .navigate {
-      margin-right: 12px;
-      width: 2rem;
-      height: 2rem;
-      .left-icon {
-        width: 100%;
-        height: 100%;
-        scale: 1;
-      }
-    }
-    .title {
-      font-weight: 900;
-      font-size: 1.5rem;
-      letter-spacing: 0.12px;
-      color: var(--title-heading);
-    }
-    .save {
-      width: 46px;
-      height: 46px;
-    }
-  }
   .form-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    .btn-navigate {
+      border: 0;
+      color: var(--primary-green);
+      cursor: pointer;
+    }
   }
   .link {
     display: flex;
@@ -103,46 +70,5 @@
     border: 1px solid var(--white-light);
     padding: 35px 0;
     margin-bottom: 1rem;
-  }
-  .actions {
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    gap: 0.5rem;
-
-    button {
-      font-size: 14px;
-      letter-spacing: 0.21px;
-      padding: 21px 43px;
-      border-color: #dde1de;
-      border-radius: 0;
-    }
-    .cancel-btn {
-      background-color: #ffff !important;
-      color: var(--title-heading) !important;
-    }
-    .save-btn {
-      color: var(--white-title);
-      background-color: var(--primary-green);
-    }
-  }
-  .workExperienceForm {
-    .icon {
-      width: 1.5rem;
-      height: 1.5rem;
-      margin-bottom: 22px !important;
-    }
-    .actions {
-      margin-bottom: 22px !important;
-      button {
-        width: 46px;
-        height: 46px;
-        mat-icon {
-          width: 100%;
-          height: 100%;
-          scale: 1;
-        }
-      }
-    }
   }
 }
