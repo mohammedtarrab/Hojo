@@ -6,9 +6,7 @@ import {
   AfterViewInit,
   OnDestroy,
 } from '@angular/core';
-import { GuestService } from '../guest/services/guest-service.service';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { AuthService } from '../auth/services/auth.service';
+import { NavigationEnd, Router } from '@angular/router';
 import { SpecialistService } from './Services/specialist.service';
 import { filter, fromEvent, Subscription } from 'rxjs';
 
@@ -30,19 +28,14 @@ export class SpecialistLayoutComponent
     private router: Router
   ) {}
   ngOnInit(): void {
+    this.handleRoute(this.router.url);
     // this.auth.user.subscribe((user) => {
     //   this.usreType = user.user_type.lo;
     // });
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
-        const isArticleDetailsRoute =
-          this.router.url.includes('article-details');
-        if (isArticleDetailsRoute) {
-          this.addScrollListener();
-        } else {
-          this.removeScrollListener();
-        }
+        this.handleRoute(this.router.url);
       });
   }
   ngAfterViewInit() {
@@ -79,7 +72,15 @@ export class SpecialistLayoutComponent
       this.scrollService.setFooterReached(footerPosition < windowHeight);
     }
   }
-
+  private handleRoute(url: string): void {
+    const isArticleDetailsRoute =
+      url.includes('article-details') || url.includes('articles/');
+    if (isArticleDetailsRoute) {
+      this.addScrollListener();
+    } else {
+      this.removeScrollListener();
+    }
+  }
   ngOnDestroy() {
     this.removeScrollListener();
   }

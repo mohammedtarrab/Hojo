@@ -110,7 +110,7 @@
             // border: 1px solid rgb(0 0 0 / 20%);
             //   transform: scale(1);
           }
-      
+
           &.accept:hover {
             // ::ng-deep mat-icon {
             //   border: 0; // Set border color to white on hover
@@ -122,7 +122,7 @@
               stroke: white;
             }
           }
-      
+
           &.reject:hover {
             // ::ng-deep mat-icon {
             //   border: 0; // Set border color to white on hover
@@ -562,10 +562,12 @@
           gap: 1rem;
 
           .article-card {
+            max-width: 352px;
             .image-container {
-              width: 352px;
+              width: 100%;
               height: 178px;
               overflow: hidden;
+              cursor: pointer;
 
               img {
                 width: 100%;
@@ -585,6 +587,9 @@
                 font-size: 1rem;
                 font-weight: bold;
                 color: var(--title-heading);
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
               }
 
               p {

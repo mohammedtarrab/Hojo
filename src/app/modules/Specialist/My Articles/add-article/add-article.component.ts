@@ -1,16 +1,6 @@
+import { Component, OnInit, ElementRef, inject } from '@angular/core';
 import {
-  Component,
-  OnInit,
-  AfterViewInit,
-  ElementRef,
-  ViewChild,
-  inject,
-} from '@angular/core';
-import {
-  FormArray,
   FormBuilder,
-  FormControl,
-  FormGroup,
   UntypedFormArray,
   UntypedFormControl,
   UntypedFormGroup,
@@ -99,7 +89,7 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   };
   htmlContentFromBackend: any | SafeHtml;
   articleForm: UntypedFormGroup;
-  grantType: any[];
+  grantType: any[] = [];
   public topicsOption: any[];
   tagsOption: any[];
   topicsChips: any[] = [];
@@ -177,7 +167,6 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
           // this.htmlContentFromBackend = this.sanitizer.bypassSecurityTrustHtml(
           //   res.data.content
           // );
-          // console.log(this.htmlContentFromBackend);
           tinymce.get('mytextarea')?.setContent(res.data.content);
           this.getGrantTypes();
           this.articleForm.setControl(
@@ -241,6 +230,7 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   //   ) as UntypedFormControl;
   // }
   getGrantTypes() {
+    if (this.grantType.length !== 0) return;
     this.isLoading = true;
     this.service.getGrantType().subscribe({
       next: (res) => {

@@ -75,6 +75,15 @@ export class CompanyBlogComponent implements OnInit {
     });
   }
   onSearch() {
+    this.paginationConfig.current_page = 1;
+    this.getArticles();
+  }
+  reset() {
+    if (this.blogFliterGroup && this.blogFliterGroup['controls'])
+      for (const key in this.blogFliterGroup['controls']) {
+        this.blogFliterGroup['controls'][key].setValue('');
+      }
+    this.paginationConfig.current_page = 1;
     this.getArticles();
   }
   applyChanges(page: any) {

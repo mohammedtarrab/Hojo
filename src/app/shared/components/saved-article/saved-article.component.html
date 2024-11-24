@@ -1,63 +1,60 @@
 <div *ngIf="!noData" class="saved-articles-container">
   <h2>
-    {{ savedGrants.length === 0 ? "Saved Articles" : "My Bookmark" }}
+    {{ !savedGrantsLoad ? "Saved Articles" : "My Bookmark" }}
   </h2>
-
-  <mat-tab-group
-    *ngIf="savedGrants.length !== 0"
-    (selectedTabChange)="onTabChange($event)"
-  >
-    <mat-tab label="Articles">
-      <ng-container *ngIf="isArticlesTab">
-        <!-- Articles will be rendered here -->
-        <div
-          class="article-item"
-          *ngFor="let article of savedArticles; let i = index"
-        >
-          <img
-            [src]="article.image"
-            alt="Article Image"
-            class="article-image"
-          />
-          <div class="article-info" (click)="goToDetails(article.id, 0)">
-            <p class="article-title">{{ article.title }}</p>
-            <p class="article-author">by {{ article.specialist }}</p>
-          </div>
-          <button
-            (click)="deleteArticle(article.id, i, 'article')"
-            class="bookmark-button"
+  <ng-container *ngIf="savedGrantsLoad">
+    <mat-tab-group (selectedTabChange)="onTabChange($event)">
+      <mat-tab label="Articles">
+        <ng-container *ngIf="isArticlesTab">
+          <!-- Articles will be rendered here -->
+          <div
+            class="article-item"
+            *ngFor="let article of savedArticles; let i = index"
           >
-            <mat-icon svgIcon="bookmark-fill"></mat-icon>
-          </button>
-        </div>
-      </ng-container>
-    </mat-tab>
-    <mat-tab label="Grants">
-      <ng-container *ngIf="!isArticlesTab">
-        <!-- Grants will be rendered here -->
-        <div
-          class="article-item"
-          *ngFor="let grant of savedGrants; let i = index"
-          (click)="goToDetails(grant.id,1)"
-
-        >
-          <!-- <img [src]="grant.image" alt="Article Image" class="article-image" /> -->
-          <div class="article-info">
-            <p class="article-title grant">{{ grant.title }}</p>
-            <!-- <p class="article-author">by {{ grant.specialist }}</p> -->
-          </div>
-          <div>
+            <img
+              [src]="article.image"
+              alt="Article Image"
+              class="article-image"
+            />
+            <div class="article-info" (click)="goToDetails(article.id, 0)">
+              <p class="article-title">{{ article.title }}</p>
+              <p class="article-author">by {{ article.specialist }}</p>
+            </div>
             <button
-              (click)="deleteArticle(grant.id, i, 'grant')"
+              (click)="deleteArticle(article.id, i, 'article')"
               class="bookmark-button"
             >
               <mat-icon svgIcon="bookmark-fill"></mat-icon>
             </button>
           </div>
-        </div>
-      </ng-container>
-    </mat-tab>
-  </mat-tab-group>
+        </ng-container>
+      </mat-tab>
+      <mat-tab label="Grants">
+        <ng-container *ngIf="!isArticlesTab">
+          <!-- Grants will be rendered here -->
+          <div
+            class="article-item"
+            *ngFor="let grant of savedGrants; let i = index"
+            (click)="goToDetails(grant.id, 1)"
+          >
+            <!-- <img [src]="grant.image" alt="Article Image" class="article-image" /> -->
+            <div class="article-info">
+              <p class="article-title grant">{{ grant.title }}</p>
+              <!-- <p class="article-author">by {{ grant.specialist }}</p> -->
+            </div>
+            <div>
+              <button
+                (click)="deleteArticle(grant.id, i, 'grant')"
+                class="bookmark-button"
+              >
+                <mat-icon svgIcon="bookmark-fill"></mat-icon>
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </mat-tab>
+    </mat-tab-group>
+  </ng-container>
 
   <ng-container *ngIf="savedGrants.length === 0">
     <div

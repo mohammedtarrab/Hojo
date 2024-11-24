@@ -1,11 +1,12 @@
 .container {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 0 3rem;
   background-color: transparent !important;
   .mat-drawer {
     border-radius: 0.5rem;
+    height: 90%;
   }
   mat-drawer-content {
     display: flex;
@@ -14,8 +15,9 @@
   }
   .header-content {
     width: 100%;
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
     margin-top: 1rem;
+    padding: 0 8px;
     .title {
       font-weight: 900;
       font-size: 20px;
@@ -35,9 +37,9 @@
     }
   }
 }
-  .ag-theme-balham {
-    flex-grow: 1;
-    overflow: auto; // Enables scroll within grid content only
-    height: auto;
-    width: 100%;
-  }
+.ag-theme-balham {
+  flex-grow: 1;
+  overflow: auto; // Enables scroll within grid content only
+  height: auto;
+  width: 100%;
+}

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   FormBuilder,
+  FormControl,
   FormGroup,
   UntypedFormControl,
   UntypedFormGroup,
@@ -72,7 +73,9 @@ export class FilterComponent implements OnInit {
       this.filterGroup2 = new UntypedFormGroup(form1);
     }
   }
-
+  reset() {
+    this.resetControl();
+  }
   filter() {
     const comineGroup = Object.assign(
       {},
@@ -91,6 +94,19 @@ export class FilterComponent implements OnInit {
       //     let meta = { ...res.meta, formValue: comineGroup.value };
       //   });
     }
+  }
+  resetControl(): void {
+    if (this.filterGroup1 && this.filterGroup1['controls']) {
+      for (let key in this.filterGroup1['controls']) {
+        this.filterGroup1['controls'][key].setValue('');
+      }
+    }
+    if (this.filterGroup2 && this.filterGroup2['controls']) {
+      for (let key in this.filterGroup2['controls']) {
+        this.filterGroup2['controls'][key].setValue('');
+      }
+    }
+    this.paginationConfig.emit(null);
   }
   preventEnter(event: any) {
     const keyboardEvent = event as KeyboardEvent;
@@ -148,8 +164,11 @@ export class FilterComponent implements OnInit {
   }
   getWidth(field: any): string {
     switch (field?.width) {
+      case 'xl':
+        return '300px !important';
       case 'l':
-        return '352px !important';
+        return '280px !important';
+      // return '352px !important';
       case 'm':
         return '260px !important';
       default:

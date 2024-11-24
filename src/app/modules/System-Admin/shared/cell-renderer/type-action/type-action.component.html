@@ -10,8 +10,12 @@
     </button>
     <button
       class="no-decor"
-      [matTooltip]="'admin.delete' | translate"
+      [matTooltip]="
+        (params.data.can_delete === 0 ? 'admin.cant-delete' : 'admin.delete')
+          | translate
+      "
       (click)="deleted()"
+      [style.opacity]="params.data.can_delete === 0 ? 0.5 : 1"
       class="delete no-decor"
     >
       <mat-icon svgIcon="delete-white"></mat-icon>

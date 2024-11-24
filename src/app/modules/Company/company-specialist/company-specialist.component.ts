@@ -33,7 +33,7 @@ export class CompanySpecialistComponent implements OnInit {
       placeholder: 'name',
       type: 'input',
       control: 'name',
-      width: 'l',
+      width: 'm',
     },
     city: {
       label: 'City',
@@ -98,6 +98,7 @@ export class CompanySpecialistComponent implements OnInit {
       });
   }
   updateFilter(event) {
+    this.paginationConfig.current_page = 1;
     this.allSpecialist(event);
   }
   updatePage(event) {

@@ -1,14 +1,11 @@
-import { Component, Inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 import { DialogService } from 'src/app/shared/services/dialog.service';
-import { AccepteComponent } from '../../dialogs/accepte/accepte.component';
 import { FormControl, Validators } from '@angular/forms';
-import { RejectComponent } from '../../dialogs/reject/reject.component';
 import { TypeDialogComponent } from '../../dialogs/type-dialog/type-dialog.component';
-import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
 import { DeleteGrantTypeDialogComponent } from '../../dialogs/delete-grant-type-dialog/delete-grant-type-dialog.component';
-import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-type-action',
@@ -49,6 +46,7 @@ export class TypeActionComponent implements ICellRendererAngularComp {
         });
   }
   deleted() {
+    if(this.params.data.can_delete === 0) return
     this.dialog
       .openDialog(DeleteGrantTypeDialogComponent, {
         size: 'm',

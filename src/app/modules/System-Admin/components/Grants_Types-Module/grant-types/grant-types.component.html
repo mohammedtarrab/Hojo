@@ -1,22 +1,24 @@
-<div class="header s-b">
-  <h1>{{ "admin.grant-type" | translate }}</h1>
-  <button class="add-btn" (click)="addGrantType()" mat-stroked-button>
-    {{ "admin.add-type" | translate }}
-  </button>
-</div>
-<div class="container-grid pb-1">
-  <ag-grid-angular
-    class="ag-theme-balham list-grid"
-    [gridOptions]="gridOptions"
-    (gridReady)="gridReady($event)"
-    [headerHeight]="50"
-    [suppressPaginationPanel]="true"
-    [rowHeight]="48"
-    [columnDefs]="colDef"
-    [context]="gridOptions.context"
-  >
-  </ag-grid-angular>
-  <div class="pagination">
+<div class="grant-types">
+  <div class="header s-b">
+    <h1>{{ "admin.grant-type" | translate }}</h1>
+    <button class="add-btn" (click)="addGrantType()" mat-stroked-button>
+      {{ "admin.add-type" | translate }}
+    </button>
+  </div>
+  <div class="container-grid pb-1">
+    <ag-grid-angular
+      class="ag-theme-balham list-grid"
+      [gridOptions]="gridOptions"
+      (gridReady)="gridReady($event)"
+      [headerHeight]="50"
+      [suppressPaginationPanel]="true"
+      [rowHeight]="48"
+      [columnDefs]="colDef"
+      [context]="gridOptions.context"
+    >
+    </ag-grid-angular>
+  </div>
+  <div class="pagination mt-auto">
     <app-pagination-dashboard
       (newData)="updatePage($event)"
       [paginationConfig]="paginationConfig"

@@ -35,7 +35,12 @@
       <button class="cancel no-decor" (click)="cancel()" mat-button>
         {{ "admin.cancle" | translate }}
       </button>
-      <button class="replay-btn" (click)="TypeEvent()" mat-stroked-button>
+      <button
+        class="replay-btn"
+        [style.opacity]="data.controlname.invalid ? 0.5 : 1"
+        (click)="TypeEvent()"
+        mat-stroked-button
+      >
         {{
           data.type === "edit"
             ? ("admin.edit" | translate)

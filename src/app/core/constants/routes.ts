@@ -26,14 +26,24 @@ export enum availableRoutes {
   grantDetails = 'grant-details',
   'grants-types' = 'grants-types',
   industries = 'industries',
+  change_password = 'change-password',
+  edit_profile = 'edit-profile-admin',
 }
 export const routes = [
   { name: 'dashboard', url: 'dashboard', icon: 'dashboard-admin' },
   { name: 'companies', url: 'dashboard/companies', icon: 'company-admin' },
-  { name: 'specialists', url: 'dashboard/specialists', icon: 'specialist-admin' },
+  {
+    name: 'specialists',
+    url: 'dashboard/specialists',
+    icon: 'specialist-admin',
+  },
   { name: 'articles', url: 'dashboard/articles', icon: 'articles-admin' },
   { name: 'grants', url: 'dashboard/grants', icon: 'grants-admin' },
-  { name: 'grants-types', url: 'dashboard/grants-types', icon: 'gran-type-admin' },
+  {
+    name: 'grants-types',
+    url: 'dashboard/grants-types',
+    icon: 'gran-type-admin',
+  },
   { name: 'industries', url: 'dashboard/industries', icon: 'industry-admin' },
 ];
 
@@ -42,4 +52,5 @@ export const breadcrumb = {
   specialists: { label: 'specialists', url: 'dashboard/specialists' },
   articles: { label: 'articles', url: 'dashboard/articles' },
   grants: { label: 'grants', url: 'dashboard/grants' },
+  edit_profile: { label: 'edit-profile', url: 'dashboard/edit-profile-admin' },
 };

@@ -440,6 +440,7 @@
               let article of article.specialist_details.suggested_articles
             "
             class="article-card"
+            (click)="articleDetail(article.id)"
           >
             <div class="image-container">
               <img [src]="article.image" />

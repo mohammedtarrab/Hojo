@@ -33,11 +33,13 @@
       >
       </ag-grid-angular>
     </div>
-    <app-pagination-dashboard
-      (newData)="updatePage($event)"
-      [paginationConfig]="paginationConfig"
-      [count]="articles_count"
-      [module]="'articles'"
-    ></app-pagination-dashboard>
+    <div class="mt-auto">
+      <app-pagination-dashboard
+        (newData)="updatePage($event)"
+        [paginationConfig]="paginationConfig"
+        [count]="articles_count"
+        [module]="'articles'"
+      ></app-pagination-dashboard>
+    </div>
   </mat-drawer-content>
 </mat-drawer-container>

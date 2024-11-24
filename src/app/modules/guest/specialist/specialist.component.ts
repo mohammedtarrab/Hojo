@@ -93,6 +93,7 @@ export class SpecialistComponent implements OnInit {
 
   updateFilter(event) {
     this.filterValue = { ...event };
+    this.metaData.current_page = 1;
     this.getSpecialist(); // Load initial data
   }
   initFormGroup() {

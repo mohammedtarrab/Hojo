@@ -12,8 +12,8 @@ import { AdminGrantsComponent } from './components/Grants-Module/admin-grants/ad
 import { AdminGrantDetailsComponent } from './components/Grants-Module/admin-grant-details/admin-grant-details.component';
 import { IndustriesComponent } from './components/Industries-Module/industries/industries.component';
 import { GrantTypesComponent } from './components/Grants_Types-Module/grant-types/grant-types.component';
-import { EditProfileComponent } from 'src/app/shared/components/edit-profile/edit-profile.component';
 import { AdminEditProfileComponent } from './shared/components/admin-edit-profile/admin-edit-profile.component';
+import { AdminChangePasswordComponent } from './shared/components/admin-change-password/admin-change-password.component';
 //dashboard
 const routes: Routes = [
   { path: '', redirectTo: availableRoutes.dashboard, pathMatch: 'full' },
@@ -88,6 +88,11 @@ const routes: Routes = [
         path: 'edit-profile-admin', // Dynamic route for company detail
         component: AdminEditProfileComponent,
         data: { breadcrumb: 'edit-profile' },
+      },
+      {
+        path: 'edit-profile-admin/change-password/:id', // Dynamic route for company detail
+        component: AdminChangePasswordComponent,
+        data: { breadcrumb: 'change-password' },
       },
     ],
   },

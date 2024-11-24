@@ -1,19 +1,13 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MyArticleService } from 'src/app/modules/Specialist/My Articles/my-articles.service';
-import { ActivatedRoute, Route, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DialogService } from 'src/app/shared/services/dialog.service';
-import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
 import { comments } from 'src/app/modules/Specialist/interface/comments.interface';
-import { catchError, EMPTY, Subject, Subscription, switchMap, tap } from 'rxjs';
-import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
-import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
-import { CompanyService } from 'src/app/modules/Company/services/company-service.service';
 import { articleDetail } from 'src/app/modules/Specialist/interface/articleDetail.interface';
-import { Dialog } from '@angular/cdk/dialog';
 import { PublishDialogComponent } from '../../../shared/dialogs/publish-dialog/publish-dialog.component';
 import { RejectComponent } from '../../../shared/dialogs/reject/reject.component';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-admin-article-details',
   templateUrl: './admin-article-details.component.html',
@@ -39,7 +33,8 @@ export class AdminArticleDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private sanitizer: DomSanitizer,
     private location: Location,
-    private dialog: DialogService
+    private dialog: DialogService,
+    private router: Router
   ) {}
   ngOnInit(): void {
     this.route.paramMap.subscribe((paramMap) => {
@@ -82,7 +77,6 @@ export class AdminArticleDetailsComponent implements OnInit {
     this.service.getArticleDetailAdmin(id).subscribe((res) => {
       const article: articleDetail = res.data;
       const x = this.statusClass(+article.status);
-      console.log(x);
       this.article = article;
       this.handleStatus(+article.status);
       this.comments = article.comments;
@@ -90,6 +84,12 @@ export class AdminArticleDetailsComponent implements OnInit {
       this.moreCommentCount = this.commentCount - 1;
       this.content = this.sanitizer.bypassSecurityTrustHtml(article.content);
       if (this.moreCommentCount < 0) this.moreCommentCount = 0;
+    });
+  }
+  articleDetail(newId) {
+    this.contentRef.nativeElement.scrollIntoView({ behavior: 'smooth' });
+    this.router.navigate(['../', newId], {
+      relativeTo: this.route,
     });
   }
   publish() {
@@ -124,8 +124,6 @@ export class AdminArticleDetailsComponent implements OnInit {
       });
   }
   statusClass(status: number): string {
-    console.log(status);
-    console.log(typeof status);
     switch (status) {
       case 0:
         return 'pending';

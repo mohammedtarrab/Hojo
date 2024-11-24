@@ -21,7 +21,7 @@ export interface userDetail {
   mobile_number: any;
   phone_number: any;
   number_of_employee: any;
-  articles_count?:any;
+  articles_count?: any;
   status: any;
   name: string;
   id: any;
@@ -92,6 +92,7 @@ export class CompanyDetailsComponent {
       })
       .subscribe((res) => {
         if (res) {
+          this.location.back();
         }
       });
   }

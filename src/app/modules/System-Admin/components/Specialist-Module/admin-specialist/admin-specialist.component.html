@@ -11,7 +11,7 @@
   <mat-drawer-content>
     <div class="header-content s-b">
       <h1 class="title">
-        {{ accessTranslation + ".specialist" | translate }}
+        {{ accessTranslation + ".specialists" | translate }}
       </h1>
 
       <button color="primary" class="btn no-decor" (click)="openFilter()">
@@ -33,11 +33,13 @@
       >
       </ag-grid-angular>
     </div>
+    <div class="mt-auto">
       <app-pagination-dashboard
         (newData)="updatePage($event)"
         [paginationConfig]="paginationConfig"
         [count]="specialist_count"
         [module]="'specialists'"
       ></app-pagination-dashboard>
+    </div>
   </mat-drawer-content>
 </mat-drawer-container>

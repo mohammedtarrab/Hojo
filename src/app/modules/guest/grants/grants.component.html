@@ -16,7 +16,7 @@
       [fieldsRow2]="filterGroup2"
       [endPoint]="'grants/list'"
       [metaData]="metaData"
-      [padding]="'22px 65px'"
+      [padding]="'22px 39px'"
       [guest]="true"
       (paginationConfig)="catchFilter($event)"
     ></app-filter>
@@ -37,6 +37,7 @@
         class="grants-list"
         [accessTranslation]="accessTranslation"
         [guestRole]="true"
+        [homePage]="false"
         [grants]="grants"
       ></app-grants-list>
     </div>

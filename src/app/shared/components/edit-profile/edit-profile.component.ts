@@ -124,7 +124,7 @@ export class EditProfileComponent implements OnInit {
     }
   }
   cancel() {
-    this.auth.router.navigate(['../']);
+    this.auth.location.back();
   }
   getTypes(object?) {
     if (this.grantTypes) return;

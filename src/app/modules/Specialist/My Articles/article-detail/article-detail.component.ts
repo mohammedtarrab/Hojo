@@ -3,7 +3,6 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { MyArticleService } from '../my-articles.service';
@@ -12,15 +11,8 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { articleDetail } from '../../interface/articleDetail.interface';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
-import { comments, replay } from '../../interface/comments.interface';
-import {
-  catchError,
-  EMPTY,
-  Subject,
-  Subscription,
-  switchMap,
-  tap,
-} from 'rxjs';
+import { comments } from '../../interface/comments.interface';
+import { catchError, EMPTY, Subject, Subscription, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
@@ -142,6 +134,12 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
           });
         }
       });
+  }
+  articleDetail(newId) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.router.navigate(['../', newId], {
+      relativeTo: this.route,
+    });
   }
 
   scrollToComment() {

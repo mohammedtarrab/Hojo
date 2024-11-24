@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -14,7 +14,7 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
 })
-export class ChangePasswordComponent implements OnInit, OnDestroy {
+export class ChangePasswordComponent implements OnInit {
   hide1: boolean = true;
   hide2: boolean = true;
   hide3: boolean = true;
@@ -58,8 +58,5 @@ export class ChangePasswordComponent implements OnInit, OnDestroy {
   }
   getControl(control) {
     return this.passwordForm.get(control) as FormControl;
-  }
-  ngOnDestroy(): void {
-    // this.sub.unsubscribe();
   }
 }

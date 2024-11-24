@@ -157,7 +157,6 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
           }
         }
       }
-      console.log(obj);
       this.formGroup.patchValue({ ...obj });
     }
   }
@@ -167,7 +166,6 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
    */
   ngOnChanges(changes: SimpleChanges) {
     if (changes['formValue']?.currentValue) {
-      console.log(changes['formValue']?.currentValue);
       this.formGroup.patchValue(changes['formValue']?.currentValue, {
         emitEvent: false,
       });

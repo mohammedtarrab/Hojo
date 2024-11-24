@@ -1,11 +1,11 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
-import { Articles, GrantsApiResponse } from '../interfaces/auth.interface';
-import { BehaviorSubject, map, Observable, Subject, tap } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+import { Location } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +15,7 @@ export class AuthService {
   email: any;
   userType: string;
   userID: any;
+  token: string;
   filter: any;
   skip = { headers: { skip: 'true' } };
   user = new BehaviorSubject<any | null>(null);
@@ -23,7 +24,8 @@ export class AuthService {
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
     public router: Router,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    public location: Location
   ) {
     const user = JSON.parse(
       (localStorage.getItem('user') || sessionStorage.getItem('user')) as any
@@ -38,6 +40,7 @@ export class AuthService {
       this.email = data.email;
       this.userType = data.user_type.toLowerCase();
       this.userID = data.id;
+      this.token = data.access_token;
     }
   }
   logoutAuto() {

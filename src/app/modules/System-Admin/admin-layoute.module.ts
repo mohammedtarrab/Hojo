@@ -27,6 +27,8 @@ import { DeleteGrantTypeDialogComponent } from './shared/dialogs/delete-grant-ty
 import { TypeDialogComponent } from './shared/dialogs/type-dialog/type-dialog.component';
 import { AdminProfileComponent } from './core/admin-profile/admin-profile.component';
 import { AdminEditProfileComponent } from './shared/components/admin-edit-profile/admin-edit-profile.component';
+import { AdminChangePasswordComponent } from './shared/components/admin-change-password/admin-change-password.component';
+import { HeaderEditProfileComponent } from './shared/components/header-edit-profile/header-edit-profile.component';
 import { PaginationDashboardComponent } from './shared/components/pagination-dashboard/pagination-dashboard.component';
 import { DashboardComponent } from './components/Dashboard/dashboard.component';
 import { PublishDialogComponent } from './shared/dialogs/publish-dialog/publish-dialog.component';
@@ -35,6 +37,7 @@ import { LineCharComponent } from './components/Dashboard/line-char/line-char.co
 import { BarCharComponent } from './components/Dashboard/bar-char/bar-char.component';
 import { OverallStatisticsComponent } from './components/Dashboard/overall-statistics/overall-statistics.component';
 import { NgChartsModule } from 'ng2-charts'; // for ng2-charts version 2.x or 3.x
+
 
 @NgModule({
   declarations: [
@@ -69,6 +72,8 @@ import { NgChartsModule } from 'ng2-charts'; // for ng2-charts version 2.x or 3.
     LineCharComponent,
     BarCharComponent,
     OverallStatisticsComponent,
+    AdminChangePasswordComponent,
+    HeaderEditProfileComponent
   ],
   imports: [
     CommonModule,

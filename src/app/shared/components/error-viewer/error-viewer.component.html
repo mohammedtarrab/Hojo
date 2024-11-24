@@ -2,7 +2,9 @@
   <ng-container [ngSwitch]="true">
     <span *ngSwitchCase="!!control.errors.email"> Invalid Input </span>
     <span *ngSwitchCase="!!control.errors.password"> Invalid Input </span>
-    <span *ngSwitchCase="!!control.errors.required"> Required Input </span>
+    <span *ngSwitchCase="!!control.errors.required">
+      This field is required.
+    </span>
     <span *ngSwitchCase="!!control.errors.minlength">
       {{
         validationTranslation + ".min-number"

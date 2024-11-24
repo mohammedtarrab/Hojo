@@ -38,6 +38,7 @@ export class GrantsComponent {
   }
   catchFilter(filterGroup: any) {
     this.filterValue = { ...filterGroup };
+    this.metaData.current_page = 1;
     this.getGrants();
   }
   getGrants() {
