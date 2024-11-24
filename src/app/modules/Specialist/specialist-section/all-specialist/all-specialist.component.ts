@@ -15,8 +15,7 @@ export interface Specialist {
   styleUrls: ['./all-specialist.component.scss'],
 })
 export class AllSpecialistComponent implements OnInit {
-  constructor(private service: SpecialistService) {
-  }
+  constructor(private service: SpecialistService) {}
   specialist: Specialist[];
   all_specialist: any;
   paginationConfig = { current_page: 1, last_page: 1 };
@@ -58,7 +57,6 @@ export class AllSpecialistComponent implements OnInit {
     },
   };
   ngOnInit(): void {
-
     this.allSpecialist();
   }
   allSpecialist(filter?) {
@@ -71,6 +69,7 @@ export class AllSpecialistComponent implements OnInit {
       });
   }
   updateFilter(event) {
+    this.paginationConfig.current_page = 1;
     this.allSpecialist(event);
   }
   updatePage(event) {

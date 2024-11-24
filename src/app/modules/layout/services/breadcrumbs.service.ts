@@ -61,7 +61,6 @@ export class BreadcrumbsService {
       const label = breadcrumbs[breadcrumbs.length - 1].label;
 
       const parentBreadcrumb: any = this.getLabelForParentRoute(label);
-      console.log(parentBreadcrumb);
       // Add the parent breadcrumb at the start if it's not already in the list
       if (!breadcrumbs.some((b) => b.url === parentBreadcrumb.url)) {
         breadcrumbs.splice(1, 0, parentBreadcrumb); // Insert at the beginning of the breadcrumb list
@@ -100,6 +99,12 @@ export class BreadcrumbsService {
         parentRoute = {
           label: breadcrumb[availableRoutes.grants].label,
           url: breadcrumb[availableRoutes.grants].url,
+        };
+        return parentRoute;
+      case availableRoutes.change_password:
+        parentRoute = {
+          label: breadcrumb['edit_profile'].label,
+          url: breadcrumb['edit_profile'].url,
         };
         return parentRoute;
       default:

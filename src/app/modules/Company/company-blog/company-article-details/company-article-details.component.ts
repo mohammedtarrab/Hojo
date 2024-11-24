@@ -1,26 +1,12 @@
-import {
-  Component,
-  ElementRef,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MyArticleService } from 'src/app/modules/Specialist/My Articles/my-articles.service';
 import { ActivatedRoute, Route, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { articleDetail } from 'src/app/modules/Specialist/interface/articleDetail.interface';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
-import {
-  comments,
-} from 'src/app/modules/Specialist/interface/comments.interface';
-import {
-  catchError,
-  EMPTY,
-  Subject,
-  Subscription,
-  switchMap,
-  tap,
-} from 'rxjs';
+import { comments } from 'src/app/modules/Specialist/interface/comments.interface';
+import { catchError, EMPTY, Subject, Subscription, switchMap, tap } from 'rxjs';
 import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
@@ -143,9 +129,13 @@ export class CompanyArticleDetailsComponent implements OnInit {
         }
       });
   }
-
+  articleDetail(newId) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.router.navigate(['../', newId], {
+      relativeTo: this.route,
+    });
+  }
   scrollToComment() {
-    // Get the element's position and scroll to it
     const elementPosition = this.comment.nativeElement.offsetTop;
     window.scrollTo({ top: elementPosition, behavior: 'smooth' });
   }

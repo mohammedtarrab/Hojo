@@ -38,13 +38,13 @@ export class MyArticlesComponent implements OnInit {
       label: 'Title',
       placeholder: 'enter_title',
       type: 'input',
-      width: 'l',
+      width: 'xl',
       control: 'title',
     },
     sort: {
       label: 'Order',
       type: 'select',
-      options:order,
+      options: order,
       width: 's',
       control: 'order',
     },
@@ -112,6 +112,7 @@ export class MyArticlesComponent implements OnInit {
   }
   updateFilter(event) {
     this.filterData = event;
+    this.paginationConfig.current_page = 1;
     this.getMyarticles(this.filterData);
   }
 }
