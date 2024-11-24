@@ -20,6 +20,10 @@ const routes: Routes = [
       import('./modules/guest/guest.module').then((m) => m.GuestModule),
   },
   {
+    path: ':user_type/edit-profile/:id',
+    component: EditProfileComponent,
+  },
+  {
     path: 'specialist',
     canActivate: [GuestGuard],
 
@@ -42,10 +46,6 @@ const routes: Routes = [
     // canActivate: [GuestGuard],
     loadChildren: () =>
       import('./modules/layout/layout.module').then((m) => m.LayoutModule),
-  },
-  {
-    path: ':user_type/edit-profile/:id',
-    component: EditProfileComponent,
   },
   { path: '', redirectTo: 'guest/home', pathMatch: 'full' }, // Redirect to guest home
   { path: '**', redirectTo: 'guest/home', pathMatch: 'full' }, // Catch-all for unknown routes

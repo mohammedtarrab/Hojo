@@ -130,6 +130,12 @@ export class AuthInterceptorService
               if (error.status === 401) {
                 this.authenticationService.clear();
               }
+              if (error.status === 403 && this.authenticationService.token) {
+                const user = this.authenticationService.userType.toLowerCase();
+                this.authenticationService.router.navigate([
+                  `${this.authenticationService.userType.toLowerCase()}`,
+                ]);
+              }
 
               if (error.status === 500) {
                 this.notifier.showNotification(
