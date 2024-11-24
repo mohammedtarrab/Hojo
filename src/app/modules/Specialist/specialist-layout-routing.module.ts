@@ -66,7 +66,7 @@ const routes: Routes = [
         canDeactivate: [CanDeactivateGuard],
       },
       {
-        path: ':user_type/edit-profile/:id',
+        path: 'edit-profile/:id',
         component: EditProfileComponent,
       },
     ],
