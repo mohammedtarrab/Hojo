@@ -45,10 +45,8 @@ export class GuestGuard implements CanActivate {
 
   private handleNoUser(url: string): boolean | UrlTree {
     if (url.includes('guest')) {
-      console.log('No user found, staying on guest route');
       return true;
     } else {
-      console.log('No user found, redirecting to guest/home');
       return this.router.createUrlTree(['guest/home']);
     }
   }
@@ -65,26 +63,21 @@ export class GuestGuard implements CanActivate {
 
   private handleCompanyUser(url: string): boolean | UrlTree {
     if (url.includes('company')) {
-      console.log('User is valid, staying on company route');
       return true;
     } else {
-      console.log('User is valid, redirecting to company route');
       return this.router.createUrlTree(['company']);
     }
   }
 
   private handleSpecialistUser(url: string): boolean | UrlTree {
     if (url.includes('specialist')) {
-      console.log('User is valid, staying on specialist route');
       return true;
     } else {
-      console.log('User is valid, redirecting to specialist route');
       return this.router.createUrlTree(['specialist']);
     }
   }
 
   private handleInvalidUser(url: string): boolean | UrlTree {
-    console.log('User is invalid, redirecting to guest/home');
     return this.router.createUrlTree(['guest/home']);
   }
 }

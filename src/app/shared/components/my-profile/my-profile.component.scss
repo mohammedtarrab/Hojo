@@ -1,5 +1,7 @@
 .profile-container {
-  max-height: 100vh !important;
+  // max-height: 100vh !important;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
 }
 .profile-header {
@@ -120,6 +122,8 @@
   box-shadow: 1px -4px 4px #00000009;
   background: #ffffff;
   margin-right: 0.5rem;
+  margin-top: auto;
+  height: 70px;
 
   button {
     width: 50%;

@@ -34,7 +34,6 @@ export class AdminSpecialistDetailsComponent {
     this.route.params.subscribe((params) => {
       this.service.getUserDetail(params['id']).subscribe((res) => {
         this.userDetail = res.data;
-        console.log(this.userDetail.articles_count);
         this.my_profile = res.data.my_profile;
       });
     });
@@ -49,6 +48,11 @@ export class AdminSpecialistDetailsComponent {
   }
   get assignTitle(): string {
     return this.userDetail.name + ' Details';
+  }
+  header(): string {
+    if (this.guestService.activeList === '') return 'specialist-details';
+    else if (this.guestService.activeList === 'following') return 'following';
+    return 'followers';
   }
   accept() {
     this.dialog
@@ -78,6 +82,7 @@ export class AdminSpecialistDetailsComponent {
       })
       .subscribe((res) => {
         if (res) {
+          this.location.back();
         }
       });
   }

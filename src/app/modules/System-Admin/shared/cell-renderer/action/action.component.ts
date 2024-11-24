@@ -44,7 +44,6 @@ export class ActionComponent implements ICellRendererAngularComp {
       )
       .subscribe((res) => {
         if (res) {
-          console.log(res);
           if (this.myParam !== 3) {
             this.params.data.status = 1;
           } else {

@@ -16,7 +16,7 @@ import { AdminService } from '../../../admin-service.service';
 @Component({
   selector: 'app-publish-dialog',
   templateUrl: './publish-dialog.component.html',
-  styleUrls: ['./../accepte/accepte.component.scss']
+  styleUrls: ['./../accepte/accepte.component.scss'],
 })
 export class PublishDialogComponent {
   text = 'are-you-sure-you-want-to-accept';
@@ -38,12 +38,11 @@ export class PublishDialogComponent {
 
   ngOnInit(): void {}
   accept() {
-    this.service.publishArticle(this.data.id).subscribe(() => {
-      this.dialogRef.close(true);
+    this.service.publishArticle(this.data.id).subscribe((res) => {
+      this.dialogRef.close(res.data.published_date);
     });
   }
   onCancel() {
     this.dialogRef.close(false);
   }
-
 }

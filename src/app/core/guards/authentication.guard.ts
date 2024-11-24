@@ -2,13 +2,11 @@ import {
   ActivatedRouteSnapshot,
   Router,
   RouterStateSnapshot,
-  UrlTree,
 } from '@angular/router';
-import { Observable, of } from 'rxjs';
-import { map, take, catchError } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AuthenticationService } from '../services/authentication.service';
-import { availableRoutes } from '../constants/routes';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 
 @Injectable({ providedIn: 'root' })
@@ -25,13 +23,10 @@ export class AuthGuard {
     return this.auth.user.pipe(
       take(1),
       map((user) => {
-        console.log('ss');
         const role = route.params['role'];
-        // Check if the route is for specialists and the user's role matches
         if (user && user.email&&user.user_type==='Specialist') {
           return true;
         } else {
-          // Redirect to guest home if not a specialist
           this.router.navigate(['guest/home']);
           return false;
         }
