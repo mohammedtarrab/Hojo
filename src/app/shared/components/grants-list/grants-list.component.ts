@@ -1,8 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { availableRoutes } from 'src/app/core/constants/routes';
 import { Grants } from 'src/app/modules/auth/interfaces/auth.interface';
-import { GrantsApiResponse } from 'src/app/modules/auth/interfaces/auth.interface';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { SpecialistService } from 'src/app/modules/Specialist/Services/specialist.service';
 @Component({
@@ -13,6 +11,7 @@ import { SpecialistService } from 'src/app/modules/Specialist/Services/specialis
 export class GrantsListComponent implements OnInit {
   @Input('grants') grants: Grants[] = [];
   @Input('guestRole') guestRole: boolean = false;
+  @Input('homePage') homePage: boolean = false;
   @Input('accessTranslation') accessTranslation: string;
   @Input('click') click: boolean = false;
 

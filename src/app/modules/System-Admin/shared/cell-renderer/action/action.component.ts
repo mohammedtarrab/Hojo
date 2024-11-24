@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
-import { ICellRendererParams } from 'ag-grid-community';
+import { GridApi, ICellRendererParams } from 'ag-grid-community';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { AccepteComponent } from '../../dialogs/accepte/accepte.component';
 import { FormControl } from '@angular/forms';
@@ -14,14 +14,16 @@ import { PublishDialogComponent } from '../../dialogs/publish-dialog/publish-dia
 })
 export class ActionComponent implements ICellRendererAngularComp {
   public params: ICellRendererParams;
+  public gridApi: GridApi;
+
   public myParam: any;
 
   row: FormControl = new FormControl('');
   constructor(private dialog: DialogService) {}
   agInit(params: any): void {
     this.params = params;
-    console.log(this.params);
     this.myParam = params.myParam;
+    this.gridApi = params.api;
   }
   refresh(params: ICellRendererParams<any, any, any>): boolean {
     return false;
@@ -42,7 +44,18 @@ export class ActionComponent implements ICellRendererAngularComp {
       )
       .subscribe((res) => {
         if (res) {
-          this.params.data.status = this.myParam !== 3 ? 1 : 2;
+          console.log(res);
+          if (this.myParam !== 3) {
+            this.params.data.status = 1;
+          } else {
+            this.params.data.status = 2;
+            this.params.data.published_date = res;
+          }
+          this.gridApi.refreshCells({
+            rowNodes: [this.params.node],
+            force: true,
+          });
+
           this.dialog.closeAll();
         }
       });
@@ -62,7 +75,6 @@ export class ActionComponent implements ICellRendererAngularComp {
   reject() {
     // reject/user/request
     // reject/article
-    console.log(this.params?.data?.name);
     this.dialog
       .openDialog(RejectComponent, {
         size: 'm',
