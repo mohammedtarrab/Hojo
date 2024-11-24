@@ -1,3 +1,8 @@
+.grant-types {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 .ag-theme-balham {
   flex-grow: 1;
   overflow: auto; // Enables scroll within grid content only
