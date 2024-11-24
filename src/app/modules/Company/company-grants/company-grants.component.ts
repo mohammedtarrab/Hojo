@@ -1,6 +1,15 @@
 import { Component } from '@angular/core';
-import { acceptance, area, industry, order, sort } from 'src/app/shared/constant/filter.constant';
-import { Grants, GrantsApiResponse } from '../../auth/interfaces/auth.interface';
+import {
+  acceptance,
+  area,
+  industry,
+  order,
+  sort,
+} from 'src/app/shared/constant/filter.constant';
+import {
+  Grants,
+  GrantsApiResponse,
+} from '../../auth/interfaces/auth.interface';
 import { AuthService } from '../../auth/services/auth.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 
@@ -29,6 +38,7 @@ export class CompanyGrantsComponent {
   }
   catchFilter(filterGroup: any) {
     this.filterValue = { ...filterGroup };
+    this.metaData.current_page = 1;
     this.getGrants();
   }
   getGrants() {

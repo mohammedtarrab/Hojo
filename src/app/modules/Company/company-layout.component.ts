@@ -23,8 +23,10 @@ export class CompanyLayoutComponent
   usreType: string;
   footerInitialized: boolean;
 
-  constructor(private scrollService: CompanyService, private router: Router) {}
+  constructor(private scrollService: CompanyService, private router: Router) {
+  }
   ngOnInit(): void {
+    this.handleRoute(this.router.url);
     // this.auth.user.subscribe((user) => {
     //   this.usreType = user.user_type.lo;
     // });
@@ -32,13 +34,7 @@ export class CompanyLayoutComponent
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
-        const isArticleDetailsRoute =
-          this.router.url.includes('article-details') || this.router.url.includes('articles/');
-        if (isArticleDetailsRoute) {
-          this.addScrollListener();
-        } else {
-          this.removeScrollListener();
-        }
+        this.handleRoute(this.router.url);
       });
   }
   ngAfterViewInit() {
@@ -73,6 +69,15 @@ export class CompanyLayoutComponent
         this.footer.nativeElement.getBoundingClientRect().top;
       const windowHeight = window.innerHeight;
       this.scrollService.setFooterReached(footerPosition < windowHeight);
+    }
+  }
+  private handleRoute(url: string): void {
+    const isArticleDetailsRoute =
+      url.includes('article-details') || url.includes('articles/');
+    if (isArticleDetailsRoute) {
+      this.addScrollListener();
+    } else {
+      this.removeScrollListener();
     }
   }
 

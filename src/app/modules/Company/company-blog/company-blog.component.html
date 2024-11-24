@@ -89,7 +89,14 @@
           matInput
         />
       </mat-form-field>
-      <button mat-raised-button type="submit" class="search-btn">Search</button>
+      <div style="height: 100%" class="f-c">
+        <button mat-raised-button type="submit" class="search-btn">
+          Search
+        </button>
+        <button mat-raised-button (click)="reset()" class="rest-btn">
+          Reset
+        </button>
+      </div>
     </form>
   </div>
   <div class="c">

@@ -70,13 +70,23 @@
         </mat-form-field>
       </div>
 
-      <div class="fixed-button">
+      <div class="fixed-button mat-button-wrapper">
         <button
-          [style.padding]="padding ? padding : '22px 62px'"
+          class="search"
+          [style.padding]="padding ? padding : '22px 40px'"
           type="submit"
           mat-raised-button
         >
           {{ accessTranslation + ".search" | translate }}
+        </button>
+        <button
+          class="reset"
+          [style.padding]="padding ? padding : '22px 25px'"
+          type="submit"
+          mat-raised-button
+          (click)="reset()"
+        >
+          {{ accessTranslation + ".reset" | translate }}
         </button>
       </div>
     </div>
@@ -87,7 +97,7 @@
           <mat-form-field
             [style.width]="
               fields2[field]?.width === 'l'
-                ? '352px !important'
+                ? '280px !important'
                 : fields2[field]?.width === 'm'
                 ? '260px !important'
                 : '168px !important'
