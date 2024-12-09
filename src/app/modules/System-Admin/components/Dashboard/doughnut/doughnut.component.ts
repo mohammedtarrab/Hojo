@@ -24,6 +24,10 @@ export class DoughnutComponent implements OnInit {
   ngOnInit() {
     this.drawChart();
     this.drawChartArticle();
+    this.translate.onLangChange.subscribe((res) => {
+      this.drawChart();
+      this.drawChartArticle();
+    });
   }
   drawChart() {
     const activeCompany = this.users_management.active_users.active_company;

@@ -3,11 +3,11 @@
     <button (click)="cancel()" class="navigate no-decor">
       <mat-icon class="left-icon" svgIcon="left-arrow"></mat-icon>
     </button>
-    <h1 class="title">Edit Profile</h1>
+    <h1 class="title">{{'admin.edit-profile' | translate}}</h1>
   </div>
   <div class="actions">
     <button class="edit-btn" mat-stroked-button (click)="cancel()">
-      Cancel
+      {{'auth.cancel' | translate}}
     </button>
     <button
       [style.opacity]="profileForm.invalid ? 0.5 : 1"
@@ -15,7 +15,7 @@
       mat-stroked-button
       (click)="save()"
     >
-      Save
+    {{'auth.save' | translate}}
     </button>
   </div>
 </div>

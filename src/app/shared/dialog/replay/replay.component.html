@@ -1,6 +1,6 @@
 <div class="replay">
   <div class="header">
-    <h1 class="heading">Reply a comment</h1>
+    <h1 class="heading">{{ "user.replay-comment" | translate }}</h1>
   </div>
   <div class="container">
     <div class="comment-detail">
@@ -27,17 +27,22 @@
         <input
           matInput
           type="text"
-          placeholder="-Add your reply-"
+          [placeholder]="'user.add-replay' | translate"
           [formControl]="data.replay"
         />
       </mat-form-field>
     </div>
     <div class="actions d-f">
       <button class="cancel no-decor" (click)="cancel()" mat-button>
-        Cancel
+        {{ "user.cancle" | translate }}
       </button>
-      <button class="replay" (click)="replay()" mat-stroked-button>
-        Replay
+      <button
+        [style.opacity]="data.replay.value.length === 0 ? 0.5 : 1"
+        class="replay"
+        (click)="replay()"
+        mat-stroked-button
+      >
+        {{ "user.replay" | translate }}
       </button>
     </div>
   </div>

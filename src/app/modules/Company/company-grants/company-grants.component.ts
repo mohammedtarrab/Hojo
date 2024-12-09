@@ -123,7 +123,7 @@ export class CompanyGrantsComponent {
         },
         Amount: {
           label: 'amount',
-          placeholder: 'enter_amount',
+          placeholder: 'any',
           type: 'input',
           typeofInput: 'number',
           control: 'amount',

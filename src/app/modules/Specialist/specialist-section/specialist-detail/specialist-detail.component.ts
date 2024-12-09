@@ -122,16 +122,16 @@ export class SpecialistDetailComponent
     return true;
   }
   get assignTitle(): string {
-    if (this.guestService.activeList.length === 0)
-      return this.specialistDetail.name + ' Details';
+    // if (this.guestService.activeList.length === 0)
+    //   return this.specialistDetail.name + 'details';
     if (this.guestService.activeList === 'followers') {
-      return this.my_profile ? 'My Followers' : 'Followers';
+      return this.my_profile ? 'my-followers' : 'followers';
     }
     // guestService.activeList.length === 0
     //   ? specialistDetail.name + ' Details'
     //   : guestService.activeList === 'followers'
     //   ? 'My Followers '
     //   : 'My Following ';
-    return this.my_profile ? 'My Following' : 'Following';
+    return this.my_profile ? 'my-following' : 'following';
   }
 }

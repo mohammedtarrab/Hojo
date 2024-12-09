@@ -42,6 +42,6 @@ export class ForgetPasswordComponent {
     }
   }
   cancle() {
-    this.router.navigate(['../']);
+    this.auth.location.back();
   }
 }

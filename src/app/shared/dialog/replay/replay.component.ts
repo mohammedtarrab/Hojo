@@ -15,6 +15,7 @@ export class ReplayComponent {
     public data: { comment: comments; replay: UntypedFormControl }
   ) {}
   replay() {
+    if (this.data.replay.value.length === 0) return;
     this.dialogRef.close(true);
   }
   cancel() {

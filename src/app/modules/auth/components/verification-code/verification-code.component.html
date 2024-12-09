@@ -20,8 +20,9 @@
         {{ accessTranslation + ".please_enter_code" | translate }}
       </p>
       <p>
-        {{ accessTranslation + ".sent_email" | translate
-        }}<span> "{{ email }}".</span>
+        {{ accessTranslation + ".sent_email" | translate:{email:email}
+        }}
+        <!-- <span> "{{ email }}".</span> -->
       </p>
     </div>
     <div class="verification-code">

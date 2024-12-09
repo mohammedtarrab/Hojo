@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { months } from '../../../shared/interfaces/months.constant';
 import { TranslateService } from '@ngx-translate/core';
-import { MatTabLabel } from '@angular/material/tabs';
 
 @Component({
   selector: 'bar-char',
@@ -17,6 +16,9 @@ export class BarCharComponent implements OnInit {
   constructor(private translate: TranslateService) {}
   ngOnInit(): void {
     this.drawchart();
+    this.translate.onLangChange.subscribe((res) => {
+      this.drawchart();
+    });
   }
   drawchart() {
     this.months = months.map((month) =>
@@ -76,7 +78,7 @@ export class BarCharComponent implements OnInit {
           label: this.translate.instant('admin.users'),
           data: this.userMonths,
           backgroundColor: '#1C2D5B',
-          hoverBackgroundColor:'#24386ec2'
+          hoverBackgroundColor: '#24386ec2',
 
           // borderColor: 'black',
           // borderWidth: 1,

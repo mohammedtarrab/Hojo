@@ -4,11 +4,9 @@ import {
   Input,
   OnInit,
   Output,
-  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { AnimationOptions } from 'ngx-lottie';
 /** Shared template for viewing any dialog in this app. here we manage the container (template) config. */
 @Component({
   selector: 'app-custom-dialog',

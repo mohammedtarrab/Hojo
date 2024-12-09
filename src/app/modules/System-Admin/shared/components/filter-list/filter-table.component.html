@@ -58,7 +58,7 @@
           >
             <mat-option [value]="" class="without-checkbox">
               {{
-                translate.currentLang === "jp"
+                translate.currentLang === "ja"
                   ? (accessTranslation + "." + fields[field].name | translate) +
                     " " +
                     ("admin.choose" | translate)
@@ -84,7 +84,7 @@
                   : selectorData
               "
             >
-              {{ selectorData.name ? selectorData.name : selectorData }}
+              {{ selectorData.name ? ('admin.' + selectorData.name | translate) : selectorData }}
               <!-- {{ selectorData.title ? selectorData.title : selectorData.name }} -->
             </mat-option>
           </mat-select>
@@ -94,7 +94,7 @@
           >
             <mat-option [value]="" class="without-checkbox">
               {{
-                translate.currentLang === "jp"
+                translate.currentLang === "ja"
                   ? fields[field].multiple
                     ? (accessTranslation + "." + fields[field].name
                         | translate) +
@@ -133,7 +133,7 @@
               class="without-checkbox"
             >
               {{
-                translate.currentLang === "jp"
+                translate.currentLang === "ja"
                   ? fields[field].multiple
                     ? (accessTranslation + "." + fields[field].name
                         | translate) +

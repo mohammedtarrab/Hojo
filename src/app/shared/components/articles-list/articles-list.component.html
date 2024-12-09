@@ -25,9 +25,15 @@
               class="publish-status"
               [ngSwitch]="article?.status"
             >
-              <span class="pending" *ngSwitchCase="1">Pending</span>
-              <span class="published" *ngSwitchCase="2">Published</span>
-              <span class="deleted" *ngSwitchCase="3">Deleted</span>
+              <span class="pending" *ngSwitchCase="1">{{
+                "user.pending" | translate
+              }}</span>
+              <span class="published" *ngSwitchCase="2">{{
+                "user.published" | translate
+              }}</span>
+              <span class="deleted" *ngSwitchCase="3">{{
+                "user.deleted" | translate
+              }}</span>
             </div>
 
             <button
@@ -68,7 +74,7 @@
                 <button
                   class="no-decor"
                   (click)="editArticle($event, article?.id)"
-                  matTooltip="Edit"
+                  [matTooltip]="'user.edit' | translate"
                 >
                   <mat-icon svgIcon="edit-white"></mat-icon>
                 </button>
@@ -76,7 +82,7 @@
                 <button
                   class="no-decor"
                   (click)="deleteArticle($event, article?.id)"
-                  matTooltip="Delete"
+                  [matTooltip]="'user.delete' | translate"
                 >
                   <mat-icon svgIcon="delete-white"></mat-icon>
                 </button>

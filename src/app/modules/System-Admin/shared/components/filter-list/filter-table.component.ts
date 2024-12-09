@@ -6,16 +6,14 @@ import {
   EventEmitter,
   OnChanges,
   SimpleChanges,
-  ViewChild,
   OnDestroy,
 } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { MatDrawer } from '@angular/material/sidenav';
-import { GridApi, GridOptions, GridReadyEvent } from 'ag-grid-community';
+import { GridApi } from 'ag-grid-community';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, finalize } from 'rxjs';
-import { MatSelect } from '@angular/material/select';
 import { TranslateService } from '@ngx-translate/core';
 import { isArray } from 'lodash';
 import { AdminService } from '../../../admin-service.service';

@@ -27,21 +27,21 @@ export class AllSpecialistComponent implements OnInit {
   // };
   filterObject = {
     name: {
-      label: 'Name',
+      label: 'name',
       placeholder: 'name',
       type: 'input',
       control: 'name',
       width: 'l',
     },
     city: {
-      label: 'City',
+      label: 'city',
       type: 'select',
       control: 'city',
       options: city,
       width: 's',
     },
     area: {
-      label: 'Area',
+      label: 'area',
       type: 'select',
       control: 'area',
       options: area,
@@ -49,7 +49,7 @@ export class AllSpecialistComponent implements OnInit {
     },
     grantType: {
       type: 'selector',
-      label: 'Grant Type',
+      label: 'grant-type',
       control: 'grant_type',
       data: [],
       callApiFunction: () => this.service.grantType(),

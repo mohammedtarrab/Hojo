@@ -1,4 +1,11 @@
-import { Component, OnInit, ElementRef, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ElementRef,
+  inject,
+  OnDestroy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import {
   FormBuilder,
   UntypedFormArray,
@@ -18,75 +25,82 @@ import { EditorComponent } from '@tinymce/tinymce-angular';
 import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { MatChipInputEvent } from '@angular/material/chips';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-add-article',
   // template: ``,
   templateUrl: './add-article.component.html',
   styleUrls: ['./add-article.component.scss'],
 })
-export class AddArticleComponent implements CanComponentDeactivate, OnInit {
+export class AddArticleComponent
+  implements CanComponentDeactivate, OnInit, OnDestroy
+{
   editor: Editor;
+  editorConfig: any;
   logout = false;
-  init: EditorComponent['init'] = {
-    selector: '#mytextarea',
-    plugins: 'lists link image code',
-    readonly: false,
-    api_key: 'juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn',
-    toolbar:
-      'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
-    // images_upload_url: '/upload',
-    // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
-    forced_root_block: 'p',
-    content_style: 'p { margin: 0; padding: 0; line-height: 1.2; }',
+  sub: Subscription;
+  currentLang: string = 'en';
+  // init: EditorComponent['init'] = {
+  //   selector: '#mytextarea',
+  //   plugins: 'lists link image code',
+  //   readonly: false,
+  //   api_key: 'juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn',
+  //   toolbar:
+  //     'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
+  //   // images_upload_url: '/upload',
+  //   // images_upload_handler: this.example_image_upload_handler.bind(this), // Bind the handler to the component context
+  //   forced_root_block: 'p',
+  //   content_style: 'p { margin: 0; padding: 0; line-height: 1.2; }',
+  //   language: this.currentLang, // Set the language to Japanes
+  //   ssetup: (editor) => {
+  //     // Handle 'Enter' key behavior
+  //     editor.on('keydown', (event) => {
+  //       if (event.key === 'Enter') {
+  //         event.preventDefault(); // Prevent the default behavior
+  //         editor.execCommand('InsertParagraph'); // Insert a new paragraph
+  //       }
+  //     });
 
-    ssetup: (editor) => {
-      // Handle 'Enter' key behavior
-      editor.on('keydown', (event) => {
-        if (event.key === 'Enter') {
-          event.preventDefault(); // Prevent the default behavior
-          editor.execCommand('InsertParagraph'); // Insert a new paragraph
-        }
-      });
+  //     // Handle content changes
+  //     editor.on('change', () => {
+  //       const content = editor.getContent();
+  //       this.content = content;
+  //       this.articleForm.get('content')?.setValue(content);
+  //       this.articleForm.get('content')?.markAsTouched();
+  //     });
+  //   },
+  //   ai_request: (request, respondWith) =>
+  //     respondWith.string(() =>
+  //       Promise.reject('See docs to implement AI Assistant')
+  //     ),
 
-      // Handle content changes
-      editor.on('change', () => {
-        const content = editor.getContent();
-        this.content = content;
-        this.articleForm.get('content')?.setValue(content);
-        this.articleForm.get('content')?.markAsTouched();
-      });
-    },
-    ai_request: (request, respondWith) =>
-      respondWith.string(() =>
-        Promise.reject('See docs to implement AI Assistant')
-      ),
-
-    file_picker_callback: (callback, value, meta) => {
-      if (meta['filetype'] === 'image') {
-        const input = document.createElement('input');
-        input.setAttribute('type', 'file');
-        input.setAttribute('accept', 'image/*');
-        input.onchange = () => {
-          if (input.files && input.files.length > 0) {
-            const file = input.files[0];
-            const reader = new FileReader();
-            reader.onload = (e) => {
-              const target = e.target;
-              if (target && typeof target.result === 'string') {
-                callback(target.result, {
-                  alt: file.name,
-                });
-              } else {
-                console.error('Error: The file could not be read as a string.');
-              }
-            };
-            reader.readAsDataURL(file);
-          }
-        };
-        input.click();
-      }
-    },
-  };
+  //   file_picker_callback: (callback, value, meta) => {
+  //     if (meta['filetype'] === 'image') {
+  //       const input = document.createElement('input');
+  //       input.setAttribute('type', 'file');
+  //       input.setAttribute('accept', 'image/*');
+  //       input.onchange = () => {
+  //         if (input.files && input.files.length > 0) {
+  //           const file = input.files[0];
+  //           const reader = new FileReader();
+  //           reader.onload = (e) => {
+  //             const target = e.target;
+  //             if (target && typeof target.result === 'string') {
+  //               callback(target.result, {
+  //                 alt: file.name,
+  //               });
+  //             } else {
+  //               console.error('Error: The file could not be read as a string.');
+  //             }
+  //           };
+  //           reader.readAsDataURL(file);
+  //         }
+  //       };
+  //       input.click();
+  //     }
+  //   },
+  // };
   htmlContentFromBackend: any | SafeHtml;
   articleForm: UntypedFormGroup;
   grantType: any[] = [];
@@ -124,9 +138,11 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
     private fb: FormBuilder,
     public sanitizer: DomSanitizer,
     private el: ElementRef,
+    private translate: TranslateService,
     private service: MyArticleService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
     this.articleForm = this.fb.group({
       title: [
@@ -153,6 +169,15 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   }
   ngOnInit(): void {
     // this.buildTinyMce();
+    this.currentLang = this.translate.currentLang;
+    this.initializeEditor();
+    this.sub = this.translate.onLangChange.subscribe(
+      (event: LangChangeEvent) => {
+        this.currentLang = event.lang;
+        console.log(this.currentLang);
+        this.reinitializeEditor();
+      }
+    );
     this.articleId = this.route.snapshot.paramMap.get('id');
     if (this.articleId) {
       this.editMode = true;
@@ -260,7 +285,8 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
   }
   canDeactivate(): boolean {
     if (this.logout) return true;
-    let confirmLeave = confirm('Changes you made may not be saved.');
+    const message = this.translate.instant('user.change-saved');
+    let confirmLeave = confirm(message);
     if (!confirmLeave) return false;
     else return true;
   }
@@ -407,7 +433,81 @@ export class AddArticleComponent implements CanComponentDeactivate, OnInit {
       event.chipInput!.clear(); // Clear the input value
     }
   }
+  ngOnDestroy(): void {
+    if (this.sub) {
+      this.sub.unsubscribe();
+    }
+    this.destroyEditor(); // Ensure cleanup on component destruction
+  }
+
+  initializeEditor(): void {
+    this.editorConfig = {
+      selector: '#mytextarea',
+      plugins: 'lists link image code',
+      readonly: false,
+      api_key: 'juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn',
+      toolbar:
+        'undo redo | styleselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | code',
+      forced_root_block: 'p',
+      content_style: 'p { margin: 0; padding: 0; line-height: 1.2; }',
+      language: this.currentLang, // Set the initial language
+      setup: (editor) => {
+        this.editor = editor; // Store the editor instance
+
+        editor.on('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            editor.execCommand('InsertParagraph');
+          }
+        });
+
+        editor.on('change', () => {
+          const content = editor.getContent();
+          // this.articleForm.get('content')?.setValue(content);
+        });
+      },
+      file_picker_callback: (callback, value, meta) => {
+        if (meta['filetype'] === 'image') {
+          const input = document.createElement('input');
+          input.setAttribute('type', 'file');
+          input.setAttribute('accept', 'image/*');
+          input.onchange = () => {
+            if (input.files && input.files.length > 0) {
+              const file = input.files[0];
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                const target = e.target;
+                if (target && typeof target.result === 'string') {
+                  callback(target.result, {
+                    alt: file.name,
+                  });
+                }
+              };
+              reader.readAsDataURL(file);
+            }
+          };
+          input.click();
+        }
+      },
+    };
+
+    // Initialize TinyMCE
+    tinymce.init(this.editorConfig);
+  }
+
+  reinitializeEditor(): void {
+    this.destroyEditor();
+    this.initializeEditor();
+    this.cdr.detectChanges();
+  }
+
+  destroyEditor(): void {
+    if (this.editor) {
+      this.editor.remove();
+    }
+  }
   //   example_image_upload_handler:any = (blobInfo, progress) => new Promise((resolve, reject) => {
+
   //   const xhr = new XMLHttpRequest();
   //   xhr.withCredentials = false;
   //   xhr.open('POST', 'postAcceptor.php');

@@ -31,8 +31,8 @@ export class GrantsComponent implements OnInit {
   initFormGroup() {
     (this.filterGroup1 = {
       Keyword: {
-        label: 'keyword',
-        placeholder: 'keyword',
+        label: 'title',
+        placeholder: 'enter_title',
         type: 'input',
         width: 'l',
         control: 'keyword',

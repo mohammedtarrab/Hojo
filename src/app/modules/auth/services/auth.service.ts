@@ -135,9 +135,11 @@ export class AuthService {
     // this.router.navigate(['guest/home']);
     this.logoutApi().subscribe({
       next: () => {
+        const keepLang = localStorage.getItem('lang') || 'en';
         this.user.next(null);
         localStorage.clear();
         sessionStorage.clear();
+        localStorage.setItem('lang', keepLang);
         this.dialog.closeAll();
         this.router.navigate(['guest/home']);
         return;

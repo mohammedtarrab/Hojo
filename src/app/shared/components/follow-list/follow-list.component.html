@@ -27,7 +27,11 @@
       mat-stroked-button
       class="btn"
     >
-      {{ follower.is_follow ? "UnFollow" : "Follow" }}
+      {{
+        follower.is_follow
+          ? ("user.unfollow" | translate)
+          : ("user.follow" | translate)
+      }}
     </button>
   </div>
 </div>

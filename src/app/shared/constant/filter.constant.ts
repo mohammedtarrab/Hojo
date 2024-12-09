@@ -138,24 +138,27 @@ export const sort = [
   { id: 'acceptance_end_date', name: 'End Date' },
 ];
 export const status = [
-  { id: 1, name: 'Pending' },
-  { id: 2, name: 'Published' },
-  { id: 3, name: 'Deleted' },
+  { id: 1, name: 'pending' },
+  { id: 2, name: 'published' },
+  { id: 3, name: 'deleted' },
 ];
 export const statusAdmin = [
-  { id: 1, name: 'Active' },
-  { id: 0, name: 'Pending' },
+  { id: 1, name: 'active' },
+  { id: 0, name: 'pending' },
 ];
 export const statusGrant = [
-  { id: 2, name: 'Active' },
-  { id: 1, name: 'Pending' },
+  { id: 2, name: 'active' },
+  { id: 1, name: 'pending' },
 ];
 export const statusArticle = [
-  { id: 2, name: 'Publish' },
-  { id: 1, name: 'Pending' },
+  { id: 2, name: 'published' },
+  { id: 1, name: 'pending' },
 ];
 export const acceptance = [
-  { id: 0, name: ' all grants' },
-  { id: 1, name: 'Active grants' },
+  { id: 0, name: 'all-grants' },
+  { id: 1, name: 'active-grants' },
 ];
-export const order = ['Ascending', 'Descending'];
+export const order = [
+  { id: 0, name: 'ascending' },
+  { id: 1, name: 'descending' },
+];

@@ -6,7 +6,7 @@
         <button (click)="cancel()" class="navigate no-decor">
           <mat-icon class="left-icon" svgIcon="left-arrow"></mat-icon>
         </button>
-        <h1 class="title">Edit Profile</h1>
+        <h1 class="title">{{ "auth.edit-profile" | translate }}</h1>
       </div>
       <button
         [style.opacity]="
@@ -23,7 +23,7 @@
         <div class="profile-info b-b pb-2 mb-2">
           <div class="form-row">
             <div class="form-group">
-              <label for="">First Name</label>
+              <label for="">{{ "auth.first_name" | translate }}</label>
               <mat-form-field appearance="outline">
                 <input
                   autocomplete="off"
@@ -38,7 +38,7 @@
               </mat-form-field>
             </div>
             <div class="form-group">
-              <label for="">Last Name</label>
+              <label for="">{{ "auth.last_name" | translate }}</label>
               <mat-form-field appearance="outline">
                 <input
                   autocomplete="off"
@@ -56,7 +56,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="">Mobile Number</label>
+              <label for="">{{ "auth.mobile_number" | translate }}</label>
               <mat-form-field appearance="outline">
                 <input
                   autocomplete="off"
@@ -72,7 +72,7 @@
             </div>
 
             <div class="form-group">
-              <label for="">Phone Number</label>
+              <label for="">{{ "auth.phone_number" | translate }}</label>
               <mat-form-field appearance="outline">
                 <input
                   autocomplete="off"
@@ -114,24 +114,28 @@
             </div> -->
 
             <div class="form-group link">
-              <a href="auth/change-password">Change Password</a>
+              <a href="auth/change-password">{{
+                "auth.change-password" | translate
+              }}</a>
             </div>
           </div>
         </div>
 
         <!--  -->
         <div class="form-group">
-          <label for="">Profile Picture</label>
+          <label for="">{{ "auth.profile_picture" | translate }}</label>
           <div class="image-picker">
             <app-image-picker
               [imageControl]="getControl('image')"
             ></app-image-picker>
-            <p class="select-profile">Select Profile</p>
+            <p class="select-profile">
+              {{ "auth.select-profile" | translate }}
+            </p>
           </div>
         </div>
         <div class="form-group mb-1">
           <div class="bio-row s-b">
-            <label>Bio </label>
+            <label>{{ "auth.bio" | translate }} </label>
             <span class="number-chart">{{
               getControl("bio").value.length + "/" + "60"
             }}</span>
@@ -150,7 +154,7 @@
         <!-- three row form -->
         <div class="form-row">
           <div *ngIf="user_type === 'company'" class="form-group">
-            <label>Industry</label>
+            <label>{{ "auth.industry" | translate }}</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="industry">
                 <mat-option
@@ -163,7 +167,7 @@
           </div>
 
           <div class="form-group">
-            <label>Area</label>
+            <label>{{ "auth.area" | translate }}</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="area">
                 <mat-option [value]="area" *ngFor="let area of areas">{{
@@ -174,7 +178,7 @@
           </div>
 
           <div class="form-group">
-            <label>City</label>
+            <label>{{ "auth.city" | translate }}</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="city">
                 <mat-option [value]="cityObj" *ngFor="let cityObj of cities">{{
@@ -186,7 +190,7 @@
         </div>
 
         <div *ngIf="user_type === 'company'" class="form-group mb-2">
-          <label>Number of employees</label>
+          <label>{{ "auth.number_of_employee" | translate }}</label>
           <mat-form-field appearance="outline">
             <mat-select formControlName="number_of_employee">
               <mat-option [value]="number" *ngFor="let number of numbers">{{
@@ -200,7 +204,7 @@
           class="workExperienceForm"
           [formGroup]="workExperienceForm"
         >
-          <h1 class="titel mb-1">Work Experience</h1>
+          <h1 class="titel mb-1">{{ "auth.work-experience" | translate }}</h1>
           <div formArrayName="experiences">
             <div
               #experienceContainer
@@ -217,7 +221,7 @@
                   matInput
                   type="text"
                   formControlName="description"
-                  placeholder="Add your own work experience"
+                  [placeholder]="'auth.add-work-experience' | translate"
                 />
                 <mat-error>
                   <app-error-viewer
@@ -267,7 +271,7 @@
         </div>
         <div class="actions">
           <button class="edit-btn" mat-stroked-button (click)="cancel()">
-            Cancel
+            {{ "auth.cancel" | translate }}
           </button>
           <button
             [style.opacity]="
@@ -277,7 +281,7 @@
             mat-stroked-button
             (click)="save()"
           >
-            Save
+            {{ "auth.save" | translate }}
           </button>
         </div>
       </form>

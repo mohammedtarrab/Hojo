@@ -22,10 +22,10 @@ export class AdminLayouteComponent {
    * Toggles the language between Japanese and English.
    */
   toggleLanguage() {
-    if (this.translate.currentLang === 'jp') {
+    if (this.translate.currentLang === 'ja') {
       this.translate.use('en');
     } else {
-      this.translate.use('jp');
+      this.translate.use('ja');
     }
   }
 }

@@ -17,13 +17,15 @@
   <div class="right-section">
     <div class="profile-detail">
       <div class="head">
-        <h1 class="title">Setup your profile.</h1>
+        <h1 class="title">
+          {{ accessTranslation + ".setup-profile" | translate }}
+        </h1>
         <p class="sub-title">
-          Hello Schowalter Dorthy, Please complete your profile information.
+          {{ accessTranslation + ".please-complete-profile" | translate }}
         </p>
       </div>
       <div class="profile-image">
-        <label>{{ accessTranslation + ".profile_picture" | translate }}</label>
+        <label>{{ accessTranslation + ".profile-picture" | translate }}</label>
         <div class="image-picker">
           <app-image-picker
             [imageControl]="getControl('image')"
@@ -109,7 +111,7 @@
             style="width: 100%"
             class="form-group"
           >
-            <label>Number of employees</label>
+            <label>{{accessTranslation + '.number-of-employees' | translate}}</label>
             <mat-form-field
               style="max-width: 100% !important ; width: 100%"
               appearance="outline"

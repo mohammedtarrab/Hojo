@@ -9,11 +9,16 @@
 html,
 body {
   height: 100%;
+  display: flex;
+  flex-direction: column;
   // font-family: "muli", sans-serif !important;
   font-family: "Mulish", sans-serif !important ;
   scrollbar-width: thin;
   font-optical-sizing: auto;
   margin: 0;
+}
+app-root {
+  height: 100%;
 }
 ::ng-deep .mat-form-field {
   background-color: red;

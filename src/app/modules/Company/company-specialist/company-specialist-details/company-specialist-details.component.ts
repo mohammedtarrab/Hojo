@@ -134,13 +134,12 @@ export class CompanySpecialistDetailsComponent
       )
       .subscribe();
   }
-
-  assignTitle(): string {
-    if (this.guestService.activeList.length === 0)
-      return this.specialistDetail.name + ' Details';
+  get assignTitle(): string {
+    // if (this.guestService.activeList.length === 0)
+    //   return this.specialistDetail.name + 'details';
     if (this.guestService.activeList === 'followers') {
-      return this.my_profile ? 'My' + 'Followers' : 'Followers';
+      return this.my_profile ? 'my-followers' : 'followers';
     }
-    return this.my_profile ? 'My' + 'Following' : 'Following';
+    return this.my_profile ? 'my-following' : 'following';
   }
 }

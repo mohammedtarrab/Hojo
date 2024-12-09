@@ -76,6 +76,7 @@ export class BlogComponent implements OnInit {
     });
   }
   getspecilaist() {
+    console.log(this.specialists);
     if (this.specialists) return;
     this.isLoader = true;
     this.specialistSer.getSpecialists().subscribe((res) => {

@@ -1,9 +1,6 @@
 <div *ngIf="grantDetail" class="grant-details-container">
   <div class="header">
-    <div
-      class="article-status-container"
-      [ngClass]="grantStatus.status"
-    >
+    <div class="article-status-container" [ngClass]="grantStatus.status">
       <div class="status-grant">
         <label class="article-status-label">{{
           "admin." + grantStatus.title | translate
@@ -13,10 +10,10 @@
         </p>
       </div>
       <!-- *ngIf="grantDetail.status === 0" -->
-      <div  class="select-type">
+      <div class="select-type">
         <p>{{ "admin.grant-type" | translate }}:</p>
         <!-- (click)="getGrantType()" -->
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-select
             #selectDropdown
             [formControl]="grantTypeControl"
@@ -24,7 +21,9 @@
             md-container-class="dropDown-overlay"
             panelClass="dropDown-overlay"
           >
-            <mat-option *ngIf="grantTypeControl.value===''" value="">-Any-</mat-option>
+            <mat-option *ngIf="grantTypeControl.value === ''" value=""
+              >-Any-</mat-option
+            >
             <mat-option *ngFor="let grant of grantTypes" [value]="grant.id">
               {{ grant?.name }}
             </mat-option>
@@ -110,18 +109,22 @@
               <mat-icon class="icon" svgIcon="user"></mat-icon>
               <div class="details-info">
                 <p class="from">{{ "admin.Employees" | translate }}</p>
-                <span class="date"
-                  >{{ "admin.less-than" | translate }}
-                  {{ grantDetail.employee_number }}
-                  {{ "admin.employees" | translate }}</span
-                >
+                <span class="date">
+                  {{
+                    "admin.less-than-employee"
+                      | translate
+                        : { employee_number: grantDetail.employee_number }
+                  }}
+                </span>
               </div>
             </div>
             <div class="deadline-container">
               <h5 class="deadline">
-                {{ "admin.more-than" | translate }}
-                {{ grantDetail.employee_number }}
-                {{ "admin.employees" | translate }}
+                {{
+                  "admin.more-than-employee"
+                    | translate
+                      : { employee_number: grantDetail.employee_number }
+                }}
               </h5>
             </div>
           </li>
