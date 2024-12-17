@@ -44,7 +44,7 @@
       cursor: pointer;
     }
     .authorize {
-      button {
+      .button {
         padding: 1.3em 18px !important;
         border-radius: 0;
         color: var(--white-light);
@@ -52,10 +52,30 @@
         padding: 44px 1rem;
         font-size: 13px;
       }
-      button:last-child {
+      .button.signup {
         background-color: var(--primary-green) !important;
         border: none;
+      }
+      .translate {
+        background-color: var(--primary-green) !important;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
     }
   }
 }
+
+// border-radius: 50%;
+// text-align: center;
+// display: inline-grid;
+// align-items: center;
+// justify-content: center;
+// position: relative;
+//
+// scale: 1;
+// position: absolute;
+// transform: translate(-45%, -50%);
+// left: 50%;
+// top: 50%;

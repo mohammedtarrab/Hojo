@@ -36,7 +36,7 @@ export class AdminProfileComponent implements OnInit {
     localStorage.setItem('lang', language);
     this.activeLanguage = language;
     // let lang = this.translate.currentLang;
-    // lang === 'jp' ? (lang = 'en') : (lang = 'jp');
+    // lang === 'ja' ? (lang = 'en') : (lang = 'ja');
   }
   logout() {
     this.dialog

@@ -6,11 +6,18 @@
     <div
       class="article-status-container .actions s-b pr-1"
       [ngClass]="article.status === 1 ? 'pending' : 'published'"
-      >
+    >
       <div class="status">
-        <label class="article-status-label">{{ articleStatus.title }}</label>
+        <label class="article-status-label">{{
+          "admin." + articleStatus.title | translate
+        }}</label>
         <p class="description">
-          {{ articleStatus.des }}
+          {{
+            article.status === 1
+              ? ("admin." + articleStatus.des
+                | translate : { name: article.specialist_details.name })
+              : ("admin." + articleStatus.des | translate)
+          }}
         </p>
       </div>
 
@@ -78,13 +85,14 @@
               svgIcon="like"
             ></mat-icon>
             <span style="margin-right: 12px !important"
-              >{{ article.likes ?? 0 }} <span>Likes</span></span
+              >{{ article.likes ?? 0 }}
+              <span>{{ "admin.likes" | translate }}</span></span
             >
           </ng-container>
           <ng-container class="comment">
             <mat-icon svgIcon="comment"></mat-icon>
             <span class="mr-5">{{ commentCount ?? 0 }}</span>
-            <span>Comments</span>
+            <span>{{ "admin.comments" | translate }}</span>
           </ng-container>
         </div>
       </div>
@@ -104,7 +112,7 @@
 
     <!-- Tags -->
     <div *ngIf="hasTags; else noTags" class="tags-content shared-container b-b">
-      <h1>Tags ({{ article.tags.length }})</h1>
+      <h1>{{ "admin.tags" | translate }} ({{ article.tags.length }})</h1>
       <div class="tags">
         <span *ngFor="let tag of article.tags">#{{ tag.name }}</span>
       </div>
@@ -116,7 +124,7 @@
       *ngIf="hasTopics; else noTopics"
       class="topics-content shared-container b-b"
     >
-      <h1>Topics ({{ article.topics.length }})</h1>
+      <h1>{{ "admin.topcis" | translate }} ({{ article.topics.length }})</h1>
       <div class="topics">
         <span *ngFor="let topic of article.topics">#{{ topic.name }}</span>
       </div>
@@ -124,7 +132,9 @@
 
     <!-- start comment -->
     <div *ngIf="!!comments" class="comment-section">
-      <h1 class="comment-count mb-2">Comments ({{ commentCount ?? 0 }})</h1>
+      <h1 class="comment-count mb-2">
+        {{ "admin.comments" | translate }} ({{ commentCount ?? 0 }})
+      </h1>
 
       <div
         *ngFor="
@@ -148,9 +158,9 @@
                   <h4 style="display: inline" class="comment-author mb-8 mr-1">
                     {{ comment.commenter }}
                   </h4>
-                  <span class="author-comment" *ngIf="comment.is_author"
-                    >Author</span
-                  >
+                  <span class="author-comment" *ngIf="comment.is_author">{{
+                    "admin.author" | translate
+                  }}</span>
                 </div>
               </div>
               <!-- is_author_comment -->
@@ -171,9 +181,11 @@
               style="margin-bottom: 6px !important"
               svgIcon="like"
             ></mat-icon>
-            <span class="comment-likes mr-1">{{ comment.likes }} Likes</span>
+            <span class="comment-likes mr-1"
+              >{{ comment.likes }} {{ "admin.likes" | translate }}</span
+            >
             <span class="comment-replies"
-              >{{ comment.reply_count }} Replies</span
+              >{{ comment.reply_count }} {{ "admin.replies" | translate }}</span
             >
           </div>
         </div>
@@ -193,14 +205,17 @@
                   <div style="width: 585px" class="reply-details-flex s-b">
                     <h4 class="reply-author mb-8">
                       {{ reply.commenter }}
-                      <span *ngIf="reply.is_author" class="author-tag"
-                        >Author</span
-                      >
+                      <span *ngIf="reply.is_author" class="author-tag">{{
+                        "admin.author" | translate
+                      }}</span>
                     </h4>
                   </div>
 
                   <h5 class="reply-time">
-                    about {{ reply.created_date }} months ago
+                    {{
+                      "admin.created_date"
+                        | translate : { date: reply.created_date }
+                    }}
                   </h5>
                 </div>
               </div>
@@ -216,7 +231,7 @@
 
       <div class="show-more">
         <button (click)="showMoreComments = !showMoreComments">
-          Show more comments ({{ moreCommentCount }})
+          {{ "admin.show-more-comments" | translate }} ({{ moreCommentCount }})
         </button>
         <mat-icon
           [ngStyle]="{
@@ -237,14 +252,23 @@
         </div>
         <div class="author-details">
           <div class="author-details-style">
-            <h2>Written by {{ article.specialist_details.name }}</h2>
-            <p>{{ article.specialist_details.follower_count }} Followers</p>
+            <h2>
+              {{ "admin.written-by" | translate }}
+              {{ article.specialist_details.name }}
+            </h2>
+            <p>
+              {{ article.specialist_details.follower_count }}
+              {{ "admin.followers" | translate }}
+            </p>
           </div>
         </div>
       </div>
 
       <div class="more-articles">
-        <h3>More from {{ article.specialist_details.name }}</h3>
+        <h3>
+          {{ "admin.more-from" | translate }}
+          {{ article.specialist_details.name }}
+        </h3>
         <div class="article-cards">
           <div
             *ngFor="
@@ -273,17 +297,23 @@
 <!-- End Template -->
 <!-- Fallback Template -->
 <ng-template #noArticle>
-  <p>No article data available.</p>
+  <p class="no-data">
+    {{ "admin.no-article-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noTags>
-  <p>No tags available</p>
+  <p class="no-data">
+    {{ "admin.no-tags-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noTopics>
-  <p>No topics available</p>
+  <p class="no-data">
+    {{ "admin.no-topcis-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noContent>
-  <p>No content available</p>
+  <p class="no-data">{{ "admin.no-content-data" | translate }}</p>
 </ng-template>

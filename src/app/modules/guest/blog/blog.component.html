@@ -1,9 +1,9 @@
 <div class="blog-container">
   <div class="blog-header">
     <div class="blog-title">
-      <span class="blog-badge">Our blog</span>
-      <h1>Resources and insights</h1>
-      <p>The latest industry news, interviews, technologies, and resources.</p>
+      <span class="blog-badge">{{ "user.our-blog" | translate }}</span>
+      <h1>{{ "user.resources" | translate }}</h1>
+      <p>{{ "user.latest-news" | translate }}</p>
     </div>
     <form
       [formGroup]="blogFliterGroup"
@@ -28,7 +28,9 @@
           (keydown.enter)="closeDropdown($event, selectDropdown)"
           class="topic-dropdown"
         >
-          <mat-option value="">-Any Topics-</mat-option>
+          <mat-option value="">
+            {{ "filter.any-topic" | translate }}
+          </mat-option>
           <mat-option *ngFor="let topic of topics" [value]="topic.id">
             {{ topic.name }}
           </mat-option>
@@ -54,7 +56,9 @@
           (keydown.enter)="closeDropdown($event, selectDropdown)"
           class="topic-dropdown"
         >
-          <mat-option value="">-Any Specialist- </mat-option>
+          <mat-option value=""
+            >{{ "filter.any-specialist" | translate }}
+          </mat-option>
           <mat-option
             *ngFor="let specialist of specialists"
             [value]="specialist.id"
@@ -75,36 +79,52 @@
           (keydown.enter)="closeDropdown($event, selectDropdown)"
           class="topic-dropdown"
         >
-          <mat-option value="">-Any Order- </mat-option>
-          <mat-option *ngFor="let order of orders" [value]="order">
-            {{ order }}
+          <mat-option value=""
+            >{{ "filter.any-order" | translate }}
+          </mat-option>
+          <mat-option *ngFor="let order of orders" [value]="order.name">
+            {{ "filter." + order.name | translate }}
           </mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field
-        style="width: 315px !important ; max-width: 315px !important"
+        style="width: 202px !important ; max-width: 202px !important"
         class="search_query"
         appearance="outline"
       >
         <input
           formControlName="title"
           type="text"
-          placeholder="Search"
+          [placeholder]="'filter.search' | translate"
+          class="search-input"
+          matInput
+        />
+      </mat-form-field>
+      <mat-form-field
+        style="width: 202px !important ; max-width: 202px !important"
+        class="search_query"
+        appearance="outline"
+      >
+        <input
+          formControlName="author"
+          type="text"
+          [placeholder]="'filter.author' | translate"
           class="search-input"
           matInput
         />
       </mat-form-field>
       <div style="height: 100%" class="f-c">
         <button mat-raised-button type="submit" class="search-btn">
-          Search
+          {{ "filter.search" | translate }}
         </button>
         <button mat-raised-button (click)="reset()" class="rest-btn">
-          Reset
+          {{ "filter.reset" | translate }}
         </button>
       </div>
     </form>
   </div>
   <div class="c">
+    <h2 *ngIf="articles?.length === 0">{{ "user.message" | translate }}</h2>
     <app-articles-list
       class="articles-list"
       [home]="false"

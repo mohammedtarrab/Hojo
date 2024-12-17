@@ -30,21 +30,39 @@
     }
 
     .grant-card {
-      padding: 1.5rem 21px 2rem;
+      padding: 2.5rem 21px 2rem;
       border: 1px solid var(--light-gray);
       background: var(--white);
       box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
-      width: 352px; /* Adjust width as needed */
+      width: 352px; 
       height: 462px; /* Adjust height as needed */ // mat-icon {
       //   margin-right: 12px !important;
       // }
       .icon {
         margin-right: 10px !important;
       }
-      .bookmark-button {
+      .con {
         position: absolute;
+        width: 105%;
         right: -13px;
-        top: -40px;
+        top: -44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .amount-con {
+        background: #498353;
+        // background: var(--primary-green);
+        // opacity: 0.9;
+        border-radius: 5px;
+        padding: 5px 16px;
+        cursor: text;
+      }
+      .amount {
+        color: white;
+        font-size: 1rem;
+      }
+      .bookmark-button {
         width: 2rem;
         height: 2rem;
         .icon-bookmark {
@@ -117,84 +135,86 @@
         .grant-date {
           margin-top: 1rem;
         }
-        .grant-date,
-        .grant-time {
-          display: flex;
-          justify-content: space-between;
-          .date-label,
-          .time-label {
-            font-size: 11px;
-            color: #333;
-          }
-
-          .date-value,
-          .time-value {
-            font-size: 14px;
-            font-weight: bold;
-          }
-          .grant-date-item,
-          .grant-time-item {
-            display: flex;
-            align-items: center;
-
-            .icon-clock,
-            .calendar {
-              margin-right: 1rem;
-              width: 18px;
-              height: 18px;
-            }
-          }
+      }
+      .grant-date,
+      .grant-time {
+        display: flex;
+        justify-content: space-between;
+        .date-label,
+        .time-label {
+          font-size: 11px;
+          color: #333;
         }
 
-        .grant-location {
+        .date-value,
+        .time-value {
+          font-size: 14px;
+          font-weight: bold;
+          max-width: 82px;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          text-wrap: nowrap;
+        }
+        .grant-date-item,
+        .grant-time-item {
           display: flex;
           align-items: center;
-          padding-bottom: 12px;
-          .icon-location {
+
+          .icon-clock,
+          .calendar {
             margin-right: 1rem;
             width: 18px;
             height: 18px;
           }
+        }
+      }
 
-          .location-details {
-            .location-label {
-              font-size: 11px;
-              color: #333;
-            }
+      .grant-location {
+        display: flex;
+        padding-bottom: 10px;
+        height: 124px;
+        .icon-location {
+          margin-right: 1rem;
+          width: 18px;
+          height: 18px;
+        }
 
-            .location-value {
-              font-size: 14px;
-              font-weight: bold;
-              overflow: hidden;
-              display: -webkit-box;
-              display: box; /* For compatibility */
-              -webkit-line-clamp: 6; /* WebKit-based browsers */
-              line-clamp: 6; /* Standard property */
-              -webkit-box-orient: vertical;
-              box-orient: vertical; /* For compatibility */
-              text-overflow: ellipsis;
-              word-break: break-word;
-              height: 160px;
-              // width: 308px !important;
-              margin-bottom: 10px !important;
-            }
+        .location-details {
+          .location-label {
+            font-size: 11px;
+            color: #333;
+          }
+
+          .location-value {
+            font-size: 14px;
+            font-weight: bold;
+            overflow: hidden;
+            display: -webkit-box;
+            display: box;
+            -webkit-line-clamp: 3;
+            line-clamp: 6;
+            -webkit-box-orient: vertical;
+            box-orient: vertical;
+            text-overflow: ellipsis;
+            word-break: break-word;
+            margin-bottom: 10px !important;
           }
         }
       }
     }
+  }
 
-    .grants-link-wrapper {
-      width: fit-content;
-      margin: 0 auto 2rem;
-      padding-bottom: 2rem;
-    }
+  .grants-link-wrapper {
+    width: fit-content;
+    margin: 0 auto 2rem;
+    padding-bottom: 2rem;
+  }
 
-    .grants-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 18px;
-      color: var(--title-heading);
-    }
+  .grants-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 18px;
+    color: var(--title-heading);
   }
 }

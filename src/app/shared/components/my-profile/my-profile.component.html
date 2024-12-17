@@ -13,17 +13,20 @@
 
   <div class="grant-des">
     <p class="des">{{ profileDetails.bio }}</p>
-    <div [ngClass]="{ space: profileDetails.followers_count !== undefined }">
+    <div
+      style="height: 23px"
+      [ngClass]="{ space: profileDetails.followers_count !== undefined }"
+    >
       <p class="following">
         {{ profileDetails.following_count }}
         <button (click)="navigate('following')" class="no-decor">
-          Following
+          {{ "user.following" | translate }}
         </button>
       </p>
       <p *ngIf="profileDetails.followers_count !== undefined" class="following">
         {{ profileDetails.followers_count }}
         <button (click)="navigate('followers')" class="no-decor">
-          Followers
+          {{ "user.followers" | translate }}
         </button>
       </p>
     </div>
@@ -36,20 +39,22 @@
       [ngClass]="{ active: activeLanguage === 'en' }"
       mat-stroked-button
     >
-      English
+      {{ "user.english" | translate }}
     </button>
     <button
       class="language-btn"
-      [ngClass]="{ active: activeLanguage === 'jp' }"
-      (click)="changeLang('jp')"
+      [ngClass]="{ active: activeLanguage === 'ja' }"
+      (click)="changeLang('ja')"
       mat-stroked-button
     >
-      Japanese
+      {{ "user.japan" | translate }}
     </button>
   </div>
   <div class="employee-info">
     <ul class="concat-info shared">
-      <h4>Contact Information</h4>
+      <h4>
+        {{ "user.contact-information" | translate }}
+      </h4>
       <li>
         <mat-icon class="location" svgIcon="location"></mat-icon>
         <span>{{ profileDetails.city }} / {{ profileDetails.area }}</span>
@@ -69,37 +74,55 @@
     </ul>
     <ng-container *ngIf="auth.userType === 'company'">
       <div class="number-employee shared">
-        <h4 class="">Number of employyes</h4>
-        <span>Less than {{ profileDetails.number_of_employee }} Employee.</span>
+        <h4 class="">
+          {{ "user.number_of_employee" | translate }}
+        </h4>
+        <span>
+          <!-- {{ "user.followers" | translate }} -->
+          {{
+            "admin.less-than-employee"
+              | translate
+                : { employee_number: profileDetails.number_of_employee }
+          }}
+        </span>
       </div>
       <div class="industry shared">
-        <h4>Industry</h4>
+        <h4>
+          {{ "user.industry" | translate }}
+          
+        </h4>
         <span>{{ profileDetails.industry }}</span>
       </div>
     </ng-container>
     <div *ngIf="auth.userType === 'specialist'" class="experience shared">
       <div class="title-container s-b">
-        <h4>Work Experience</h4>
+        <h4>
+          {{ "user.work-experience" | translate }}
+        </h4>
         <button (click)="ViewExperience()" class="view-all no-decor mb-1">
-          <span>View All</span>
+          <span> {{ "user.view-all" | translate }} </span>
         </button>
       </div>
-      <span
-        >You added a {{ profileDetails.experiences_count }} work experiance</span
-      >
+      <span>
+        {{
+          "user.number-experiance"
+            | translate : { count: profileDetails.experiences_count }
+        }}
+      </span>
     </div>
   </div>
 
   <div class="profile-actions">
     <button (click)="logout()" mat-button class="logout-btn no-decor">
-      <i class="material-icons">exit_to_app</i> Logout
+      <i class="material-icons">exit_to_app</i> {{ "user.logout" | translate }}
     </button>
     <button
       (click)="navigateToEditProfile('edit-profile')"
       mat-button
       class="edit-btn no-decor"
     >
-      <i class="material-icons">edit</i> Edit Profile
+      <i class="material-icons">edit</i>
+      {{ "user.edit-profile" | translate }}
     </button>
   </div>
 </div>

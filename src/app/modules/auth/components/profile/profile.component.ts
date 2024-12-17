@@ -116,14 +116,15 @@ export class ProfileComponent implements OnInit {
     const firstControl = this.experiencesArray.at(0)?.get('work');
     return !!firstControl && firstControl.invalid && firstControl.touched;
   }
+  // set default value in fields(industry+area+city+number_of_employee)
   buildProfileCompanyForm() {
     this.profileForm = this.fb.group({
       image: ['', Validators.required],
       bio: ['', [Validators.required, Validators.maxLength(60)]],
-      industry: [''],
-      area: [''],
-      city: [''],
-      number_of_employee: [''],
+      industry: ['農業，林業'],
+      area: ['全国'],
+      city: ['札幌'],
+      number_of_employee: ['従業員の制約なし'],
     });
   }
 
@@ -136,22 +137,6 @@ export class ProfileComponent implements OnInit {
   getControl(control: string): FormControl {
     return this.profileForm.get(control) as FormControl;
   }
-  // submitProfile() {
-  //   if (this.profileForm.invalid) {
-  //     this.profileForm.markAllAsTouched();
-  //     return;
-  //   } else {
-  //     const profileData = {
-  //       profile: this.profileForm.value,
-  //       workExperience: (
-  //         this.workExperienceForm.get('experiences') as UntypedFormArray
-  //       ).value,
-  //     };
-  //     this.auth.updateProfile(profileData).subscribe((res) => {
-  //       this.auth.router.navigate(['guest/']);
-  //     });
-  //   }
-  // }
 
   submitProfile() {
     if (this.profileForm.valid) {
@@ -180,6 +165,8 @@ export class ProfileComponent implements OnInit {
       });
     } else {
       this.profileForm.markAllAsTouched();
+      this.workExperienceForm.markAllAsTouched();
+      return;
     }
   }
 

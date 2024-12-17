@@ -1,10 +1,20 @@
 <ng-container *ngIf="control && control.errors">
   <ng-container [ngSwitch]="true">
-    <span *ngSwitchCase="!!control.errors.email"> Invalid Input </span>
-    <span *ngSwitchCase="!!control.errors.password"> Invalid Input </span>
-    <span *ngSwitchCase="!!control.errors.required">
-      This field is required.
+    <span *ngSwitchCase="!!control.errors.email">{{
+      validationTranslation + ".invalid-email" | translate
+    }}</span>
+    <span *ngSwitchCase="!!control.errors.password">
+      {{ validationTranslation + ".invalid-password" | translate }}
     </span>
+    <span *ngSwitchCase="!!control.errors.notMatching">
+      {{ validationTranslation + ".passwords-not-matched" | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.notNumber">
+      {{ validationTranslation + ".only-number-are-allowed" | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.required">{{
+      validationTranslation + ".required" | translate
+    }}</span>
     <span *ngSwitchCase="!!control.errors.minlength">
       {{
         validationTranslation + ".min-number"

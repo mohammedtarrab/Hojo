@@ -8,7 +8,7 @@
 
     <div class="filter-grid-row-1">
       <div class="filter-body" *ngFor="let field of getKeys1; let i = index">
-        <label>{{ fields1[field]?.label }}</label>
+        <label>{{ "filter." + fields1[field]?.label | translate }}</label>
         <mat-form-field
           *ngIf="fields1[field].type !== 'selector'"
           [style.width]="getWidth(fields1[field])"
@@ -22,11 +22,13 @@
             *ngIf="fields1[field]?.type === 'select'"
             (keydown.enter)="closeDropdown($event, selectDropdown)"
           >
-            <mat-option value="">-Any-</mat-option>
+            <mat-option value="">-{{ "filter.any" | translate }}-</mat-option>
             <mat-option
               *ngFor="let option of fields1[field]?.options"
               [value]="option?.id !== undefined ? option?.id : option"
-              >{{ option?.name ? option.name : option }}</mat-option
+              >{{
+                option?.name ? ("filter." + option.name | translate) : option
+              }}</mat-option
             >
           </mat-select>
           <input
@@ -53,7 +55,7 @@
             panelClass="dropDown-overlay"
             (keydown.enter)="closeDropdown($event, selectDropdown)"
           >
-            <mat-option value="">-Any-</mat-option>
+            <mat-option value="">-{{ "filter.any" | translate }}-</mat-option>
             <mat-option
               *ngFor="let selectorData of fields1[field]?.data"
               [value]="selectorData.id"
@@ -93,7 +95,7 @@
     <div *ngIf="moreFilter">
       <div [formGroup]="filterGroup2" class="filter-grid-row-1">
         <div class="filter-body" *ngFor="let field of getKeys2">
-          <label>{{ fields2[field]?.label }}</label>
+          <label>{{ "filter." + fields2[field]?.label | translate }}</label>
           <mat-form-field
             [style.width]="
               fields2[field]?.width === 'l'
@@ -103,6 +105,7 @@
                 : '168px !important'
             "
             class="icon-container"
+            *ngIf="fields2[field].type !== 'selector'"
             [ngClass]="fields2[field]?.type === 'select' ? 'select' : 'field'"
             appearance="outline"
           >
@@ -112,11 +115,13 @@
               *ngIf="fields2[field]?.type === 'select'"
               (keydown.enter)="closeDropdown($event, selectDropdown)"
             >
-              <mat-option value="">-Any-</mat-option>
+              <mat-option value="">-{{ "filter.any" | translate }}-</mat-option>
               <mat-option
                 *ngFor="let option of fields2[field]?.options"
                 [value]="option?.id !== undefined ? option?.id : option"
-                >{{ option.name ? option.name : option }}</mat-option
+                >{{
+                  option.name ? ("filter." + option.name | translate) : option
+                }}</mat-option
               >
             </mat-select>
             <input
@@ -124,15 +129,47 @@
               [type]="
                 fields2[field]?.typeofInput ? fields2[field]?.typeofInput : ''
               "
-              (input)="validateNumberInput($event)"
+              (keydown)="validateNumberInput($event)"
+              (paste)="validateOnPaste($event)"
               matInput
               [placeholder]="
-                accessTranslation + '.' + fields2[field]?.placeholder
-                  | translate
+                '-' +
+                (accessTranslation + '.' + fields2[field]?.placeholder
+                  | translate) +
+                '-'
               "
               [formControlName]="fields2[field]?.control"
             />
             <mat-icon class="icon" svgIcon="search" matPrefix></mat-icon>
+          </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            *ngIf="fields2[field].type === 'selector'"
+            (click)="getData(fields2[field])"
+            [style.width]="getWidth(fields2[field])"
+          >
+            <mat-select
+              #selectDropdown
+              *ngIf="fields2[field]?.type === 'selector'"
+              [formControlName]="fields2[field]?.control"
+              md-container-class="mySelect"
+              panelClass="dropDown-overlay"
+              (keydown.enter)="closeDropdown($event, selectDropdown)"
+            >
+              <mat-option value="">-{{ "filter.any" | translate }}-</mat-option>
+              <mat-option
+                *ngFor="let selectorData of fields2[field]?.data"
+                [value]="selectorData.id"
+              >
+                {{ selectorData?.name }}
+              </mat-option>
+            </mat-select>
+            <mat-spinner
+              [diameter]="20"
+              class="input-spinner"
+              *ngIf="fields2[field]?.isLoading"
+              matSuffix
+            ></mat-spinner>
           </mat-form-field>
         </div>
       </div>

@@ -7,15 +7,17 @@
       class="article-status-container"
       [ngClass]="statusClass(article.status)"
     >
-      <label class="article-status-label">{{ articleStatus.title }}</label>
+      <label class="article-status-label">{{
+        "user." + articleStatus.title | translate
+      }}</label>
       <p class="description">
-        {{ articleStatus.des }}
+        {{ "user." + articleStatus.des | translate }}
       </p>
     </div>
     <!-- is_author -->
-    <div *ngIf="is_author" class="action-group">
+    <div *ngIf="is_author && article.status !== 3" class="action-group">
       <button
-        matTooltip="Edit"
+        [matTooltip]="'user.edit' | translate"
         matTooltipPosition="left"
         (click)="service.goToArticleDetail(article.id)"
         class="edit-btn no-decor"
@@ -23,7 +25,7 @@
         <mat-icon svgIcon="edit-white"></mat-icon>
       </button>
       <button
-        matTooltip="Delete"
+        [matTooltip]="'user.delete' | translate"
         matTooltipPosition="left"
         (click)="deleteArtilce(article.id)"
         class="delete-btn no-decor"
@@ -53,16 +55,30 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <img [src]="article.specialist_details.image" alt="Author's photo" />
-          <!-- <div class="author-details"> -->
-          <span class="author-name">{{ article.specialist_details.name }}</span>
-          <!-- <span class="circle"></span> -->
+          <div
+            class="specialist"
+            (click)="specialistDetail(article.specialist_details.id)"
+            style="cursor: pointer"
+          >
+            <img
+              [src]="article.specialist_details.image"
+              alt="Author's photo"
+            />
+            <!-- <div class="author-details"> -->
+            <span class="author-name">{{
+              article.specialist_details.name
+            }}</span>
+          </div>
           <button
             *ngIf="!article.specialist_details.is_author"
             class="follow-btn no-decor"
             (click)="follow(article.specialist_details.id)"
           >
-            {{ article.specialist_details.is_follow ? "UnFollow" : "Follow" }}
+            {{
+              article.specialist_details.is_follow
+                ? ("user.unfollow" | translate)
+                : ("user.follow" | translate)
+            }}
           </button>
           <span class="separator">|</span>
           <span style="margin: 0 8px !important" class="published-date">
@@ -93,13 +109,14 @@
               ></mat-icon>
             </button>
             <span style="margin-right: 12px !important"
-              >{{ article.likes ?? 0 }} <span>Likes</span></span
+              >{{ article.likes ?? 0 }}
+              <span>{{ "user.likes" | translate }}</span></span
             >
           </ng-container>
           <ng-container class="comment">
             <mat-icon svgIcon="comment"></mat-icon>
             <span class="mr-5">{{ article.comments_count ?? 0 }}</span>
-            <span>Comments</span>
+            <span>{{ "user.comments" | translate }}</span>
           </ng-container>
         </div>
         <button (click)="save(article.id, 'article')" mat-icon-button>
@@ -126,7 +143,7 @@
 
     <!-- Tags -->
     <div *ngIf="hasTags; else noTags" class="tags-content shared-container b-b">
-      <h1>Tags ({{ article.tags.length }})</h1>
+      <h1>{{ "user.tags" | translate }} ({{ article.tags.length }})</h1>
       <div class="tags">
         <span *ngFor="let tag of article.tags">#{{ tag.name }}</span>
       </div>
@@ -138,7 +155,7 @@
       *ngIf="hasTopics; else noTopics"
       class="topics-content shared-container b-b"
     >
-      <h1>Topics ({{ article.topics.length }})</h1>
+      <h1>{{ "user.topcis" | translate }} ({{ article.topics.length }})</h1>
       <div class="topics">
         <span *ngFor="let topic of article.topics">#{{ topic.name }}</span>
       </div>
@@ -147,7 +164,7 @@
     <!-- start comment -->
     <div #comment class="comment-section">
       <h1 class="comment-count mb-2">
-        Comments ({{ article.comments_count ?? 0 }})
+        {{ "user.comments" | translate }} ({{ article.comments_count ?? 0 }})
       </h1>
 
       <div
@@ -172,9 +189,9 @@
                   <h4 style="display: inline" class="comment-author mb-8 mr-1">
                     {{ comment.commenter }}
                   </h4>
-                  <span class="author-comment" *ngIf="comment.is_author"
-                    >Author</span
-                  >
+                  <span class="author-comment" *ngIf="comment.is_author">{{
+                    "user.author" | translate
+                  }}</span>
                 </div>
                 <div class="is_author_comment">
                   <ng-container
@@ -182,13 +199,13 @@
                   >
                     <button
                       (click)="editComment(comment)"
-                      matTooltip="Edit"
+                      [matTooltip]="'user.edit' | translate"
                       class="e-btn no-decor"
                     >
                       <mat-icon svgIcon="edit-white"></mat-icon>
                     </button>
                     <button
-                      matTooltip="Delete"
+                      [matTooltip]="'user.delete' | translate"
                       (click)="deleteComment(comment, i)"
                       class="e-btn no-decor"
                     >
@@ -197,7 +214,7 @@
                   </ng-container>
                   <button
                     *ngIf="comment['editMode']"
-                    matTooltip="close Edit"
+                    [matTooltip]="'user.close-edit' | translate"
                     (click)="closeEdit(comment)"
                     class="comment-btn no-decor"
                   >
@@ -255,13 +272,17 @@
                 svgIcon="like"
               ></mat-icon>
             </button>
-            <span class="comment-likes mr-1">{{ comment.likes }} Likes</span>
+            <span class="comment-likes mr-1"
+              >{{ comment.likes }} {{ "user.likes" | translate }}</span
+            >
             <span class="comment-replies"
-              >{{ comment.reply_count }} Replies</span
+              >{{ comment.reply_count }} {{ "user.replies" | translate }}</span
             >
           </div>
 
-          <button (click)="replay(comment)" class="reply-btn">Reply</button>
+          <button (click)="replay(comment)" class="reply-btn">
+            {{ "user.replay" | translate }}
+          </button>
         </div>
         <!-- Start Replies Nested -->
         <div *ngIf="comment.reply.length !== 0" class="comment-child">
@@ -279,9 +300,9 @@
                   <div style="width: 585px" class="reply-details-flex s-b">
                     <h4 class="reply-author mb-8">
                       {{ reply.commenter }}
-                      <span *ngIf="reply.is_author" class="author-tag"
-                        >Author</span
-                      >
+                      <span *ngIf="reply.is_author" class="author-tag">{{
+                        "user.author" | translate
+                      }}</span>
                     </h4>
                     <!-- start events -->
                     <div class="events">
@@ -290,13 +311,13 @@
                       >
                         <button
                           (click)="editComment(reply)"
-                          matTooltip="Edit"
+                          [matTooltip]="'user.edit' | translate"
                           class="event-btn no-decor"
                         >
                           <mat-icon svgIcon="edit-white"></mat-icon>
                         </button>
                         <button
-                          matTooltip="Delete"
+                          [matTooltip]="'user.delete' | translate"
                           (click)="deleteComment(reply, j)"
                           class="event-btn no-decor"
                         >
@@ -305,7 +326,7 @@
                       </ng-container>
                       <button
                         *ngIf="reply['editMode']"
-                        matTooltip="close Edit"
+                        [matTooltip]="'user.close-edit' | translate"
                         (click)="closeEdit(reply)"
                         class="comment-btn no-decor"
                       >
@@ -320,7 +341,10 @@
                   </div>
 
                   <h5 class="reply-time">
-                    about {{ reply.created_date }} months ago
+                    {{
+                      "user.about-months-ago"
+                        | translate : { date: reply.created_date }
+                    }}
                   </h5>
                 </div>
               </div>
@@ -370,7 +394,9 @@
                   svgIcon="like"
                 ></mat-icon>
               </button>
-              <span class="reply-likes">{{ reply.likes }} Likes</span>
+              <span class="reply-likes"
+                >{{ reply.likes }} {{ "user.likes" | translate }}
+              </span>
             </div>
           </div>
         </div>
@@ -378,7 +404,8 @@
 
       <div class="show-more">
         <button (click)="showMoreComments = !showMoreComments">
-          Show more comments ({{ moreCommentCount }})
+          {{ "user.show-more-comments" | translate }}
+          ({{ moreCommentCount }})
         </button>
         <mat-icon
           [ngStyle]="{
@@ -397,7 +424,7 @@
             matInput
             type="text"
             [disabled]="pendingComment"
-            placeholder="-Add your Comment-"
+            [placeholder]="'user.add-your-comment' | translate"
             [formControl]="newCommentControl"
             (keyup.enter)="sendComment(article.id)"
           />
@@ -418,8 +445,14 @@
         </div>
         <div class="author-details">
           <div class="author-details-style">
-            <h2>Written by {{ article.specialist_details.name }}</h2>
-            <p>{{ article.specialist_details.follower_count }} Followers</p>
+            <h2>
+              {{ "user.written-by" | translate }}
+              {{ article.specialist_details.name }}
+            </h2>
+            <p>
+              {{ article.specialist_details.follower_count }}
+              {{ "user.followers" | translate }}
+            </p>
           </div>
           <button
             *ngIf="!article.specialist_details.is_author"
@@ -433,7 +466,10 @@
       </div>
 
       <div class="more-articles">
-        <h3>More from {{ article.specialist_details.name }}</h3>
+        <h3>
+          {{ "user.more-from" | translate }}
+          {{ "   " + article.specialist_details.name }}
+        </h3>
         <div class="article-cards">
           <div
             *ngFor="
@@ -462,17 +498,25 @@
 <!-- End Template -->
 <!-- Fallback Template -->
 <ng-template #noArticle>
-  <p>No article data available.</p>
+  <p class="no-data">
+    {{ "user.no-article-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noTags>
-  <p>No tags available</p>
+  <p class="no-data">
+    {{ "user.no-tags-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noTopics>
-  <p>No topics available</p>
+  <p class="no-data">
+    {{ "user.no-topcis-data" | translate }}
+  </p>
 </ng-template>
 
 <ng-template #noContent>
-  <p>No content available</p>
+  <p class="no-data">
+    {{ "user.no-content-data" | translate }}
+  </p>
 </ng-template>

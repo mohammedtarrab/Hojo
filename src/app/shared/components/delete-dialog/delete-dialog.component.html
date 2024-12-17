@@ -2,12 +2,21 @@
   <mat-icon class="icon-dialog" svgIcon="delete_dialog"></mat-icon>
 </div>
 <div class="message">
-  <h1>Delete {{ data ? 'Comment' : "Article" }}</h1>
-  <p>
-    Are you sure you want to delete this {{ data ? data.title : "Article" }}?
-  </p>
+  <h1>
+    {{
+      data
+        ? ("user.delete-comment" | translate)
+        : ("user.delete-article" | translate)
+    }}
+  </h1>
+  <p>{{ data ? ("user.delete-comment-msg" | translate) : ("user.delete-article-msg" | translate) }}</p>
 </div>
 <div class="actions">
-  <button class="delete" mat-stroked-button (click)="onDelete()">Delete</button>
-  <button class="cancel" mat-button (click)="onCancel()">Cancel</button>
+  <button class="delete" mat-stroked-button (click)="onDelete()">
+    {{ "user.delete" | translate }}
+  </button>
+  <button class="cancle" mat-button (click)="onCancel()">
+    {{ "user.cancle" | translate }}
+  </button>
 </div>
+

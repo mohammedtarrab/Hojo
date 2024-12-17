@@ -1,7 +1,7 @@
 <div class="all-specialist">
   <div class="specialist-container">
     <div>
-      <app-title [title]="'Specialist'" [total]="all_specialist"></app-title>
+      <app-title [title]="'specialist'" [total]="all_specialist"></app-title>
     </div>
     <!-- <div class="header d-f b-b">
       <div class="title">
@@ -20,6 +20,7 @@
       ></app-filter>
     </div>
     <div class="specialists-container b-b">
+      <h2 *ngIf="specialist?.length === 0">{{ "user.message" | translate }}</h2>
       <app-specialists-list
         [specialists]="specialist"
         [role]="'specialist'"

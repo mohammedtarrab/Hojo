@@ -65,7 +65,7 @@ export class AuthInterceptorService
             setHeaders: {
               Accept: 'application/json',
               'Access-Control-Allow-Origin': '*',
-              'Accept-Language': this.getCurrentLanguage() || 'jp',
+              'Accept-Language': this.getCurrentLanguage() || 'ja',
               authorization: 'Bearer ' + user?.access_token,
               timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             },
@@ -75,7 +75,7 @@ export class AuthInterceptorService
             setHeaders: {
               Accept: 'application/json',
               'Access-Control-Allow-Origin': '*',
-              'Accept-Language': this.getCurrentLanguage() || 'jp',
+              'Accept-Language': this.getCurrentLanguage() || 'ja',
               authorization: 'Bearer ' + user?.access_token,
               timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             },

@@ -3,6 +3,7 @@ import { FormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { passwordMatchValidator } from 'src/app/shared/validators/mathching-password.validator';
 
 @Component({
   selector: 'app-new-password',
@@ -13,20 +14,37 @@ export class NewPasswordComponent {
   accessTranslation = availableRoutes.auth;
   passwordForm: UntypedFormGroup | any;
   code: string = '';
-  hide1=true
-  hide2=true
+  hide1 = true;
+  hide2 = true;
   constructor(
     private fb: FormBuilder,
-    private auth: AuthService,
+    public auth: AuthService,
     private router: Router
   ) {
     this.initailizeForm();
   }
   initailizeForm() {
-    this.passwordForm = this.fb.group({
-      new_password: ['', [Validators.required, Validators.minLength(8),Validators.maxLength(20)]],
-      confirm_password: ['', [Validators.required, Validators.minLength(8),Validators.maxLength(20)]],
-    });
+    this.passwordForm = this.fb.group(
+      {
+        new_password: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
+        ],
+        password_confirmation: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
+        ],
+      },
+      { validators: passwordMatchValidator }
+    );
   }
   getControl(control) {
     return this.passwordForm.get(control);
@@ -45,15 +63,14 @@ export class NewPasswordComponent {
     this.validateInput(event);
   }
   save() {
-    if (this.code.length < 4 || this.passwordForm.invalid){
-    //  this.passwordForm.markAllAsTouched();
-     return 
-    }
-    else {
+    if (this.code.length < 4 || this.passwordForm.invalid) {
+      //  this.passwordForm.markAllAsTouched();
+      return;
+    } else {
       const formData = {
         email: this.auth.email,
         password: this.passwordForm.value.new_password,
-        password_conifrmation: this.passwordForm.value.confirm_password,
+        password_confirmation: this.passwordForm.value.password_confirmation,
         code: this.code,
       };
       this.auth.newPassword(formData).subscribe((res) => {

@@ -19,7 +19,7 @@
       <button (click)="addArticle()" mat-raised-button class="add-article-btn">
         {{ accessTranslation + ".add_article" | translate }}
       </button>
-      <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon>
+      <!-- <mat-icon class="group-icon" svgIcon="group-my-article"></mat-icon> -->
     </div>
   </div>
   
@@ -29,6 +29,7 @@
   ></app-filter>
 </div>
 <div class="c">
+  <h2 *ngIf="noData">{{ "user.message" | translate }}</h2>
   <app-articles-list
     *ngIf="articles?.data"
     [home]="false"

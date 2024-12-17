@@ -1,6 +1,10 @@
 @use "../../../../../assets/styles/_mixins" as mixins;
 .container {
   display: flex;
+  position: relative;
+  .translate{
+    @include mixins.translate
+  }
   .left-section {
     width: 610px;
     display: flex;
@@ -37,7 +41,6 @@
 
   .head {
     margin-bottom: 2rem;
-
     .title {
       @include mixins.title-auth;
     }
@@ -89,7 +92,12 @@
   height: 170px;
   overflow-y: auto;
   scrollbar-width: none;
-
+  .con-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 400px;
+  }
   .titel {
     font-size: 1em;
     font-weight: bold;
@@ -125,7 +133,7 @@
   }
 }
 .profile-image {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.9rem;
   max-height: 168px;
   .image-picker {
     border: 1px solid var(--white-light);
@@ -139,6 +147,14 @@
     .select-profile {
       margin-top: 1rem !important;
     }
+  }
+  .warning {
+    font-size: 12px;
+    padding-left: 16px !important;
+    font-weight: 500;
+  }
+  .statusRed {
+    border: 1px solid var(--statusRed);
   }
 }
 

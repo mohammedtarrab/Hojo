@@ -9,6 +9,7 @@
     ></app-filter>
   </div>
   <div class="specialists-container b-b">
+    <h2 *ngIf="specialist?.length === 0">{{ "user.message" | translate }}</h2>
     <app-specialists-list
       [specialists]="specialist"
       [role]="'company'"

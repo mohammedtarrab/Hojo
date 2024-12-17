@@ -31,8 +31,8 @@
 }
 .grant-des {
   text-align: center;
-  max-width: 196px;
-  margin: 0 auto 20px;
+  // max-width: 196px;
+  margin: 0 57px 20px;
   .space {
     display: flex;
     justify-content: space-between;
@@ -149,4 +149,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+.view-all:hover {
+  border-bottom: 1px solid var(--title-heading);
+  color: black;
 }

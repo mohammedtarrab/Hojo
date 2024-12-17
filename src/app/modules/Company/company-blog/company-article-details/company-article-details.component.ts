@@ -139,7 +139,10 @@ export class CompanyArticleDetailsComponent implements OnInit {
     const elementPosition = this.comment.nativeElement.offsetTop;
     window.scrollTo({ top: elementPosition, behavior: 'smooth' });
   }
+  specialistDetail(id:number){
+    this.router.navigate(['company/specialist-details', id]);
 
+  }
   deleteArtilce(id, type?) {
     this.dialog
       .openDialog(DeleteDialogComponent, {

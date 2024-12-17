@@ -16,7 +16,7 @@ export interface User {
   nameKanji: string;
   hasChangedPassword: boolean;
   need_work_instructions: 0 | 1;
-  language: 'en' | 'jp';
+  language: 'en' | 'ja';
   image: string;
   _accessToken: string;
   _permissions: string[];

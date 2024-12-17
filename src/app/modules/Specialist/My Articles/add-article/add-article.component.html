@@ -11,7 +11,14 @@
       <button class="go-back no-decor" (click)="backToMyArticle()">
         <mat-icon class="left-arrow" svgIcon="left-arrow"></mat-icon>
       </button>
-      <h1 class="title">{{ editMode ? "Edit " : "Add " }}Article</h1>
+
+      <h1 class="title">
+        {{
+          editMode
+            ? ("user.edit-article" | translate)
+            : ("user.add-article" | translate)
+        }}
+      </h1>
     </div>
     <div class="actions d-f">
       <button
@@ -20,23 +27,22 @@
         (click)="publishedArticle()"
         mat-stroked-button
       >
-        Publish
+        {{ "user.publish" | translate }}
       </button>
     </div>
   </div>
   <form [formGroup]="articleForm" class="form-container">
     <div class="form-group">
       <div class="s-b">
-        <label>Title</label>
+        <label> {{ "user.title" | translate }} </label>
         <span>{{ getControl("title").value.length }}/40</span>
       </div>
       <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="title"
-          placeholder="Add a title"
+          [placeholder]="'user.add-title' | translate"
           matInput
           type="text"
-          maxlength="40"
         />
         <mat-error>
           <app-error-viewer [control]="getControl('title')"></app-error-viewer>
@@ -45,16 +51,15 @@
     </div>
     <div class="form-group">
       <div class="s-b">
-        <label>Description</label>
+        <label> {{ "user.description" | translate }} </label>
         <span> {{ getControl("description").value.length }}/100 </span>
       </div>
       <mat-form-field class="control-field" appearance="outline">
         <input
           formControlName="description"
-          placeholder="Add a Description"
+          [placeholder]="'user.add-description' | translate"
           matInput
           type="text"
-          maxlength="100"
         />
         <mat-error>
           <app-error-viewer
@@ -64,23 +69,28 @@
       </mat-form-field>
     </div>
     <div class="xxx mb-1">
-      <label>Content</label>
-      <editor
+      <label> {{ "user.content" | translate }} </label>
+      <textarea id="mytextarea" formControlName="content"></textarea>
+      <!-- <editor
         apiKey="juu7l56ww1nsxb2ywlyik817ihlx8qr23pnubc0o5trzlahn"
-        [init]="init"
+        [init]="editorConfig"
         formControlName="content"
-      />
+      /> -->
       <div
         *ngIf="
           articleForm.get('content')?.hasError('required') &&
           articleForm.get('content')?.touched
         "
       >
-        <span style="color: red">Content is required</span>
+        <span style="color: red">
+          {{ "user.content-required" | translate }}
+        </span>
       </div>
     </div>
     <div class="form-group">
-      <label>Grant Type</label>
+      <label>
+        {{ "user.grant-type" | translate }}
+      </label>
       <mat-form-field
         class="control-field"
         style="cursor: pointer"
@@ -94,7 +104,10 @@
           *ngIf="isLoading"
           diameter="20"
         ></mat-spinner>
-        <mat-select placeholder="Add a type" formControlName="grant_type">
+        <mat-select
+          [placeholder]="'user.add-type' | translate"
+          formControlName="grant_type"
+        >
           <!-- <mat-option value="">-Any-</mat-option> -->
           <mat-option *ngFor="let type of grantType" [value]="type.id">{{
             type.name
@@ -111,7 +124,9 @@
 
       <div class="chips">
         <div class="chips-topics">
-          <label>Add Topic</label>
+          <label>
+            {{ "user.add-topic" | translate }}
+          </label>
           <mat-form-field class="example-form-field">
             <mat-chip-grid
               #topicChipGrid
@@ -130,7 +145,7 @@
               </mat-chip-row>
             </mat-chip-grid>
             <input
-              placeholder="New Topic..."
+              [placeholder]="'user.new-topic' | translate"
               [matChipInputFor]="topicChipGrid"
               (matChipInputTokenEnd)="addChip($event)"
             />
@@ -138,7 +153,9 @@
         </div>
 
         <div class="chips-tags">
-          <label>Add Tags</label>
+          <label>
+            {{ "user.add-tags" | translate }}
+          </label>
           <mat-form-field class="example-form-field">
             <mat-chip-grid
               #tagChipGrid
@@ -157,7 +174,7 @@
               </mat-chip-row>
             </mat-chip-grid>
             <input
-              placeholder="New Tag..."
+              [placeholder]="'user.new-tag' | translate"
               [matChipInputFor]="tagChipGrid"
               (matChipInputTokenEnd)="addtag($event)"
             />

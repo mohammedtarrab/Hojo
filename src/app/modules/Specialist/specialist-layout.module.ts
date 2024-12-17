@@ -6,7 +6,7 @@ import { SpecialistLayoutComponent } from './specialist-layout.component';
 import { BlogComponent } from './Blog/blog/blog.component';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MyArticlesComponent } from './My Articles/my-articles/my-articles.component';
+import { MyArticlesComponent } from './My Articles/my-articles.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
 import { AllSpecialistComponent } from './specialist-section/all-specialist/all-specialist.component';

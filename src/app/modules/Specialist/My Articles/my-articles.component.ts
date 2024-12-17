@@ -1,8 +1,7 @@
 import { Component, Injectable, OnInit } from '@angular/core';
-import { availableRoutes } from 'src/app/core/constants/routes';
-import { SpecialistService } from '../../Services/specialist.service';
+import { SpecialistService } from '../Services/specialist.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MyArticleService } from '../my-articles.service';
+import { MyArticleService } from './my-articles.service';
 import { order } from 'src/app/shared/constant/filter.constant';
 export interface MyArticles {
   pending_count: number;
@@ -29,27 +28,28 @@ export interface MyArticles {
   styleUrls: ['./my-articles.component.scss'],
 })
 export class MyArticlesComponent implements OnInit {
-  accessTranslation = availableRoutes.specialists;
+  accessTranslation = 'user';
   paginationConfig = { last_page: 1, current_page: 1 };
+  noData = false;
   filterData: any = null;
 
   fields1 = {
     title: {
-      label: 'Title',
+      label: 'title',
       placeholder: 'enter_title',
       type: 'input',
       width: 'xl',
       control: 'title',
     },
     sort: {
-      label: 'Order',
+      label: 'order',
       type: 'select',
       options: order,
       width: 's',
       control: 'order',
     },
     topics: {
-      label: 'Topics',
+      label: 'topic',
       control: 'topic',
       width: 's',
       type: 'selector',
@@ -57,13 +57,13 @@ export class MyArticlesComponent implements OnInit {
       callApiFunction: () => this.articleService.getTopics(),
     },
     status: {
-      label: 'Status',
+      label: 'status',
       control: 'status',
       type: 'select',
       options: [
-        { id: 1, name: 'Pending' },
-        { id: 2, name: 'Published' },
-        { id: 3, name: 'Deleted' },
+        { id: 1, name: 'pending' },
+        { id: 2, name: 'published' },
+        { id: 3, name: 'deleted' },
       ],
     },
   };
@@ -99,6 +99,8 @@ export class MyArticlesComponent implements OnInit {
           this.published_count = res.published_count;
           this.total_count = res.total_count;
           this.articles.data = res.data || []; // Ensure
+          if (res.data.length === 0) this.noData = true;
+          else this.noData = false;
         },
         error: (error) => {},
       });

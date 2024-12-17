@@ -110,14 +110,22 @@ export class SpecialistComponent implements OnInit {
         type: 'select',
         options: area,
         control: 'area',
-        width: 'm',
+        width: 's',
       },
       City: {
         label: 'city',
         type: 'select',
         options: city,
         control: 'city',
-        width: 'm',
+        width: 's',
+      },
+      grantType: {
+        type: 'selector',
+        label: 'grant-type',
+        control: 'grant_type',
+        data: [],
+        callApiFunction: () => this.auth.getGrantType(),
+        width: 's',
       },
     };
     // Sort: {

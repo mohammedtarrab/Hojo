@@ -7,7 +7,7 @@ export interface IUser {
   id: number;
   access_token: string;
   permissions: string[];
-  // language: 'en' | 'jp';
+  // language: 'en' | 'ja';
 }
 export interface ILoginUser {
   email: string;

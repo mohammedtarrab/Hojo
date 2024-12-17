@@ -41,14 +41,22 @@
       max-width: 350px;
     }
     .search-btn {
-      @include mixins.btn-style(23px 43px, 3px);
-    }
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.21px;
+      color: var(--white-title);
+      padding: 23px 20px;
+      background-color: var(--primary-green);
+      border-radius: 0;
+      margin-top: 3px !important;
+      border: 0;
+      box-shadow: 0 0 0 0;    }
     .rest-btn {
       font-size: 14px;
       font-weight: bold;
       letter-spacing: 0.21px;
       background-color: #f9f9f980 !important;
-      padding: 23px 43px;
+      padding: 23px 20px;
       color: #0000ff !important;
       border-radius: 0;
       margin-top: 3px !important;

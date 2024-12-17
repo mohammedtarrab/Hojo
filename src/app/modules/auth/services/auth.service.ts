@@ -6,6 +6,7 @@ import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { Location } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -25,7 +26,8 @@ export class AuthService {
     private http: ApiHttpService,
     public router: Router,
     public dialog: MatDialog,
-    public location: Location
+    public location: Location,
+    private translate: TranslateService
   ) {
     const user = JSON.parse(
       (localStorage.getItem('user') || sessionStorage.getItem('user')) as any
@@ -127,6 +129,12 @@ export class AuthService {
     this.dialog.closeAll();
     this.router.navigate(['guest/home']);
   }
+  changeLang() {
+    let lang = this.translate.currentLang;
+    lang === 'ja' ? (lang = 'en') : (lang = 'ja');
+    this.translate.use(lang);
+    localStorage.setItem('lang', lang);
+  }
   logout() {
     // this.user.next(null);
     // localStorage.clear();
@@ -135,9 +143,11 @@ export class AuthService {
     // this.router.navigate(['guest/home']);
     this.logoutApi().subscribe({
       next: () => {
+        const keepLang = localStorage.getItem('lang') || 'en';
         this.user.next(null);
         localStorage.clear();
         sessionStorage.clear();
+        localStorage.setItem('lang', keepLang);
         this.dialog.closeAll();
         this.router.navigate(['guest/home']);
         return;

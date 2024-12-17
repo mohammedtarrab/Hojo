@@ -27,6 +27,10 @@ export class LineCharComponent implements AfterViewInit, OnInit {
     // this.articleChart.destroy();
     this.getMonths();
     // this.drawCharts();
+    this.translate.onLangChange.subscribe((res) => {
+      this.articleChart.destroy();
+      this.drawCharts();
+    });
   }
   ngAfterViewInit() {
     setTimeout(() => {
@@ -84,9 +88,9 @@ export class LineCharComponent implements AfterViewInit, OnInit {
         datasets: [
           {
             type: 'line',
-            label: this.translate.instant('admin.article'),
+            label: this.translate.instant('admin.articles'),
             data: this.articlesMonthes,
-            backgroundColor: 'rgba(28, 45, 91, 0.2)', 
+            backgroundColor: 'rgba(28, 45, 91, 0.2)',
             borderColor: '#1c2d5d',
             pointBackgroundColor: '#FFFFFF',
             pointBorderColor: '#1c2d5d',

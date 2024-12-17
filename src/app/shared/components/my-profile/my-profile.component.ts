@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {  Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DialogService } from '../../services/dialog.service';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
@@ -36,7 +36,7 @@ export class MyProfileComponent implements OnInit {
     private translate: TranslateService,
     private dialog: DialogService,
     public auth: AuthService,
-    private guestService: GuestService
+    private guestService: GuestService,
   ) {
     this.activeLanguage = this.translate.currentLang;
   }
@@ -45,10 +45,8 @@ export class MyProfileComponent implements OnInit {
   }
   changeLang(language: string): void {
     this.activeLanguage = language;
-    let lang = this.translate.currentLang;
-    lang === 'jp' ? (lang = 'en') : (lang = 'jp');
-    this.translate.use(lang);
-    localStorage.setItem('lang', lang);
+    this.translate.use(language);
+    localStorage.setItem('lang', language);
   }
   logout() {
     this.dialog

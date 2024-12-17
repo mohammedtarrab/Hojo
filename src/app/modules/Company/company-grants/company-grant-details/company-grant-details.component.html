@@ -79,18 +79,22 @@
               <mat-icon class="icon" svgIcon="user"></mat-icon>
               <div class="details-info">
                 <p class="from">{{ "admin.Employees" | translate }}</p>
-                <span class="date"
-                  >{{ "admin.less-than" | translate }}
-                  {{ grantDetail.employee_number }}
-                  {{ "admin.employees" | translate }}</span
-                >
+                <span class="date">
+                  {{
+                    "admin.less-than-employee"
+                      | translate
+                        : { employee_number: grantDetail.employee_number }
+                  }}
+                </span>
               </div>
             </div>
             <div class="deadline-container">
               <h5 class="deadline">
-                {{ "admin.more-than" | translate }}
-                {{ grantDetail.employee_number }}
-                {{ "admin.employees" | translate }}
+                {{
+                  "admin.more-than-employee"
+                    | translate
+                      : { employee_number: grantDetail.employee_number }
+                }}
               </h5>
             </div>
           </li>

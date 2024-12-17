@@ -1,17 +1,16 @@
 <section class="discover-grants">
   <div class="content">
     <div class="text">
-      <h1 class="title">Discover Funding Grants for Your Projects</h1>
+      <h1 class="title">{{ "user.funding-grants" | translate }}</h1>
       <p class="sub-title">
-        Welcome to Hojokikensaku, your go-to destination for finding government
-        grants to support your business, organization, or initiative.
+        {{ "user.welcome-to-hojo" | translate }}
       </p>
     </div>
     <div class="footer-section">
       <button (click)="navigate()" mat-stroked-button>
-        {{ "Discover Grants" }}
+        {{ "user.discover-grants" | translate }}
       </button>
-      <button mat-stroked-button>{{ "Learn more" }}</button>
+      <button mat-stroked-button>{{ "user.learn-more" | translate }}</button>
     </div>
   </div>
 </section>
@@ -40,7 +39,7 @@
             <p class="sub-title">
               {{
                 accessTranslation +
-                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  ".Effortlessly_find"
                   | translate
               }}
             </p>
@@ -57,12 +56,12 @@
           ></mat-icon>
           <div class="text">
             <h1 class="title">
-              {{ accessTranslation + ".grant_search" | translate }}
+              {{ accessTranslation + ".grant_matching" | translate }}
             </h1>
             <p class="sub-title">
               {{
                 accessTranslation +
-                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  ".receive_recommendations"
                   | translate
               }}
             </p>
@@ -75,12 +74,12 @@
           <mat-icon class="icon" svgIcon="assistance"></mat-icon>
           <div class="text">
             <h1 class="title">
-              {{ accessTranslation + ".grant_search" | translate }}
+              {{ accessTranslation + ".grant_assistance" | translate }}
             </h1>
             <p class="sub-title">
               {{
                 accessTranslation +
-                  ".Effortlessly_find_relevant_grants_tailored_to_your_specific_needs_and_criteria"
+                  ".expert_guidance"
                   | translate
               }}
             </p>

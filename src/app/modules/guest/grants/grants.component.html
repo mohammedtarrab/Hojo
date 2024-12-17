@@ -26,13 +26,13 @@
           searchResults
         }})
       </h1>
-      <h1
+      <h2
         style="padding-top: 1.5rem"
         *ngIf="grants?.length === 0"
         class="search-result"
       >
-        No Data To Show
-      </h1>
+        {{'user' + '.message' | translate}}
+      </h2>
       <app-grants-list
         class="grants-list"
         [accessTranslation]="accessTranslation"

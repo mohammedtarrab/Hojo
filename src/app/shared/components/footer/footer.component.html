@@ -1,7 +1,9 @@
 <div *ngIf="service.showFooterForce" class="footer">
   <div class="container">
     <nav class="nav">
-      <p (click)="onLogoClick()" class="logo">Hojokinkensaku</p>
+      <p (click)="onLogoClick()" class="logo">{{
+        accessTranslation + ".hojo" | translate
+      }}</p>
       <ul class="paths">
         <li>
           <a (click)="navigateToHome()">{{
@@ -37,7 +39,7 @@
       </ul>
     </nav>
     <footer class="end-footer">
-      <p>© Copyright 2024. All Rights Reserved by Hojokinkesoku</p>
+      <p>{{ accessTranslation + ".footer" | translate }}</p>
     </footer>
   </div>
 </div>

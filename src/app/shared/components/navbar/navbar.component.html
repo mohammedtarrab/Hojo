@@ -38,11 +38,14 @@
       <mat-icon svgIcon="notify"></mat-icon>
     </div>
     <div class="authorize" *ngIf="homePage && usreType === 'guest'">
-      <button mat-stroked-button (click)="signIn()">
+      <button class="button" mat-stroked-button (click)="signIn()">
         {{ accessTranslation + ".signin" | translate }}
       </button>
-      <button mat-stroked-button (click)="signUp()">
-        {{ accessTranslation + ".create-account" | translate }}
+      <button class="button signup" mat-stroked-button (click)="signUp()">
+        {{ accessTranslation + ".signup" | translate }}
+      </button>
+      <button mat-icon-button (click)="auth.changeLang()" class="translate">
+        <mat-icon>translate</mat-icon>
       </button>
     </div>
   </div>

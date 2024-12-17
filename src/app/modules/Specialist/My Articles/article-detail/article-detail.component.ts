@@ -239,24 +239,27 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       },
     });
   }
+  specialistDetail(id: number) {
+    this.router.navigate(['specialist/specialist-details', id]);
+  }
   handleStatus(status: number): void {
     switch (status) {
       case 1:
         this.articleStatus = {
-          title: 'Pending article',
-          des: 'This article is pending. Please wait for confirmation from the admin.',
+          title: 'pending-article',
+          des: 'pending-article-msg',
         };
         break;
       case 2:
         this.articleStatus = {
-          title: 'Published article',
-          des: 'This article has been published. You can choose to delete it or archive it.',
+          title: 'published-article',
+          des: 'published-article-msg',
         };
         break;
       case 3:
         this.articleStatus = {
-          title: 'Deleted article',
-          des: 'This article has been deleted.',
+          title: 'deleted-article',
+          des: 'deleted-article-msg',
         };
         break;
       default:

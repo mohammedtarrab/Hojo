@@ -9,11 +9,42 @@
 html,
 body {
   height: 100%;
+  display: flex;
+  flex-direction: column;
   // font-family: "muli", sans-serif !important;
+  // scrollbar-width: thin;
   font-family: "Mulish", sans-serif !important ;
-  scrollbar-width: thin;
   font-optical-sizing: auto;
   margin: 0;
+}
+body::-webkit-scrollbar {
+  width: 12px; /* Scrollbar width */
+  height: 12px; /* Horizontal scrollbar height */
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: var(--main-color); /* Thumb color */
+  border-radius: 10px;
+  border: 3px solid #f0f0f0;
+  cursor: grab;
+  background-clip: padding-box;
+}
+body::-webkit-scrollbar-thumb:active {
+  cursor: grabbing; /* Cursor when the thumb is clicked and dragged */
+}
+body::-webkit-scrollbar-track {
+  background-color: var(--white-light);
+  cursor: move;
+  border-radius: 10px;
+}
+
+app-root {
+  height: 100%;
+  mat-error {
+    display: flex !important;
+    width: 100% !important;
+  }
 }
 ::ng-deep .mat-form-field {
   background-color: red;
@@ -240,6 +271,9 @@ label {
   }
   .p {
     padding: 1rem;
+  }
+  .p-05 {
+    padding: 0.5rem 0;
   }
   .p-y-1 {
     padding: 1rem 0;

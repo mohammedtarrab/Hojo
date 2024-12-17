@@ -81,18 +81,31 @@
             padding-top: 30px;
             padding-bottom: 12px;
             font-size: 15px;
+            // white-space: nowrap;
+            // overflow: hidden;
+            // text-overflow: ellipsis;
           }
 
           .title {
             font-size: 18px;
             font-weight: 700;
             color: var(--title-heading);
+            margin-bottom: 6px !important;
           }
 
           .description {
             font-size: 14px;
             color: #959a96;
             padding: 16px 0 25px 0;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            // display: box;
+            max-height: 81px;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            box-orient: vertical;
+            overflow: hidden;
           }
 
           .author-details {

@@ -5,6 +5,9 @@
 ></ngx-otp-input> -->
 
 <div class="container">
+  <button mat-icon-button (click)="auth.changeLang()" class="language-switch">
+    <mat-icon>translate</mat-icon>
+  </button>
   <div class="left-section">
     <div class="content">
       <h1 class="welcome">{{ accessTranslation + ".Welcome" | translate }}</h1>
@@ -20,8 +23,9 @@
         {{ accessTranslation + ".please_enter_code" | translate }}
       </p>
       <p>
-        {{ accessTranslation + ".sent_email" | translate
-        }}<span> "{{ email }}".</span>
+        {{ accessTranslation + ".sent_email" | translate:{email:email}
+        }}
+        <!-- <span> "{{ email }}".</span> -->
       </p>
     </div>
     <div class="verification-code">

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SpecialistLayoutComponent } from './specialist-layout.component';
-import { MyArticlesComponent } from './My Articles/my-articles/my-articles.component';
+import { MyArticlesComponent } from './My Articles/my-articles.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
 import { EditArticleComponent } from './My Articles/edit-article/edit-article.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';

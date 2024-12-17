@@ -60,8 +60,11 @@ export class AgGridParent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     // Subscribe to language change events
+    // this.languageSub = this.translateService.onLangChange.subscribe((event) => {
+    //   this.gridApi.refreshHeader();
+    // });
     this.languageSub = this.translateService.onLangChange.subscribe((event) => {
-      this.gridApi.refreshHeader();
+      this.gridOptions?.api?.refreshHeader();
     });
 
     // Set initial configuration
@@ -181,5 +184,7 @@ export class AgGridParent implements OnInit, OnDestroy {
       return '';
     }
   }
-  ngOnDestroy(): void {}
+  ngOnDestroy(): void {
+    this.languageSub.unsubscribe();
+  }
 }

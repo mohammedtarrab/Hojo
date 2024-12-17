@@ -540,7 +540,7 @@
           .follow-btn {
             font-size: 14px;
             font-weight: bold;
-            width: 90px;
+            width: fit-content !important;
             height: 40px;
             letter-spacing: 0.21px;
             color: var(--white-title) !important;
@@ -664,6 +664,12 @@
         display: flex;
         align-items: center;
         gap: 5px;
+        .specialist {
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          margin-right: 8px;
+        }
         .circle {
           width: 6px;
           height: 6px;
@@ -687,7 +693,6 @@
           border: none;
           background: none;
           text-decoration: none;
-          width: 55px;
           margin: 0 0.5rem;
           color: var(--primary-green);
         }
@@ -753,4 +758,7 @@
       }
     }
   }
+}
+.no-data {
+  padding: 12px 0;
 }

@@ -1,6 +1,6 @@
 <div *ngIf="!noData" class="saved-articles-container">
   <h2>
-    {{ !savedGrantsLoad ? "Saved Articles" : "My Bookmark" }}
+    {{ !savedGrantsLoad ? ("user.saved-article" | translate) : "My Bookmark" }}
   </h2>
   <ng-container *ngIf="savedGrantsLoad">
     <mat-tab-group (selectedTabChange)="onTabChange($event)">

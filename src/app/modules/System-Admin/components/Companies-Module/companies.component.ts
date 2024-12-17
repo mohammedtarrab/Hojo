@@ -150,7 +150,7 @@ export class CompaniesComponent extends AgGridParent implements OnInit {
   rowClicked(e: RowClickedEvent) {
     const columnClick =
       e?.api?.getFocusedCell()?.column.getColId().toString() ?? '';
-    const columns = ['number', 'name', 'city', 'area', 'industry'];
+    const columns = ['number', 'name', 'city', 'area', 'industry','status'];
     if (columns.includes(columnClick)) {
       this.router.navigate(['dashboard/companies', e.data.id]);
     }

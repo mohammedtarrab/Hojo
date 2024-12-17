@@ -129,6 +129,14 @@ export class GrantsComponent {
           control: 'amount',
           width: 'm',
         },
+        grantType: {
+          type: 'selector',
+          label: 'grant-type',
+          control: 'grant_type',
+          data: [],
+          callApiFunction: () => this.auth.getGrantType(),
+          width: 'm',
+        },
       });
   }
 }
