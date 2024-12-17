@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { passwordMatchValidator } from '../../validators/mathching-password.validator';
 
 @Component({
   selector: 'app-change-password',
@@ -47,14 +48,35 @@ export class ChangePasswordComponent implements OnInit {
     this.location.back();
   }
   private buildForm(): void {
-    this.passwordForm = this.fb.group({
-      old_password: ['', [Validators.required, Validators.minLength(8)]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
-      password_confirmation: [
-        '',
-        [Validators.required, Validators.minLength(8)],
-      ],
-    });
+    this.passwordForm = this.fb.group(
+      {
+        old_password: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
+        ],
+        password: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
+        ],
+        password_confirmation: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
+        ],
+      },
+      { validators: passwordMatchValidator }
+    );
   }
   getControl(control) {
     return this.passwordForm.get(control) as FormControl;
