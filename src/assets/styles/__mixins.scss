@@ -131,6 +131,21 @@
   font-size: 24px;
   color: var(--title-heading);
 }
+@mixin translate {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background-color: var(--primary-green);
+  @content;
+}
 @mixin hover($color, $background) {
   ::ng-deep {
     mat-icon svg g {
@@ -267,7 +282,6 @@
     &.mat-form-field-invalid .mdc-notched-outline__trailing {
       border-color: red !important;
     }
-
   }
   @content;
 }

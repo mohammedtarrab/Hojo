@@ -23,6 +23,8 @@
   .ag-body-horizontal-scroll {
     height: 2px !important;
     display: hidden;
+    scrollbar-color: transparent !important;
+    scrollbar-width: none;
     width: 0;
   }
 

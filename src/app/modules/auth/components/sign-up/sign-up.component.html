@@ -93,6 +93,9 @@
 </div> -->
 
 <div class="container">
+  <button mat-icon-button (click)="auth.changeLang()" class="language-switch">
+    <mat-icon>translate</mat-icon>
+  </button>
   <div class="left-section">
     <h1>{{ accessTranslation + ".Welcome" | translate }}</h1>
     <p>

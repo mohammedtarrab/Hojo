@@ -1,7 +1,11 @@
 @use "../../../../../assets/styles/_mixins" as mixins;
 .container {
+  position: relative;
   display: flex;
   height: 100%;
+  .language-switch {
+    @include mixins.translate;
+  }
   .left-section {
     width: 610px;
     display: flex;

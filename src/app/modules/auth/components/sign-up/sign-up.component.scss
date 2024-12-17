@@ -124,7 +124,10 @@
 .container {
   display: flex;
   height: 100vh;
-
+  position: relative;
+  .language-switch {
+    @include mixins.translate;
+  }
   .left-section {
     // background-color: #003366;
     background-image: url("../../../../../assets/image/2.png");
@@ -214,9 +217,8 @@
           }
           .icon {
             cursor: pointer;
-            top: 12px;
-            right: 12px;
-            position: absolute;
+            margin-right: 8px !important;
+            margin-bottom: 6px !important;
             padding: 0;
           }
           .mat-mdc-text-field-wrapper {
@@ -258,6 +260,7 @@
           //   justify-content: center;
           .check {
             color: #242a25;
+            width: 100%;
             transform: translateX(-11px);
             .mdc-checkbox__ripple {
               background-color: transparent;

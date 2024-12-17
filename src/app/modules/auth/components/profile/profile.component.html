@@ -5,6 +5,9 @@
 ></ngx-otp-input> -->
 
 <div class="container">
+  <button mat-icon-button (click)="auth.changeLang()" class="translate">
+    <mat-icon>translate</mat-icon>
+  </button>
   <div class="left-section">
     <div class="content">
       <h1 class="welcome">{{ accessTranslation + ".Welcome" | translate }}</h1>
@@ -26,13 +29,25 @@
       </div>
       <div class="profile-image">
         <label>{{ accessTranslation + ".profile-picture" | translate }}</label>
-        <div class="image-picker">
+        <div
+          class="image-picker"
+          [ngClass]="{
+            statusRed: getControl('image').touched && getControl('image').errors
+          }"
+        >
           <app-image-picker
             [imageControl]="getControl('image')"
           ></app-image-picker>
           <p class="select-profile">
             {{ accessTranslation + ".select_profile" | translate }}
           </p>
+        </div>
+        <div class="warning" *ngIf="getControl('image').touched">
+          <mat-error>
+            <app-error-viewer
+              [control]="getControl('image')"
+            ></app-error-viewer>
+          </mat-error>
         </div>
       </div>
       <form [formGroup]="profileForm" class="form-profile">
@@ -51,18 +66,24 @@
               class="bio-text"
               autocomplete="off"
               formControlName="bio"
-              maxlength="60"
               placeholder="{{ accessTranslation + '.add_bio' | translate }}"
             ></textarea>
+            <mat-error>
+              <app-error-viewer
+                [control]="getControl('bio')"
+              ></app-error-viewer>
+            </mat-error>
           </mat-form-field>
         </div>
 
         <div class="filters">
           <div *ngIf="auth.userType === 'company'" class="form-group">
-            <label>Industry</label>
+            <label>{{ accessTranslation + ".industry" | translate }}</label>
             <mat-form-field appearance="outline">
               <mat-select formControlName="industry">
-                <mat-option value="">-Any-</mat-option>
+                <!-- <mat-option value="">{{
+                  accessTranslation + ".any" | translate
+                }}</mat-option> -->
                 <mat-option
                   *ngFor="let industry of industries"
                   [value]="industry"
@@ -73,7 +94,7 @@
           </div>
 
           <div class="form-group">
-            <label>Area</label>
+            <label>{{ accessTranslation + ".area" | translate }}</label>
             <mat-form-field
               [ngStyle]="{
                 width: auth.userType === 'specialist' ? '260px' : 'none'
@@ -81,7 +102,9 @@
               appearance="outline"
             >
               <mat-select formControlName="area">
-                <mat-option value="">-Any-</mat-option>
+                <!-- <mat-option value="">{{
+                  accessTranslation + ".any" | translate
+                }}</mat-option> -->
                 <mat-option *ngFor="let area of areas" [value]="area">{{
                   area
                 }}</mat-option>
@@ -90,7 +113,7 @@
           </div>
 
           <div class="form-group">
-            <label>City</label>
+            <label>{{ accessTranslation + ".city" | translate }}</label>
             <mat-form-field
               [ngStyle]="{
                 width: auth.userType === 'specialist' ? '260px' : 'none'
@@ -98,7 +121,9 @@
               appearance="outline"
             >
               <mat-select formControlName="city">
-                <mat-option value="">-Any-</mat-option>
+                <!-- <mat-option value="">{{
+                  accessTranslation + ".any" | translate
+                }}</mat-option> -->
                 <mat-option *ngFor="let city of cities" [value]="city">{{
                   city
                 }}</mat-option>
@@ -111,13 +136,17 @@
             style="width: 100%"
             class="form-group"
           >
-            <label>{{accessTranslation + '.number-of-employees' | translate}}</label>
+            <label>{{
+              accessTranslation + ".number-of-employees" | translate
+            }}</label>
             <mat-form-field
               style="max-width: 100% !important ; width: 100%"
               appearance="outline"
             >
               <mat-select formControlName="number_of_employee">
-                <mat-option value="">-Any-</mat-option>
+                <!-- <mat-option value="">{{
+                  accessTranslation + ".any" | translate
+                }}</mat-option> -->
                 <mat-option
                   *ngFor="let employeeCount of employeeCounts"
                   [value]="employeeCount"
@@ -135,7 +164,15 @@
       class="workExperienceForm"
       [formGroup]="workExperienceForm"
     >
-      <h1 class="titel">Work Experience</h1>
+      <div class="con-title">
+        <h1 class="titel">
+          {{ accessTranslation + ".work-experience" | translate }}
+        </h1>
+
+        <h1 style="width: 84px" class="titel">
+          {{ accessTranslation + ".grant-type" | translate }}
+        </h1>
+      </div>
       <div formArrayName="experiences">
         <div
           #experienceContainer
@@ -143,22 +180,22 @@
           *ngFor="let experience of experiencesArray.controls; let i = index"
           [formGroupName]="i"
         >
-          <mat-icon class="icon" svgIcon="bars"></mat-icon>
+          <!-- <mat-icon class="icon" svgIcon="bars"></mat-icon> -->
           <mat-form-field style="width: 310px" appearance="outline">
             <input
               matInput
               type="text"
               formControlName="description"
-              placeholder="Add your own work experience"
+              [placeholder]="'auth.add-work-experience' | translate"
             />
             <mat-error>
               <app-error-viewer
-                [control]="getWorkExperienceControl('work', i)"
+                [control]="getWorkExperienceControl('description', i)"
               ></app-error-viewer>
             </mat-error>
           </mat-form-field>
           <mat-form-field
-            style="width: 110px; cursor: pointer"
+            style="width: 160px; cursor: pointer"
             appearance="outline"
           >
             <!-- <mat-spinner
@@ -191,7 +228,11 @@
     </form>
     <!-- End Form Array -->
     <div class="action">
-      <button (click)="submitProfile()" mat-raised-button>
+      <button
+        [style.opacity]="profileForm.invalid ? 0.5 : 1"
+        (click)="submitProfile()"
+        mat-raised-button
+      >
         {{ accessTranslation + ".submit_profile" | translate }}
       </button>
       <a class="link" href="auth/sign-up"

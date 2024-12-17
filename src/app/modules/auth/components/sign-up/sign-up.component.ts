@@ -9,6 +9,9 @@ import {
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { emailValidator } from 'src/app/shared/validators/email.validator';
+import { passwordMatchValidator } from 'src/app/shared/validators/mathching-password.validator';
+import { NumberValidator } from 'src/app/shared/validators/must-number';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -22,7 +25,7 @@ export class SignUpComponent implements OnInit {
   signupForm: UntypedFormGroup;
   constructor(
     private fb: FormBuilder,
-    private auth: AuthService,
+    public auth: AuthService,
     private router: Router
   ) {}
   ngOnInit(): void {
@@ -65,34 +68,34 @@ export class SignUpComponent implements OnInit {
     });
   }
   createSignupForm() {
-    this.signupForm = this.fb.group({
-      first_name: ['', [Validators.required]],
-      last_name: ['', [Validators.required]],
-      email: [
-        '',
-        [Validators.required, Validators.minLength(6), Validators.email],
-      ],
-      phone_number: ['', [Validators.required]],
-      mobile_number: ['', [Validators.required]],
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(20),
+    this.signupForm = this.fb.group(
+      {
+        first_name: ['', [Validators.required]],
+        last_name: ['', [Validators.required]],
+        email: ['', [Validators.required, emailValidator]],
+        phone_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
+        mobile_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
+        password: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
         ],
-      ],
-      password_confirmation: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(20),
+        password_confirmation: [
+          '',
+          [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(20),
+          ],
         ],
-      ],
-      agree: [false],
-      user_type: ['1'],
-    });
+        agree: [false],
+        user_type: ['1'],
+      },
+      { validators: passwordMatchValidator } // Apply the custom validator here
+    );
   }
 
   getControl(control: string): FormControl {

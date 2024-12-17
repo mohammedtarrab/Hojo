@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
-  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,7 +19,7 @@ export class ForgetPasswordComponent {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private auth: AuthService
+    public auth: AuthService
   ) {
     this.initailizeForm();
   }
