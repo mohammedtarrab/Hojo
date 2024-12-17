@@ -88,7 +88,7 @@
         </mat-select>
       </mat-form-field>
       <mat-form-field
-        style="width: 315px !important ; max-width: 315px !important"
+        style="width: 202px !important ; max-width: 202px !important"
         class="search_query"
         appearance="outline"
       >
@@ -96,6 +96,19 @@
           formControlName="title"
           type="text"
           [placeholder]="'filter.search' | translate"
+          class="search-input"
+          matInput
+        />
+      </mat-form-field>
+      <mat-form-field
+        style="width: 202px !important ; max-width: 202px !important"
+        class="search_query"
+        appearance="outline"
+      >
+        <input
+          formControlName="author"
+          type="text"
+          [placeholder]="'filter.author' | translate"
           class="search-input"
           matInput
         />
@@ -111,6 +124,7 @@
     </form>
   </div>
   <div class="c">
+    <h2 *ngIf="articles?.length === 0">{{ "user.message" | translate }}</h2>
     <app-articles-list
       class="articles-list"
       [home]="false"

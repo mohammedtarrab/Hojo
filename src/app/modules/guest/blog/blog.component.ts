@@ -54,11 +54,13 @@ export class BlogComponent implements OnInit {
         specialist: [''],
         order: [''],
         title: [''],
+        author: [''],
       });
     } else {
       this.blogFliterGroup = this.fb.group({
         topic: [''],
         title: [''],
+        author: [''],
       });
     }
   }
