@@ -41,6 +41,7 @@ export class CompanyBlogComponent implements OnInit {
       specialist: [''],
       order: [''],
       title: [''],
+      author: [''],
     });
   }
   getData(event) {
