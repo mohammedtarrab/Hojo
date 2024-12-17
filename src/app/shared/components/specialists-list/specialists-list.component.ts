@@ -7,6 +7,7 @@ export interface Specialist {
   bio: string;
   address: string;
   id: number;
+  grant_types: any[];
 }
 @Component({
   selector: 'app-specialists-list',

@@ -11,7 +11,7 @@
   max-width: 260px; /* Fixed width */
   height: 320px; /* Fixed height */
   border-radius: 8px;
-  padding-top: 1.5rem;
+  padding-top: 1.3rem;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
   border: 1px solid #f0f0f0;
@@ -21,7 +21,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 h3 {
@@ -33,6 +33,7 @@ h3 {
 
 p {
   font-size: 12px;
+  max-width: 195px;
   color: var(--title-heading);
   margin-bottom: 8px !important;
   text-align: center;
@@ -43,11 +44,14 @@ p {
 
 .location {
   color: var(--title-heading);
-  margin-bottom: 1.5rem !important;
   display: flex;
   align-items: center;
   justify-content: center;
   column-gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  margin-bottom: 5px;
 }
 
 .btn {
@@ -59,4 +63,7 @@ p {
   cursor: pointer;
   font-size: 13px;
   font-weight: bold;
+}
+mat-icon {
+  margin-bottom: 6px !important;
 }

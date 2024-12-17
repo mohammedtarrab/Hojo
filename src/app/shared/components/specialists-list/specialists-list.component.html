@@ -12,12 +12,25 @@
         class="card-img"
       />
       <h3>{{ specialist.name }}</h3>
-      <p style="height: 20px" class="bio">{{ specialist.bio }}</p>
-      <p class="location">
-        <mat-icon svgIcon="location"></mat-icon>
-
-        {{ specialist.address }}
+      <p style="height: 20px; max-width: 100% !important" class="bio">
+        {{ specialist.bio }}
       </p>
+      <div class="location">
+        <mat-icon svgIcon="location"></mat-icon>
+        <p class="text-container">
+          {{ specialist.address }}
+        </p>
+      </div>
+      <div class="location">
+        <mat-icon
+          style="stroke: #808481"
+          class="icon"
+          svgIcon="grants-admin"
+        ></mat-icon>
+        <p class="text-container">
+          {{ specialist.grant_types.join(" / ") }}
+        </p>
+      </div>
       <button
         class="btn btn-primary"
         [style.cursor]="role !== 'guest' ? 'pointer' : 'auto'"
