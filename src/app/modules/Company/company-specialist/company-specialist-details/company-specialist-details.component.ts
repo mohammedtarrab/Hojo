@@ -91,7 +91,8 @@ export class CompanySpecialistDetailsComponent
     if (this.guestService.activeList.length !== 0)
       this.guestService.activeList = '';
     else {
-      this.router.navigate(['company/all-specialists']);
+      // this.router.navigate(['company/all-specialists']);
+      this.location.back();
     }
   }
   follow(specialist, follower?: boolean) {

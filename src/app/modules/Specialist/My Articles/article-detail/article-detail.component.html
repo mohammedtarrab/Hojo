@@ -55,9 +55,16 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <img [src]="article.specialist_details.image" alt="Author's photo" />
-          <!-- <div class="author-details"> -->
-          <span class="author-name">{{ article.specialist_details.name }}</span>
+          <div class="specialist" (click)="specialistDetail(article.specialist_details.id)" style="cursor: pointer;">
+            <img
+              [src]="article.specialist_details.image"
+              alt="Author's photo"
+            />
+            <!-- <div class="author-details"> -->
+            <span class="author-name">{{
+              article.specialist_details.name
+            }}</span>
+          </div>
           <!-- <span class="circle"></span> -->
           <button
             *ngIf="!article.specialist_details.is_author"

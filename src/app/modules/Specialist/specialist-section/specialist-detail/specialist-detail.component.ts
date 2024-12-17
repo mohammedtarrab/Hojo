@@ -4,6 +4,7 @@ import { catchError, EMPTY, Subject, switchMap, tap } from 'rxjs';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CanComponentDeactivate } from 'src/app/core/guards/CanDeactivate.guard';
+import { Location } from '@angular/common';
 export interface specialistDetail {
   address: string;
   articles: any[];
@@ -53,7 +54,8 @@ export class SpecialistDetailComponent
     private service: SpecialistService,
     public guestService: GuestService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location
   ) {
     // this.specialistId = this.route.snapshot.paramMap.get('id');
     this.route.params.subscribe((params) => {
@@ -74,7 +76,8 @@ export class SpecialistDetailComponent
       this.guestService.activeList = '';
     else {
       this.guestService.showFooterForce = true;
-      this.router.navigate(['specialist/all-specialists']);
+      this.location.back();
+      // this.router.navigate(['specialist/all-specialists']);
     }
   }
   follow(specialist, follower?: boolean, i?) {

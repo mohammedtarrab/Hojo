@@ -239,6 +239,9 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
       },
     });
   }
+  specialistDetail(id: number) {
+    this.router.navigate(['specialist/specialist-details', id]);
+  }
   handleStatus(status: number): void {
     switch (status) {
       case 1:
