@@ -50,15 +50,18 @@
           </div>
 
           <div class="article-content">
-            <span class="category">{{ article.title }}</span>
-            <h2 class="title">
-              <span *ngFor="let topic of article.topics; let isLast = last">
-                {{ topic.name }}<ng-container *ngIf="!isLast"> / </ng-container>
-              </span>
-            </h2>
-            <p class="description">
-              {{ article.description }}
-            </p>
+            <div style="height: 205px">
+              <span class="category">{{ article.title }}</span>
+              <h2 class="title">
+                <span *ngFor="let topic of article.topics; let isLast = last">
+                  {{ topic.name
+                  }}<ng-container *ngIf="!isLast"> / </ng-container>
+                </span>
+              </h2>
+              <p class="description">
+                {{ article.description }}
+              </p>
+            </div>
 
             <div class="author-details">
               <img

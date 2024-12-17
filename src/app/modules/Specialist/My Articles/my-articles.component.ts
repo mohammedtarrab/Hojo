@@ -30,6 +30,7 @@ export interface MyArticles {
 export class MyArticlesComponent implements OnInit {
   accessTranslation = 'user';
   paginationConfig = { last_page: 1, current_page: 1 };
+  noData = false;
   filterData: any = null;
 
   fields1 = {
@@ -98,6 +99,8 @@ export class MyArticlesComponent implements OnInit {
           this.published_count = res.published_count;
           this.total_count = res.total_count;
           this.articles.data = res.data || []; // Ensure
+          if (res.data.length === 0) this.noData = true;
+          else this.noData = false;
         },
         error: (error) => {},
       });

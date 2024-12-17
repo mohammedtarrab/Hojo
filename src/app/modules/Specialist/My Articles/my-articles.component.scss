@@ -32,7 +32,7 @@
       display: flex;
       align-items: center;
       gap: 3rem;
-      margin-right: 2.3rem;
+      margin-right: 8px;
       .add-article-btn {
         @include mixins.btn-style(23px 46px, 3px);
       }

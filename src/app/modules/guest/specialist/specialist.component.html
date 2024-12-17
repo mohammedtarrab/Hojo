@@ -13,9 +13,11 @@
   <app-filter
     [fieldsRow1]="filterGroup1"
     [endPoint]="'specialists/list'"
+    [padding]="'22px 35px'"
     [metaData]="metaData"
     (paginationConfig)="updateFilter($event)"
   ></app-filter>
+  <h2 *ngIf="specialists?.length === 0">{{ "user.message" | translate }}</h2>
   <app-specialists-list
     [specialists]="specialists"
     [role]="'guest'"
