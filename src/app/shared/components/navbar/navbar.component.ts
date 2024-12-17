@@ -7,6 +7,7 @@ import { SavedArticleComponent } from '../saved-article/saved-article.component'
 import { MatDialog } from '@angular/material/dialog';
 import { MyProfileComponent } from '../my-profile/my-profile.component';
 import { map, take, tap } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-navbar',
@@ -18,14 +19,18 @@ export class NavbarComponent implements OnInit {
   @Input('usreType') usreType: string;
   @Input('homePage') homePage: boolean;
   parentRoute: string;
+  activeLanguage: string;
   user: any;
   constructor(
     public router: Router,
     private route: ActivatedRoute,
-    private auth: AuthService,
+    public auth: AuthService,
+    private translate: TranslateService,
     // private dialog: DialogService,
     private dialog: MatDialog
-  ) {}
+  ) {
+    this.activeLanguage = this.translate.currentLang;
+  }
   ngOnInit(): void {
     // this.auth.user.pipe(
     //   take(1),
@@ -73,8 +78,8 @@ export class NavbarComponent implements OnInit {
   }
   myProfile() {
     const dialogRef = this.dialog.open(MyProfileComponent, {
-      width: '332px', 
-      height:'90vh',
+      width: '332px',
+      height: '90vh',
       position: { top: '75px', right: '125px' }, // Control dialog position
     });
     dialogRef.afterClosed().subscribe((result) => {});
