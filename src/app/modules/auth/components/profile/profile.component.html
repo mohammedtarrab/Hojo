@@ -69,6 +69,7 @@
               formControlName="bio"
               placeholder="{{ accessTranslation + '.add_bio' | translate }}"
             ></textarea>
+            <!-- add validation required error message  -->
             <mat-error>
               <app-error-viewer
                 [control]="getControl('bio')"
