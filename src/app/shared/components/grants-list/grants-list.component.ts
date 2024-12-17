@@ -45,4 +45,7 @@ export class GrantsListComponent implements OnInit {
     const info = { id: article.id, type: 'grant' };
     this.service.saveArticle(info).subscribe();
   }
+  preventClick(e) {
+    e.stopPropagation();
+  }
 }

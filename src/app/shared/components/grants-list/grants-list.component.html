@@ -24,17 +24,22 @@
 
         <mat-card-content class="grant-content">
           <div class="header p-r">
-            <button
-              *ngIf="guestRole === false"
-              class="bookmark-button no-decor"
-            >
-              <mat-icon
-                (click)="saveArticle($event, grant)"
-                svgIcon="bookmark-my-article"
-                class="icon-bookmark"
-                [ngClass]="{ 'icon-bookmark-save': grant.is_saved }"
-              ></mat-icon>
-            </button>
+            <div class="con">
+              <div (click)="preventClick($event)" class="amount-con">
+                <span class="amount">¥ {{grant.amount}}</span>
+              </div>
+              <button
+                *ngIf="guestRole === false"
+                class="bookmark-button no-decor"
+              >
+                <mat-icon
+                  (click)="saveArticle($event, grant)"
+                  svgIcon="bookmark-my-article"
+                  class="icon-bookmark"
+                  [ngClass]="{ 'icon-bookmark-save': grant.is_saved }"
+                ></mat-icon>
+              </button>
+            </div>
             <h3 class="grant-title">{{ grant.title }}</h3>
           </div>
           <div style="padding-bottom: 12px" class="grant-date">
@@ -56,10 +61,44 @@
             </div>
           </div>
 
+          <div style="padding-bottom: 12px; margin-top: 4px" class="grant-date">
+            <div class="grant-date-item">
+              <mat-icon
+                style="stroke: #808481"
+                class="icon"
+                svgIcon="grants-admin"
+              ></mat-icon>
+              <div class="date-details">
+                <p class="date-label">
+                  {{ accessTranslation + ".grant-type" | translate }}
+                </p>
+                <h2 class="date-value">{{ grant.grant_type }}</h2>
+              </div>
+            </div>
+
+            <div class="date-details">
+              <p class="date-label">
+                {{ accessTranslation + ".acceptance" | translate }}
+              </p>
+              <!-- <h2 class="date-value">{{ grant.acceptance_end_date }}</h2> -->
+              <h2 class="date-value">
+                {{
+                  grant.acceptance === 1
+                    ? ("filter.active" | translate)
+                  : ("filter.unactive" | translate)
+                }}
+              </h2>
+            </div>
+          </div>
+
           <div class="grant-location">
             <div class="location-details">
               <p class="location-label f-c">
-                <mat-icon style="margin-right: 6px !important;" class="icon-location" svgIcon="location"></mat-icon>
+                <mat-icon
+                  style="margin-right: 6px !important"
+                  class="icon-location"
+                  svgIcon="location"
+                ></mat-icon>
                 {{ accessTranslation + ".location" | translate }}
               </p>
               <h3 class="location-value">{{ grant.target_area_search }}</h3>
