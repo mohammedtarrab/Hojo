@@ -116,6 +116,7 @@ export class ProfileComponent implements OnInit {
     const firstControl = this.experiencesArray.at(0)?.get('work');
     return !!firstControl && firstControl.invalid && firstControl.touched;
   }
+  // set default value in fields(industry+area+city+number_of_employee)
   buildProfileCompanyForm() {
     this.profileForm = this.fb.group({
       image: ['', Validators.required],
