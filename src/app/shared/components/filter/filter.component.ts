@@ -156,10 +156,15 @@ export class FilterComponent implements OnInit {
   }
   validateNumberInput(event): void {
     const invalidChars = ['e', 'E', '+', '-', '='];
-    // Prevent invalid characters from being entered
     if (invalidChars.includes(event.key)) {
       event.preventDefault();
       return;
+    }
+  }
+  validateOnPaste(event: ClipboardEvent): void {
+    const pastedText = event.clipboardData?.getData('text');
+    if (pastedText && !/^\d+$/.test(pastedText)) {
+      event.preventDefault();
     }
   }
   getWidth(field: any): string {

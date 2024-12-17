@@ -11,6 +11,8 @@ export interface Grants {
   sub_id: string;
   grant_type: any;
   name: string;
+  acceptance:number;
+  amount:number;
   acceptance_start_date: string;
   acceptance_end_date: string;
   acceptance_start_time: string;
