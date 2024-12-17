@@ -155,7 +155,7 @@ export const statusArticle = [
   { id: 1, name: 'pending' },
 ];
 export const acceptance = [
-  { id: 0, name: 'all-grants' },
+  { id: 0, name: 'unactive-grants' },
   { id: 1, name: 'active-grants' },
 ];
 export const order = [
