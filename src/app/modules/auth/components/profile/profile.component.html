@@ -43,6 +43,7 @@
           </p>
         </div>
         <div class="warning" *ngIf="getControl('image').touched">
+          <!-- add validation required message error when the image is empty -->
           <mat-error>
             <app-error-viewer
               [control]="getControl('image')"
