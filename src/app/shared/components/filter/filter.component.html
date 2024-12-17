@@ -105,6 +105,7 @@
                 : '168px !important'
             "
             class="icon-container"
+            *ngIf="fields2[field].type !== 'selector'"
             [ngClass]="fields2[field]?.type === 'select' ? 'select' : 'field'"
             appearance="outline"
           >
@@ -128,7 +129,8 @@
               [type]="
                 fields2[field]?.typeofInput ? fields2[field]?.typeofInput : ''
               "
-              (input)="validateNumberInput($event)"
+              (keydown)="validateNumberInput($event)"
+              (paste)="validateOnPaste($event)"
               matInput
               [placeholder]="
                 '-' +
@@ -139,6 +141,35 @@
               [formControlName]="fields2[field]?.control"
             />
             <mat-icon class="icon" svgIcon="search" matPrefix></mat-icon>
+          </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            *ngIf="fields2[field].type === 'selector'"
+            (click)="getData(fields2[field])"
+            [style.width]="getWidth(fields2[field])"
+          >
+            <mat-select
+              #selectDropdown
+              *ngIf="fields2[field]?.type === 'selector'"
+              [formControlName]="fields2[field]?.control"
+              md-container-class="mySelect"
+              panelClass="dropDown-overlay"
+              (keydown.enter)="closeDropdown($event, selectDropdown)"
+            >
+              <mat-option value="">-{{ "filter.any" | translate }}-</mat-option>
+              <mat-option
+                *ngFor="let selectorData of fields2[field]?.data"
+                [value]="selectorData.id"
+              >
+                {{ selectorData?.name }}
+              </mat-option>
+            </mat-select>
+            <mat-spinner
+              [diameter]="20"
+              class="input-spinner"
+              *ngIf="fields2[field]?.isLoading"
+              matSuffix
+            ></mat-spinner>
           </mat-form-field>
         </div>
       </div>
