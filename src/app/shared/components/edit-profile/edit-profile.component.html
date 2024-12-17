@@ -149,6 +149,9 @@
             formControlName="bio"
             maxlength="60"
           ></textarea>
+          <mat-error>
+            <app-error-viewer [control]="getControl('bio')"></app-error-viewer>
+          </mat-error>
           <!-- </mat-form-field> -->
         </div>
         <!-- three row form -->

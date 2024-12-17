@@ -1,7 +1,6 @@
 import {
   Component,
   ElementRef,
-  OnDestroy,
   OnInit,
   QueryList,
   ViewChild,
@@ -10,7 +9,6 @@ import {
   AbstractControl,
   FormArray,
   FormBuilder,
-  FormControl,
   UntypedFormArray,
   UntypedFormControl,
   UntypedFormGroup,
@@ -24,7 +22,8 @@ import {
 } from '../../constant/filter.constant';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { Subscription } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+import { NumberValidator } from '../../validators/must-number';
 
 @Component({
   selector: 'app-edit-profile',
@@ -156,8 +155,8 @@ export class EditProfileComponent implements OnInit {
         bio: ['', [Validators.maxLength(60)]],
         area: ['', [Validators.required]],
         city: ['', [Validators.required]],
-        phone_number: ['', [Validators.required]],
-        mobile_number: ['', [Validators.required]],
+        phone_number: ['', [Validators.required,NumberValidator.onlyNumbers]],
+        mobile_number: ['', [Validators.required,NumberValidator.onlyNumbers]],
       });
     }
   }

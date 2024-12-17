@@ -463,7 +463,7 @@ export class AddArticleComponent
 
         editor.on('change', () => {
           const content = editor.getContent();
-          // this.articleForm.get('content')?.setValue(content);
+          this.articleForm.get('content')?.setValue(content);
         });
       },
       file_picker_callback: (callback, value, meta) => {
