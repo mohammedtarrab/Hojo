@@ -8,6 +8,7 @@ export interface Specialist {
   id: number;
   image: string;
   name: string;
+  grant_types:any[]
 }
 @Component({
   selector: 'app-all-specialist',
