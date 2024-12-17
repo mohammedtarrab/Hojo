@@ -3,6 +3,7 @@
   "next": "Next",
   "filter": {
     "name": "Name",
+    "author": "Author Name",
     "enter_title": "Enter Title",
     "title": "Title",
     "enter_amount": "Enter Amount",
@@ -13,8 +14,11 @@
     "any": "Any",
     "ascending": "Ascending",
     "descending": "Descending",
-    "all-grants": "all grants",
+    "active": "Active",
+    "unactive": "UnActive",
     "active-grants": "Active grants",
+    "unactive-grants": "UnActive grants",
+    "all-grants": "All grants",
     "order": "Order",
     "industry": "Industry",
     "area": "Area",
@@ -36,14 +40,17 @@
   },
   "validations": {
     "required": "This field is required.",
-    "invalid-email": "Invalid Email!",
+    "invalid-email": "Invalid email address. Please make sure to enter a valid email address.",
     "invalid-password": "Invalid Password!",
-    "min-number": "enter equal or greater than {{minLength}} characters.",
-    "max-number": "enter equal or less than {{maxLength}} characters."
+    "passwords-not-matched": "passwords don't match",
+    "only-number-are-allowed": "only numbers are allowed.",
+    "min-number": "Password must not be more than {{minLength}} characters",
+    "max-number": "This filed must be less than {{maxLength}} character"
   },
 
   "layout": {
     "signin": "Sign In",
+    "signup": "Sign Up",
     "my-article": "My Article",
     "hojo": "Hojokikensaku",
     "grants": "Grants",
@@ -86,6 +93,7 @@
     "footer": "© Copyright 2024. All Rights Reserved by Hojokinkesoku"
   },
   "auth": {
+    "grant-type": "Grant Type",
     "Welcome": "Welcome to our community",
     "description_hojo": "Hojokikensaku searches government websites to discover and share subsidies and grants on our platform.",
     "signIn": "Sign In",
@@ -98,6 +106,7 @@
     "enter_email": "Please enter your email address.",
     "verify_email": "Verify Email",
     "description": "By clicking Send, We will send to you a code to verify your identity.",
+    "old_password": "Old password",
     "send": "Send",
     "cancel": "Cancel",
     "enter_password": "Please enter your new password and confirm it.",
@@ -146,9 +155,13 @@
     "city": "City",
     "work-experience": "Work Experience",
     "add-work-experience": "Add your own work experience",
-    "change-password": "Change Password"
+    "change-password": "Change Password",
+    "any": "-Any-"
   },
   "user": {
+    "acceptance": "Acceptance",
+    "details": "Details",
+    "message": "No Data To Show",
     "request_specialist": "Request Specialist",
     "all_specialist": "All Specialist",
     "all-specialist": "All Specialist",
@@ -157,6 +170,7 @@
     "read_more": "Read More",
     "my_articles": "My Articles",
     "published": "Published",
+    "published-date": "Published Date",
     "industry": "Industry",
     "deleted": "Deleted",
     "delete": "Delete",

@@ -6,6 +6,12 @@
     <span *ngSwitchCase="!!control.errors.password">
       {{ validationTranslation + ".invalid-password" | translate }}
     </span>
+    <span *ngSwitchCase="!!control.errors.notMatching">
+      {{ validationTranslation + ".passwords-not-matched" | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.notNumber">
+      {{ validationTranslation + ".only-number-are-allowed" | translate }}
+    </span>
     <span *ngSwitchCase="!!control.errors.required">{{
       validationTranslation + ".required" | translate
     }}</span>
