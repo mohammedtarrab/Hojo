@@ -257,16 +257,34 @@
         </div>
       </div>
 
-      <div class="custom-form-field" class="form-group checkbox-group">
-        <mat-checkbox formControlName="agree" class="check">
+      <div class="custom-form-field form-group checkbox-group">
+        <mat-checkbox
+          formControlName="agree"
+          class="check"
+          [ngClass]="{
+            'invalid-checkbox':
+              getControl('agree').value === false && getControl('agree').touched
+          }"
+        >
           {{ accessTranslation + ".agree_text" | translate }}
         </mat-checkbox>
-        <mat-error>
-          <app-error-viewer [control]="getControl('agree')"></app-error-viewer>
+        <mat-error
+          class="error-message"
+          [class.visible]="
+            getControl('agree').value === false && getControl('agree').touched
+          "
+        >
+          <span>{{ "validations.agree" | translate }}</span>
         </mat-error>
       </div>
       <div class="btn">
-        <button (click)="signUp()" class="submit-btn">
+        <button
+          [style.opacity]="
+            signupForm.invalid || getControl('agree').value === false ? 0.5 : 1
+          "
+          (click)="signUp()"
+          class="submit-btn"
+        >
           {{ accessTranslation + ".signup" | translate }}
         </button>
 

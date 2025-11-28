@@ -27,9 +27,31 @@
         background-color: #fff;
         border: 1px solid #f0f0f0;
         position: relative;
+        transition: all 0.3s ease;
+        &::before {
+          content: "";
+          position: absolute;
+          width: 0;
+          height: 0;
+          opacity: 0;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          background-color: rgba(255 255 255 /20%);
+          // background-color: #1c2d5b0a;
+          z-index: 2;
+        }
+        &:hover::before {
+          animation: flash 0.6s 1;
+        }
+        // &:hover .article-image {
+        //   transform: rotate(3deg);
+        // }
         .article-image {
           position: relative;
           overflow: hidden;
+          transition: all 0.3s ease;
+
           img {
             width: 100%;
             height: 200px;
@@ -187,5 +209,54 @@
     gap: 1rem;
     font-size: 18px;
     color: var(--title-heading);
+  }
+}
+.article-card {
+  background-color: #fff;
+  transition: all 0.3s ease;
+  &:hover {
+    // border: 1px solid var(--primary-green) !important;
+    // transform: scale(1.02) rotate(1deg);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px  #498353e6 !important;
+    // filter: brightness(110%);
+  }
+}
+// .article-image img {
+//   filter: blur(2px);
+//   transition: transform 0.3s ease, filter 0.3s ease;
+// }
+// .article-card:hover .article-image img {
+//   transform: scale(1.05);
+//   filter: blur(0);
+// }
+// .title {
+//   opacity: 0.8;
+//   transform: translateY(5px);
+//   transition: opacity 0.3s ease, transform 0.3s ease 0.1s;
+// }
+// .article-card:hover .title {
+//   opacity: 1;
+//   transform: translateY(0);
+// }
+
+// .description {
+//   opacity: 0.7;
+//   transform: translateY(10px);
+//   transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.2s;
+// }
+// .article-card:hover .description {
+//   opacity: 1;
+//   transform: translateY(0);
+// }
+@keyframes flash {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    width: 200%;
+    height: 200%;
   }
 }

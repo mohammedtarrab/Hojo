@@ -6,6 +6,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { TypeDialogComponent } from '../../dialogs/type-dialog/type-dialog.component';
 import { DeleteGrantTypeDialogComponent } from '../../dialogs/delete-grant-type-dialog/delete-grant-type-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { noWhitespaceValidator } from 'src/app/shared/validators/noWhitespace.validator';
 
 @Component({
   selector: 'app-type-action',
@@ -16,7 +17,10 @@ export class TypeActionComponent implements ICellRendererAngularComp {
   public params: ICellRendererParams;
   public componentParent: ICellRendererParams;
   row: FormControl = new FormControl('');
-  controlName = new FormControl('', Validators.required);
+  controlName = new FormControl('', [
+    Validators.required,
+    noWhitespaceValidator(),
+  ]);
   constructor(private dialog: DialogService, private closeDialog: MatDialog) {}
   agInit(params: ICellRendererParams<any, any, any>): void {
     this.params = params;
@@ -46,7 +50,7 @@ export class TypeActionComponent implements ICellRendererAngularComp {
         });
   }
   deleted() {
-    if(this.params.data.can_delete === 0) return
+    if (this.params.data.can_delete === 0) return;
     this.dialog
       .openDialog(DeleteGrantTypeDialogComponent, {
         size: 'm',

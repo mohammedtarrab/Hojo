@@ -82,7 +82,7 @@ export class AdminSpecialistDetailsComponent {
       })
       .subscribe((res) => {
         if (res) {
-          this.location.back();
+          this.router.navigate(['dashboard/specialists'])
         }
       });
   }

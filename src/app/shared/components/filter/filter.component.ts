@@ -1,13 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   FormBuilder,
-  FormControl,
-  FormGroup,
   UntypedFormControl,
   UntypedFormGroup,
 } from '@angular/forms';
 import { MatSelect } from '@angular/material/select';
-import { finalize, Observable, pipe } from 'rxjs';
+import { finalize } from 'rxjs';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 

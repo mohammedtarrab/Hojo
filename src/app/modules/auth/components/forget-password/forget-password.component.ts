@@ -7,6 +7,7 @@ import {
 import { Router } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
+import { emailValidator } from 'src/app/shared/validators/email.validator';
 
 @Component({
   selector: 'app-forget-password',
@@ -24,7 +25,7 @@ export class ForgetPasswordComponent {
     this.initailizeForm();
   }
   initailizeForm() {
-    this.email = new FormControl('', [Validators.required, Validators.email]);
+    this.email = new FormControl('', [Validators.required, emailValidator]);
   }
   getControl() {
     return this.email;

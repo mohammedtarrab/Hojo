@@ -74,8 +74,8 @@ export class AdminSpecialistComponent extends AgGridParent implements OnInit {
     super(translateChild);
     this.colDef = [
       { headerName: 's.no', field: 'number', width: 100 },
-      { headerName: 'city', field: 'city' , width: 225},
       { headerName: 'name', field: 'name', cellRenderer: NameCellComponent ,width:275 },
+      { headerName: 'city', field: 'city' , width: 225},
       { headerName: 'area', field: 'area',width:275 },
       {
         headerName: 'status',

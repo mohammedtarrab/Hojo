@@ -51,10 +51,9 @@ export class BlogComponent implements OnInit {
     if (this.user_type && this.user_type !== 'guest') {
       this.blogFliterGroup = this.fb.group({
         topic: [''],
-        specialist: [''],
+        author: [''],
         order: [''],
         title: [''],
-        author: [''],
       });
     } else {
       this.blogFliterGroup = this.fb.group({
@@ -78,7 +77,6 @@ export class BlogComponent implements OnInit {
     });
   }
   getspecilaist() {
-    console.log(this.specialists);
     if (this.specialists) return;
     this.isLoader = true;
     this.specialistSer.getSpecialists().subscribe((res) => {

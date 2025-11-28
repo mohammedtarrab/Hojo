@@ -12,6 +12,8 @@ import { Router } from '@angular/router';
 import { emailValidator } from 'src/app/shared/validators/email.validator';
 import { passwordMatchValidator } from 'src/app/shared/validators/mathching-password.validator';
 import { NumberValidator } from 'src/app/shared/validators/must-number';
+import { noWhitespaceValidator } from 'src/app/shared/validators/noWhitespace.validator';
+import { Validation } from 'src/app/shared/validators/validations.validator';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -45,8 +47,9 @@ export class SignUpComponent implements OnInit {
     }
   }
   signUp() {
-    if (this.signupForm.invalid) {
+    if (this.signupForm.invalid || this.getControl('agree').value === false) {
       this.signupForm.markAllAsTouched();
+      this.getControl('agree').touched
       return;
     }
     this.auth.signup(this.signupForm.value).subscribe({
@@ -70,8 +73,9 @@ export class SignUpComponent implements OnInit {
   createSignupForm() {
     this.signupForm = this.fb.group(
       {
-        first_name: ['', [Validators.required]],
-        last_name: ['', [Validators.required]],
+        
+        first_name: ['', [Validators.required,noWhitespaceValidator()]],
+        last_name: ['', [Validators.required,noWhitespaceValidator()]],
         email: ['', [Validators.required, emailValidator]],
         phone_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
         mobile_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
@@ -87,8 +91,8 @@ export class SignUpComponent implements OnInit {
           '',
           [
             Validators.required,
-            Validators.minLength(8),
-            Validators.maxLength(20),
+            Validation.minlengthConfirmPasswrod,
+            Validation.maxlengthConfirmPasswrod,
           ],
         ],
         agree: [false],

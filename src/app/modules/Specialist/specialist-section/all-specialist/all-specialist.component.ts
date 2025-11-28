@@ -8,7 +8,7 @@ export interface Specialist {
   id: number;
   image: string;
   name: string;
-  grant_types:any[]
+  grant_types: any[];
 }
 @Component({
   selector: 'app-all-specialist',
@@ -16,7 +16,10 @@ export interface Specialist {
   styleUrls: ['./all-specialist.component.scss'],
 })
 export class AllSpecialistComponent implements OnInit {
-  constructor(private service: SpecialistService) {}
+  constructor(
+    private service: SpecialistService,
+    private guestService: GuestService
+  ) {}
   specialist: Specialist[];
   all_specialist: any;
   paginationConfig = { current_page: 1, last_page: 1 };
@@ -59,6 +62,7 @@ export class AllSpecialistComponent implements OnInit {
   };
   ngOnInit(): void {
     this.allSpecialist();
+    this.guestService.activeList = '';
   }
   allSpecialist(filter?) {
     this.service

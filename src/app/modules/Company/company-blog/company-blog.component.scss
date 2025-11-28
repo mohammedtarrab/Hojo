@@ -30,11 +30,11 @@
     display: flex;
     justify-content: center;
     mat-form-field {
-      width: 168px !important;
-      max-width: 168px !important;
+      width: 190px !important;
+      max-width: 190px !important;
     }
     .topics {
-      max-width: 134px;
+      max-width: 140px;
     }
     .search_query {
       max-width: 350px;
@@ -79,8 +79,9 @@
     font-weight: bold;
     letter-spacing: 0.21px;
     background-color: #f9f9f980 !important;
-    padding: 23px 20px;
-    color: #0000ff !important;
+    padding: 23px 29px;
+    // color: #0000ff !important;
+    color: #3f51b5 !important;
     border-radius: 0;
     margin-top: 3px !important;
     border: 0;

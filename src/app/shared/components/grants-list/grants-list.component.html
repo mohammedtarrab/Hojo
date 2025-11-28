@@ -26,7 +26,7 @@
           <div class="header p-r">
             <div class="con">
               <div (click)="preventClick($event)" class="amount-con">
-                <span class="amount">¥ {{grant.amount}}</span>
+                <span class="amount">¥ {{ grant.amount }}</span>
               </div>
               <button
                 *ngIf="guestRole === false"
@@ -40,7 +40,13 @@
                 ></mat-icon>
               </button>
             </div>
-            <h3 class="grant-title">{{ grant.title }}</h3>
+            <h3
+              matTooltipClass="custom-tooltip"
+              [matTooltip]="guestRole ? grant.title : ''"
+              class="grant-title"
+            >
+              {{ grant.title }}
+            </h3>
           </div>
           <div style="padding-bottom: 12px" class="grant-date">
             <div class="grant-date-item">
@@ -85,7 +91,7 @@
                 {{
                   grant.acceptance === 1
                     ? ("filter.active" | translate)
-                  : ("filter.unactive" | translate)
+                    : ("filter.unactive" | translate)
                 }}
               </h2>
             </div>

@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { emailValidator } from 'src/app/shared/validators/email.validator';
 @Component({
   selector: 'app-sign-in',
   templateUrl: './sign-in.component.html',
@@ -26,7 +27,7 @@ export class SignInComponent implements OnInit {
     private router: Router
   ) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, emailValidator]],
       password: [
         '',
         [
@@ -61,11 +62,11 @@ export class SignInComponent implements OnInit {
           this.auth.user.next(userData);
           this.load = false;
           if (userData.user_type === 'Specialist') {
-            this.router.navigate(['specialist/my-articles']);
+            this.router.navigate(['specialist/my-articles'],{ replaceUrl: true });
           } else if (userData.user_type === 'Company')
-            this.router.navigate(['company/grants']);
+            this.router.navigate(['company/grants',{ replaceUrl: true }]);
           else if (userData.user_type === 'SystemAdmin')
-            this.router.navigate(['admin']);
+            this.router.navigate(['admin',{ replaceUrl: true }]);
         },
         error: () => {
           this.load = false;

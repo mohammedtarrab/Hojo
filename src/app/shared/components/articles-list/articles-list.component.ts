@@ -25,6 +25,7 @@ export class ArticlesListComponent implements OnDestroy {
   @Input('articles') articles: any[];
   @Input('specialistRole') specilaistRole: boolean = false;
   sub: Subscription;
+  sub1: Subscription;
   constructor(
     private router: Router,
     public route: ActivatedRoute,
@@ -41,6 +42,13 @@ export class ArticlesListComponent implements OnDestroy {
     this.sub = this.auth.user.subscribe((res) => {
       if (res) this.user_type = res.user_type.toLowerCase();
       else this.user_type = 'guest';
+    });
+    this.sub1 = this.auth.bookmark$.subscribe((id) => {
+      this.articles.forEach((ele) => {
+        if (ele.id === id) {
+          ele.is_saved = !ele.is_saved;
+        }
+      });
     });
   }
   onImageError(event) {
@@ -79,5 +87,6 @@ export class ArticlesListComponent implements OnDestroy {
   }
   ngOnDestroy(): void {
     this.sub.unsubscribe();
+    this.sub1.unsubscribe();
   }
 }

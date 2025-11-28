@@ -53,6 +53,11 @@
       height: 31px;
       scale: 1;
       cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .left-arrow:hover {
+      transform: translateX(-5px) scale(1.1);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
   }
 
@@ -170,7 +175,7 @@
           align-items: center;
           gap: 0.5rem;
           background: #eee;
-          border-radius: .5rem;
+          border-radius: 0.5rem;
           padding: 6px 8px;
           font-size: 14px !important;
           .icon-file {
@@ -233,7 +238,7 @@
         margin-right: 12px;
       }
       .recommended-details {
-        width: 200px;
+        // width: 200px;
         .title,
         .title-bold {
           margin-bottom: 2px !important;

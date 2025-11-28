@@ -3,14 +3,7 @@ import { AuthService } from '../../auth/services/auth.service';
 import { Specialist } from 'src/app/shared/components/specialists-list/specialists-list.component';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { GuestService } from '../services/guest-service.service';
-import {
-  acceptance,
-  area,
-  city,
-  industry,
-  order,
-  sort,
-} from 'src/app/shared/constant/filter.constant';
+import { area, city } from 'src/app/shared/constant/filter.constant';
 
 @Component({
   selector: 'app-specialist',

@@ -1,5 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { Grants } from 'src/app/modules/auth/interfaces/auth.interface';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { SpecialistService } from 'src/app/modules/Specialist/Services/specialist.service';
@@ -8,13 +9,13 @@ import { SpecialistService } from 'src/app/modules/Specialist/Services/specialis
   templateUrl: './grants-list.component.html',
   styleUrls: ['./grants-list.component.scss'],
 })
-export class GrantsListComponent implements OnInit {
+export class GrantsListComponent implements OnInit, OnDestroy {
   @Input('grants') grants: Grants[] = [];
   @Input('guestRole') guestRole: boolean = false;
   @Input('homePage') homePage: boolean = false;
   @Input('accessTranslation') accessTranslation: string;
   @Input('click') click: boolean = false;
-
+  sub: Subscription;
   page = 1;
   constructor(
     private auth: AuthService,
@@ -22,6 +23,13 @@ export class GrantsListComponent implements OnInit {
     private service: SpecialistService
   ) {}
   ngOnInit(): void {
+    this.sub = this.auth.bookmark$.subscribe((id) => {
+      this.grants.forEach((ele) => {
+        if (ele.id === id) {
+          ele.is_saved = !ele.is_saved;
+        }
+      });
+    });
     // this.auth.getGrants(this.page).subscribe((res: GrantsApiResponse) => {
     //   this.grants = res.data.slice(0, 3);
     //   this.grants = this.grants.map((grant) => {
@@ -47,5 +55,8 @@ export class GrantsListComponent implements OnInit {
   }
   preventClick(e) {
     e.stopPropagation();
+  }
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 }

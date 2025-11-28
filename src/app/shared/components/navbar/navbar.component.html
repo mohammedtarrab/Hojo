@@ -33,9 +33,9 @@
       </li>
     </ul>
     <div *ngIf="usreType !== 'guest'" class="sign-up">
-      <mat-icon (click)="myProfile()" svgIcon="profile"></mat-icon>
-      <mat-icon (click)="articleSaved()" svgIcon="bookmark-nav"></mat-icon>
-      <mat-icon svgIcon="notify"></mat-icon>
+      <mat-icon class="icon-nav" (click)="myProfile()" svgIcon="profile"></mat-icon>
+      <mat-icon class="icon-nav" (click)="articleSaved()" svgIcon="bookmark-nav"></mat-icon>
+      <mat-icon style="cursor: default;" class="notify" svgIcon="notify"></mat-icon>
     </div>
     <div class="authorize" *ngIf="homePage && usreType === 'guest'">
       <button class="button" mat-stroked-button (click)="signIn()">

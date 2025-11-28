@@ -10,6 +10,8 @@
     "enter_name": "Enter Name",
     "sort": "Sort",
     "status": "Status",
+    "start-date": "Start Date",
+    "end-date": "End Date",
     "topic": "Topic",
     "any": "Any",
     "ascending": "Ascending",
@@ -40,12 +42,17 @@
   },
   "validations": {
     "required": "This field is required.",
-    "invalid-email": "Invalid email address. Please make sure to enter a valid email address.",
+    "invalid-email": "Invalid email address.",
     "invalid-password": "Invalid Password!",
-    "passwords-not-matched": "passwords don't match",
+    "passwords-not-matched": "Password confirmation don't match",
+    "agree": "You must agree to the terms and conditions to sign up.",
     "only-number-are-allowed": "only numbers are allowed.",
-    "min-number": "Password must not be more than {{minLength}} characters",
-    "max-number": "This filed must be less than {{maxLength}} character"
+    "min-number": "Password must be more than {{minLength}} characters",
+    "max-number": "Password must not be more than {{maxLength}} characters",
+    "min": "This field must be more than {{minLength}} characters",
+    "max": "This filed must not be more than {{maxLength}} characters",
+    "max-number-confirm_password": "Password confirmation must not be more than {{maxLength}} characters",
+    "min-number-confirm_password": "Password confirmation must be more than {{minLength}} characters"
   },
 
   "layout": {
@@ -159,6 +166,9 @@
     "any": "-Any-"
   },
   "user": {
+    "My-Bookmark": "My Bookmark",
+    "grants": "Grants",
+    "articles": "Articles",
     "acceptance": "Acceptance",
     "details": "Details",
     "message": "No Data To Show",
@@ -183,6 +193,7 @@
     "logout": "Logout",
     "edit-profile": "Edit Profile",
     "edit": "Edit",
+    "already-edit-opened": "Please close any edit mode.",
     "contact-information": "Contact Information",
     "number_of_employee": "Number of employyes",
     "work-experience": "Work Experience",
@@ -390,7 +401,7 @@
     "number_of_grants": "Number of grants",
     "on-platform": "on the Platform",
     "article-status": "Article Status",
-    "cant-delete": "Cant Delete",
+    "cant-delete": "Can not delete",
     "change-password": "Change Password",
     "1⽉": "Jan",
     "2⽉": "Feb",

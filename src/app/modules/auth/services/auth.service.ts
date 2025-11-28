@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Type } from '@angular/core';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
@@ -20,7 +20,9 @@ export class AuthService {
   filter: any;
   skip = { headers: { skip: 'true' } };
   user = new BehaviorSubject<any | null>(null);
+  bookmark$ = new BehaviorSubject<any | null>(null);
   user$ = new Subject<void>().asObservable();
+
   constructor(
     private endPoint: ApiEndpointsService,
     private http: ApiHttpService,
@@ -67,7 +69,10 @@ export class AuthService {
     queryParams['page'] = params.page;
     if (params && Object.keys(params).length > 0) {
       for (let key in params) {
-        if (params[key] && key !== 'page') {
+        if (
+          (params[key] && key !== 'page') ||
+          (key !== 'page' && typeof params[key] === 'number')
+        ) {
           if (key === 'sort' || key === 'order') {
             queryParams[`${key}`] = params[key];
           }
@@ -94,7 +99,8 @@ export class AuthService {
       (qs: QueryStringParameters) => {
         if (params && Object.keys(params).length > 0) {
           for (let key in params) {
-            if (key === 'order' && params[key]) qs.push(key, params[key]);
+            if (key === 'order' && typeof params[key] === 'number')
+              qs.push(key, params[key]);
             if (params[key] && key !== 'page' && key !== 'order') {
               qs.push(`filter[${key}]`, params[key]);
             }

@@ -1,10 +1,17 @@
 <div *ngIf="!noData" class="saved-articles-container">
   <h2>
-    {{ !savedGrantsLoad ? ("user.saved-article" | translate) : "My Bookmark" }}
+    {{
+      !savedGrantsLoad
+        ? ("user.saved-article" | translate)
+        : ("user.My-Bookmark" | translate)
+    }}
   </h2>
   <ng-container *ngIf="savedGrantsLoad">
     <mat-tab-group (selectedTabChange)="onTabChange($event)">
-      <mat-tab label="Articles">
+      <mat-tab [label]="'user.articles' | translate">
+        <h3 class="message" *ngIf="savedArticles.length === 0">
+          {{ "user.message" | translate }}
+        </h3>
         <ng-container *ngIf="isArticlesTab">
           <!-- Articles will be rendered here -->
           <div
@@ -29,9 +36,13 @@
           </div>
         </ng-container>
       </mat-tab>
-      <mat-tab label="Grants">
+
+      <mat-tab [label]="'user.grants' | translate">
         <ng-container *ngIf="!isArticlesTab">
           <!-- Grants will be rendered here -->
+          <h3 class="message" *ngIf="savedGrants.length === 0">
+            {{ "user.message" | translate }}
+          </h3>
           <div
             class="article-item"
             *ngFor="let grant of savedGrants; let i = index"
@@ -56,7 +67,11 @@
     </mat-tab-group>
   </ng-container>
 
-  <ng-container *ngIf="savedGrants.length === 0">
+  <ng-container *ngIf="!savedGrantsLoad">
+    <h3 *ngIf="savedArticles.length === 0">
+      {{ "user.message" | translate }}
+    </h3>
+
     <div
       class="article-item"
       *ngFor="let article of savedArticles; let i = index"

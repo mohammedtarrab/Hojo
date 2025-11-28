@@ -275,6 +275,12 @@
               background-color: #498353;
             }
           }
+          .mat-mdc-checkbox.check.invalid-checkbox {
+            .mdc-checkbox__background {
+              border-color: #f44336 !important; /* Change border to red */
+              background-color: transparent; /* Optional: Remove background color */
+            }
+          }
           a {
             color: #1c2d5b;
           }
@@ -291,7 +297,7 @@
       }
 
       .checkbox-group {
-        display: flex;
+        // display: flex;
         align-items: center;
         padding-bottom: 20px;
         transform: translateX(-10px);
@@ -305,6 +311,16 @@
               padding: 0 !important;
             }
           }
+        }
+        .error-message {
+          opacity: 0; /* Initially hidden */
+          visibility: hidden; /* Ensures it doesn't take up space */
+          transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .error-message.visible {
+          opacity: 1; /* Fully visible */
+          visibility: visible; /* Take up space when visible */
         }
       }
       .btn {

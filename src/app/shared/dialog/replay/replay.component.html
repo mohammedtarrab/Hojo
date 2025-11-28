@@ -29,6 +29,7 @@
           type="text"
           [placeholder]="'user.add-replay' | translate"
           [formControl]="data.replay"
+          (keydown.enter)="replay()"
         />
       </mat-form-field>
     </div>

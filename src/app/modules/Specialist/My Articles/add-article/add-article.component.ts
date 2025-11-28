@@ -27,6 +27,8 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
+import { Validation } from 'src/app/shared/validators/validations.validator';
+import { noWhitespaceValidator } from 'src/app/shared/validators/noWhitespace.validator';
 @Component({
   selector: 'app-add-article',
   // template: ``,
@@ -147,21 +149,13 @@ export class AddArticleComponent
     this.articleForm = this.fb.group({
       title: [
         '',
-        [
-          Validators.required,
-          Validators.minLength(10),
-          Validators.maxLength(40),
-        ],
+        [Validators.required, Validation.minlength, Validation.maxlength,noWhitespaceValidator()],
       ],
       description: [
         '',
-        [
-          Validators.required,
-          Validators.minLength(10),
-          Validators.maxLength(100),
-        ],
+        [Validators.required, Validation.minlength, Validation.maxlength,noWhitespaceValidator()],
       ],
-      content: ['', [Validators.required, Validators.minLength(10)]],
+      content: ['', [Validators.required]],
       grant_type: ['', [Validators.required]],
       topics: this.fb.array([]),
       tags: this.fb.array([]),
@@ -174,7 +168,6 @@ export class AddArticleComponent
     this.sub = this.translate.onLangChange.subscribe(
       (event: LangChangeEvent) => {
         this.currentLang = event.lang;
-        console.log(this.currentLang);
         this.reinitializeEditor();
       }
     );
@@ -313,6 +306,9 @@ export class AddArticleComponent
   }
   backToMyArticle() {
     this.service.goToMyArticle();
+  }
+  goToMyArticle() {
+    this.router.navigate(['specialist/my-articles'])
   }
   publishedArticle(): any {
     if (this.articleForm.invalid) {

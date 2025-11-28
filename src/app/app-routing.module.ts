@@ -47,7 +47,6 @@ const routes: Routes = [
     loadChildren: () =>
       import('./modules/layout/layout.module').then((m) => m.LayoutModule),
   },
-  { path: '', redirectTo: 'guest/home', pathMatch: 'full' }, // Redirect to guest home
   { path: '**', redirectTo: 'guest/home', pathMatch: 'full' }, // Catch-all for unknown routes
 ];
 

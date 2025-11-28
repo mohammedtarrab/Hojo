@@ -52,7 +52,7 @@
         <mat-select
           #selectDropdown2
           (keydown.enter)="closeDropdown($event, selectDropdown2)"
-          formControlName="specialist"
+          formControlName="author"
           class="topic-dropdown"
         >
           <mat-option value="">
@@ -77,26 +77,26 @@
           <mat-option value="">
             {{ "filter.any-order" | translate }}
           </mat-option>
-          <mat-option *ngFor="let order of orders" [value]="order">
+          <mat-option *ngFor="let order of orders" [value]="order.id">
             {{ "filter." + order.name | translate }}
           </mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field
-        style="width: 202px !important ; max-width: 202px !important"
+        style="width: 315px !important ; max-width: 315px !important"
         class="search_query"
         appearance="outline"
       >
         <input
           formControlName="title"
           type="text"
-          [placeholder]="'filter.search' | translate"
+          [placeholder]="'filter.title' | translate"
           class="search-input"
           matInput
         />
       </mat-form-field>
-      <mat-form-field
-        style="width: 202px !important ; max-width: 202px !important"
+      <!-- <mat-form-field
+        style="width: 315px !important ; max-width: 315px !important"
         class="search_query"
         appearance="outline"
       >
@@ -107,7 +107,7 @@
           class="search-input"
           matInput
         />
-      </mat-form-field>
+      </mat-form-field> -->
       <div style="height: 100%" class="f-c">
         <button mat-raised-button type="submit" class="search-btn">
           {{ "filter.search" | translate }}

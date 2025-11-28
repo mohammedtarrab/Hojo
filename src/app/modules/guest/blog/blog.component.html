@@ -51,7 +51,7 @@
         >
         </mat-spinner>
         <mat-select
-          formControlName="specialist"
+          formControlName="author"
           #selectDropdown
           (keydown.enter)="closeDropdown($event, selectDropdown)"
           class="topic-dropdown"
@@ -82,28 +82,29 @@
           <mat-option value=""
             >{{ "filter.any-order" | translate }}
           </mat-option>
-          <mat-option *ngFor="let order of orders" [value]="order.name">
+          <mat-option *ngFor="let order of orders" [value]="order.id">
             {{ "filter." + order.name | translate }}
           </mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field
-        style="width: 202px !important ; max-width: 202px !important"
+        style="width: 315px !important ; max-width: 315px !important"
         class="search_query"
         appearance="outline"
       >
         <input
           formControlName="title"
           type="text"
-          [placeholder]="'filter.search' | translate"
+          [placeholder]="'filter.title' | translate"
           class="search-input"
           matInput
         />
       </mat-form-field>
       <mat-form-field
-        style="width: 202px !important ; max-width: 202px !important"
+        style="width: 315px !important ; max-width: 315px !important"
         class="search_query"
         appearance="outline"
+        *ngIf="user_type==='guest'"
       >
         <input
           formControlName="author"

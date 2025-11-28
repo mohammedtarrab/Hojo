@@ -18,6 +18,9 @@ import { ReplayComponent } from 'src/app/shared/dialog/replay/replay.component';
 import { FormControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
 import { SpecialistService } from '../../Services/specialist.service';
+import { AuthService } from 'src/app/modules/auth/services/auth.service';
+import { notifierService } from 'src/app/shared/components/notifier/notifier.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
@@ -40,6 +43,7 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   // Create a Subject to hold the API calls
   sub1: Subscription;
   sub2: Subscription;
+  sub3: Subscription;
   private likeSubject = new Subject<any>();
 
   content: SafeHtml;
@@ -51,8 +55,12 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     private router: Router,
     private sanitizer: DomSanitizer,
     private dialog: DialogService,
+    private auth: AuthService,
     private location: Location,
-    private scrollService: SpecialistService
+    private scrollService: SpecialistService,
+    private notify: notifierService,
+    private translateChild: TranslateService,
+
   ) {
     this.newCommentControl = new FormControl('');
     this.commentControl = new FormControl('', [Validators.required]);
@@ -86,6 +94,11 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     this.sub1 = this.scrollService.footerReached$.subscribe((reached) => {
       this.isNearFooter = reached;
     });
+    this.sub3 = this.auth.bookmark$.subscribe((id) => {
+      if (id === this.article.id) {
+        this.article.is_saved = !this.article.is_saved;
+      }
+    });
   }
 
   follow(id) {
@@ -107,6 +120,10 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     this.service.saved(data).subscribe((res) => {});
   }
   replay(comment: comments) {
+    if (this.editMode) {
+      this.notify.showNotification(this.translateChild.instant('user.already-edit-opened'), 'warning');
+      return;
+    }
     this.replayControl.setValue('');
     this.dialog
       .openDialog(ReplayComponent, {
@@ -168,7 +185,10 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
     this.editMode = false;
   }
   editComment(currentComment) {
-    if (this.editMode) return;
+    if (this.editMode) {
+      this.notify.showNotification(this.translateChild.instant('user.already-edit-opened'), 'warning');
+      return;
+    }
     currentComment['editMode'] = true;
     this.editMode = true;
     this.commentControl.setValue(currentComment.content);
@@ -196,7 +216,11 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   }
   deleteRplay(reply, j) {}
   deleteComment(comment, index) {
-    if (this.editMode) return;
+    if (this.editMode) {
+      this.notify.showNotification(this.translateChild.instant('user.already-edit-opened'), 'warning');
+      return;
+    }
+
     this.dialog
       .openDialog(DeleteDialogComponent, {
         size: 'm',
@@ -320,5 +344,6 @@ export class ArticleDetailComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.sub1.unsubscribe();
     this.sub2.unsubscribe();
+    this.sub3.unsubscribe();
   }
 }

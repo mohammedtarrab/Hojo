@@ -4,6 +4,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { passwordMatchValidator } from 'src/app/shared/validators/mathching-password.validator';
+import { Validation } from 'src/app/shared/validators/validations.validator';
 
 @Component({
   selector: 'app-new-password',
@@ -38,8 +39,8 @@ export class NewPasswordComponent {
           '',
           [
             Validators.required,
-            Validators.minLength(8),
-            Validators.maxLength(20),
+            Validation.minlengthConfirmPasswrod,
+            Validation.maxlengthConfirmPasswrod,
           ],
         ],
       },

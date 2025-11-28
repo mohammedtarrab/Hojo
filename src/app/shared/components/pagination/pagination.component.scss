@@ -48,6 +48,9 @@
     border: none;
     outline: transparent;
     color: var(--accentColor);
+    &:hover{
+      background-color: #f0f0f0;
+    }
     &.active {
       background-color: var(--primary-green);
       color: white;

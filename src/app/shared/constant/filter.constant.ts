@@ -134,8 +134,8 @@ export const number_employee = [
   '901名以上',
 ];
 export const sort = [
-  { id: 'acceptance_start_date', name: 'Start Date' },
-  { id: 'acceptance_end_date', name: 'End Date' },
+  { id: 'acceptance_start_date', name: 'start-date' },
+  { id: 'acceptance_end_date', name: 'end-date' },
 ];
 export const status = [
   { id: 1, name: 'pending' },
@@ -155,7 +155,7 @@ export const statusArticle = [
   { id: 1, name: 'pending' },
 ];
 export const acceptance = [
-  { id: 0, name: 'unactive-grants' },
+  // { id: 0, name: 'unactive-grants' },
   { id: 1, name: 'active-grants' },
 ];
 export const order = [

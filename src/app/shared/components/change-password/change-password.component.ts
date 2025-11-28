@@ -9,6 +9,7 @@ import {
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { passwordMatchValidator } from '../../validators/mathching-password.validator';
+import { Validation } from '../../validators/validations.validator';
 
 @Component({
   selector: 'app-change-password',
@@ -70,8 +71,8 @@ export class ChangePasswordComponent implements OnInit {
           '',
           [
             Validators.required,
-            Validators.minLength(8),
-            Validators.maxLength(20),
+            Validation.minlengthConfirmPasswrod,
+            Validation.maxlengthConfirmPasswrod
           ],
         ],
       },

@@ -3,6 +3,7 @@ export const icons = [
   { name: 'true-only', url: '../assets/icons/true-only.svg' },
   { name: 'user-company', url: '../assets/icons/user-company.svg' },
   { name: 'work_outline', url: '../assets/icons/work_outline.svg' },
+  { name: 'angle-double-down', url: '../assets/icons/angle-double-down.svg' },
 
   { name: 'back', url: '../assets/icons/back_icon.svg' },
   { name: 'download-file', url: '../assets/icons/file-download.svg' },

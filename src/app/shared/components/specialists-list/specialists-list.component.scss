@@ -15,15 +15,66 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
   border: 1px solid #f0f0f0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: scale(1.05); /* Slight zoom effect */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Deeper shadow on hover */
+  background-color: var(--primary-green); /* Background color transition */
 }
 
+/* Animated border on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  // background: linear-gradient(90deg, #00ff87, #0061ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: all 0.5s ease-in-out;
+}
+
+// .card:hover::before {
+//   border-color: #00ff87; /* Bright accent color for the border */
+// }
 .card-img {
   width: 80px;
   height: 80px;
   border-radius: 50%;
   margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+.card:hover .card-img {
+  transform: scale(1.1); /* Slight zoom-in */
 }
 
+.card h3,
+.card p,
+.card .location,
+.card .btn {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover h3,
+.card:hover p,
+.card:hover mat-icon,
+.card:hover .location {
+  color: white; /* Change text color on hover */
+  // transform: translateY(-5px); /* Subtle upward movement */
+}
+
+.card:hover .btn {
+  background-color: white;
+  color: var(--primary-green);
+  transform: scale(1.05); /* Slight button enlargement */
+}
 h3 {
   font-size: 14px;
   font-weight: bold;
@@ -66,4 +117,5 @@ p {
 }
 mat-icon {
   margin-bottom: 6px !important;
+  transition: all 0.3s ease;
 }

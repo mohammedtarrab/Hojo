@@ -24,6 +24,8 @@ import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { NumberValidator } from '../../validators/must-number';
+import { Validation } from '../../validators/validations.validator';
+import { noWhitespaceValidator } from '../../validators/noWhitespace.validator';
 
 @Component({
   selector: 'app-edit-profile',
@@ -136,27 +138,41 @@ export class EditProfileComponent implements OnInit {
   private buildForm(): void {
     if (this.user_type === 'company') {
       this.profileForm = this.fb.group({
-        first_name: ['', [Validators.required]],
-        last_name: ['', [Validators.required]],
+        first_name: ['', [Validators.required, noWhitespaceValidator()]],
+        last_name: ['', [Validators.required, noWhitespaceValidator()]],
         image: ['', [Validators.required]],
-        bio: ['', [Validators.maxLength(60), Validators.required]],
+        bio: [
+          '',
+          [
+            Validation.maxlengthfield,
+            Validators.required,
+            noWhitespaceValidator(),
+          ],
+        ],
         industry: ['', [Validators.required]],
         area: ['', [Validators.required]],
         city: ['', [Validators.required]],
         number_of_employee: ['', [Validators.required]],
-        phone_number: ['', [Validators.required]],
-        mobile_number: ['', [Validators.required]],
+        phone_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
+        mobile_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
       });
     } else {
       this.profileForm = this.fb.group({
-        first_name: ['', [Validators.required]],
-        last_name: ['', [Validators.required]],
+        first_name: ['', [Validators.required, noWhitespaceValidator()]],
+        last_name: ['', [Validators.required, noWhitespaceValidator()]],
         image: ['', [Validators.required]],
-        bio: ['', [Validators.maxLength(60)]],
+        bio: [
+          '',
+          [
+            Validation.maxlengthfield,
+            Validators.required,
+            noWhitespaceValidator(),
+          ],
+        ],
         area: ['', [Validators.required]],
         city: ['', [Validators.required]],
-        phone_number: ['', [Validators.required,NumberValidator.onlyNumbers]],
-        mobile_number: ['', [Validators.required,NumberValidator.onlyNumbers]],
+        phone_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
+        mobile_number: ['', [Validators.required, NumberValidator.onlyNumbers]],
       });
     }
   }
@@ -185,7 +201,7 @@ export class EditProfileComponent implements OnInit {
       id: experience?.id ? experience?.id : null,
       description: [
         experience ? experience.description : '',
-        [Validators.required],
+        [Validators.required, noWhitespaceValidator()],
       ],
       type: [experience ? experience.grant_type_id : 1],
       // type: [1],

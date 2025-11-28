@@ -35,6 +35,7 @@ export class SavedArticleComponent implements OnInit {
     this.currentTemplate = this.articlesTemplate;
   }
   ngOnInit(): void {
+    console.log(this.savedGrants);
     this.noData = true;
     this.savedGrantsLoad = this.service.userType === 'company' ? true : false;
     this.service.savedPost().subscribe({
@@ -54,6 +55,7 @@ export class SavedArticleComponent implements OnInit {
   }
   deleteArticle(id, i, type) {
     const info = { id: id, type: type };
+    this.service.bookmark$.next(id)
     if (type === 'article') {
       this.savedArticles.splice(i, 1);
       this.service.deleteSavedArticle(info).subscribe();

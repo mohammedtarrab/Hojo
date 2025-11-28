@@ -2,12 +2,63 @@
 @use "assets/styles/__mixins" as mixins;
 @import "assets/styles/ag-grid";
 @import "ag-grid-community/styles/ag-grid.css";
-
 * {
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(
+      .mdc-text-field--focused,.mdc-text-field--invalid
+    ):hover
+    .mdc-notched-outline {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__trailing,
+    .mdc-notched-outline__notch {
+      border-color: #606fc5;
+    }
+  }
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(
+      .mdc-text-field--focused,.mdc-text-field--invalid
+    )
+    .mdc-notched-outline {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__trailing,
+    .mdc-notched-outline__notch {
+      border-color: #2e4991;
+    }
+  }
+  mat-select .mat-mdc-select-trigger {
+    font-family: "Mulish", sans-serif;
+  }
+  mat-form-field
+    .mat-mdc-text-field-wrapper
+    .mat-mdc-form-field-flex
+    mat-select
+    svg
+    path {
+    // fill: #263c77 !important;
+    // fill: #2e4991 !important;
+    fill: var(--main-color) !important;
+  }
+  .mat-mdc-form-field-icon-prefix .icon svg path {
+    // fill: #263c77 !important;
+    // fill: #263c77 !important;
+    fill: var(--main-color) !important;
+  }
   box-sizing: border-box;
+  label {
+    font-family: "Mulish", sans-serif !important;
+    mat-label {
+      font-size: 14px;
+    }
+  }
 }
 html,
 body {
+  .cdk-overlay-container {
+    // .cdk-overlay-pane .ng-star-inserted .custom-tooltip .mdc-tooltip__surface {
+    //   font-family: "Mulish", sans-serif !important ;
+    // }
+    .cdk-overlay-pane .ng-star-inserted .mat-mdc-tooltip .mdc-tooltip__surface {
+      font-family: "Mulish", sans-serif !important ;
+    }
+  }
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -16,6 +67,66 @@ body {
   font-family: "Mulish", sans-serif !important ;
   font-optical-sizing: auto;
   margin: 0;
+}
+.cdk-overlay-pane {
+  ::-webkit-scrollbar {
+    width: 10px; /* Adjust the width */
+    height: 10px; /* Adjust the height for horizontal scrollbars */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--main-color) !important; /* Thumb color */
+    border-radius: 10px;
+    border: 3px solid #f0f0f0;
+    background-clip: padding-box;
+    cursor: grab;
+  }
+  ::-webkit-scrollbar-thumb:active {
+    cursor: grabbing; /* Cursor when the thumb is clicked and dragged */
+  }
+  .ng-trigger.ng-trigger-transformPanel {
+    background-color: #f9f9f9 !important;
+    border-radius: 10px;
+    ::-webkit-scrollbar {
+      width: 10px; /* Adjust the width */
+      height: 10px; /* Adjust the height for horizontal scrollbars */
+    }
+    ::-webkit-scrollbar-thumb:active {
+      cursor: grabbing; /* Cursor when the thumb is clicked and dragged */
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--main-color) !important; /* Thumb color */
+      border-radius: 10px;
+      border: 3px solid #f0f0f0;
+      background-clip: padding-box;
+      cursor: grab;
+    }
+    mat-option {
+      font-size: 14px;
+      span {
+        font-family: "Mulish", sans-serif;
+      }
+    }
+  }
+}
+.cdk-overlay-container .cdk-overlay-pane .mat-select-panel {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb:active {
+    cursor: grabbing; /* Cursor when the thumb is clicked and dragged */
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--main-color) !important;
+    border-radius: 10px;
+    border: 2px solid #f0f0f0;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e0e0e0; /* Optional: Track color */
+    background-color: var(--main-color) !important;
+  }
 }
 body::-webkit-scrollbar {
   width: 12px; /* Scrollbar width */
@@ -47,9 +158,7 @@ app-root {
   }
 }
 ::ng-deep .mat-form-field {
-  background-color: red;
   position: relative;
-
   input {
     position: absolute;
     top: 12px;
@@ -303,5 +412,19 @@ label {
       display: none;
       width: 0;
     }
+  }
+}
+@keyframes bouncing {
+  0%,
+  10%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40%,
+  60% {
+    transform: translateY(-20px);
   }
 }

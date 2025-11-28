@@ -2,11 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
-import { DialogService } from '../../services/dialog.service';
 import { SavedArticleComponent } from '../saved-article/saved-article.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MyProfileComponent } from '../my-profile/my-profile.component';
-import { map, take, tap } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

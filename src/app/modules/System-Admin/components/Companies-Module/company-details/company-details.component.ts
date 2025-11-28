@@ -92,7 +92,7 @@ export class CompanyDetailsComponent {
       })
       .subscribe((res) => {
         if (res) {
-          this.location.back();
+          this.router.navigate(['dashboard/companies']);
         }
       });
   }

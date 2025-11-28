@@ -3,13 +3,13 @@ import { AgGridParent } from '../../../ag-grid-parent.class';
 import { AdminService } from '../../../admin-service.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
-import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { Observable } from 'rxjs';
 import { TypeActionComponent } from '../../../shared/cell-renderer/type-action/type-action.component';
 import { TypeDialogComponent } from '../../../shared/dialogs/type-dialog/type-dialog.component';
 import { FormControl, Validators } from '@angular/forms';
+import { noWhitespaceValidator } from 'src/app/shared/validators/noWhitespace.validator';
 
 @Component({
   selector: 'app-grant-types',
@@ -21,7 +21,10 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
   breadcrumbs$: Observable<any[]>;
   public columnDefs: ColDef[];
   public accessTranslation = availableRoutes.admin;
-  grantTypeName = new FormControl('', Validators.required);
+  grantTypeName = new FormControl('', [
+    Validators.required,
+    noWhitespaceValidator(),
+  ]);
   rowData: any[];
   colDef: ColDef[];
   gridApis: GridApi;
@@ -30,8 +33,6 @@ export class GrantTypesComponent extends AgGridParent implements OnInit {
   gridColumnApi: any;
   constructor(
     public translateChild: TranslateService,
-    private router: Router,
-    private route: ActivatedRoute,
     private dialog: DialogService,
     private adminService: AdminService
   ) {

@@ -55,7 +55,11 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <div class="specialist" (click)="specialistDetail(article.specialist_details.id)" style="cursor: pointer;">
+          <div
+            class="specialist"
+            (click)="specialistDetail(article.specialist_details.id)"
+            style="cursor: pointer"
+          >
             <img
               [src]="article.specialist_details.image"
               alt="Author's photo"
@@ -131,8 +135,12 @@
       class="article-content b-b"
     >
       <div class="go-top-btn" [ngClass]="{ 'above-footer': isNearFooter }">
-        <button (click)="scrollToTop()" class="no-decor">
-          <mat-icon svgIcon="top-arrow"></mat-icon>
+        <button
+          (click)="scrollToTop()"
+          class="no-decor"
+        >
+          <!-- <mat-icon svgIcon="top-arrow"></mat-icon> -->
+          <mat-icon class="angle-double" svgIcon="angle-double-down"></mat-icon>
         </button>
       </div>
       <div *ngIf="content; else noContent" [innerHTML]="content"></div>
@@ -197,14 +205,14 @@
                     <button
                       (click)="editComment(comment)"
                       [matTooltip]="'user.edit' | translate"
-                      class="e-btn no-decor"
+                      class="e-btn edit-button-comment no-decor"
                     >
                       <mat-icon svgIcon="edit-white"></mat-icon>
                     </button>
                     <button
                       [matTooltip]="'user.delete' | translate"
                       (click)="deleteComment(comment, i)"
-                      class="e-btn no-decor"
+                      class="e-btn delete-button-comment no-decor"
                     >
                       <mat-icon svgIcon="delete-white"></mat-icon>
                     </button>
@@ -405,9 +413,11 @@
           ({{ moreCommentCount }})
         </button>
         <mat-icon
+          (click)="showMoreComments = !showMoreComments"
           [ngStyle]="{
             transform: showMoreComments ? 'rotate(180deg)' : 'none'
           }"
+          style="cursor: pointer"
           svgIcon="down-arrow"
         ></mat-icon>
       </div>
@@ -495,25 +505,25 @@
 <!-- End Template -->
 <!-- Fallback Template -->
 <ng-template #noArticle>
-  <p class="no-data">
+  <p class="no-data p">
     {{ "user.no-article-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noTags>
-  <p class="no-data">
+  <p class="no-data mb-1">
     {{ "user.no-tags-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noTopics>
-  <p class="no-data">
+  <p class="no-data mb-1">
     {{ "user.no-topcis-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noContent>
-  <p class="no-data">
+  <p class="no-data mb-1">
     {{ "user.no-content-data" | translate }}
   </p>
 </ng-template>

@@ -59,6 +59,7 @@ export class CompanySpecialistComponent implements OnInit {
     },
   };
   ngOnInit(): void {
+    this.guest.activeList = '';
     this.service.first = 0;
     const isEmpty = (obj: object): boolean => {
       return Object.keys(obj).length === 0;

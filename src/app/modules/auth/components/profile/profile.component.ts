@@ -26,6 +26,7 @@ import {
   number_employee,
 } from 'src/app/shared/constant/filter.constant';
 import { ActivatedRoute } from '@angular/router';
+import { noWhitespaceValidator } from 'src/app/shared/validators/noWhitespace.validator';
 
 @Component({
   selector: 'app-profile',
@@ -89,7 +90,8 @@ export class ProfileComponent implements OnInit {
   addExperience(isFirst: boolean = false): void {
     const experienceGroup = this.fb.group({
       id: null,
-      description: ['', isFirst ? Validators.required : null],
+      // description: ['', isFirst ? Validators.required : null],
+      description: ['', Validators.required],
       type: [1],
     });
 
@@ -120,7 +122,7 @@ export class ProfileComponent implements OnInit {
   buildProfileCompanyForm() {
     this.profileForm = this.fb.group({
       image: ['', Validators.required],
-      bio: ['', [Validators.required, Validators.maxLength(60)]],
+      bio: ['', [Validators.required, Validators.maxLength(60),noWhitespaceValidator()]],
       industry: ['農業，林業'],
       area: ['全国'],
       city: ['札幌'],
@@ -139,7 +141,11 @@ export class ProfileComponent implements OnInit {
   }
 
   submitProfile() {
-    if (this.profileForm.valid) {
+    if (
+      this.auth.userType === 'specialist'
+        ? this.profileForm.valid && this.workExperienceForm.valid
+        : this.profileForm.valid
+    ) {
       const formData = new FormData();
       for (const key in this.profileForm.value) {
         if (this.profileForm.value.hasOwnProperty(key) && key !== 'image') {

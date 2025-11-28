@@ -59,9 +59,18 @@
       <!-- Author Details -->
       <div class="auther b-b d-f">
         <div class="auth-detail">
-          <img [src]="article.specialist_details.image" alt="Author's photo" />
-          <!-- <div class="author-details"> -->
-          <span class="author-name">{{ article.specialist_details.name }}</span>
+          <div
+            class="specialist"
+            (click)="specialistDetail(article.specialist_details.id)"
+          >
+            <img
+              [src]="article.specialist_details.image"
+              alt="Author's photo"
+            />
+            <span class="author-name">{{
+              article.specialist_details.name
+            }}</span>
+          </div>
           <span class="separator">|</span>
           <span style="margin: 0 8px !important" class="published-date">
             <mat-icon class="mr-5" svgIcon="calendar"></mat-icon>
@@ -104,7 +113,7 @@
     >
       <div class="go-top-btn">
         <button (click)="scrollToTop()" class="no-decor">
-          <mat-icon svgIcon="top-arrow"></mat-icon>
+          <mat-icon svgIcon="angle-double-down"></mat-icon>
         </button>
       </div>
       <div *ngIf="content; else noContent" [innerHTML]="content"></div>
@@ -234,6 +243,8 @@
           {{ "admin.show-more-comments" | translate }} ({{ moreCommentCount }})
         </button>
         <mat-icon
+          (click)="showMoreComments = !showMoreComments"
+          style="cursor: pointer"
           [ngStyle]="{
             transform: showMoreComments ? 'rotate(180deg)' : 'none'
           }"
@@ -297,23 +308,25 @@
 <!-- End Template -->
 <!-- Fallback Template -->
 <ng-template #noArticle>
-  <p class="no-data">
-    {{ "admin.no-article-data" | translate }}
+  <p class="no-data p">
+    {{ "user.no-article-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noTags>
-  <p class="no-data">
-    {{ "admin.no-tags-data" | translate }}
+  <p class="no-data mb-1">
+    {{ "user.no-tags-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noTopics>
-  <p class="no-data">
-    {{ "admin.no-topcis-data" | translate }}
+  <p class="no-data mb-1">
+    {{ "user.no-topcis-data" | translate }}
   </p>
 </ng-template>
 
 <ng-template #noContent>
-  <p class="no-data">{{ "admin.no-content-data" | translate }}</p>
+  <p class="no-data mb-1">
+    {{ "user.no-content-data" | translate }}
+  </p>
 </ng-template>

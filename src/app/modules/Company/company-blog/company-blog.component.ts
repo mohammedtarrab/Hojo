@@ -38,10 +38,9 @@ export class CompanyBlogComponent implements OnInit {
   buildFormGroup() {
     this.blogFliterGroup = this.fb.group({
       topic: [''],
-      specialist: [''],
+      author: [''],
       order: [''],
       title: [''],
-      author: [''],
     });
   }
   getData(event) {

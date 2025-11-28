@@ -3,7 +3,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { DialogService } from 'src/app/shared/services/dialog.service';
 import { AuthService } from 'src/app/modules/auth/services/auth.service';
 import { LogoutComponent } from 'src/app/shared/components/logout/logout.component';
-import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
 import { AdminService } from '../../admin-service.service';
 export interface profileDetails {
   id: any;

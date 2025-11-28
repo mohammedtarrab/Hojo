@@ -21,6 +21,29 @@
           | translate : { minLength: control.errors.minlength.requiredLength }
       }}
     </span>
+
+    <span *ngSwitchCase="!!control.errors.min">
+      {{ validationTranslation + ".min" | translate : { minLength: 10 } }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.max">
+      {{ validationTranslation + ".max" | translate : { maxLength: maxLength || 40 }  }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.maxPasswordConfirm">
+      {{
+        validationTranslation + ".max-number-confirm_password"
+          | translate : { maxLength: 20 }
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.minPasswordConfirm">
+      {{
+        validationTranslation + ".min-number-confirm_password"
+          | translate : { minLength: 8 }
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.maxlengthfield">
+      {{ validationTranslation + ".max" | translate : { maxLength: 60 } }}
+    </span>
+
     <span *ngSwitchCase="!!control.errors.maxlength">
       {{
         validationTranslation + ".max-number"

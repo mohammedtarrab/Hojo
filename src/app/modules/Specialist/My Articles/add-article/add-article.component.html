@@ -21,6 +21,9 @@
       </h1>
     </div>
     <div class="actions d-f">
+      <button class="cancle" (click)="goToMyArticle()" mat-stroked-button>
+        {{ "user.cancle" | translate }}
+      </button>
       <button
         [style.opacity]="articleForm.invalid ? 0.5 : 1"
         class="publish"
@@ -45,7 +48,10 @@
           type="text"
         />
         <mat-error>
-          <app-error-viewer [control]="getControl('title')"></app-error-viewer>
+          <app-error-viewer
+            [control]="getControl('title')"
+            [maxLength]="40"
+          ></app-error-viewer>
         </mat-error>
       </mat-form-field>
     </div>
@@ -63,6 +69,7 @@
         />
         <mat-error>
           <app-error-viewer
+            [maxLength]="100"
             [control]="getControl('description')"
           ></app-error-viewer>
         </mat-error>
@@ -83,7 +90,7 @@
         "
       >
         <span style="color: red">
-          {{ "user.content-required" | translate }}
+          {{ "validations.required" | translate }}
         </span>
       </div>
     </div>

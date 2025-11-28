@@ -79,12 +79,20 @@
             <mat-option
               *ngFor="let selectorData of fields[field]?.data"
               [value]="
-                selectorData.id === 0 || selectorData.id === 1 || selectorData.id === 2
+                selectorData.id === 0 ||
+                selectorData.id === 1 ||
+                selectorData.id === 2
                   ? selectorData.id.toString()
                   : selectorData
               "
             >
-              {{ selectorData.name ? ('admin.' + selectorData.name | translate) : selectorData }}
+              {{
+                fields[field]?.data&&selectorData.name
+                  ? selectorData.name
+                  : selectorData.name
+                  ? ("admin." + selectorData.name | translate)
+                  : selectorData
+              }}
               <!-- {{ selectorData.title ? selectorData.title : selectorData.name }} -->
             </mat-option>
           </mat-select>

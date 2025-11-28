@@ -7,6 +7,8 @@
     "enter_title": "タイトルを入力",
     "title": "タイトル",
     "enter_amount": "金額",
+    "start-date": "開始日",
+    "end-date": "終了日",
     "enter_name": "名前",
     "sort": "ソート",
     "grant-type": "補助金の種類",
@@ -40,12 +42,17 @@
   },
   "validations": {
     "required": "この項目は必須です",
-    "invalid-email": "無効なメールアドレスです。有効なメールアドレスを入力してください。",
+    "invalid-email": "無効なメールアドレスです。",
     "invalid-password": "無効なパスワードです！",
+    "agree": "登録するには、利用規約に同意する必要があります。",
     "passwords-not-matched": "パスワードが一致しません。",
     "only-number-are-allowed": "数字のみが許可されています。",
-    "min-number": "パスワードは{{minLength}}文字以下である必要があります。",
-    "max-number": "この項目は{{minLength}}文字以下である必要があります。"
+    "min-number": "パスワードは{{minLength}}文字以上である必要があります。",
+    "max-number": "パスワードは{{maxLength}}文字以下である必要があります。",
+    "min": "This field must be more than {{minLength}} characters",
+    "max": "このフィールドは {{maxLength}} 文字以内にする必要があります。",
+    "max-number-confirm_password": "パスワード確認は{{maxLength}}文字以下である必要があります。",
+    "min-number-confirm_password": "パスワードの確認は {{minLength}} 文字以上でなければなりません。"
   },
 
   "layout": {
@@ -158,6 +165,9 @@
     "any": "どんな"
   },
   "user": {
+    "My-Bookmark": "マイブックマーク",
+    "articles": "記事",
+    "grants": "補助金",
     "acceptance": "受け入れ",
     "message": "データ無し",
     "all_specialist": "全専門家",
@@ -173,6 +183,7 @@
     "delete": "削除",
     "industry": "業界",
     "edit": "編集",
+    "already-edit-opened": "編集モードを閉じてください。",
     "work-experience": "職務経験",
     "pending": "保留",
     "add_article": "記事を追加する",
@@ -369,7 +380,7 @@
     "created-date": "約{{date}}ヶ月前",
     "show-more-comments": "コメントをもっと見る",
     "written-by": "著者:",
-    "followers": "フォロワー数:",
+    "followers": " フォロワー数",
     "following": "人をフォロー中",
     "recommended-specialists": "推奨専門家",
     "more-from": "のその他の記事  ",
@@ -395,7 +406,7 @@
     "type_name": "タイプ名",
     "number_of_grants": "グラント数",
     "on-platform": "プラットフォーム上",
-    "cant-delete": "削除できません",
+    "cant-delete": "削除できません。",
     "change-password": "パスワード変更",
     "1⽉": "1⽉",
     "2⽉": "2⽉",

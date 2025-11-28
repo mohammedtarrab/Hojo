@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SpecialistService } from '../../Services/specialist.service';
 import { catchError, EMPTY, Subject, switchMap, tap } from 'rxjs';
 import { GuestService } from 'src/app/modules/guest/services/guest-service.service';
@@ -66,7 +66,6 @@ export class SpecialistDetailComponent
     });
   }
   ngOnInit(): void {
-    this.guestService.activeList = '';
     this.guestService.showFooter.next(false);
     this.guestService.showFooterForce = false;
     this.nextFollow();
@@ -80,7 +79,7 @@ export class SpecialistDetailComponent
       // this.router.navigate(['specialist/all-specialists']);
     }
   }
-  follow(specialist, follower?: boolean, i?) {
+  follow(specialist, follower?: boolean,) {
     if (follower) specialist['tarrab'] = true;
     this.followSubject.next(specialist);
   }

@@ -119,7 +119,7 @@ export class AdminArticleDetailsComponent implements OnInit {
       })
       .subscribe((res) => {
         if (res) {
-          this.location.back();
+          this.router.navigate(['dashboard/articles']);
         }
       });
   }
@@ -138,6 +138,9 @@ export class AdminArticleDetailsComponent implements OnInit {
   }
   leave() {
     this.location.back();
+  }
+  specialistDetail(id: number) {
+    this.router.navigate(['dashboard/specialists/', id]);
   }
   get hasTags(): boolean {
     return !!(this.article?.tags && this.article.tags.length > 0);

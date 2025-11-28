@@ -9,7 +9,7 @@ import {
 } from '@angular/common/http';
 import { take, exhaustMap, map, filter } from 'rxjs/operators';
 import { catchError } from 'rxjs/operators';
-import { Subscription, throwError, Observable } from 'rxjs';
+import { throwError, Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { LoaderService } from '../services/spinner-loading';

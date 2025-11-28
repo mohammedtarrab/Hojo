@@ -231,7 +231,15 @@
     <!-- End Form Array -->
     <div class="action">
       <button
-        [style.opacity]="profileForm.invalid ? 0.5 : 1"
+        [style.opacity]="
+          auth.userType === 'specialist'
+            ? profileForm.invalid || workExperienceForm.invalid
+              ? 0.5
+              : 1
+            : profileForm.invalid
+            ? 0.5
+            : 1
+        "
         (click)="submitProfile()"
         mat-raised-button
       >

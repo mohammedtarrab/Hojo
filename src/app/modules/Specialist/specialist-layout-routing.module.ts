@@ -3,11 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { SpecialistLayoutComponent } from './specialist-layout.component';
 import { MyArticlesComponent } from './My Articles/my-articles.component';
 import { AddArticleComponent } from './My Articles/add-article/add-article.component';
-import { EditArticleComponent } from './My Articles/edit-article/edit-article.component';
 import { ArticleDetailComponent } from './My Articles/article-detail/article-detail.component';
 import { AllSpecialistComponent } from './specialist-section/all-specialist/all-specialist.component';
 import { SpecialistDetailComponent } from './specialist-section/specialist-detail/specialist-detail.component';
-import { AuthGuard } from 'src/app/core/guards/authentication.guard';
 import { CanDeactivateGuard } from 'src/app/core/guards/CanDeactivate.guard';
 // import { BLOG_DATA } from '../guest/blog/blog.component'; // Adjust the path as necessary
 import { BlogComponent } from '../guest/blog/blog.component';

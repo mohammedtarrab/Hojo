@@ -85,6 +85,7 @@ export class MyArticlesComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
   ngOnInit(): void {
+    // window.history.replaceState({}, '', '/my-articles');
     this.getMyarticles();
   }
   getMyarticles(filterData?) {

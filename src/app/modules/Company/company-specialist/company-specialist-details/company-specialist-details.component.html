@@ -39,7 +39,8 @@
                     ")"
               }}
             </h1>
-            <ng-container
+            <div
+            class="btn-container"
               *ngIf="
                 guestService.activeList.length === 0 &&
                 !specialistDetail.my_profile
@@ -53,7 +54,7 @@
                     : ("user.follow" | translate)
                 }}
               </button>
-            </ng-container>
+            </div>
           </div>
 
           <div *ngIf="guestService.activeList.length === 0" class="follow d-f">
